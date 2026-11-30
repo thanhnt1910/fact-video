@@ -4,13 +4,13 @@ c02a: OK
 c02b: OK
 c03a: OK
 c03b: OK
-c04a: OK
-c04b: OK
 c05a: OK
 c05b: OK
-c06a: OK
-c06b: OK
+c04a: OK
+c04b: OK
 c07a: OK
 c07b: OK
+c06a: OK
+c06b: OK
 c08a: OK
 c08b: OK

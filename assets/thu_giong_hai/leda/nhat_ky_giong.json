@@ -12286,5 +12286,13 @@
 "du_phong": false,
 "config": "v3-2026-11-01-C",
 "tone": "story"
+},
+"c215001": {
+"nhom": "215001-215001",
+"model": "gemini-3.8-flash-tts",
+"voice": "Leda",
+"style_var": "C_chuong",
+"thoi_diem": "2026-11-30 23:31:46",
+"du_phong": false
 }
 }

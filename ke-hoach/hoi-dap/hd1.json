@@ -48,5 +48,18 @@
   "hoa",
   "la"
  ],
- "NGHE_VOICE": "Puck"
+ "NGHE_VOICE": "Puck",
+ "ke_json": "ke-hoach/thu-giong-hai/hd1_full.json",
+ "nghe_json": "ke-hoach/thu-giong-hai/hd1nghe_full.json",
+ "asr": "phim_ban_do/asr_hd1ca.json",
+ "halves": [
+  [
+   213001,
+   0,
+   20,
+   "assets/thu_giong_hai/charon/c213001.mp3"
+  ]
+ ],
+ "nghe_dir": "assets/thu_giong_hai/puck",
+ "am": "assets/thu_giong_hai/hd1.m4a"
 }

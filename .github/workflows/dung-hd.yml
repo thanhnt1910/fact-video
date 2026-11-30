@@ -1,0 +1,40 @@
+name: Dựng video dọc hỏi đáp (HD)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/cach-ho-cai-tri-tap-1]
+    paths: [ke-hoach/thu-giong-hai/dung_hd.txt]
+permissions:
+  contents: write
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/cai-dat
+        with:
+          pip: "numpy opencv-python-headless pillow"
+      - name: Dựng
+        run: |
+          mkdir -p /tmp/out
+          export HD=$(awk '{print $2}' ke-hoach/thu-giong-hai/dung_hd.txt | head -1)
+          echo "HD=$HD"; echo "HD=$HD" >> $GITHUB_ENV
+          N=$(python phim_ban_do/thuymac/dai_hd.py tong); echo "tổng $N khung"
+          Q=$(( (N+3)/4 ))
+          for k in 0 1 2 3; do
+            python phim_ban_do/thuymac/dai_hd.py render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
+          done
+          wait; tail -n 2 /tmp/out/r*.log
+          for k in 0 1 2 3; do echo "file '/tmp/out/p$k.mp4'"; done > /tmp/out/l.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/out/l.txt -i $(python -c "import json;print(json.load(open('ke-hoach/hoi-dap/$HD.json'))['am'])") -map 0:v -map 1:a -c:v copy -c:a copy -shortest /tmp/out/$HD.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/out/$HD.mp4; ls -la /tmp/out/$HD.mp4
+      - name: Đẩy kết quả lên nhánh video-$HD
+        run: |
+          mkdir /tmp/v && cd /tmp/v && split -b 85m -d /tmp/out/$HD.mp4 $HD.mp4.part && ls -la
+          git init -q && git checkout -q -b video-$HD && git add .
+          git -c user.name=fact-video-bot -c user.email=actions@users.noreply.github.com commit -q -m "Video dọc hỏi đáp $HD"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-$HD

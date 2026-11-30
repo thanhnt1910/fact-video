@@ -15,23 +15,11 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
-còn thiếu 5 câu
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-   [giọng] ĐÃ KHÓA model cho video: gemini-3.8-flash-tts (interactions)
-   [giọng] nhóm 214001-214001: model=gemini-3.8-flash-tts (interactions) voice=Puck style=cd63f251/thu dự_phòng=False lúc 2026-11-30 15:25:57
-OK cụm 214001 - 214001 1.6 giây
-   [giọng] nhóm 214002-214002: model=gemini-3.8-flash-tts (interactions) voice=Puck style=cd63f251/thu dự_phòng=False lúc 2026-11-30 15:26:00
-OK cụm 214002 - 214002 2.3 giây
-   [giọng] nhóm 214003-214003: model=gemini-3.8-flash-tts (interactions) voice=Puck style=cd63f251/thu dự_phòng=False lúc 2026-11-30 15:26:03
-OK cụm 214003 - 214003 2.7 giây
-   [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 16h33m56s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
-   [giọng] nhóm 214004-214004: model=gemini-3.8-flash-tts (interactions) voice=Puck style=cd63f251/thu dự_phòng=False lúc 2026-11-30 15:26:06
-OK cụm 214004 - 214004 2.0 giây
-   [giọng] nhóm 214005-214005: model=gemini-3.8-flash-tts (interactions) voice=Puck style=cd63f251/thu dự_phòng=False lúc 2026-11-30 15:26:09
-OK cụm 214005 - 214005 2.1 giây
-[báo cáo giọng] 5/5 đoạn có nhật ký tạo giọng
-   model: gemini-3.8-flash-tts
-   cach_goi: interactions
-   voice: Puck
-   style_id: cd63f251
+OK chương c213001 (1 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/1 đoạn có nhật ký tạo giọng
+   model: 
+   cach_goi: 
+   voice: 
+   style_id: 
+   1 đoạn không có nhật ký (tạo trước khi có nhật ký): 213001…213001

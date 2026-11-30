@@ -1,5 +1,6 @@
      🖥️  Gửi 4 tranh sang Kaggle (GPU miễn phí)
-     🖥️   0.5 phút: .queued
-     🖥️  Kaggle: thanhnguyen9x/ngs-flux-draw has status "kernelworkerstatus.queued" (150 phút)
-     🖥️  Nhận về 0/4 tranh từ Kaggle
-0/4
+     🖥️   0.5 phút: .running
+     🖥️   5.6 phút: .complete
+     🖥️  Kaggle: thanhnguyen9x/ngs-flux-draw has status "kernelworkerstatus.complete" (6 phút)
+     🖥️  Nhận về 4/4 tranh từ Kaggle
+4/4

@@ -1,4 +1,4 @@
-z01: LỖI
-z02: LỖI
-z03: LỖI
-z04: LỖI
+z01: OK
+z02: OK
+z03: OK
+z04: OK

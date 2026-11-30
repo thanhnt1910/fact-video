@@ -1,2 +1,2 @@
-hd1ca
-# nhận dạng lần 2 sau khi đọc lại
+hd2ca
+ASR HD2 giọng Leda

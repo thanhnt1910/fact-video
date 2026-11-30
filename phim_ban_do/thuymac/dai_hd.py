@@ -148,9 +148,9 @@ def khung(f):
     # chữ mở đầu 0–6 giây
     if t<6.5:
         u=min(1,t/.4)*min(1,(6.5-t)/.5);rgb,al,h=phu(TIT,(255,255,255,255));ff=F(62)
-        L=cuon(TIT,ff,900);hh=len(L)*80+30;lay=Image.new('RGBA',(W,hh),(0,0,0,0));dd=ImageDraw.Draw(lay)
+        L=cuon(TIT,ff,760);hh=len(L)*80+30;lay=Image.new('RGBA',(W,hh),(0,0,0,0));dd=ImageDraw.Draw(lay)
         for j,l in enumerate(L): dd.text(((W-ff.getlength(l))/2,j*80+10),l,font=ff,fill=(255,255,255,255),stroke_width=6,stroke_fill=(10,10,10,255))
-        a2=np.asarray(lay,np.float32)/255;y=230;im[y:y+hh]=im[y:y+hh]*(1-a2[...,3:4]*u)+a2[...,:3]*a2[...,3:4]*u
+        a2=np.asarray(lay,np.float32)/255;y=320;im[y:y+hh]=im[y:y+hh]*(1-a2[...,3:4]*u)+a2[...,:3]*a2[...,3:4]*u
     # logo
     lg=LOGO;y,x=150,W-44-130;im[y:y+130,x:x+130]=im[y:y+130,x:x+130]*(1-lg[...,3:4]*.8)+lg[...,:3]*lg[...,3:4]*.8
     return (np.clip(im,0,1)*255).astype(np.uint8)

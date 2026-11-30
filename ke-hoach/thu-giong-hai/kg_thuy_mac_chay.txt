@@ -1,1 +1,1 @@
-lan18 NBTM29B
+lan1 HD1B

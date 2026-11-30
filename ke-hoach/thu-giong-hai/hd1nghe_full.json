@@ -1,0 +1,47 @@
+[
+ {
+  "n": 214001,
+  "chuong": 1,
+  "nhip": "hoi",
+  "tone": "story",
+  "text": "Vậy Bác nói ở đâu ạ?",
+  "hien": "Vậy Bác nói ở đâu ạ?",
+  "sau": 213002
+ },
+ {
+  "n": 214002,
+  "chuong": 1,
+  "nhip": "hoi",
+  "tone": "story",
+  "text": "Hôm đó Bác dặn các chiến sĩ điều gì ạ?",
+  "hien": "Hôm đó Bác dặn các chiến sĩ điều gì ạ?",
+  "sau": 213006
+ },
+ {
+  "n": 214003,
+  "chuong": 1,
+  "nhip": "hoi",
+  "tone": "story",
+  "text": "Thế câu nổi tiếng kia nằm ở đâu ạ?",
+  "hien": "Thế câu nổi tiếng kia nằm ở đâu ạ?",
+  "sau": 213011
+ },
+ {
+  "n": 214004,
+  "chuong": 1,
+  "nhip": "hoi",
+  "tone": "story",
+  "text": "Sao Bác lại chọn Đền Hùng để gặp ạ?",
+  "hien": "Sao Bác lại chọn Đền Hùng để gặp ạ?",
+  "sau": 213014
+ },
+ {
+  "n": 214005,
+  "chuong": 1,
+  "nhip": "hoi",
+  "tone": "story",
+  "text": "Vậy là nhờ lời Bác dặn ạ?",
+  "hien": "Vậy là nhờ lời Bác dặn ạ?",
+  "sau": 213016
+ }
+]

@@ -83,8 +83,28 @@ def suong(im,t):
     yy,xx=np.mgrid[0:H//8,0:W//8].astype(np.float32);f=(np.sin(xx/9+t*.35)+np.sin(yy/6-t*.2+xx/17)+2)/4;f=cv2.resize(f,(W,H))
     band=np.exp(-((np.arange(H)-H*.5)/(H*.16))**2)[:,None];a=(.22*f*band)[...,None]
     return im*(1-a)+a*np.array([.95,.95,.97],np.float32)
+# ---- mặt đất và chiếu: để người ngồi trên nền phẳng thay vì bậc thang hay mặt nước
+DAT=[tuple(c) for c in CFG.get('dat',[])]
+_yy=np.arange(H,dtype=np.float32)[:,None]
+_u=np.clip((_yy-1290)/150,0,1);GM=(_u*_u*(3-2*_u))[...,None]*np.ones((1,W,1),np.float32)
+_rg=np.random.default_rng(5);GN=cv2.GaussianBlur(_rg.random((H,W)).astype(np.float32),(0,0),2.2)[...,None];GN=(GN-GN.mean())/GN.std()
+GN2=cv2.GaussianBlur(_rg.random((H,W)).astype(np.float32),(0,0),14)[...,None];GN2=(GN2-GN2.mean())/GN2.std()
+SHD=np.zeros((H,W),np.float32);cv2.ellipse(SHD,(545,1512),(520,92),0,0,360,.55,-1);SHD=cv2.GaussianBlur(SHD,(0,0),22)[...,None]
+MA_=np.zeros((H,W),np.float32);cv2.ellipse(MA_,(545,1492),(500,84),0,0,360,1.,-1,cv2.LINE_AA)
+_xx=np.arange(W,dtype=np.float32)[None,:]
+_wv=(.5+.5*np.sin((_yy*1.15)))*(.6+.4*np.sin(_xx*.55+_yy*.05))
+MAT_COL=(np.array([.80,.67,.46],np.float32)*(0.88+.12*_wv[...,None])).astype(np.float32)
+_ed=cv2.GaussianBlur(MA_,(0,0),3);_ring=np.clip((MA_-cv2.erode(MA_,np.ones((13,13),np.uint8)))*1.0,0,1)
+MAT_COL=MAT_COL*(1-.35*_ring[...,None])+np.array([.52,.36,.20],np.float32)*.35*_ring[...,None]
+MA_=cv2.GaussianBlur(MA_,(0,0),.9)[...,None]
+def dat(im,i):
+    c=np.array((DAT[i] if i<len(DAT) else (150,135,95)),np.float32)/255
+    g=c*(1+.07*GN+.05*GN2)*(1-.22*np.clip((_yy-1430)/490,0,1)[...,None])
+    im=im*(1-GM)+np.clip(g,0,1)*GM
+    im=im*(1-SHD)
+    return im*(1-MA_)+MAT_COL*MA_
 def canh(i,t):
-    im=bg(i,t)
+    im=dat(bg(i,t),i)
     if KIND[i] in('bui','than') and i in(0,7,8,10,13,15,20,21,23): im=suong(im,t)
     return hat(im,KIND[i],t)
 # ---- chữ

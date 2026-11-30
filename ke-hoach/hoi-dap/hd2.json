@@ -2,7 +2,7 @@
  "ma": "hd2",
  "tieu_de": "Câu \"giữ lấy nước\" của Bác",
  "ke_id": 215000,
- "nen_dir": "assets/anh_2d/HD1B_kg",
+ "nen_dir": "assets/anh_2d/HD2P_cf",
  "nen_files": [
   "c01.jpg",
   "c02.jpg",
@@ -96,7 +96,8 @@
    "kind": "quote",
    "a": {
     "hl": "none"
-   }
+   },
+   "rev": 1
   },
   {
    "k0": 2,
@@ -122,7 +123,8 @@
    "kind": "quote",
    "a": {
     "hl": "none"
-   }
+   },
+   "rev": 1
   },
   {
    "k0": 6,

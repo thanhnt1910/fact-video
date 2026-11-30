@@ -61,6 +61,14 @@ def suong(im,t):
     yy,xx=np.mgrid[0:H//8,0:W//8].astype(np.float32);f=(np.sin(xx/9+t*.35)+np.sin(yy/6-t*.2+xx/17)+2)/4;f=cv2.resize(f,(W,H))
     band=np.exp(-((np.arange(H)-H*.5)/(H*.16))**2)[:,None];a=(.22*f*band)[...,None]
     return im*(1-a)+a*np.array([.95,.95,.97],np.float32)
+VIG=None
+def hieu_ung(im,f):
+    global VIG
+    if VIG is None:
+        yy,xx=np.mgrid[0:H,0:W];r=np.sqrt(((xx-W/2)/(W*.62))**2+((yy-H/2)/(H*.62))**2);VIG=(1-.38*np.clip(r-.45,0,1)**1.4)[...,None].astype(np.float32)
+    gr=im.mean(2,keepdims=True);im=gr+(im-gr)*.88;im=im*np.array([1.03,1.0,.95],np.float32)
+    im=im*VIG;rng=np.random.default_rng(f);im=im+rng.normal(0,.022,(H,W,1)).astype(np.float32)
+    return im
 def canh(i,t):
     im=bg(i,t)
     if KIND[i] in('bui','than') and i%2==0: im=suong(im,t)
@@ -117,7 +125,7 @@ def ctext(d,w,y,txt,f,col):
     d.text(((w-f.getlength(txt))/2,y),txt,font=f,fill=col);return y+int(f.size*1.28)
 QW=['Các','vua','Hùng','đã','có','công','dựng','nước,','Bác','cháu','ta','phải','cùng','nhau','giữ','lấy','nước.']
 HLM={'none':{}, 'hai_ve':{**{i:BLUE for i in range(0,8)},**{i:GOLD for i in range(8,17)}},'xung_ho':{8:GOLD,9:GOLD,10:GOLD,11:GOLD,12:GOLD},'giu':{14:GOLD,15:GOLD,16:GOLD}}
-def c_quote(hl='none'):
+def c_quote(hl='none',n=17):
     w=900;f=kfont(60);col=HLM[hl];lines=[];cur=[];cw=0
     for i,wd in enumerate(QW):
         l=f.getlength(wd+' ')
@@ -129,7 +137,8 @@ def c_quote(hl='none'):
     for ln in lines:
         tw=sum(f.getlength(QW[i]+' ') for i in ln)-f.getlength(' ');x=(w-tw)/2
         for i in ln:
-            d.text((x,y),QW[i],font=f,fill=col.get(i,WHITE));x+=f.getlength(QW[i]+' ')
+            if i<n: d.text((x,y),QW[i],font=f,fill=col.get(i,WHITE))
+            x+=f.getlength(QW[i]+' ')
         y+=84
     return im
 def c_stamp():
@@ -170,7 +179,12 @@ def c_bien():
     y=ctext(d,w,y+34,'Bản chép gọn',f1,GOLD);ctext(d,w,y,'Một câu liền',f2,WHITE);return im
 def c_cuoi():
     w=900;h=230;im,d=panel(w,h);y=ctext(d,w,34,'Giữ nước',kfont(84),GOLD);ctext(d,w,y+4,'bắt đầu từ việc cụ thể',kfont(46),WHITE);return im
-BUILD={'quote':c_quote,'stamp':c_stamp,'time':c_time,'chips':c_chips,'note':c_note,'bien':c_bien,'cuoi':c_cuoi}
+def c_anh(path,cap='',nguon=''):
+    im0=Image.open(R+path).convert('L');w=860;sc=w/im0.width;im0=im0.resize((w,int(im0.height*sc)));g=np.asarray(im0,np.float32)/255
+    g=np.clip((g-.5)*1.05+.5,0,1);rgb=np.stack([g*1.0,g*.93,g*.80],-1);ph=Image.fromarray((rgb*255).astype(np.uint8))
+    h=ph.height+120;im,d=panel(900,h);im.paste(ph,(20,20));f=kfont(30,600)
+    d.text((450-f.getlength(cap)/2,ph.height+30),cap,font=f,fill=WHITE);f2=kfont(24,500);d.text((450-f2.getlength(nguon)/2,ph.height+72),nguon,font=f2,fill=DIM);return im
+BUILD={'anh':c_anh,'quote':c_quote,'stamp':c_stamp,'time':c_time,'chips':c_chips,'note':c_note,'bien':c_bien,'cuoi':c_cuoi}
 CC={}
 KT={}
 for x in DOAN:
@@ -181,9 +195,11 @@ for c in CFG.get('the',[]):
 def the(im,t):
     for t0,t1,c in CARDS:
         if t0-.05<=t<=t1+.3:
-            key=json.dumps(c,sort_keys=True)
+            a=dict(c.get('a',{}))
+            if c.get('rev') and c['kind']=='quote': a['n']=min(17,int(17*min(1,(t-t0)/max(.5,(t1-t0)*.55)))+1)
+            key=json.dumps([c,a],sort_keys=True)
             if key not in CC:
-                a=dict(c.get('a',{}));CC[key]=np.asarray(BUILD[c['kind']](**a),np.float32)/255
+                CC[key]=np.asarray(BUILD[c['kind']](**a),np.float32)/255
             card=CC[key];h,w=card.shape[:2];u=min(1,(t-t0)/.45)*min(1,(t1+.3-t)/.45);u=max(0,u)
             y=c.get('y',340);x=(W-w)//2;al=card[...,3:4]*u
             im[y:y+h,x:x+w]=im[y:y+h,x:x+w]*(1-al)+card[...,:3]*al
@@ -202,6 +218,7 @@ def khung(f):
     r=phu_t(t)
     if r:
         c,tu=r;gr=np.clip(np.minimum((np.arange(1500,1700)-1500)/25,(1700-np.arange(1500,1700))/25),0,1)[:,None,None];im[1500:1700]*=1-.4*gr;rgb,al,h=phu(c,(255,255,255,255) if tu=='ke' else (255,230,120,255));y=1548;im[y:y+h]=im[y:y+h]*(1-al[...,None])+rgb*al[...,None]
+    im=hieu_ung(im,f)
     im=the(im,t)
     # logo
     lg=LOGO;y,x=150,W-44-130;im[y:y+130,x:x+130]=im[y:y+130,x:x+130]*(1-lg[...,3:4]*.8)+lg[...,:3]*lg[...,3:4]*.8

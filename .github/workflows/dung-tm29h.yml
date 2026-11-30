@@ -1,0 +1,38 @@
+name: Dựng video dọc hỏi đáp tm29
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/cach-ho-cai-tri-tap-1]
+    paths: [ke-hoach/thu-giong-hai/dung_tm29h.txt]
+permissions:
+  contents: write
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/cai-dat
+        with:
+          pip: "numpy opencv-python-headless pillow"
+      - name: Dựng
+        run: |
+          mkdir -p /tmp/out
+          N=$(python phim_ban_do/thuymac/dai_tm29h.py tong); echo "tổng $N khung"
+          Q=$(( (N+3)/4 ))
+          for k in 0 1 2 3; do
+            python phim_ban_do/thuymac/dai_tm29h.py render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
+          done
+          wait; tail -n 2 /tmp/out/r*.log
+          for k in 0 1 2 3; do echo "file '/tmp/out/p$k.mp4'"; done > /tmp/out/l.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/out/l.txt -i assets/thu_giong_hai/tm29h.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest /tmp/out/tm29h.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/out/tm29h.mp4; ls -la /tmp/out/tm29h.mp4
+      - name: Đẩy kết quả lên nhánh video-tm29h
+        run: |
+          mkdir /tmp/v && cd /tmp/v && split -b 85m -d /tmp/out/tm29h.mp4 tm29h.mp4.part && ls -la
+          git init -q && git checkout -q -b video-tm29h && git add .
+          git -c user.name=fact-video-bot -c user.email=actions@users.noreply.github.com commit -q -m "Video dọc hỏi đáp tm29"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-tm29h

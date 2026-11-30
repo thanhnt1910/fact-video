@@ -15,7 +15,7 @@ if not a or not t:
 else:
     url = f"https://api.cloudflare.com/client/v4/accounts/{a}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     for it in items:
-        req = urllib.request.Request(url, data=json.dumps({"prompt": it["prompt"][:2000], "steps": 8, **({"seed": it["seed"]} if "seed" in it else {})}).encode(), method="POST",
+        req = urllib.request.Request(url, data=json.dumps({"prompt": it["prompt"][:2000], "steps": 8}).encode(), method="POST",
                                      headers={"Authorization": f"Bearer {t}", "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:

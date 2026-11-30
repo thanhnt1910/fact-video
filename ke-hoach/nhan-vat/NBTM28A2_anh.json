@@ -1,0 +1,47 @@
+[
+ {
+  "key": "a01",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 900,
+  "img": "ke-hoach/nhan-vat/refs/nguoi_ke.jpg",
+  "prompt": "Keep exactly the same man: same face, same thin round glasses, same short white hair, same age, same body, same pose with the raised right hand, same wooden stool, same plain white background. Change ONLY his clothes to: a light blue short-sleeve cotton shirt with a collar and grey trousers, black sandals. Illustrated 2D storybook style, clean outlines, no text."
+ },
+ {
+  "key": "a02",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 901,
+  "img": "ke-hoach/nhan-vat/refs/nguoi_ke.jpg",
+  "prompt": "Keep exactly the same man: same face, same thin round glasses, same short white hair, same age, same body, same pose with the raised right hand, same wooden stool, same plain white background. Change ONLY his clothes to: a traditional Vietnamese ao dai for men, a long dark indigo silk tunic with a stand collar, worn with a black turban-style hat (khan dong) and white trousers, black cloth shoes. Formal festive look. Illustrated 2D storybook style, clean outlines, no text."
+ },
+ {
+  "key": "a03",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 902,
+  "img": "ke-hoach/nhan-vat/refs/nguoi_ke.jpg",
+  "prompt": "Keep exactly the same man: same face, same thin round glasses, same short white hair, same age, same body, same pose with the raised right hand, same wooden stool, same plain white background. Change ONLY his clothes to: a classic Southern Vietnamese ao ba ba, a loose white cotton shirt with front buttons, and black trousers, with a red-and-white checked scarf (khan ran) around his neck, rubber sandals. Illustrated 2D storybook style, clean outlines, no text."
+ },
+ {
+  "key": "a04",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 903,
+  "img": "ke-hoach/nhan-vat/refs/nguoi_ke.jpg",
+  "prompt": "Keep exactly the same man: same face, same thin round glasses, same short white hair, same age, same body, same pose with the raised right hand, same wooden stool, same plain white background. Change ONLY his clothes to: a dark green polo shirt and beige trousers, brown leather shoes. Illustrated 2D storybook style, clean outlines, no text."
+ },
+ {
+  "key": "a05",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 904,
+  "img": "ke-hoach/nhan-vat/refs/nguoi_ke.jpg",
+  "prompt": "Keep exactly the same man: same face, same thin round glasses, same short white hair, same age, same body, same pose with the raised right hand, same wooden stool, same plain white background. Change ONLY his clothes to: a grey cardigan over a white shirt, dark trousers, warm winter look. Illustrated 2D storybook style, clean outlines, no text."
+ }
+]

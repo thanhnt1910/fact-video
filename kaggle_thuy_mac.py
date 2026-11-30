@@ -7,7 +7,7 @@ ma = Path("ke-hoach/thu-giong-hai/kg_thuy_mac_chay.txt").read_text().strip().spl
 jobs, dest = [], {}
 for m in ma:
     for it in json.loads(Path(f"ke-hoach/nhan-vat/{m}_anh.json").read_text(encoding="utf-8")):
-        jobs.append((it["key"], it["prompt"][:2000], it.get("w", 1344), it.get("h", 768), it.get("seed", len(jobs))))
+        jobs.append((it["key"], it["prompt"][:2000], it.get("w", 1344), it.get("h", 768), it.get("seed", len(jobs)), it.get("img", "")))
         dest[it["key"]] = m
 tmp = Path("output/_kg_out")
 res = draw_batch(jobs, tmp, model="klein", timeout_min=150)

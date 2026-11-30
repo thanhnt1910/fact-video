@@ -8,7 +8,20 @@ txt=' '.join(x['text'] for x in d[:4])
 def luu(a,ten):
     w=f'{OUT}/{ten}.wav';tts.save(a,w)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',w,'-b:a','128k',f'{OUT}/{ten}.mp3'],check=True);os.remove(w);print('XONG',ten)
-emb=tts.encode_reference(f'{OUT}/ref_charon.wav');print('EMB',np.array(emb).shape)
+raw=tts.encode_reference(f'{OUT}/ref_charon.wav')
+def dang(x):
+    if isinstance(x,(list,tuple)): return [dang(i) for i in x]
+    return getattr(x,'shape',type(x))
+print('EMB',type(raw),dang(raw))
+def tim(x):
+    if isinstance(x,(list,tuple)):
+        for i in x:
+            r=tim(i)
+            if r is not None: return r
+        return None
+    a=np.asarray(x,dtype=np.float32)
+    return a.reshape(1,-1) if a.shape[-1]==128 else None
+emb=tim(raw);print('EMB128',None if emb is None else emb.shape)
 for t in (0.4,0.8):
     try: luu(tts.infer(txt,voice=emb,temperature=t),f'clone_charon_t{int(t*10):02d}')
     except Exception as e: print('LOI clone',t,repr(e)[:300])

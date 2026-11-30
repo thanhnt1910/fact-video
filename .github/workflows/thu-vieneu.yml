@@ -19,7 +19,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q vieneu
       - name: Đọc thử
-        run: python phim_ban_do/thu_vieneu.py 2>&1 | tee /tmp/vieneu_log.txt
+        run: python phim_ban_do/thu_vieneu.py > /tmp/vieneu_log.txt 2>&1; cat /tmp/vieneu_log.txt
       - name: Lưu kết quả
         run: |
           cp /tmp/vieneu_log.txt assets/thu_giong_hai/vieneu/log.txt

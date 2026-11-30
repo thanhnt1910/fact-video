@@ -3214,5 +3214,21 @@
 "style_var": "C_chuong",
 "thoi_diem": "2026-11-26 15:14:02",
 "du_phong": false
+},
+"c211001": {
+"nhom": "211001-211001",
+"model": "gemini-3.8-flash-tts",
+"voice": "Charon",
+"style_var": "C_chuong",
+"thoi_diem": "2026-11-30 10:22:28",
+"du_phong": false
+},
+"c211042": {
+"nhom": "211042-211042",
+"model": "gemini-3.8-flash-tts",
+"voice": "Charon",
+"style_var": "C_chuong",
+"thoi_diem": "2026-11-30 10:23:11",
+"du_phong": false
 }
 }

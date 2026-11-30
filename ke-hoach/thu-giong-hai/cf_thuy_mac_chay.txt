@@ -1,1 +1,1 @@
-lan6C NBTM28C
+lan1 NBHD1B

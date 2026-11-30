@@ -1,0 +1,35 @@
+[0;93m2026-11-30 13:52:54.536109106 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+SO GIONG 25
+GIONG ('⭐ Adam bựa — Nam · Bắc · Phong cách tự nhiên', 'Adam bựa')
+GIONG ('⭐ Trúc Ly — Nữ · Bắc · Phong cách tự nhiên', 'Trúc Ly')
+GIONG ('⭐ Thiện Minh — Nam · Bắc · Phong cách kể chuyện', 'Thiện Minh')
+GIONG ('⭐ Mai Anh — Nữ · Bắc · Phong cách tin tức', 'Mai Anh')
+GIONG ('⭐ Hải Đăng — Nam · Bắc · Phong cách tự nhiên', 'Hải Đăng')
+GIONG ('⭐ Thùy Dung — Nữ · Nam · Phong cách tin tức', 'Thùy Dung')
+GIONG ('⭐ Thiền Tâm Đức — Nam · Bắc · Phong cách kể chuyện', 'Thiền Tâm Đức')
+GIONG ('⭐ Ngọc Huyền — Nữ · Bắc · Giọng đọc tự nhiên', 'Ngọc Huyền')
+GIONG ('⭐ Quang Sơn — Nam · Trung · Phong cách tự nhiên', 'Quang Sơn')
+GIONG ('⭐ Ngọc Trân — Nữ · Trung · Phong cách tự nhiên', 'Ngọc Trân')
+GIONG ('Minh Đức — Nam · Bắc · Phong cách tin tức', 'Minh Đức')
+GIONG ('Phạm Tuyên — Nam · Bắc · Phong cách tự nhiên', 'Phạm Tuyên')
+GIONG ('Thái Sơn — Nam · Nam · Phong cách kể chuyện', 'Thái Sơn')
+GIONG ('Xuân Vĩnh — Nam · Bắc · Phong cách tự nhiên', 'Xuân Vĩnh')
+GIONG ('Thanh Bình — Nam · Bắc · Phong cách kể chuyện', 'Thanh Bình')
+GIONG ('Ngọc Linh — Nữ · Bắc · Phong cách kể chuyện', 'Ngọc Linh')
+GIONG ('Đoan Trang — Nữ · Bắc · Phong cách tự nhiên', 'Đoan Trang')
+GIONG ('Thục Đoan — Nữ · Nam · Phong cách kể chuyện', 'Thục Đoan')
+GIONG ('Minh Triết — Nam · Nam · Phong cách tin tức', 'Minh Triết')
+GIONG ('Mỹ Duyên — Nữ · Nam · Phong cách đọc truyện', 'Mỹ Duyên')
+GIONG ('Quỳnh Anh — Nữ · Bắc · Phong cách đọc truyện', 'Quỳnh Anh')
+GIONG ('Đức Trí — Nam · Nam · Phong cách đọc truyện', 'Đức Trí')
+GIONG ('Kim Thanh — Nữ · Nam · Phong cách đọc truyện', 'Kim Thanh')
+GIONG ('Adam — Nam · Nam · Giọng đọc tự nhiên', 'Adam')
+GIONG ('Quốc Tuấn — Nam · Bắc · Phong cách tự nhiên', 'Quốc Tuấn')
+XONG ⭐ Adam bựa — Nam · Bắc · Phong cách tự nhiên Adam bựa
+XONG ⭐ Thiện Minh — Nam · Bắc · Phong cách kể chuyện Thiện Minh
+XONG Thái Sơn — Nam · Nam · Phong cách kể chuyện Thái Sơn
+XONG Thanh Bình — Nam · Bắc · Phong cách kể chuyện Thanh Bình
+XONG Đức Trí — Nam · Nam · Phong cách đọc truyện Đức Trí
+XONG Adam — Nam · Nam · Giọng đọc tự nhiên Adam
+XONG Quốc Tuấn — Nam · Bắc · Phong cách tự nhiên Quốc Tuấn

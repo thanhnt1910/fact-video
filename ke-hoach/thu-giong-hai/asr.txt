@@ -1,2 +1,2 @@
 tm29ca
-# nhận dạng giọng tm29 người kể
+# nhận dạng giọng tm29 người kể (lần 2, thêm file mốc rỗng để lưu được)

@@ -1,0 +1,58 @@
+[
+ {
+  "key": "n01",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 700,
+  "prompt": "A kind old storyteller, about seventy, long white beard, thin white hair tied in a small bun with a plain cloth band, deep wrinkles, warm friendly eyes, wearing a brown (nau) cotton tunic, one hand gesturing as if telling a story. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the right. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "n02",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 701,
+  "prompt": "A wise old Vietnamese storyteller, long silver beard, white hair gathered under a simple dark cloth headband, wearing a dark brown tunic with a faded patch on the elbow, one hand raised slightly. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the right. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "n03",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 702,
+  "prompt": "A gentle elder with a medium white beard and moustache, white hair in a topknot, round kind face, wearing a faded indigo cotton tunic, hands resting on his knees, smiling. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the right. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "n04",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 703,
+  "prompt": "A weathered old storyteller with a long white beard, bald on top with white hair tied behind, wearing an earthy ochre-brown tunic, one finger raised as if making a point. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the right. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "l01",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 720,
+  "prompt": "A young Vietnamese man about twenty-five, black hair in a topknot, short moustache, attentive face, wearing a dark indigo cotton tunic, holding a small clay tea cup in both hands. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the left. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "l02",
+  "nv": [],
+  "w": 768,
+  "h": 1024,
+  "seed": 721,
+  "prompt": "A young Vietnamese farmer about twenty, black hair tied with a cloth band, clean-shaven, curious face, wearing a grey-brown cotton tunic, leaning slightly forward with hands on his knees. Illustrated 2D storybook painting with clean ink outlines and soft colour, single full-length figure on a plain white empty background, no scenery, no ground. Ancient Vietnamese style of the Tran dynasty, 14th century: a plain cotton giao linh tunic with a crossed collar and NARROW sleeves, simple loose trousers, bare feet, NOT Chinese hanfu, no wide flowing sleeves, no gold embroidery, no ornate patterns. Sitting on the ground on his heels in a relaxed pose, seen in three-quarter view facing to the left. No text, no frame, no border, no modern objects."
+ },
+ {
+  "key": "t01",
+  "nv": [],
+  "w": 768,
+  "h": 768,
+  "seed": 740,
+  "prompt": "A small low rustic wooden tea table seen from the front with a clay teapot with a thin curl of steam and two small cups on it, and a small clay charcoal stove with a glowing fire under the table, illustrated 2D storybook style with clean ink outlines, plain white empty background, no people, no ground, no text, no frame."
+ }
+]

@@ -1,1 +1,1 @@
-lan14 NBTM28B
+lan15 NBTM28N

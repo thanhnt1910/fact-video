@@ -1,2 +1,2 @@
-tm28ca
-# nhận dạng giọng tm28 152121
+tm29ca
+# nhận dạng giọng tm29 người kể

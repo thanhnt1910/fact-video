@@ -1,1 +1,1 @@
-lan2 NBHD1B
+lan3 NBHD1C

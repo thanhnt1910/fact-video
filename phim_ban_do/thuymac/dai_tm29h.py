@@ -51,7 +51,7 @@ def cut(p,hh):
     return cv2.resize(f,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
 NK=os.environ.get('NGUOI_KE','ke-hoach/nhan-vat/refs/nguoi_ke.jpg');NG=os.environ.get('NGUOI_NGHE','assets/anh_2d/NBTM28M_kg/l02.jpg')
 PEO=[]
-for p,hh,cx,base in [(NK,760,285,1735),(NG,760,800,1735),('assets/anh_2d/NBTM28N_kg/t01.jpg',430,545,1745)]:
+for p,hh,cx,base in [(NK,760,285,1500),(NG,760,800,1500),('assets/anh_2d/NBTM28N_kg/t01.jpg',430,545,1510)]:
     f,a=cut(R+p,hh);fh,fw=a.shape;PEO.append((f,a,int(cx-fw/2),int(base-fh)))
 Y0=min(p[3] for p in PEO)-30
 SH=np.zeros((H,W),np.float32)
@@ -99,13 +99,13 @@ def cuon(text,font,maxw):
         if font.getlength(t)<=maxw: line=t
         else: out.append(line);line=w
     return out+[line] if line else out
-def chia(text,n=2,maxw=940):
+def chia(text,n=2,maxw=860):
     f=F(44);L=cuon(text,f,maxw);return [' '.join(L[i:i+n]) for i in range(0,len(L),n)]
 PH={}
 def phu(chunk,mau):
     k=(chunk,mau)
     if k in PH: return PH[k]
-    f=F(44);L=cuon(chunk,f,940);h=len(L)*58+10
+    f=F(44);L=cuon(chunk,f,860);h=len(L)*58+10
     im=Image.new('RGBA',(W,h),(0,0,0,0));d=ImageDraw.Draw(im)
     for j,l in enumerate(L):
         w=f.getlength(l);d.text(((W-w)/2,j*58+4),l,font=f,fill=mau,stroke_width=4,stroke_fill=(10,10,10,255))
@@ -142,7 +142,7 @@ def khung(f):
     # phụ đề
     r=phu_t(t)
     if r:
-        c,tu=r;im[1760:]*=.62;rgb,al,h=phu(c,(255,255,255,255) if tu=='ke' else (255,230,120,255));y=1780;im[y:y+h]=im[y:y+h]*(1-al[...,None])+rgb*al[...,None]
+        c,tu=r;gr=np.clip(np.minimum((np.arange(1500,1700)-1500)/25,(1700-np.arange(1500,1700))/25),0,1)[:,None,None];im[1500:1700]*=1-.4*gr;rgb,al,h=phu(c,(255,255,255,255) if tu=='ke' else (255,230,120,255));y=1548;im[y:y+h]=im[y:y+h]*(1-al[...,None])+rgb*al[...,None]
     # chữ mở đầu 0–6 giây
     if t<6.5:
         u=min(1,t/.4)*min(1,(6.5-t)/.5);rgb,al,h=phu(TIT,(255,255,255,255));ff=F(62)
@@ -150,7 +150,7 @@ def khung(f):
         for j,l in enumerate(L): dd.text(((W-ff.getlength(l))/2,j*80+10),l,font=ff,fill=(255,255,255,255),stroke_width=6,stroke_fill=(10,10,10,255))
         a2=np.asarray(lay,np.float32)/255;y=230;im[y:y+hh]=im[y:y+hh]*(1-a2[...,3:4]*u)+a2[...,:3]*a2[...,3:4]*u
     # logo
-    lg=LOGO;y,x=34,W-44-130;im[y:y+130,x:x+130]=im[y:y+130,x:x+130]*(1-lg[...,3:4]*.8)+lg[...,:3]*lg[...,3:4]*.8
+    lg=LOGO;y,x=150,W-44-130;im[y:y+130,x:x+130]=im[y:y+130,x:x+130]*(1-lg[...,3:4]*.8)+lg[...,:3]*lg[...,3:4]*.8
     return (np.clip(im,0,1)*255).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='tong': print(NF)

@@ -21,6 +21,13 @@ Người đọc lướt điện thoại, không biết trước chuyện. Bài p
 - Cách gửi: workflow `gui-file-telegram.yml` (ghi đường dẫn vào `ke-hoach/thu-giong-hai/gui_tg.txt`) hoặc `tg_text.py` cho phần chữ. Chỉ chạy khi chủ kênh đã yêu cầu dựng video đó (xem mục Git: workflow chỉ chạy khi được yêu cầu). Gửi xong phải xác nhận tin đã tới, không giả định.
 - Với video dựng trong phiên làm việc này (không qua workflow): gửi file trực tiếp cho chủ kênh trong cuộc trò chuyện, kèm tiêu đề và hashtag trong cùng tin nhắn.
 
+## Vùng an toàn video dọc 9:16 (chủ kênh nhắc 30/11/2026, áp dụng mọi video dọc từ nay)
+Facebook Reels che phần dưới (tên kênh, caption, nút "Xem thông tin chi tiết") và cột nút bên phải. Trên khung 1080×1920:
+- Phụ đề và mọi chữ cần đọc nằm trong khoảng y 1480–1680, rộng tối đa 860 px, căn giữa (chừa 110 px mỗi bên cho cột nút).
+- Không đặt chữ hay nhân vật quan trọng ở y > 1690 hoặc x > 970 (từ y 1250 trở xuống).
+- Logo hạ xuống y = 150 để không đè nút tìm kiếm và avatar ở góc trên phải (y < 110).
+- Nhân vật và bàn trong dạng hai người ngồi đặt đáy ở y ≈ 1500 (`dai_tm29h.py`).
+
 ## Ảnh bìa video
 
 Mỗi video một bìa (không làm nhiều bản cho chủ kênh chọn). Bìa phải khiến người lạ muốn xem, nhưng điều bìa hứa phải là điều video kể đúng. Mục B1–B3 và B5 là quy tắc chung; B4 là mẫu riêng của từng series, không bắt buộc cho series khác. Thiết kế theo video dài: chủ thể lớn, bố cục rõ, ít chữ, nhận ra được khi thu nhỏ.

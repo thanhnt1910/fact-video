@@ -61,5 +61,23 @@
   ]
  ],
  "nghe_dir": "assets/thu_giong_hai/puck",
- "am": "assets/thu_giong_hai/hd1.m4a"
+ "am": "assets/thu_giong_hai/hd1.m4a",
+ "nhac": [
+  [
+   1,
+   6,
+   "mo"
+  ],
+  [
+   7,
+   14,
+   "binh"
+  ],
+  [
+   15,
+   20,
+   "trang"
+  ]
+ ],
+ "bia_nen": "c05"
 }

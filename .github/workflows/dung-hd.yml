@@ -23,10 +23,11 @@ jobs:
           mkdir -p /tmp/out
           export HD=$(awk '{print $2}' ke-hoach/thu-giong-hai/dung_hd.txt | head -1)
           echo "HD=$HD"; echo "HD=$HD" >> $GITHUB_ENV
-          N=$(python phim_ban_do/thuymac/dai_hd.py tong); echo "tổng $N khung"
+          RD=dai_hd.py; grep -q "\"the\"" ke-hoach/hoi-dap/$HD.json && RD=dai_tl.py; echo "RD=$RD"
+          N=$(python phim_ban_do/thuymac/$RD tong); echo "tổng $N khung"
           Q=$(( (N+3)/4 ))
           for k in 0 1 2 3; do
-            python phim_ban_do/thuymac/dai_hd.py render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
+            python phim_ban_do/thuymac/$RD render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
           done
           wait; tail -n 2 /tmp/out/r*.log
           for k in 0 1 2 3; do echo "file '/tmp/out/p$k.mp4'"; done > /tmp/out/l.txt

@@ -1,1 +1,1 @@
-lan3 hd1
+lan1 hd2

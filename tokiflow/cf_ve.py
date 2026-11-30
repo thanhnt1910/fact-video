@@ -4,7 +4,7 @@ import base64, json, os, sys, time, uuid, urllib.request, urllib.error
 from pathlib import Path
 
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
-SEEDS = [11, 22, 33, 44]
+SEEDS = [101, 202, 303, 404, 505, 606]
 OUT = Path("tokiflow/out"); OUT.mkdir(parents=True, exist_ok=True)
 ACC = [(os.environ.get("CF_ACCOUNT_ID" + s, "").strip(), os.environ.get("CF_API_TOKEN" + s, "").strip()) for s in ("", "_2", "_3")]
 ACC = [a for a in ACC if a[0] and a[1]]
@@ -17,7 +17,7 @@ def call(acc, tok, prompt, seed, w, h):
     body = b"".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items()) + f"--{bnd}--\r\n".encode()
     req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/form-data; boundary={bnd}"})
-    with urllib.request.urlopen(req, timeout=180) as r:
+    with urllib.request.urlopen(req, timeout=300) as r:
         raw, ct = r.read(), r.headers.get("Content-Type", "")
     if ct.startswith("image/"): return raw
     res = json.loads(raw.decode()); img = (res.get("result") or {}).get("image")

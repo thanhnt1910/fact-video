@@ -48,7 +48,7 @@ for n in ns:
     key,a,e=P[n];seg0=prev[key] if cur==key else (0. if prev[key]==0. else prev[key]);cur=key
     c=cut[n] if cut[n] is not None else len(audio[key])/SR
     s=audio[key][int(prev[key]*SR):int(c*SR)];st=T+(a-prev[key]);en=T+(e-prev[key])
-    TL.append({'n':n,'tu':'ke','bat_dau':round(st,3),'ket_thuc':round(en,3),'text':next(x['text'] for x in d if x['n']==n)})
+    TL.append({'n':n,'tu':'ke','bat_dau':round(st,3),'ket_thuc':round(en,3),'text':next(x.get('hien',x['text']) for x in d if x['n']==n)})
     out.append(s);T+=len(s)/SR;prev[key]=c
     if n in ins:
         out.append(np.zeros(GAP,np.float32));T+=GAP/SR;qq=qa[ins[n]];qt=next(x['text'] for x in q if x['n']==ins[n])

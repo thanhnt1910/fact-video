@@ -15,12 +15,37 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
+còn thiếu 11 câu
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c211001 (1 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c211042 (1 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-[báo cáo giọng] 0/2 đoạn có nhật ký tạo giọng
-   model: 
-   cach_goi: 
-   voice: 
-   style_id: 
-   2 đoạn không có nhật ký (tạo trước khi có nhật ký): 211001…211042
+   [giọng] ĐÃ KHÓA model cho video: gemini-3.8-flash-tts (interactions)
+   [giọng] nhóm 212001-212001: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:01
+OK cụm 212001 - 212001 2.4 giây
+   [giọng] nhóm 212002-212002: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:05
+OK cụm 212002 - 212002 2.5 giây
+   [giọng] nhóm 212003-212003: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:09
+OK cụm 212003 - 212003 2.0 giây
+   [giọng] nhóm 212004-212004: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:12
+OK cụm 212004 - 212004 2.1 giây
+   [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 46s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
+   [giọng] nhóm 212005-212005: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:16
+OK cụm 212005 - 212005 2.4 giây
+   [giọng] nhóm 212006-212006: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:20
+OK cụm 212006 - 212006 3.0 giây
+   [giọng] nhóm 212007-212007: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:24
+OK cụm 212007 - 212007 1.9 giây
+   [giọng] nhóm 212008-212008: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:28
+OK cụm 212008 - 212008 2.7 giây
+   [giọng] nhóm 212009-212009: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:33
+OK cụm 212009 - 212009 3.3 giây
+   [gemini] khóa …DmvQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 26s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
+   [giọng] nhóm 212010-212010: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:36
+OK cụm 212010 - 212010 2.0 giây
+   [giọng] nhóm 212011-212011: model=gemini-3.8-flash-tts (interactions) voice=Leda style=c0565b4d/C dự_phòng=False lúc 2026-11-30 10:28:40
+OK cụm 212011 - 212011 1.6 giây
+[báo cáo giọng] 11/11 đoạn có nhật ký tạo giọng
+   model: gemini-3.8-flash-tts
+   cach_goi: interactions
+   voice: Leda
+   style_id: c0565b4d

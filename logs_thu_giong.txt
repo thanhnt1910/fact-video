@@ -15,48 +15,11 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
-còn thiếu 4 câu
-   [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …g7rQ / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …DmvQ hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …DmvQ / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …2eGQ hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …2eGQ / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: genera
-   [gemini] khóa …xfFA hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …xfFA / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: genera
-   [gemini] khóa …XVkg hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …XVkg / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: genera
-   [gemini] khóa …6oKQ hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …6oKQ / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …Qvug hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …Qvug / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …S_3g hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …S_3g / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …Snsg hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …Snsg / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: genera
-   [gemini] khóa …GAcg hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …GAcg / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …WLfg hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa
-   [gemini] chi tiết …WLfg / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.goo
-   [gemini] khóa …xwcQ hết lượt/bị từ chối ('HTTP 429: {\n  "error": {\n    "code": 429,\n    "message": "Yo'), đổi khóa (hết khóa dự phòng)
-   [gemini] chi tiết …xwcQ / gemini-2.5-pro-preview-tts: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: genera
-   [gemini] gemini-2.5-pro-preview-tts báo: HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http
-   [gemini] gemini-2.5-pro-preview-tts bận/giới hạn, đợi 15s…
-   [gemini] mọi khóa đang hết lượt, đợi 75s…
-LỖI cụm 917001 Gemini TTS lỗi:
-  gemini-2.5-pro-preview-tts: mọi khóa Gemini đều hết lượt
-   [gemini] mọi khóa đang hết lượt, đợi 75s…
-LỖI cụm 917004 Gemini TTS lỗi:
-  gemini-2.5-pro-preview-tts: mọi khóa Gemini đều hết lượt
-   [gemini] mọi khóa đang hết lượt, đợi 75s…
-LỖI cụm 917009 Gemini TTS lỗi:
-  gemini-2.5-pro-preview-tts: mọi khóa Gemini đều hết lượt
-   [gemini] mọi khóa đang hết lượt, đợi 75s…
-LỖI cụm 917015 Gemini TTS lỗi:
-  gemini-2.5-pro-preview-tts: mọi khóa Gemini đều hết lượt
-[báo cáo giọng] 0/4 đoạn có nhật ký tạo giọng
-   model: 
-   cach_goi: 
-   voice: 
-   style_id: 
-   4 đoạn không có nhật ký (tạo trước khi có nhật ký): 917001…917015
+   [giọng] model đã khóa cho video: gemini-3.8-flash-tts (interactions), chọn lúc 2026-12-01 06:09:47
+   [gemini] dùng gemini-3.8-flash-tts (interactions)
+OK chương c217001 (1 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 1/1 đoạn có nhật ký tạo giọng
+   model: gemini-3.8-flash-tts
+   cach_goi: interactions
+   voice: Rasalgethi
+   style_id: dfdb794e

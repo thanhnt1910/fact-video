@@ -1,91 +1,88 @@
-# Hồ sơ bí ẩn thế giới, tập 2: Hoàng tử trong Tháp London 1483 (LỜI KỂ, chờ cổng C)
+# Hồ sơ bí ẩn thế giới, tập 2: Hoàng tử trong Tháp London 1483 (LỜI KỂ v2, chờ cổng C)
 
-Mạch đã được chủ kênh duyệt 1/12/2026 (cổng B). Cổng C chưa qua nên chưa đọc giọng. Giọng: VieNeu Hải Đăng, tên nước ngoài giữ chữ gốc.
-Độ dài: 1451 chữ, khoảng 6 phút rưỡi khi đọc (dài hơn tập 1, 4 phút 43 giây). Cần chủ kênh quyết có giữ hay cắt (xem cuối).
-Chữ đọc nằm ở `ke-hoach/thu-giong-hai/bi2_full.json` (23 đoạn, mã 218001 đến 218023); trường `hien` hiện số La Mã trên màn hình (Richard III, Edward IV, Edward V, Charles II, Henry VIII).
+Mạch đã duyệt 1/12/2026 (cổng B). Chưa đọc giọng. Giọng: VieNeu Hải Đăng, tên nước ngoài giữ chữ gốc.
+Độ dài: 1293 chữ, khoảng 5.5 phút khi đọc. 21 đoạn, mã 218001 đến 218021 trong `ke-hoach/thu-giong-hai/bi2_full.json` (trường `hien` hiện số La Mã).
 
 ## Toàn văn
 
-**1.** Hồ sơ số hai. Mùa hè năm một nghìn bốn trăm tám mươi ba, ở Tháp Luân Đôn, hai cậu bé biến mất. Một người Ý có mặt ở đó, Dominic Mancini, ghi lại rằng mỗi ngày người ta thấy hai cậu ít đi sau song cửa, cho đến khi không còn thấy nữa.
+**1.** Hồ sơ số hai. Mùa hè năm một nghìn bốn trăm tám mươi ba, trong Tháp Luân Đôn, hai cậu bé biến mất. Một người Ý có mặt ở đó, tên Mancini, chép lại rằng mỗi ngày người ta thấy hai cậu ít đi sau song cửa, cho đến một hôm không còn thấy nữa.
 
-**2.** Hai cậu là Edward Năm, mười hai tuổi, vừa lên làm vua, và em trai là Richard, chín tuổi, công tước xứ York. Cha các cậu, vua Edward Bốn, mất ngày chín tháng tư năm ấy. Người chú, Richard xứ Gloucester, được giao giữ chức bảo hộ vương quốc.
+**2.** Hai cậu là con vua Edward Bốn. Anh tên Edward, mười hai tuổi, vừa lên ngôi sau khi cha mất hồi đầu tháng tư. Em tên Richard, chín tuổi. Còn người chú, cũng tên Richard, được giao trông nom vương quốc cho đến khi cháu đủ lớn.
 
-**3.** Cậu anh vào Tháp ngày mười chín tháng năm, cậu em vào ngày mười sáu tháng sáu. Khi ấy Tháp Luân Đôn là nơi ở truyền thống của vua trước lễ đăng quang. Lễ ấy không bao giờ diễn ra.
+**3.** Theo lệ, vua mới phải ở Tháp Luân Đôn trước ngày đăng quang. Vì thế hai cậu vào Tháp, cậu anh trước, cậu em sau vào giữa tháng sáu. Nhưng lễ đăng quang không bao giờ diễn ra. Thay vào đó, hai cậu bị tuyên là con ngoài giá thú, vì người ta nói cha các cậu từng hứa hôn với một phụ nữ khác. Và người chú lên ngôi, thành Richard Ba.
 
-**4.** Thay vào đó, hai cậu bị tuyên là con ngoài giá thú, với lý do vua Edward Bốn từng có hôn ước với một phụ nữ tên Eleanor Butler. Ngày hai mươi sáu tháng sáu, người chú nhận ngôi, thành Richard Ba, và đăng quang ngày sáu tháng bảy. Nhưng theo Britannica, bà Eleanor đã mất từ trước, và không có bằng chứng độc lập hay đương thời nào cho hôn ước ấy.
+**4.** Chuyện hứa hôn ấy chưa bao giờ có bằng chứng độc lập, và người phụ nữ được nhắc đến đã mất từ trước. Dù sao, ngôi vua đã đổi chủ, còn hai cậu vẫn nằm trong Tháp. Từ đây hồ sơ chỉ còn một câu hỏi. Chuyện gì đã xảy ra với hai cậu?
 
-**5.** Từ đó, hồ sơ chỉ còn hai cậu bé và một câu hỏi. Ai chịu trách nhiệm? Nhưng trước câu hỏi ấy, còn một câu khó hơn. Ta thật sự biết được gì? Vì không nguồn đương thời nào kể hai cậu chết thế nào, khi nào, hay do ai. Ta sẽ xét nguồn trước, rồi nghi phạm, rồi hài cốt.
+**5.** Điều lạ là không ai biết rõ. Mancini rời nước Anh cuối tháng bảy, và đến tháng mười hai vẫn viết rằng ông chưa tìm ra hai cậu có bị thủ tiêu hay không, và bằng cách nào. Nguồn gần nhất cũng chỉ có nghi ngờ. Vậy ta phải tìm dấu vết ở chỗ khác.
 
-**6.** Nhân chứng đương thời duy nhất là Mancini. Ông rời nước Anh vào khoảng cuối tháng bảy, và viết tường trình vào tháng mười hai. Ông ghi rằng lúc ông rời đi, đã có nghi ngờ hai cậu bị thủ tiêu. Nhưng đến khi viết, ông vẫn chưa phát hiện được họ có bị thủ tiêu hay không, và bằng cách nào. Nghĩa là nguồn gần nhất cũng không biết.
+**6.** Dấu vết đầu tiên xuất hiện vào tháng mười. Một cuộc nổi dậy chống Richard Ba nổ ra, và theo nhà sử học Maurice Keen, lúc đầu mục tiêu có thể là cứu hai cậu ra khỏi Tháp. Nhưng rồi người cầm đầu, công tước Buckingham, quay sang ủng hộ một người khác, Henry Tudor. Chi tiết này gợi ý rằng, đến tháng mười, những người chống Richard đã tin hai cậu không còn nữa.
 
-**7.** Tháng mười năm ấy nổ ra một cuộc nổi dậy chống Richard Ba, và công tước Buckingham, đồng minh thân cận của ông vài tháng trước, tham gia. Theo Maurice Keen, lúc đầu mục tiêu có thể là cứu hai cậu khỏi Tháp. Khi Buckingham dính vào, mục tiêu chuyển sang ủng hộ Henry Tudor.
+**7.** Còn Richard Ba thì sao? Ông không bao giờ phủ nhận tin ấy, và cũng không đưa hai cậu ra trước công chúng. Theo phân tích của kênh, đó là điều lạ. Bị đồn giết cháu, mà chỉ cần cho cháu xuất hiện là dập được tin đồn, nhưng ông không làm.
 
-**8.** Đó là một manh mối, theo cách đọc ấy. Giữa tháng mười, những người chống Richard đã thôi đòi cứu hai cậu. Britannica viết rằng từ đó chính trị vận hành như thể hai cậu đã chết, và Richard không bao giờ phủ nhận. Buckingham bị xử trảm ngày hai tháng mười một.
+**8.** Phải đến khi nhà Tudor lên ngôi, những câu chuyện chi tiết mới xuất hiện. Đầu tiên là tin đồn. Một biên niên sử viết năm một nghìn bốn trăm tám mươi sáu chỉ nói hai cậu chết bạo lực, không rõ bằng cách nào. Rồi đến một cái tên. Sir James Tyrrell, người của Richard, được ba tác giả nêu ra, và cả ba đều viết sau khi ông bị xử tử năm một nghìn năm trăm lẻ hai.
 
-**9.** Các nguồn viết sau thì kể nhiều hơn, và cũng lệch nhau. Nhà biên niên Jean Molinet, ở xứ Burgundy, nói Richard bí mật ra lệnh cho người đứng đầu Tháp. Polydore Vergil, sử gia do vua Henry thuê, cùng Robert Fabyan và Thomas More, nêu tên Sir James Tyrrell. Riêng More kể Tyrrell đã thú tội, nhưng bản thú tội ấy chưa từng được trưng ra.
+**9.** Người kể nhiều chi tiết nhất là Thomas More, viết sau đó hơn mười năm. More kể Tyrrell đã thú tội và chỉ ra hai người ra tay, nhưng bản thú tội ấy chưa ai từng thấy. Đây là chỗ cần cẩn thận. Nguồn càng muộn thì càng nhiều chi tiết, mà triều Tudor lại được lợi khi Richard bị coi là kẻ giết cháu. Theo phân tích của kênh, kể nhiều chưa có nghĩa là đúng.
 
-**10.** Có hai điều cần để ý. Cả ba tác giả viết sau khi Tyrrell bị xử tử năm một nghìn năm trăm lẻ hai, nên người trong cuộc không còn để hỏi lại. Và nguồn càng muộn, chi tiết càng nhiều, trong khi triều Tudor lại là bên hưởng lợi từ việc bôi đen Richard. Nguồn Croyland, viết tháng tư năm một nghìn bốn trăm tám mươi sáu, sau khi Henry Tudor lên ngôi, cũng chỉ nói tin đồn lan rộng rằng hai cậu chết bạo lực, nhưng không rõ bằng cách nào.
+**10.** Nhưng đừng vội gạt More đi. Năm hai nghìn không trăm hai mươi, giáo sư Tim Thornton tìm thấy hai người có thể là con trai của một trong hai kẻ ra tay theo More, và họ từng làm việc trong triều Henry Tám. Nếu đúng, More có thể đã nghe chuyện từ người trong cuộc. Chính Thornton thừa nhận không thể chắc họ là con của người ấy.
 
-**11.** Nhưng cũng phải công bằng với More. Năm hai nghìn không trăm hai mươi, giáo sư Tim Thornton tìm thấy hai người có thể là con trai của Miles Forrest, một trong hai kẻ ra tay theo More, từng làm việc cho triều Henry Tám. Nếu đúng, More có thể đã có nguồn tin thật. Chính Thornton cũng nói không thể chắc họ là con của người ấy.
+**11.** Giờ thử hỏi theo hướng khác. Ai có thể ra tay? Hai cậu bị giam trong Tháp, nên theo phân tích của kênh, việc ấy khó xảy ra nếu người kiểm soát Tháp không biết. Buckingham là đồng minh thân cận của Richard, và một số sử gia cho rằng ông biết hai cậu đã chết. Nhưng ông không giữ hai cậu, nên khó thấy ông ra tay mà Richard không hay.
 
-**12.** Giờ ta hỏi cung ba nghi phạm, theo bốn tiêu chí. Động cơ, cơ hội, bằng chứng, và độ tin của nguồn.
+**12.** Còn Henry Tudor? Lúc ấy ông đang sống lưu vong ở nước ngoài. Có thuyết cho rằng hai cậu còn sống đến khi ông thắng trận Bosworth năm một nghìn bốn trăm tám mươi lăm, rồi mới bị giết. Nhưng thế thì hai cậu phải sống thêm hai năm trong Tháp mà không nguồn đương thời nào nhắc tới.
 
-**13.** Nghi phạm thứ nhất, Richard Ba. Động cơ rõ, vì hai cậu là mối đe dọa lớn nhất với ngôi vua của ông. Cơ hội trọn vẹn, vì hai cậu bị giam trong Tháp mà ông kiểm soát. Và ông không bao giờ trưng hai cậu ra để dập tin đồn. Chỗ yếu, chưa có chứng cứ trực tiếp, và phần lớn lời buộc tội đến từ nguồn viết dưới triều Tudor.
+**13.** Vậy còn lại người đã giữ hai cậu từ đầu, Richard Ba. Ông có động cơ, vì hai cậu là mối đe dọa lớn nhất với ngôi vua. Ông có cơ hội, vì hai cậu nằm trong tay ông. Và ông im lặng. Chỗ yếu duy nhất là chưa có chứng cứ trực tiếp, và phần lớn lời buộc tội đến từ nguồn viết dưới triều Tudor.
 
-**14.** Nghi phạm thứ hai, Buckingham. Một số sử gia cho rằng ông gần như chắc chắn biết hai cậu đã chết, và Alison Weir đề xuất ngày ba tháng chín năm một nghìn bốn trăm tám mươi ba. Nhưng nghiên cứu của Weir bị phê bình là kết luận dựa nhiều vào suy diễn. Theo phân tích của kênh, hai cậu nằm trong Tháp do Richard kiểm soát, nên khó thấy Buckingham ra tay mà Richard không biết. Loại.
+**14.** Nhưng nếu hai cậu không chết thì sao? Năm một nghìn bốn trăm chín mươi mốt, một thanh niên tên Perkin Warbeck xưng là Richard, người em, và được nhiều người ủng hộ, kể cả bà cô ở Burgundy. Năm một nghìn bốn trăm chín mươi bảy ông bị bắt và thú nhận là con một người ở Tournai. Lời thú nhận làm dưới sức ép nên không chắc đúng hết, nhưng đa số sử gia vẫn coi ông là kẻ mạo danh.
 
-**15.** Nghi phạm thứ ba, Henry Tudor. Thuyết này cho rằng hai cậu còn sống đến khi Henry thắng ở Bosworth năm một nghìn bốn trăm tám mươi lăm, rồi mới bị giết. Clements Markham thậm chí cho rằng họ có thể còn sống đến tháng bảy năm một nghìn bốn trăm tám mươi tư. Nhưng không nguồn đương thời nào xác nhận điều đó, và Henry cũng không trưng thi thể. Một thuyết vừa thiếu nguồn vừa thiếu bằng chứng. Loại.
+**15.** Còn lại bằng chứng vật chất. Năm một nghìn sáu trăm bảy mươi tư, thợ phá một cầu thang ở Tháp Trắng đào được một chiếc hòm gỗ chứa xương hai đứa trẻ. More từng viết hai cậu được chôn dưới chân một cầu thang, nên vua Charles Hai tin đó là hai hoàng tử, và cho đặt vào một bình đá ở Tu viện Westminster.
 
-**16.** Còn một khả năng nữa, là hai cậu không chết. Năm một nghìn bốn trăm chín mươi mốt, một thanh niên tên Perkin Warbeck xưng là Richard, công tước xứ York, và được nhiều người ủng hộ, trong đó có bà cô của hai cậu ở Burgundy. Năm một nghìn bốn trăm chín mươi bảy ông bị bắt và thú nhận mình là con một người ở Tournai. Lời thú nhận làm dưới sức ép nên không chắc đúng hết, nhưng đa số sử gia vẫn coi ông là kẻ mạo danh.
+**16.** Năm một nghìn chín trăm ba mươi ba, bình được mở để khám. Kết luận chỉ là xương của hai trẻ em, và đã thiếu một số xương. Giới tính và thời điểm chôn cất không xác định được. Còn từ đó đến nay, nhà chức trách từ chối cho thử DNA.
 
-**17.** Còn bằng chứng vật chất. Ngày mười bảy tháng bảy năm một nghìn sáu trăm bảy mươi tư, thợ phá một cầu thang ở Tháp Trắng tìm thấy một chiếc hòm gỗ chứa xương hai đứa trẻ, chôn sâu khoảng ba mét. More từng viết hai cậu được chôn dưới chân một cầu thang, nên vua Charles Hai tin đó là xương hai hoàng tử, và cho đặt vào một bình đá ở Tu viện Westminster.
+**17.** Gần đây có thêm một manh mối. Thornton tìm thấy một bản di chúc nhắc đến sợi dây chuyền từng thuộc về vua trẻ Edward Năm, nằm trong một gia đình họ hàng với Tyrrell. Có người cho rằng điều ấy khớp với lời More. Philippa Langley, người tìm ra hài cốt Richard Ba, nói nó chẳng giải quyết được gì. Còn Cục Lưu trữ Quốc gia nhận xét nó đặt ra nhiều câu hỏi hơn câu trả lời.
 
-**18.** Năm một nghìn chín trăm ba mươi ba, bình được mở. Lawrence Tanner và William Wright kết luận đó là xương hai trẻ em, nhưng đã thiếu một số xương thất lạc từ năm một nghìn sáu trăm bảy mươi tư. Về sau người ta chỉ ra rằng giới tính và thế kỷ chôn cất vẫn không xác định được. Còn thử DNA thì nhà chức trách từ chối cho phép.
+**18.** Vậy hồ sơ số hai kết lại thế này. Điều chắc chắn, hai cậu được thấy lần cuối trong Tháp Luân Đôn mùa hè năm một nghìn bốn trăm tám mươi ba, đến tháng mười người ta đã coi như họ chết, và không nguồn đương thời nào nói họ chết thế nào.
 
-**19.** Gần đây có thêm một manh mối, và nó chia rẽ giới nghiên cứu. Thornton tìm thấy một bản di chúc nhắc đến một sợi dây chuyền từng thuộc vua trẻ Edward Năm, nằm trong gia đình Capell, họ hàng của Tyrrell. Michael Hicks cho rằng điều đó khớp với lời kể của More. Philippa Langley, người tìm ra hài cốt Richard Ba năm hai nghìn không trăm mười hai, nói nó chẳng giải quyết gì. Một chuyên gia của Cục Lưu trữ Quốc gia nhận xét nó đặt ra nhiều câu hỏi hơn câu trả lời.
+**19.** Điều nhiều khả năng nhất, theo phân tích của kênh, hai cậu chết ngay trong năm ấy khi còn nằm trong tay Richard Ba, nên ông là người phải chịu trách nhiệm chính, dù chưa ai chứng minh được ai ra tay. Lý do là ông giữ họ, ông hưởng lợi, và ông không bao giờ đưa họ ra. Đó là nhận định của kênh. Nhiều sử gia đồng ý, nhưng không phải tất cả.
 
-**20.** Vậy hồ sơ số hai kết lại thế này. Điều chắc chắn, hai cậu được thấy lần cuối trong Tháp Luân Đôn mùa hè năm một nghìn bốn trăm tám mươi ba, đến tháng mười người ta đã coi như họ chết, và không nguồn đương thời nào nói họ chết thế nào.
+**20.** Điều chưa thể biết, ai ra lệnh, giờ giấc và cách chết, và xương ở Westminster có phải của hai cậu hay không.
 
-**21.** Điều nhiều khả năng nhất, theo phân tích của kênh, hai cậu chết ngay trong năm ấy khi còn nằm trong tay Richard Ba, nên ông là người phải chịu trách nhiệm chính, dù chưa ai chứng minh được ai ra tay. Lý do là ông giữ họ, ông hưởng lợi, và ông không bao giờ trưng họ ra. Đó là nhận định của kênh. Nhiều sử gia đồng ý, nhưng không phải tất cả.
+**21.** Câu trả lời có thể đang nằm trong một chiếc bình đá, chờ một phép thử mà chưa ai cho phép. Cảm ơn bạn đã theo dõi.
 
-**22.** Điều chưa thể biết, ai ra lệnh, giờ giấc và cách chết, và xương ở Westminster có phải của hai cậu hay không.
-
-**23.** Câu trả lời có thể đang nằm trong một chiếc bình đá, chờ một phép thử mà chưa ai cho phép. Cảm ơn bạn đã theo dõi.
-
-## Bảng phân tích: đoạn nào thuộc loại nào, dựa vào đâu
+## Bảng phân tích
 | Đoạn | Nội dung | Loại | Nguồn / ghi chú |
 |---|---|---|---|
-| 1 | Mở đầu: hai cậu biến mất, câu của Mancini | Nguồn nói | Mancini (bản dịch dẫn trong Mental Floss, History Revealed, PBS); dùng ý, không trích nguyên văn |
-| 2 | Hai cậu là ai, cha mất 9/4/1483, chú giữ chức bảo hộ | Nguồn nói | HRP, Britannica, History Hit |
-| 3 | Vào Tháp 19/5 và 16/6, lễ đăng quang không diễn ra | Nguồn nói | Wikipedia EN, HRP |
-| 4 | Tuyên con ngoài giá thú, nhận ngôi 26/6, đăng quang 6/7; hôn ước Butler không có bằng chứng độc lập | Nguồn nói + Britannica | Richard III Society, Wikipedia, Britannica |
-| 5 | Câu hỏi xuyên suốt, hình dạng cuộc điều tra | Người kể | Không dữ kiện mới |
-| 6 | Mancini rời Anh cuối 7/1483, viết 12/1483, chưa phát hiện được | Nguồn nói | Spectator 1936 (Armstrong), Weir |
-| 7 | Cuộc nổi dậy 10/1483, Buckingham, mục tiêu chuyển sang Henry Tudor | Nhận định học giả | Maurice Keen (qua Wikipedia EN, Buckingham's rebellion) |
-| 8 | Chính trị coi hai cậu đã chết; Buckingham xử 2/11/1483 | Nhận định học giả + nguồn | Britannica; Wikipedia, richardiii.net. "Theo cách đọc ấy" báo hiệu suy luận |
-| 9 | Molinet, Vergil, Fabyan, More, Tyrrell | Nguồn nói | allabouthistory (Molinet), Goodreads/Wikipedia (Vergil, Fabyan, More) |
-| 10 | Tyrrell xử 1502; nguồn muộn nhiều chi tiết; Croyland 4/1486 | Nguồn nói + KÊNH PHÂN TÍCH | Wikipedia (Tyrrell, Croyland). "Nguồn càng muộn, chi tiết càng nhiều" là nhận xét của kênh |
-| 11 | Thornton 2020: hai con trai Miles Forrest ở triều Henry VIII | Nhận định học giả | Huddersfield, Goodreads (Thornton không khẳng định chắc) |
-| 12 | Giới thiệu bốn tiêu chí | Người kể | |
-| 13 | Richard III: động cơ, cơ hội, chỗ yếu | KÊNH PHÂN TÍCH | Britannica (không phủ nhận, giữ hai cậu trong tay) |
-| 14 | Buckingham: loại | Nhận định học giả + KÊNH | Wikipedia (Weir 3/9/1483, bị phê bình); câu về Richard kiểm soát Tháp là của kênh |
-| 15 | Henry Tudor: loại | Nhận định học giả + KÊNH | Markham (Wikipedia); Henry không trưng thi thể (British Heritage) |
-| 16 | Warbeck | Nguồn nói | History Today (thú nhận 5/10/1497), Wikipedia (ủng hộ của bà cô, thú nhận dưới sức ép), richardiii.net (đa số coi mạo danh) |
-| 17 | Hài cốt 1674 | Nguồn nói | Westminster Abbey (17/7/1674), The Past (khoảng ba mét), Vintage News (More: chân cầu thang) |
-| 18 | Khám nghiệm 1933, DNA bị từ chối | Nguồn nói | Westminster Abbey, richardiii.net, Time, Wikipedia |
-| 19 | Dây chuyền Capell, Hicks, Langley, Cục Lưu trữ | Nhận định học giả | National Geographic, TNA. Không nêu năm di chúc vì nguồn lệch (1516 hay 1522) |
-| 20 | Kết luận bậc 1: chắc chắn | Nguồn nói | Mancini, Britannica, Croyland |
-| 21 | Kết luận bậc 2: nhiều khả năng nhất | KÊNH PHÂN TÍCH | Ghi rõ "theo phân tích của kênh" và "không phải tất cả sử gia đồng ý" |
-| 22 | Kết luận bậc 3: chưa thể biết | Người kể | |
-| 23 | Câu tóm và cảm ơn | Người kể | |
+| 1 | Mở đầu, câu của Mancini | Nguồn nói | Mancini (bản dịch dẫn trong Mental Floss, History Revealed, PBS); dùng ý |
+| 2 | Hai cậu là ai, cha mất đầu tháng 4/1483 | Nguồn nói | HRP, Britannica, History Hit |
+| 3 | Vào Tháp, không có lễ đăng quang, bị tuyên ngoài giá thú, chú lên ngôi | Nguồn nói | Wikipedia EN, HRP, Richard III Society |
+| 4 | Hôn ước không bằng chứng độc lập; chốt câu hỏi | Nguồn nói | Britannica |
+| 5 | Mancini rời Anh cuối 7/1483, viết 12/1483, chưa biết | Nguồn nói | Spectator 1936 (Armstrong), Weir |
+| 6 | Nổi dậy 10/1483, Keen, Buckingham chuyển sang Henry Tudor | Học giả nhận định | Maurice Keen (qua Wikipedia EN); câu "gợi ý" là suy luận, đã báo hiệu |
+| 7 | Richard không phủ nhận, không đưa hai cậu ra | Nguồn nói + KÊNH PHÂN TÍCH | Britannica; câu "đó là điều lạ" của kênh |
+| 8 | Croyland 4/1486, Tyrrell, ba tác giả viết sau 1502 | Nguồn nói | Wikipedia (Croyland, Tyrrell), Goodreads (Vergil, Fabyan, More) |
+| 9 | More, bản thú tội chưa ai thấy; nguồn muộn nhiều chi tiết | Nguồn nói + KÊNH PHÂN TÍCH | Wikipedia (Tyrrell); câu "kể nhiều chưa có nghĩa là đúng" của kênh |
+| 10 | Thornton 2020, hai người có thể là con Miles Forrest | Học giả nhận định | Huddersfield, Goodreads (Thornton không khẳng định chắc) |
+| 11 | Ai có thể ra tay; Buckingham | Học giả + KÊNH | Wikipedia (Buckingham biết hai cậu chết); câu về Tháp và Richard là của kênh |
+| 12 | Henry Tudor: lưu vong, thuyết sống đến 1485 | Nguồn nói + KÊNH | Wikipedia (Buckingham's rebellion: Henry lưu vong), Princes in the Tower |
+| 13 | Richard III: động cơ, cơ hội, im lặng, chỗ yếu | KÊNH PHÂN TÍCH | Britannica |
+| 14 | Warbeck | Nguồn nói | History Today (thú nhận 1497), Wikipedia, richardiii.net |
+| 15 | Hài cốt 1674, bình đá | Nguồn nói | Westminster Abbey, Vintage News |
+| 16 | 1933, DNA bị từ chối | Nguồn nói | Westminster Abbey, richardiii.net, Wikipedia |
+| 17 | Dây chuyền, Langley, Cục Lưu trữ | Học giả nhận định | National Geographic, TNA; không nêu năm di chúc (nguồn lệch 1516/1522) |
+| 18 | Kết luận bậc 1 | Nguồn nói | Mancini, Britannica |
+| 19 | Kết luận bậc 2 | KÊNH PHÂN TÍCH | Ghi rõ "theo phân tích của kênh", không phải tất cả sử gia đồng ý |
+| 20 | Kết luận bậc 3 | Người kể | |
+| 21 | Câu tóm, cảm ơn | Người kể | |
 
-## Bảng đổi
-Bản đầu, chưa có thay đổi.
+## Bảng đổi (v1 sang v2, theo góp ý "dạng liệt kê, khó hiểu")
+| Đoạn cũ | Trước | Sau | Vì sao |
+|---|---|---|---|
+| 12 đến 15 | Bốn tiêu chí, rồi "nghi phạm thứ nhất, hai, ba" song song | Một mạch lập luận: ai có thể ra tay, loại Buckingham, loại Henry, còn lại người giữ hai cậu | Mỗi đoạn trả lời câu hỏi của đoạn trước, bớt cảm giác danh sách |
+| 6 đến 10 | Mancini, Croyland, Molinet, Vergil, Fabyan, More, Thornton dồn thành khối | Đi theo diễn biến: dấu vết tháng 10, Richard im lặng, tin đồn, một cái tên, More, rồi Thornton lật lại | Mỗi nguồn xuất hiện đúng lúc cần |
+| Toàn bài | Nhiều tên và ngày (Weir 3/9, Markham 1484, Molinet, Hicks, Tanner, Wright, ngày 17/7, 6/7...) | Bỏ hoặc chỉ giữ năm; chỉ giữ tên Mancini, Keen, Buckingham, Henry Tudor, Tyrrell, More, Thornton, Warbeck, Langley | Người nghe một lần không nhớ nổi hàng chục tên; tên nước ngoài đọc chưa hay |
+| 6, 17 | Hicks, Langley đối đáp | Còn Langley và Cục Lưu trữ | Gọn hơn |
+| Toàn bài | 1447 chữ | xem số chữ ở đầu | Ngắn hơn |
 
 ## Chỗ CẦN chủ kênh lưu ý
-1. Đoạn 10, 13, 14, 15, 21 là phân tích của kênh, đã báo hiệu bằng lời trong đoạn.
-2. Đề tài trẻ em: không tả cảnh giết, không nội tâm hai cậu; chi tiết "xương dưới cầu thang" nêu như sự kiện.
-3. Chưa đối chiếu được và đã bỏ: năm di chúc Capell (1516 hay 1522), tuổi hai bộ xương 1933, niên đại sách của Molinet, tác giả thật của Croyland.
-4. Tên học giả và chức danh lấy từ nguồn thứ cấp (Wikipedia EN, National Geographic, trang Huddersfield, Goodreads blog); trước khi đăng nên kiểm lại chức danh Hicks, Langley, Keen, Thornton.
-5. Độ dài khoảng 6,5 phút. Nếu muốn ngắn hơn, đề xuất cắt đoạn 16 (Warbeck) và đoạn 11 (Thornton 2020), còn khoảng 5,5 phút, không mất kết luận.
-6. Kênh đã nghiêng về Richard III ở bậc "nhiều khả năng nhất". Thuyết Langley (hai cậu sống sót) chỉ được nêu qua đoạn 16 và 19; nếu cắt Warbeck thì cần giữ một câu về khả năng này.
+1. Đoạn 7, 9, 11, 12, 13, 19 là phân tích của kênh, đã báo hiệu trong đoạn.
+2. Tên bỏ khỏi lời kể nhưng vẫn có trong hồ sơ mạch truyện (Weir, Markham, Molinet, Hicks, Tanner và Wright): để dành cho phần mô tả video nếu cần.
+3. Không tả cảnh giết, không nội tâm hai cậu.
+4. Chưa đối chiếu và đã bỏ: năm di chúc Capell, tuổi hai bộ xương 1933, niên đại Molinet, tác giả Croyland. Chức danh học giả lấy từ nguồn thứ cấp, nên kiểm lại trước khi đăng.

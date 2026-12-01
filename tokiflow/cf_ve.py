@@ -3,7 +3,7 @@ Dùng secrets CF_ACCOUNT_ID[_2,_3] / CF_API_TOKEN[_2,_3]. Ảnh ra tokiflow/out/
 import base64, json, os, sys, time, uuid, urllib.request, urllib.error
 from pathlib import Path
 
-RUNS = [("@cf/black-forest-labs/flux-2-dev", "dev", [111]), ("@cf/black-forest-labs/flux-2-klein-9b", "k9", [111, 222])]
+RUNS = [("@cf/black-forest-labs/flux-2-klein-9b", "k9", [111])]
 OUT = Path("tokiflow/out"); OUT.mkdir(parents=True, exist_ok=True)
 ACC = [(os.environ.get("CF_ACCOUNT_ID" + s, "").strip(), os.environ.get("CF_API_TOKEN" + s, "").strip()) for s in ("", "_2", "_3")]
 ACC = [a for a in ACC if a[0] and a[1]]

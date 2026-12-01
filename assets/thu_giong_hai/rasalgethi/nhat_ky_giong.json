@@ -6,5 +6,13 @@
 "style_var": "C_chuong",
 "thoi_diem": "2026-12-01 05:34:24",
 "du_phong": false
+},
+"c217001": {
+"nhom": "217001-217001",
+"model": "gemini-3.8-flash-tts",
+"voice": "Rasalgethi",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-01 06:09:47",
+"du_phong": false
 }
 }

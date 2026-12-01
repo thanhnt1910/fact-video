@@ -84,7 +84,7 @@ n=217004
 LAB=['OÁN HẬN','THAM VỌNG','HẮC MẠC','SHIKOKU'];SUB=['nguồn viết sau','suy từ chỗ trống','thiếu chứng cứ','thư từ cùng thời']
 XY=[(300,600),(780,600),(300,1130),(780,1130)]
 for i in range(4):
-    t=cue(n,'bốn')+.4*i if i<4 else 0
+    t=dstart(4)+.9+.5*i
     card(mk(XY[i][0],XY[i][1],440,470,[-2,2,2.2,-1.6][i],[row(LAB[i],t+.2,232,38 if i<3 else 38,INK,True,fo(OSW,40,700),16),row(SUB[i],t+.7,312,27,(70,48,36,255),True,None,20)],sil=190,seed=70+i),t,e(4),-140)
 # ---- bảng nhỏ (D5-D8)
 def mini(i,focus_d,verdict_t=None):
@@ -221,7 +221,7 @@ def tl_node(y,label,t0,t1,col=INK,size=30,bold=False):
 # ---- D11 bằng chứng 2014
 n=217011;na=218111;nb_=219111;nc_=218112
 ITEMS.append(('tline',(300,1300),dstart(11),e(11),0))
-tl_node(400,'2014 · Bộ thư họ Ishiya được công bố, tại một bảo tàng nghệ thuật ở Okayama.',cue(n,'Bộ'),e(11))
+tl_node(400,'2014 · Bộ thư họ Ishiya được công bố, tại một bảo tàng nghệ thuật ở Okayama.',dstart(11)+.9,e(11))
 card(mk(620,780,740,360,-1,[row('THƯ ĐỀ NGÀY 21 THÁNG 5',cue(na,'Trong'),26,34,INK,True,fo(OSW,34,700),16),row('Motochika → Toshimitsu',cue(nb_,'Motochika'),90,28,(100,60,40,255),True,None,28)]
  +rows_w('Sẽ tuân theo lệnh của Nobunaga.',cue(nb_,'tuân'),150,28,680,INK,False,28,30)+rows_w('Rút khỏi các thành ở Awa.',cue(nb_,'rút'),215,28,680,INK,False,28,30),seed=120),cue(na,'Trong')-.2,e(11))
 tl_node(1130,'Hơn mười ngày sau, Mitsuhide ra tay. Quân Nobutaka đang tập kết ở vùng Osaka để vượt biển.',cue(nc_,'Và'),e(11))
@@ -238,7 +238,7 @@ card(mk(540,1285,920,190,0,rows_w('Nhiều bài viết gần đây gọi đây l
 # ---- D13 chỗ yếu
 n=217013
 for k,(txt,key) in enumerate([('Lá thư cho biết Motochika nhượng bộ, không cho biết Mitsuhide nghĩ gì.','Lá'),('Không cho biết Nobunaga có chấp nhận nhượng bộ ấy hay không.','chấp'),('Kế hoạch điều Mitsuhide sang Izumo và Iwami chỉ có trong một bộ quân ký viết sau, Akechi gunki.','Izumo')]):
-    t=cue(n,key,0 if k<2 else 0)
+    t=cue(n,key,0) if k else dstart(13)+.9
     card(mk(540,[480,790,1100][k],920,250,[-1,1,-1][k],[row('CHỖ YẾU %d'%(k+1),t+.1,18,30,(150,30,30,255),True,fo(OSW,30,700),16)]+rows_w(txt,t+.3,70,32,860,INK,True,30),seed=140+k),t,e(13),-70)
 # ---- D14 kết luận ba bậc
 n=217014
@@ -246,9 +246,12 @@ TI=[('CHẮC CHẮN','Mitsuhide ra lệnh tấn công. Nobunaga chết ở Honn�
  ('NHIỀU KHẢ NĂNG NHẤT · phân tích của kênh','Mitsuhide ra tay vì mất vai trò và thể diện trong chính sách Shikoku.','nhiều',840),
  ('CHƯA THỂ BIẾT','Mitsuhide thật sự nghĩ gì. Có ai biết trước hay không.','chưa',1190)]
 for k,(h_,txt,key,y) in enumerate(TI):
-    t=cue(n,key)
+    t=cue(n,key) if k else dstart(14)+1.2
     card(mk(540,y,920,300,[-1,1,-1][k],[row(h_,t+.1,22,34 if k!=1 else 30,[INK,(120,60,10,255),(110,20,20,255)][k],True,fo(OSW,34 if k!=1 else 30,700),16)]+rows_w(txt,t+.4,92,32,860,INK,True,30),seed=150+k),t,e(14),-90)
 ITEMS.append(('glow',(540,840,940,320),cue(n,'nhiều')+3.0,e(14),0))
+# ---- tiêu đề cảnh để không có chỗ trống đầu cảnh
+for d_,txt_h in ((4,'NGƯỜI ĐỜI TỰ VIẾT LỜI GIẢI THÍCH'),(11,'BẰNG CHỨNG LỚN NHẤT · NĂM 2014'),(13,'CHỖ YẾU CỦA THUYẾT SHIKOKU'),(14,'KẾT LUẬN HỒ SƠ SỐ 01')):
+    tag(txt_h,540,285,dstart(d_)+.2,e(d_),(236,190,90,255),(24,22,18,235),28,0)
 # ---- D15 kết
 n=217015
 txt_('VÌ SAO MITSUHIDE PHẢN NOBUNAGA?',cue(n,'Câu')+.2,1010,40,GOLD,None,26,fo(BVN,40))

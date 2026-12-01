@@ -45,6 +45,8 @@ def card(spec,t):
     key=(spec['id'],cnt,bar)
     if key in CACHE: return CACHE[key]
     im=paper(w,h,spec['seed']);d=ImageDraw.Draw(im)
+    if spec.get('dark'):
+        im=Image.new('RGBA',(w,h),tuple(spec['dark']));d=ImageDraw.Draw(im);d.rectangle((0,0,w-1,h-1),outline=(214,172,84,255),width=3)
     if spec.get('sil'):
         d.rectangle((24,24,w-24,24+spec['sil']),fill=(168,156,132,255),outline=(90,76,56,255),width=2);silhouette(d,w/2,24+spec['sil']*.45,spec['sil']*.2)
     for r,c in zip(spec['rows'],cnt):
@@ -52,14 +54,14 @@ def card(spec,t):
         if r.get('center'): ct(d,w,r['y'],txt,f,r['col'])
         else: d.text((r.get('x',34),r['y']),txt,font=f,fill=r['col'])
     for r,b in zip(spec['rows'],bar):
-        if b: d.rectangle((26,r['y']-4,w-26,r['y']+r['font'].size+8),fill=(14,12,10,255))
-    d.ellipse((w/2-13,-2,w/2+13,24),fill=(160,20,20,255));d.ellipse((w/2-7,3,w/2-1,9),fill=(240,150,140,255))
+        if b: d.rectangle((r.get('barx',26),r['y']-4,w-26,r['y']+r['font'].size+8),fill=(14,12,10,255))
+    if not spec.get('dark'): d.ellipse((w/2-13,-2,w/2+13,24),fill=(160,20,20,255));d.ellipse((w/2-7,3,w/2-1,9),fill=(240,150,140,255))
     ang=spec['tilt'];m=cv2.getRotationMatrix2D((w/2,h/2),ang,1.0);cw,ch=int(w*1.12)+20,int(h*1.12)+20
     m[0,2]+=(cw-w)/2;m[1,2]+=(ch-h)/2
     arr=cv2.warpAffine(np.asarray(im),m,(cw,ch),flags=cv2.INTER_LINEAR,borderValue=(0,0,0,0))
     a=arr[...,3].astype(np.float32)/255;sh=cv2.GaussianBlur(a,(0,0),12)*.65
     out=(arr[...,:3].astype(np.float32),a,sh)
-    if len(CACHE)>600: CACHE.clear()
+    if len(CACHE)>40: CACHE.clear()
     CACHE[key]=out;return out
 def put(S,spec,t,t0,dy0=-140,glow=0):
     if t<t0: return
@@ -216,6 +218,7 @@ def khung(f):
     r=np.random.default_rng(f);S=S+r.normal(0,5,(H,W,1)).astype(np.float32)
     return np.clip(S,0,255).astype(np.uint8)
 # ---------- âm thanh
+TICKS=list(np.arange(4.0,8.7,1.0))+list(np.arange(22.0,24.5,.5));DUCK=(8.85,9.8)
 def sfx(path):
     sr=44100;n=int(DUR*sr);t=np.arange(n)/sr;r=np.random.default_rng(5);out=np.zeros(n,np.float32)
     drone=(np.sin(2*np.pi*55*t)+.6*np.sin(2*np.pi*55.4*t)+.35*np.sin(2*np.pi*82.5*t+1))*(.045+.02*np.sin(2*np.pi*t/9));out+=drone
@@ -241,8 +244,9 @@ def sfx(path):
         elif kd=='rise':
             k=np.arange(int(1.4*sr))/sr;x=np.sin(2*np.pi*(220+180*k)*k)*(k/1.4)*np.exp(-k*.9);add(te,x,.12)
         elif kd=='thud': add(te,thump(.7),.8)
-    for s0 in list(np.arange(4.0,8.7,1.0))+list(np.arange(22.0,24.5,.5)): add(s0,click(3000,.03),.35)
-    env=np.ones(n,np.float32);a,b=int(8.85*sr),int(9.8*sr);env[a:b]=.04;env[a-2000:a]=np.linspace(1,.04,2000);env[b-300:b]=np.linspace(.04,1,300)
+        elif kd=='tick': add(te,click(3000,.03),.30)
+    for s0 in TICKS: add(s0,click(3000,.03),.35)
+    env=np.ones(n,np.float32);a,b=int(DUCK[0]*sr),int(DUCK[1]*sr);env[a:b]=.04;env[a-2000:a]=np.linspace(1,.04,2000);env[b-300:b]=np.linspace(.04,1,300)
     out*=env
     # bù tiếng ồn xung quanh nhỏ
     out=np.tanh(out*1.6)*.8

@@ -1,8 +1,6 @@
-lan1
-Oda Nobunaga portrait Chōkō-ji
-Honnō-ji Yoshitoshi Nobunaga flames
-Honnōji Chikanobu
-Honnō-ji ukiyo-e
-Akechi Mitsuhide portrait
-Honnō-ji temple Kyoto
-Azuchi castle
+lan2
+Akechi Mitsuhide
+明智光秀
+Mitsuhide Yoshiiku Taiheiki eiyuden
+Chōsokabe Motochika portrait
+Hideyoshi Mitsuhide Yamazaki battle ukiyo-e

@@ -7,7 +7,8 @@ def api(**p):
     p['format']='json';return json.loads(get(API+'?'+urllib.parse.urlencode(p)))
 out='assets/tu_lieu/bi1/ung_vien';os.makedirs(out,exist_ok=True)
 Q=[l.strip() for l in open('ke-hoach/thu-giong-hai/lay_anh.txt').read().splitlines()[1:] if l.strip()]
-man=[]
+mp='assets/tu_lieu/bi1/ung_vien.json'
+man=json.load(open(mp)) if os.path.exists(mp) else []
 for q in Q:
     r=api(action='query',list='search',srsearch=q,srnamespace=6,srlimit=6)
     for s in r['query']['search']:

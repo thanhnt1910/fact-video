@@ -31,8 +31,26 @@
   "chuong": 1,
   "nhip": "story",
   "tone": "story",
-  "text": "Và chỗ lạ nằm ở đây. Các nhật ký ghi lại đúng những ngày ấy, như nhật ký của công khanh Yamashina Tokitsugu, hay của thần chủ đền Yoshida Kanemi, người từng gặp Mitsuhide sau biến cố, đều ghi diễn biến. Không dòng nào ghi động cơ.",
-  "hien": "Và chỗ lạ nằm ở đây. Các nhật ký ghi lại đúng những ngày ấy, như nhật ký của công khanh Yamashina Tokitsugu, hay của thần chủ đền Yoshida Kanemi, người từng gặp Mitsuhide sau biến cố, đều ghi diễn biến. Không dòng nào ghi động cơ.",
+  "text": "Và chỗ lạ nằm ở đây.",
+  "hien": "Và chỗ lạ nằm ở đây.",
+  "doan": 3
+ },
+ {
+  "n": 219031,
+  "chuong": 1,
+  "nhip": "story",
+  "tone": "story",
+  "text": "Các nhật ký ghi lại đúng những ngày ấy, như nhật ký của công khanh Yamashina Tokitsugu, hay của thần chủ đền Yoshida Kanemi, người từng gặp Mitsuhide sau biến cố, đều ghi diễn biến.",
+  "hien": "Các nhật ký ghi lại đúng những ngày ấy, như nhật ký của công khanh Yamashina Tokitsugu, hay của thần chủ đền Yoshida Kanemi, người từng gặp Mitsuhide sau biến cố, đều ghi diễn biến.",
+  "doan": 3
+ },
+ {
+  "n": 219032,
+  "chuong": 1,
+  "nhip": "story",
+  "tone": "story",
+  "text": "Không dòng nào ghi động cơ.",
+  "hien": "Không dòng nào ghi động cơ.",
   "doan": 3
  },
  {
@@ -121,8 +139,17 @@
   "chuong": 1,
   "nhip": "story",
   "tone": "story",
-  "text": "Mitsuhide là người đứng giữa hai bên. Sợi dây nối còn đi qua thông gia. Anh ruột của Saito Toshimitsu, trợ thủ của Mitsuhide, làm con nuôi họ Ishiya, mà con gái nhà Ishiya là vợ của Motochika. Nhờ đó tiếng nói của Mitsuhide trong nhà Oda nặng thêm.",
-  "hien": "Mitsuhide là người đứng giữa hai bên. Sợi dây nối còn đi qua thông gia. Anh ruột của Saitō Toshimitsu, trợ thủ của Mitsuhide, làm con nuôi họ Ishiya, mà con gái nhà Ishiya là vợ của Motochika. Nhờ đó tiếng nói của Mitsuhide trong nhà Oda nặng thêm.",
+  "text": "Mitsuhide là người đứng giữa hai bên. Sợi dây nối còn đi qua thông gia.",
+  "hien": "Mitsuhide là người đứng giữa hai bên. Sợi dây nối còn đi qua thông gia.",
+  "doan": 9
+ },
+ {
+  "n": 219091,
+  "chuong": 1,
+  "nhip": "story",
+  "tone": "story",
+  "text": "Anh ruột của Saito Toshimitsu, trợ thủ của Mitsuhide, làm con nuôi họ Ishiya, mà con gái nhà Ishiya là vợ của Motochika. Nhờ đó tiếng nói của Mitsuhide trong nhà Oda nặng thêm.",
+  "hien": "Anh ruột của Saitō Toshimitsu, trợ thủ của Mitsuhide, làm con nuôi họ Ishiya, mà con gái nhà Ishiya là vợ của Motochika. Nhờ đó tiếng nói của Mitsuhide trong nhà Oda nặng thêm.",
   "doan": 9
  },
  {
@@ -148,8 +175,17 @@
   "chuong": 1,
   "nhip": "story",
   "tone": "story",
-  "text": "Trong đó có một lá thư đề ngày hai mươi mốt tháng năm, hơn mười ngày trước biến cố. Motochika viết cho Toshimitsu, nói sẽ tuân theo lệnh Nobunaga và rút khỏi các thành ở Awa.",
-  "hien": "Trong đó có một lá thư đề ngày hai mươi mốt tháng năm, hơn mười ngày trước biến cố. Motochika viết cho Toshimitsu, nói sẽ tuân theo lệnh Nobunaga và rút khỏi các thành ở Awa.",
+  "text": "Trong đó có một lá thư đề ngày hai mươi mốt tháng năm, hơn mười ngày trước biến cố.",
+  "hien": "Trong đó có một lá thư đề ngày hai mươi mốt tháng năm, hơn mười ngày trước biến cố.",
+  "doan": 11
+ },
+ {
+  "n": 219111,
+  "chuong": 1,
+  "nhip": "story",
+  "tone": "story",
+  "text": "Motochika viết cho Toshimitsu, nói sẽ tuân theo lệnh Nobunaga và rút khỏi các thành ở Awa.",
+  "hien": "Motochika viết cho Toshimitsu, nói sẽ tuân theo lệnh Nobunaga và rút khỏi các thành ở Awa.",
   "doan": 11
  },
  {

@@ -59,7 +59,7 @@ txt_('HỒ SƠ SỐ 01',bs(n)+.3,800,92,(236,230,214,255),tdark_end+.1,12,fo(OSW
 txt_('NGÀY 2 THÁNG 6 · THIÊN CHÍNH 10 (1582)',cue(n,'Rạng'),930,34,(214,200,168,255),tdark_end+.1,24)
 txt_('KINH ĐÔ · CHÙA HONNŌ-JI',cue(n,'Honnoji')if False else cue(n,'chùa'),1000,30,(170,156,128,255),tdark_end+.1,24)
 card(mk(300,610,400,520,-4,[row('ODA NOBUNAGA',cue(n,'Oda'),345,40,INK,True,fo(OSW,40,700),16),row('chết tại Honnō-ji',cue(n,'chết'),415,27,(90,30,30,255),True,None,18)],sil=290,seed=1),cue(n,'Oda')-.2,e(2))
-tag('THI THỂ: KHÔNG TÌM THẤY',300,930,cue(n,'thi'),e(2),(176,28,28,255),(232,222,200,255),27,-5)
+tag('THI THỂ: KHÔNG TÌM THẤY',300,930,cue(n,'thể'),e(2),(176,28,28,255),(232,222,200,255),27,-5)
 # ---- D2 người ra tay
 n=217002
 card(mk(770,590,400,520,3.5,[row('AKECHI MITSUHIDE',cue(n,'Akechi'),345,36,INK,True,fo(OSW,36,700),16),row('ra tay',cue(n,'ra',1),415,27,(90,30,30,255),True,None,18)],sil=290,seed=2),cue(n,'Akechi')-.2,e(2))
@@ -241,7 +241,7 @@ def sub_img(c):
 def subtitle(S,t):
     for a,z,c in CH:
         if a-.02<=t<=z+.12 or (z<t<a and False):
-            rgb,al,hh=sub_img(c);y=1530;gr=np.clip(np.minimum((np.arange(1490,1690)-1490)/25,(1690-np.arange(1490,1690))/25),0,1)[:,None,None];S[1490:1690]*=1-.42*gr
+            rgb,al,hh=sub_img(c);y=1440;gr=np.clip(np.minimum((np.arange(1400,1600)-1400)/25,(1600-np.arange(1400,1600))/25),0,1)[:,None,None];S[1400:1600]*=1-.42*gr
             sub=S[y:y+hh];sub[:]=sub*(1-al)+rgb*al;return
 def draw_item(S,it,t):
     k,d,t0,t1,dy0=it
@@ -302,6 +302,7 @@ def khung(f):
         if it[0]=='stamp' and it[2]<=t<it[2]+.22: sx+=7*math.sin((t-it[2])*90);sy+=5*math.cos((t-it[2])*70)
     z=1.0+.012*math.sin(t*.4)
     m=np.float32([[z,0,W/2-z*(W/2)+sx],[0,z,HH/2-z*(HH/2)+sy]]);S=cv2.warpAffine(S,m,(W,HH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    S=np.concatenate([S[70:],S[-70:]],0)
     subtitle(S,t)
     y,x=150,W-44-130;S[y:y+130,x:x+130]=S[y:y+130,x:x+130]*(1-H.LOGO[...,3:4]*.8)+H.LOGO[...,:3]*255*H.LOGO[...,3:4]*.8
     r=np.random.default_rng(f);S=S+r.normal(0,5,(HH,W,1)).astype(np.float32)

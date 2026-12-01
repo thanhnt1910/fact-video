@@ -23,10 +23,12 @@ jobs:
           mkdir -p /tmp/out
           export BI=$(awk '{print $2}' ke-hoach/thu-giong-hai/dung_ht.txt | head -1); export RAIZ=.
           echo "BI=$BI" >> $GITHUB_ENV
-          N=$(python phim_ban_do/trinhtham/dai_ht.py tong); echo "tổng $N khung"
+          SC=phim_ban_do/trinhtham/dai_ht.py; [ -f phim_ban_do/trinhtham/dai_$BI.py ] && SC=phim_ban_do/trinhtham/dai_$BI.py
+          if [ ! -f assets/thu_giong_hai/${BI}_mix.m4a ]; then python $SC sfx /tmp/sfx.wav; ffmpeg -y -loglevel error -i assets/thu_giong_hai/${BI}_voice.m4a -i /tmp/sfx.wav -filter_complex "[0:a]volume=4dB[v];[1:a]volume=0.9[s];[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95" -c:a aac -b:a 128k assets/thu_giong_hai/${BI}_mix.m4a; fi
+          N=$(python $SC tong); echo "tổng $N khung"
           Q=$(( (N+3)/4 ))
           for k in 0 1 2 3; do
-            python phim_ban_do/trinhtham/dai_ht.py render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
+            python $SC render /tmp/out/p$k.mp4 $((k*Q)) $(((k+1)*Q)) > /tmp/out/r$k.log 2>&1 &
           done
           wait; tail -n 3 /tmp/out/r*.log
           for k in 0 1 2 3; do echo "file '/tmp/out/p$k.mp4'"; done > /tmp/out/l.txt

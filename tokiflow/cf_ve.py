@@ -4,7 +4,7 @@ import base64, json, os, sys, time, uuid, urllib.request, urllib.error
 from pathlib import Path
 
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
-SEEDS = [101, 202, 303, 404, 505, 606]
+SEEDS = [111, 222, 333]
 OUT = Path("tokiflow/out"); OUT.mkdir(parents=True, exist_ok=True)
 ACC = [(os.environ.get("CF_ACCOUNT_ID" + s, "").strip(), os.environ.get("CF_API_TOKEN" + s, "").strip()) for s in ("", "_2", "_3")]
 ACC = [a for a in ACC if a[0] and a[1]]

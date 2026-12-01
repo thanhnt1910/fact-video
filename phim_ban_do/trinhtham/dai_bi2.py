@@ -107,7 +107,7 @@ for k,(t_,lab) in enumerate([(C(7,'thi'),'KHÔNG CÓ THI THỂ'),(C(7,'xét'),'K
 ITEMS.append(('qmark',(900,650),C(7,'Ai'),nxt(3),0));EV.append((C(7,'Ai')+.05,'stinger'))
 tag('AI NÓI · LÚC NÀO · ĐỂ LÀM GÌ',540,1190,C(7,'Ai'),nxt(3),GOLDT,DK,30,0)
 # ---- D4 dấu vết tháng 10
-person(300,640,-3,'CÔNG TƯỚC BUCKINGHAM','từng là đồng minh của Richard','cầm đầu nổi dậy',C(8,'Buckingham'),BE(9),None,seed=17,sil=210)
+person(300,640,-3,'CÔNG TƯỚC BUCKINGHAM','từng là đồng minh của Richard','cầm đầu nổi dậy',BS(8)+.3,BE(9),None,seed=17,sil=210)
 note(780,640,440,440,2,'MAURICE KEEN','Sử gia: lúc đầu những người nổi dậy có thể muốn cứu hai cậu khỏi Tháp.',C(8,'Keen'),BE(8),18,32,27)
 note(540,1190,920,200,0,'THÁNG 10/1483 · NỔI DẬY CHỐNG RICHARD BA','',BS(8),BE(8),19,32)
 person(780,640,2.5,'HENRY TUDOR','sống lưu vong','chân dung 1505 · tư liệu công cộng',C(9,'Henry'),BE(9),'King_Henry_VII.jpg',.3,20,sil=240)
@@ -122,7 +122,7 @@ note(540,1160,920,170,0,None,'Bị đồn giết cháu, chỉ cần cho cháu xu
 wide(540,640,920,480,1,'BOSWORTH · 1485 · Richard Ba chết','Abraham_Cooper_-_Bosworth_Field.jpg',.45,BS(11),BE(11),26,'Abraham Cooper · 1825 · tư liệu công cộng',sil=360)
 tag('HENRY TUDOR LÊN NGÔI · TRIỀU TUDOR',540,935,C(11,'lập')-.5,BE(11),GOLDT,DK,28,0)
 note(540,1190,920,240,-1,'BIÊN NIÊN SỬ NĂM 1486','Tác giả không ưa Richard. Vẫn chỉ ghi: có tin đồn hai cậu bị giết, không rõ bằng cách nào.',C(11,'cuốn'),BE(11),27,32,28,INK,INK)
-person(300,640,-3,'SIR JAMES TYRRELL','thuộc hạ của Richard Ba','bị xử tử năm 1502',C(12,'Tyrrell'),BE(12),None,seed=28,sil=210)
+person(300,640,-3,'SIR JAMES TYRRELL','thuộc hạ của Richard Ba','bị xử tử năm 1502',BS(12)+.3,BE(12),None,seed=28,sil=210)
 person(780,640,3,'POLYDORE VERGIL','sử gia vua Henry thuê','nêu tên Tyrrell',C(12,'Polydore'),BE(12),None,seed=29,sil=210)
 tag('TẤT CẢ VIẾT SAU KHI TYRRELL BỊ XỬ TỬ',540,1170,C(12,'Họ'),BE(12),(220,80,70,255),DK,26,0)
 person(300,640,-3,'THOMAS MORE','học giả, quan chức nổi tiếng','Holbein · 1527 · tư liệu công cộng',C(13,'Thomas'),nxt(5),'Portrait_of_Thomas_More_by_Hans_Holbein_d._J._in_the_Frick_Collection..jpg',.35,30,sil=250)
@@ -132,12 +132,12 @@ stamp(540,1180,C(13,'Nhưng'),nxt(5),'CHƯA AI TỪNG THẤY',64)
 # ---- D6 câu chuyện lớn dần
 LAD=[('IM LẶNG','1483','im',400,420),('TIN ĐỒN','1486','tin',560,580),('MỘT CÁI TÊN','sau 1502','cái',720,740),('MỘT BẢN THÚ TỘI','khoảng 1513','bản',880,900)]
 for k,(a_,y_,key,yy,w_) in enumerate(LAD):
-    t_=C(14,key)
+    t_=C(14,key) if k else BS(14)+.4
     card(mk(540,yy,w_+k*90,130,[-1,1,-1,1][k],[row(a_,t_+.1,18,32,INK,True,fo(OSW,32,700),16),row(y_,t_+.5,70,24,(100,60,40,255),True,None,28)],seed=32+k),t_-.1,BE(14),-70)
 tag('CÀNG XA 1483, CÀNG RÕ RÀNG',540,1070,C(14,'Càng'),BE(14),(236,190,90,255),DK,32,0)
 tag('NGƯỜI KỂ SỐNG DƯỚI TRIỀU TUDOR, TRIỀU ĐẠI ĐƯỢC LỢI',540,1160,C(14,'Mà'),BE(14),(220,80,70,255),DK,24,0)
 tag('PHÂN TÍCH CỦA KÊNH: KỂ NHIỀU CHƯA CÓ NGHĨA LÀ ĐÚNG',540,1250,C(14,'Theo'),BE(14),GOLDT,DK,24,0)
-person(300,640,-3,'GS TIM THORNTON','Đại học Huddersfield','sử học',C(15,'Tim'),nxt(6),None,seed=36,sil=210)
+person(300,640,-3,'GS TIM THORNTON','Đại học Huddersfield','sử học',BS(15)+.3,nxt(6),None,seed=36,sil=210)
 note(780,640,440,440,2,'NĂM 2020','Tìm thấy hai người có thể là con trai của một kẻ ra tay theo More, từng làm việc trong cung vua Henry Tám.',C(15,'Năm'),nxt(6),37,32,26)
 note(540,1190,920,200,0,None,'Nếu đúng, More có thể đã nghe chuyện từ người trong cuộc.',C(15,'Nếu'),nxt(6),38,28,30,INK,INK,None,True)
 tag('CHÍNH THORNTON: KHÔNG THỂ CHẮC',540,1320,C(15,'thừa'),nxt(6),GOLDT,DK,26,0)
@@ -164,7 +164,7 @@ for k,(a_,txt_c,key,yy) in enumerate(CH3):
     t_=C(19,key)
     card(mk(540,yy,920,190,[-1,1,-1][k],[row('ĐIỀU '+a_,t_+.1,16,28,(150,30,30,255),True,fo(OSW,28,700),16)]+rows_w(txt_c,t_+.4,64,29,860,INK,True,30),seed=50+k),t_-.1,BE(19),-60)
     ITEMS.append(('check',(1030,yy),t_+1.2,BE(19),0));EV.append((t_+1.2,'tick'))
-person(300,640,-3,'BUCKINGHAM','không giữ hai cậu','khó ra tay khi Richard không hay',C(20,'Buckingham'),nxt(8),None,seed=54,sil=210)
+person(300,640,-3,'BUCKINGHAM','không giữ hai cậu','khó ra tay khi Richard không hay',BS(20)+.3,nxt(8),None,seed=54,sil=210)
 stamp(300,560,C(20,'khó'),nxt(8),'LOẠI',80)
 person(780,640,3,'HENRY TUDOR','lúc ấy đang lưu vong','phải giữ hai cậu sống thêm hai năm',C(20,'Henry'),nxt(8),'King_Henry_VII.jpg',.3,55,sil=210)
 stamp(780,560,C(20,'nguồn'),nxt(8),'LOẠI',80)
@@ -210,9 +210,13 @@ def bgimg(key,path,fy):
     return _BG[key]
 END_W=(dstart(10)-.3,TEND)
 def draw_bg(S,t):
-    c0=1-ease((t-(dstart(2)-.4))/1.0) if t>dstart(2)-.4 else 1.
-    b=ease((t-END_W[0])/1.5) if t>=END_W[0] else 0.
-    for key,al,path,fy in (('in',c0*.9,IMG+'Wenceslaus_Hollar_-_Castrum_Royale_Londinense_vulgo_the_Tower_-_B1977..jpg',.5),('hn',b,IMG+'Princes.jpg',.5)):
+    HO=IMG+'Wenceslaus_Hollar_-_Castrum_Royale_Londinense_vulgo_the_Tower_-_B1977..jpg'
+    SEG=[(0,dstart(2)-.4,'in',HO,.5,.9),(dstart(2)-.4,dstart(5)-.3,'in',HO,.5,.55),(dstart(5)-.3,dstart(7)-.3,'bo',IMG+'Abraham_Cooper_-_Bosworth_Field.jpg',.45,.6),
+         (dstart(7)-.3,dstart(8)-.3,'su',IMG+'Thomas_Sutherland_-_Fragments___Parts_of_the_Exterior_of_Henry_the_Sev.jpg',.5,.6),
+         (dstart(8)-.3,dstart(10)-.3,'in',HO,.5,.5),(dstart(10)-.3,TEND+1,'hn',IMG+'Princes.jpg',.5,1.0)]
+    for a0,a1,key,path,fy,mx in SEG:
+        al=min(1,max(0,(t-a0)/.9),max(0,(a1-t)/.9) if a1<TEND else 1)*mx
+        if key=='hn' and t>=a0: al=ease((t-a0)/1.5)*mx
         if al<=0.01: continue
         im=bgimg(key,path,fy);ox=int(80*math.sin(t*.12)+80);oy=int(60*math.cos(t*.1)+80)
         crop=im[oy:oy+HH,ox:ox+W] if oy+HH<=im.shape[0] and ox+W<=im.shape[1] else im[:HH,:W]

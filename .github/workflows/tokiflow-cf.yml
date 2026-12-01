@@ -5,6 +5,10 @@ on:
     branches: [tokiflow-cf]
     paths: [tokiflow/prompts.json, tokiflow/cf_ve.py]
 
+concurrency:
+  group: tokiflow-cf-draw
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

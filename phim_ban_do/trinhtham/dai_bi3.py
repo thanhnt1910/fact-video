@@ -64,7 +64,7 @@ def tag(text,cx,cy,t0,t1,col=(236,190,90,255),fill=(20,18,16,230),size=26,tilt=0
 D1,D2,D3,D4,D5,D6,D7,D8,D9,D10=[range(1)]*10
 s=dstart;e=nxt
 # ============================================ CẢNH TẬP 2: HOÀNG TỬ TRONG THÁP LONDON ============================
-IMG=R+'assets/tu_lieu/bi2/ung_vien/'
+IMG=R+'assets/tu_lieu/bi3/ung_vien/'
 def C(i,k,o=0): return cue(319000+i,k,o)
 def BS(i): return bs(319000+i)
 def BE(i): return bs(319000+i+1)-.12 if (319000+i+1) in B else TEND   # hết đoạn i = trước khi đoạn kế bắt đầu
@@ -95,9 +95,9 @@ tdark=C(1,'Hơn')
 txt_('HỒ SƠ SỐ 03',BS(1)+.3,800,92,(236,230,214,255),tdark+.1,12,fo(OSW,92,700))
 txt_('NĂM 1590 · ĐẢO ROANOKE',C(1,'trên'),930,34,(214,200,168,255),tdark+.1,24)
 txt_('NƯỚC MỸ NGÀY NAY',C(1,'ngoài'),1000,30,(170,156,128,255),tdark+.1,24)
-wide(540,640,920,520,-1,'BỜ BIỂN BẮC CAROLINA · NƯỚC MỸ NGÀY NAY',F_DEBRY,.5,C(1,'Hơn')-.1,nxt(1),1,'Theodor de Bry · 1591'+PD,sil=400)
+wide(540,640,920,520,-1,'BỜ BIỂN BẮC CAROLINA · NƯỚC MỸ NGÀY NAY',F_DEBRY,.5,C(1,'Ngày')+.2,nxt(1),1,'Theodor de Bry · 1591'+PD,sil=400)
 tag('HƠN 100 NGƯỜI BIẾN MẤT',540,1230,C(1,'Hơn'),nxt(1),RDT,(232,222,200,255),30,-2)
-tag('CHỈ ĐỂ LẠI MỘT CHỮ KHẮC',540,1310,C(1,'chữ',1),nxt(1),(176,28,28,255),(232,222,200,255),27,2)
+tag('CHỈ ĐỂ LẠI MỘT CHỮ KHẮC',540,1310,C(1,'chữ',0),nxt(1),(176,28,28,255),(232,222,200,255),27,2)
 # ---- D2 ai và vì sao ở đó (beat 2, 3)
 person(300,640,-3,'JOHN WHITE','họa sĩ · thống đốc','dẫn hơn 100 người sang lập thị trấn',C(2,'John'),BE(2),None,seed=2,sil=210)
 person(780,640,3,'WALTER RALEIGH','nhà quý tộc bảo trợ','chân dung 1588'+PD,C(2,'Walter'),BE(2),F_RAL,.25,3,sil=230)

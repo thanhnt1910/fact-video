@@ -230,7 +230,12 @@ def sfx(path):
         if kd=='type': add(te,click(1500+r.integers(0,500),.014),.16)
         elif kd=='paper':
             k=np.arange(int(.35*sr))/sr;x=r.normal(0,1,len(k))*np.sin(np.pi*k/.35)**2;x=np.convolve(x,np.ones(8)/8,'same');add(te,x,.16)
-        elif kd=='stamp': add(te+.12,thump(.6),.9)
+        elif kd=='stamp':
+            k=np.arange(int(.5*sr))/sr
+            knock=np.sin(2*np.pi*(150-60*k)*k)*np.exp(-k*34)           # tiếng dập thân gỗ
+            slap=r.normal(0,1,len(k));slap=slap-np.convolve(slap,np.ones(14)/14,'same');slap*=np.exp(-k*160)  # cao tần: mặt cao su đập giấy
+            tail=np.sin(2*np.pi*52*k)*np.exp(-k*14)*.5                    # dư âm trầm trên bàn
+            add(te+.12,knock*.9+slap*.55+tail,1.0)
         elif kd=='stinger':
             k=np.arange(int(1.6*sr))/sr;x=np.sin(2*np.pi*(46+10*k)*k)*np.exp(-k*2.2)+.4*np.sin(2*np.pi*(184+40*k)*k)*np.exp(-k*3);add(te,x,.7)
         elif kd=='rise':

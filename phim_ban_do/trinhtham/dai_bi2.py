@@ -42,7 +42,18 @@ _id=[0]
 def mk(cx,cy,w,h,tilt,rows,sil=None,seed=None):
     _id[0]+=1;return dict(id=f'k{_id[0]}',cx=cx,cy=cy,w=w,h=h,tilt=tilt,seed=seed or _id[0]+30,rows=rows,**({'sil':sil} if sil else {}))
 ITEMS=[]   # (loại, dữ liệu, t0, t1)
-def card(spec,t0,t1,dy0=-90): ITEMS.append(('card',spec,t0,t1,dy0));EV.append((t0,'paper'))
+def _dend(t):
+    for d_ in sorted(DOAN):
+        if DOAN[d_][0]['t0']-.05<=t<=(DOAN[d_][-1]['t1']+.9 if d_ in DOAN else 0): return nxt(d_)
+    return TEND
+def card(spec,t0,t1,dy0=-90):
+    # thẻ hiện tối thiểu 4 giây (và đến khi chữ gõ xong + 1,2 giây), không vượt quá hết cảnh
+    e=0
+    for r in spec['rows']:
+        ty=r.get('ty')
+        if ty is not None: e=max(e,getattr(ty,'t0',t0)+len(getattr(ty,'text',''))/max(1,getattr(ty,'cps',24)))
+    t1=max(t1,min(max(t0+4.0,e+1.2),max(t1,_dend(t0))))
+    ITEMS.append(('card',spec,t0,t1,dy0));EV.append((t0,'paper'))
 def stamp(cx,cy,t0,t1,txt='LOẠI',fs=110,shake=True): ITEMS.append(('stamp',(cx,cy,txt,fs),t0,t1,0));EV.append((t0,'stamp'))
 def line(a,b,t0,dur,t1,col=(170,30,30),sag=30,th=5): ITEMS.append(('line',(a,b,dur,col,sag,th),t0,t1,0))
 def txt_(text,t0,y,size,col,t1,cps=24,font=None): 

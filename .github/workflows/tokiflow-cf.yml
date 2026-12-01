@@ -3,7 +3,7 @@ name: TokiFlow vẽ nền (Cloudflare)
 on:
   push:
     branches: [tokiflow-cf]
-    paths: [tokiflow/prompts.json]
+    paths: [tokiflow/prompts.json, tokiflow/cf_ve.py]
 
 permissions:
   contents: write

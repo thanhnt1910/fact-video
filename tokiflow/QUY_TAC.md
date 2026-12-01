@@ -54,6 +54,8 @@ File mô tả mỗi video: `tokiflow/youtube_<mã>.md` (tiêu đề, mô tả, t
 - Hiệu ứng (mưa, tuyết, hoa rơi) **chỉ ở ngoài cửa sổ**, sau lớp kính, có mặt nạ để đồ vật trong phòng che đúng.
 - Tranh nền anime, không chữ; soi ảnh ở cỡ lớn trước khi dùng (vật lơ lửng, đồ vật sai chỗ, chữ vô nghĩa).
 - **Vẽ xong phải gửi chủ kênh duyệt ảnh trước, chỉ dựng video sau khi chủ kênh chọn ảnh** (chủ kênh yêu cầu 01/12/2026).
+- **Gửi ảnh duyệt từng ảnh một, không gửi ảnh ghép**, kèm tên file để chủ kênh chọn (chủ kênh yêu cầu 02/12/2026).
+- Mô hình vẽ: ưu tiên FLUX.2 dev hoặc FLUX.2 klein 9B trên Cloudflare; klein 4B chỉ để thử nhanh.
 
 ## 3. Đăng YouTube
 

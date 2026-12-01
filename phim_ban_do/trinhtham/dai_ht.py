@@ -96,7 +96,7 @@ for i in range(4):
 for i in range(4):
     on=[(5,5),(6,6),(7,7),(9,15)][i]
     t0=dstart(5);t1=e(8)
-    card(mk(MX[i],1405,236,150,[-2,1.5,-1,2][i],[row(LAB[i],t0+.2+.1*i,52,32,INK,True,fo(OSW,32,700),16)],seed=80+i),t0+.1*i,t1,60)
+    card(mk(MX[i],1362,236,150,[-2,1.5,-1,2][i],[row(LAB[i],t0+.2+.1*i,52,32,INK,True,fo(OSW,32,700),16)],seed=80+i),t0+.1*i,t1,60)
 # ---- D5 oán hận
 n=217005;nb=218051;nc=218052
 t5=dstart(5)
@@ -276,7 +276,7 @@ def draw_bg(S,t):
         im=bgimg(key,path,fy);z=1+.03*(t%60)/60;ox=int(80*math.sin(t*.12)+80);oy=int(60*math.cos(t*.1)+80)
         crop=im[oy:oy+HH,ox:ox+W] if oy+HH<=im.shape[0] and ox+W<=im.shape[1] else im[:HH,:W]
         crop=cv2.GaussianBlur(crop,(0,0),1.2)*np.array([.5,.38,.30],np.float32)*(.85+.15*math.sin(t*17))
-        S[:]=S*(1-.62*al)+crop*.62*al
+        S[:]=S*(1-.62*al)+crop*(.62 if key=='fl' else .42)*al
 EMB=[(np.random.default_rng(5).uniform(0,W),0,0,0,0)]
 _r5=np.random.default_rng(5);EMB=[(_r5.uniform(0,W),_r5.uniform(0,HH),_r5.uniform(40,140),_r5.uniform(0,6.28),_r5.uniform(1.5,4)) for _ in range(140)]
 def draw_embers(S,t):

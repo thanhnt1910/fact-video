@@ -65,6 +65,18 @@ elif SC["effect"] == "mist":
     band = np.exp(-((np.arange(H) - SC.get("mist_y", 500)) / SC.get("mist_h", 85)) ** 2)[:, None]
     FOG = (fog * band * SC.get("mist_a", 0.5) + 0.04)[..., None] * mask    # alpha, inside window only
     FOGC = np.array([238, 240, 236], np.float32)
+    if SC.get("life"):
+        # second, low ground fog over the rice field (moves the other way)
+        fog2 = 0.6 * _tile_noise(10, 6, 7) + 0.4 * _tile_noise(22, 12, 8)
+        fog2 = np.clip((fog2 - 0.38) / 0.4, 0, 1)
+        band2 = np.exp(-((np.arange(H) - SC.get("fog2_y", 640)) / SC.get("fog2_h", 90)) ** 2)[:, None]
+        FOG2 = (fog2 * band2 * SC.get("fog2_a", 0.4))[..., None] * mask
+        # drifting light cloud patches in the sky
+        cl = 0.6 * _tile_noise(6, 3, 21) + 0.4 * _tile_noise(14, 6, 22)
+        cl = np.clip((cl - 0.45) / 0.3, 0, 1)
+        bandc = np.clip(1 - np.abs(np.arange(H) - 150) / 150, 0, 1)[:, None]
+        CLOUD = (cl * bandc * SC.get("cloud_a", 0.4))[..., None] * mask
+        CLOUDC = np.array([255, 244, 232], np.float32)
 else:                                              # snow
     LOOP = 240; n = 420
     span = MY1 - MY0 + 40
@@ -196,10 +208,52 @@ def background(i, t):
         return LOOPF[i % LOOP].convert("RGBA")
     sh = int(t * SC.get("mist_speed", 14)) % W
     y0, y1, x0, x1 = MY0, MY1 + 1, MX0, MX1 + 1
-    a = np.roll(FOG, sh, axis=1)[y0:y1, x0:x1]
     reg = BASE_NP[y0:y1, x0:x1]
+    if SC.get("life"):
+        # wind through the rice: rows shift sideways, stronger near the bottom of the field
+        gy0 = SC.get("grass_y", 520)
+        rows = np.arange(y0, y1)
+        amp = np.clip((rows - gy0) / 200.0, 0, 1) * SC.get("grass_amp", 5.0)
+        dx = amp * np.sin(2 * np.pi * (rows / 70.0 - t / 5.0)) + 0.5 * amp * np.sin(2 * np.pi * (rows / 33.0 - t / 3.1))
+        cols = np.clip(np.arange(x0, x1)[None, :] + np.round(dx)[:, None].astype(int), 0, W - 1)
+        warped = BASE_NP[rows[:, None], cols]
+        m_ = mask[y0:y1, x0:x1]
+        reg = reg * (1 - m_) + warped * m_
+        # sun brightness breathing, slowly
+        reg = reg * (1 + SC.get("sun_amp", 0.03) * math.sin(2 * math.pi * t / 22.0))
+        c1 = np.roll(CLOUD, int(t * SC.get("cloud_speed", 9)) % W, axis=1)[y0:y1, x0:x1]
+        reg = reg + c1 * (CLOUDC - reg)
+        a2 = np.roll(FOG2, (-int(t * SC.get("fog2_speed", 16))) % W, axis=1)[y0:y1, x0:x1]
+        reg = reg + a2 * (FOGC - reg)
+    a = np.roll(FOG, sh, axis=1)[y0:y1, x0:x1]
     out = BASE_NP.copy(); out[y0:y1, x0:x1] = reg + a * (FOGC - reg)
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+
+# ---------------- birds + tea steam (life mode) ----------------------------
+def draw_life(c, t):
+    if not SC.get("life"): return
+    lay = Image.new("RGBA", (W, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)   # sky strip y 0..360
+    for k, (per, ph, y0b, sz) in enumerate([(52, 0.10, 150, 15), (52, 0.16, 180, 11), (71, 0.55, 110, 13), (71, 0.60, 140, 10)]):
+        u = ((t / per + ph) % 1.0) / 0.42              # visible only for ~42% of the cycle
+        if u > 1: continue
+        x = MX1 - 20 - u * (MX1 - MX0 - 40)
+        y = y0b + 28 * math.sin(2 * math.pi * u * 1.3 + k) + 40 * u
+        w = math.sin(t * 6.5 + k * 1.7)                # wing flap
+        d.line([(x - sz, y - sz * 0.5 * w - 1), (x, y + 1), (x + sz, y - sz * 0.5 * w - 1)], fill=(72, 82, 96, 190), width=2)
+    lay.putalpha(ImageChops.multiply(lay.getchannel("A"), WIN.crop((0, 0, W, 360))))
+    c.alpha_composite(lay, (0, 0))
+    # steam from the cup (small blurred layer, drawn over the painted steam)
+    sx, sy, sw_, sh_ = SC.get("steam", [1405, 706, 60, 150])
+    st = Image.new("RGBA", (sw_ * 2, sh_ + 40), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    for k in range(6):
+        u = (t / 7.0 + k / 6.0) % 1.0
+        x = sw_ + 8 * math.sin(2 * math.pi * (u * 1.4 + k * 0.17)) + 14 * u
+        y = sh_ + 20 - u * sh_
+        r = 7 + 15 * u
+        al = int(120 * math.sin(math.pi * min(1, u * 1.15)) ** 1.5)
+        sd.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, al))
+    st = st.filter(ImageFilter.GaussianBlur(7))
+    c.alpha_composite(st, (sx - sw_, sy - sh_ - 20))
 
 BASE_NP = np.asarray(LOOPF[0], np.float32)
 
@@ -207,6 +261,7 @@ def frame(i):
     t = i / FPS
     c = background(i, t)
     draw_petals(c, t)
+    draw_life(c, t)
     if ICON is not None: c.alpha_composite(ICON, (88, 21))
     put(c, LOGO, 270 + LOGO.width / 2 - 24, 96, 0.95)
     put(c, INTRO, 960, 500, fade_win(t, 0.4, CFG["intro_sec"], 0.5))

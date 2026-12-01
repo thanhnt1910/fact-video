@@ -1,5 +1,5 @@
 t25_inaka.json
-tokiflow-25phut-inaka-v1
+tokiflow-25phut-inaka-v2
 TokiFlow_25phut_tap_trung_inaka
 tokiflow/youtube_25phut_inaka.md
 tokiflow/thumbnail_25phut_inaka.jpg

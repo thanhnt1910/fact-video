@@ -33,10 +33,10 @@
     "petals": false,
     "lamp": null,
     "dark": 0.3,
-    "mist_y": 500,
-    "mist_h": 80,
-    "mist_a": 0.55,
-    "mist_speed": 14,
+    "mist_y": 490,
+    "mist_h": 120,
+    "mist_a": 0.8,
+    "mist_speed": 30,
     "halo": [
       18,
       26,
@@ -50,6 +50,22 @@
     "halo_gs": 1.2,
     "label_gs": 0.8,
     "logo_icon": true,
-    "bar_half": 380
+    "bar_half": 380,
+    "life": true,
+    "fog2_y": 640,
+    "fog2_h": 90,
+    "fog2_a": 0.4,
+    "fog2_speed": 16,
+    "cloud_a": 0.4,
+    "cloud_speed": 9,
+    "grass_y": 520,
+    "grass_amp": 5.0,
+    "sun_amp": 0.03,
+    "steam": [
+      1405,
+      706,
+      60,
+      150
+    ]
   }
 }

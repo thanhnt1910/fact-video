@@ -1,0 +1,55 @@
+{
+  "title": "25分集中タイマー",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "label": "集中タイム",
+  "duration_sec": 1500,
+  "intro_text": "集中タイム、はじめます",
+  "intro_sec": 3,
+  "countdown_from": 3,
+  "warnings": [
+    {
+      "remaining": 300,
+      "text": "残り5分",
+      "sound": "none"
+    }
+  ],
+  "tick_last_sec": 5,
+  "end_text": "終了",
+  "end_sub": "おつかれさまでした",
+  "end_chime": "school_chime",
+  "bgm": "rain_pad",
+  "outro_sec": 14,
+  "logo": "トキフロー",
+  "tick_sound": false,
+  "music_seed": 25,
+  "scene": {
+    "bg": "bg_inaka_asa.png",
+    "mask": "mask_inaka_asa.png",
+    "effect": "mist",
+    "petals": false,
+    "lamp": null,
+    "dark": 0.3,
+    "mist_y": 500,
+    "mist_h": 80,
+    "mist_a": 0.55,
+    "mist_speed": 14,
+    "halo": [
+      18,
+      26,
+      48
+    ],
+    "halo_warm": [
+      60,
+      30,
+      10
+    ],
+    "halo_gs": 1.2,
+    "label_gs": 0.8,
+    "logo_icon": true,
+    "bar_half": 380
+  }
+}

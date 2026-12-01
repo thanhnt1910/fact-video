@@ -53,6 +53,18 @@ if SC["effect"] == "rain":
     xs = rng.uniform(0, W + 100, n); ys = rng.uniform(0, H, n)
     ks = rng.integers(2, 5, n)                     # whole wraps per loop -> seamless
     ln = rng.uniform(16, 40, n); al = rng.integers(40, 100, n)
+elif SC["effect"] == "mist":
+    LOOP = 1; n = 0
+    def _tile_noise(gw, gh, seed):
+        r = np.random.default_rng(seed).random((gh, gw))
+        big = np.tile(r, (1, 3))                              # wrap horizontally
+        im = Image.fromarray((big * 255).astype(np.uint8)).resize((W * 3, H), Image.BICUBIC)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(18)), np.float32)[:, W:2 * W] / 255
+    fog = 0.55 * _tile_noise(12, 7, 1) + 0.3 * _tile_noise(24, 14, 2) + 0.15 * _tile_noise(48, 27, 3)
+    fog = np.clip((fog - 0.35) / 0.4, 0, 1)
+    band = np.exp(-((np.arange(H) - SC.get("mist_y", 500)) / SC.get("mist_h", 85)) ** 2)[:, None]
+    FOG = (fog * band * SC.get("mist_a", 0.5) + 0.04)[..., None] * mask    # alpha, inside window only
+    FOGC = np.array([238, 240, 236], np.float32)
 else:                                              # snow
     LOOP = 240; n = 420
     span = MY1 - MY0 + 40
@@ -130,8 +142,9 @@ def put(c, im, cx, cy, alpha=1.0, scale=1.0):
     c.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
 F_DIG = font("Bold", 270)
-DIG = {k: {ch: glow_text(ch, F_DIG, col, gl, 18, 0.55) for ch in "0123456789:"}
-       for k, col, gl in [("w", (226, 232, 245), (30, 110, 200)), ("o", (240, 222, 204), (200, 120, 70))]}
+HALO = tuple(SC.get("halo", (40, 160, 255))); HALO_GS = SC.get("halo_gs", None)
+DIG = {k: {ch: glow_text(ch, F_DIG, col, gl, 18, SC.get("halo_gs", 0.55)) for ch in "0123456789:"}
+       for k, col, gl in [("w", (226, 232, 245), tuple(SC.get("halo", (30, 110, 200)))), ("o", (240, 222, 204), tuple(SC.get("halo_warm", (200, 120, 70))))]}
 CELL = max(DIG["w"][c].width for c in "0123456789") - 86
 COLON = DIG["w"][":"].width - 124
 import functools
@@ -144,12 +157,14 @@ def clock(sec, warm):
         im.alpha_composite(gi, (int(x + cw / 2 - gi.width / 2), 0)); x += cw
     return im
 
-LABEL = glow_text(CFG["label"], font("Bold", 64), (215, 222, 238), glow=(30, 110, 200), gr=10, gs=0.4)
-INTRO = glow_text(CFG["intro_text"], font("Bold", 76), gr=12, gs=0.7)
-CDN = {k: glow_text(str(k), font("Bold", 340), gr=22) for k in (1, 2, 3)}
-END = glow_text(CFG["end_text"], font("Bold", 220), glow=(255, 160, 200), gr=20)
-ENDSUB = glow_text(CFG["end_sub"], font("Medium", 56), glow=(255, 160, 200), gr=8, gs=0.5)
-LOGO = glow_text("トキフロータイマー", font("Bold", 44), glow=(40, 120, 255), gr=8, gs=0.5)
+LABEL = glow_text(CFG["label"], font("Bold", 64), (215, 222, 238), glow=tuple(SC.get("halo", (30, 110, 200))), gr=10, gs=SC.get("label_gs", 0.4))
+HL = tuple(SC["halo"]) if "halo" in SC else None
+INTRO = glow_text(CFG["intro_text"], font("Bold", 76), glow=HL or (60, 170, 255), gr=12, gs=0.9 if HL else 0.7)
+CDN = {k: glow_text(str(k), font("Bold", 340), glow=HL or (60, 170, 255), gr=22) for k in (1, 2, 3)}
+END = glow_text(CFG["end_text"], font("Bold", 220), glow=HL or (255, 160, 200), gr=20)
+ENDSUB = glow_text(CFG["end_sub"], font("Medium", 56), glow=HL or (255, 160, 200), gr=8, gs=0.9 if HL else 0.5)
+LOGO = glow_text("トキフロータイマー", font("Bold", 44), glow=tuple(SC.get("halo", (40, 120, 255))), gr=8, gs=SC.get("label_gs", 0.5))
+ICON = Image.open("logo_icon.png").convert("RGBA").resize((150, 150), Image.LANCZOS) if SC.get("logo_icon") else None
 LOGO2 = glow_text("TokiFlowTimer", font("Medium", 24), glow=None)
 WARN = glow_text(CFG["warnings"][0]["text"], font("Bold", 46), glow=(255, 160, 200), gr=8, gs=0.5)
 
@@ -162,9 +177,9 @@ def label_with_lines(c, cy, a):
     c.alpha_composite(ov); put(c, LABEL, 960, cy, a)
 
 def bar(c, frac, a):
-    X0, Y0 = 960 - 500, 790 - 40                      # local canvas origin
+    X0, Y0 = 960 - 500, SC.get("bar_y", 790) - 40                      # local canvas origin
     ov = Image.new("RGBA", (1000, 80), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    x0, x1, y = 30, 970, 40
+    hw = SC.get("bar_half", 470); x0, x1, y = 500 - hw, 500 + hw, 40
     d.rounded_rectangle([x0 - 4, y - 14, x1 + 4, y + 14], 14, outline=(150, 210, 255, int(200 * a)), width=3, fill=(10, 20, 60, int(120 * a)))
     if frac > 0:
         xe = max(x0 + 22, x0 + 6 + (x1 - x0 - 12) * frac)
@@ -176,10 +191,23 @@ def bar(c, frac, a):
         d.rounded_rectangle([x0 + 10, y - 6, xe - 4, y - 1], 2, fill=(200, 240, 255, int(160 * a)))
     c.alpha_composite(ov, (X0, Y0))
 
+def background(i, t):
+    if SC["effect"] != "mist":
+        return LOOPF[i % LOOP].convert("RGBA")
+    sh = int(t * SC.get("mist_speed", 14)) % W
+    y0, y1, x0, x1 = MY0, MY1 + 1, MX0, MX1 + 1
+    a = np.roll(FOG, sh, axis=1)[y0:y1, x0:x1]
+    reg = BASE_NP[y0:y1, x0:x1]
+    out = BASE_NP.copy(); out[y0:y1, x0:x1] = reg + a * (FOGC - reg)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+
+BASE_NP = np.asarray(LOOPF[0], np.float32)
+
 def frame(i):
     t = i / FPS
-    c = LOOPF[i % LOOP].convert("RGBA")
+    c = background(i, t)
     draw_petals(c, t)
+    if ICON is not None: c.alpha_composite(ICON, (88, 21))
     put(c, LOGO, 270 + LOGO.width / 2 - 24, 96, 0.95)
     put(c, INTRO, 960, 500, fade_win(t, 0.4, CFG["intro_sec"], 0.5))
     for k, num in enumerate((3, 2, 1)):

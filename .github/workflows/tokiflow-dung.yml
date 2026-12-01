@@ -85,7 +85,8 @@ jobs:
           TAG="$(sed -n 2p tokiflow/dung.txt)"
           NAME="$(sed -n 3p tokiflow/dung.txt)"
           mv video.mp4 "$NAME.mp4"
-          cp tokiflow/bg_src.png hinh_nen.png
+          BG=$(python3 -c "import json,sys; print(json.load(open('tokiflow/'+sys.argv[1])).get('scene',{}).get('bg','bg_src.png'))" "$(sed -n 1p tokiflow/dung.txt)")
+          cp "tokiflow/$BG" hinh_nen.png
           gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" --target "$GITHUB_SHA" --title "$NAME" \
             --notes-file "$(sed -n 4p tokiflow/dung.txt)" \

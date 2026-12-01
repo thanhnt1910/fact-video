@@ -1,5 +1,5 @@
-t60.json
-tokiflow-60phut-v1
-TokiFlow_60phut_tap_trung
-tokiflow/youtube_60phut.md
-tokiflow/thumbnail_60phut.jpg
+t25_inaka.json
+tokiflow-25phut-inaka-v1
+TokiFlow_25phut_tap_trung_inaka
+tokiflow/youtube_25phut_inaka.md
+tokiflow/thumbnail_25phut_inaka.jpg

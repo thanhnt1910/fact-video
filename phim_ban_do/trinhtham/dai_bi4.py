@@ -74,9 +74,17 @@ def person(cx,cy,tilt,name,sub,credit,t,t1,img=None,fy=.4,seed=1,w=400,h=440,sil
     card(mk(cx,cy,w,h,tilt,[row(name,t+.1,sil+44,ns,INK,True,fo(OSW,ns,700),16),row(sub,t+.6,sil+104,25,(90,30,30,255),True,None,20),row(credit,t+1.0,sil+150,17,(110,96,76,255),True,None,40)],sil=sil,seed=seed),t,t1)
     if img: ITEMS[-1][1]['img']=(IMG+img,fy)
 def note(cx,cy,w,h,tilt,head,body,t,t1,seed,hs=32,bsz=28,hcol=INK,bcol=INK,bt=None,center=False):
-    rr=[row(head,t+.1,22,hs,hcol,True,fo(OSW,hs,700),16)] if head else []
-    if body: rr+=rows_w(body,(bt if bt is not None else t+.5),(86 if head else 26),bsz,w-70,bcol,center,30,30)
+    # tiêu đề tự co/xuống dòng cho vừa thẻ; thẻ không bao giờ cao hơn y=345 (tránh thẻ mục và logo)
+    if cy-h/2<345: cy=345+h/2
+    mw=w-70;f=fo(OSW,hs,700);lines=[head] if head else []
+    if head and f.getlength(head)>mw:
+        h2=max(24,hs-8);f2=fo(OSW,h2,700);lines=wrap(head,f2,mw);hs=h2
+        if len(lines)>2: lines=wrap(head,fo(OSW,22,700),mw);hs=22
+    rr=[row(l,t+.1+.2*i,22+int(i*hs*1.25),hs,hcol,True,fo(OSW,hs,700),16) for i,l in enumerate(lines)]
+    by=(86 if head else 26)+int((len(lines)-1)*hs*1.25)
+    if body: rr+=rows_w(body,(bt if bt is not None else t+.5),by,bsz,w-70,bcol,center,30,30)
     card(mk(cx,cy,w,h,tilt,rr,seed=seed),t,t1,-70)
+    if len(lines)>1 and body is None: pass
 def wide(cx,cy,w,h,tilt,head,imgf,fy,t,t1,seed,cap=None,sil=None):
     sil=sil or h-120
     if cap and h<sil+140: cy+=(sil+140-h)/2; h=sil+140
@@ -98,7 +106,7 @@ txt_('QUÂN ĐOÀN IX HISPANA',C(1,'Một'),1090,34,(214,200,168,255),tdark+.1,2
 txt_('ĐẦU THẾ KỶ HAI · XỨ BRITANNIA',C(1,'vùng'),1145,30,(170,156,128,255),tdark+.1,24)
 wide(540,590,920,470,-1,'QUÂN ĐOÀN LA MÃ HÀNH QUÂN · CỘT TRAJAN',F_COL16,.5,C(1,'Một'),nxt(1),1,'Bản đúc thạch cao cột Trajan'+PD,sil=350)
 tag('TIỂU THUYẾT 1954 · PHIM 2010',540,1230,C(1,'tiểu'),C(2,'Điều'),RDT,(232,222,200,255),30,-2)
-tag('KHÔNG TÀI LIỆU CỔ NÀO KỂ CẢNH ĐÓ',540,1310,C(1,'Nhưng'),nxt(1),(176,28,28,255),(232,222,200,255),27,2)
+tag('KHÔNG TÀI LIỆU CỔ NÀO KỂ CẢNH ĐÓ',540,1310,C(1,'Nhưng'),BE(1),(176,28,28,255),(232,222,200,255),27,2)
 tag('ĐIỀU CÓ THẬT MỎNG HƠN NHIỀU',540,1230,C(2,'Điều'),nxt(1),GOLDT,DK,30,0)
 tag('HỒ SƠ NÀY LẦN THEO DẤU CHÂN',540,1310,C(2,'Hồ'),nxt(1),GOLDT,DK,28,0)
 # ---- D2 quân đoàn là gì, Boudica, York (beat 3-5)
@@ -129,9 +137,9 @@ stamp(540,1100,C(9,'không'),nxt(4),'HẾT DẤU CHÂN',60)
 # ---- D5 danh sách Rome, Mommsen (beat 10, 11)
 note(540,640,920,500,1,'DANH SÁCH QUÂN ĐOÀN · ROME · NỬA SAU THẾ KỶ HAI','',BS(10),BE(10),14,30)
 ITEMS[-1][1]['rows']+=rowsn(['Quân đoàn IX không có tên trong đó.','Mất giữa năm 108 và danh sách. Mất lúc nào, ở đâu?'],[C(10,'Quân',1),C(10,'Vậy')],100,100,29)
-stamp(540,1100,C(10,'Quân',1)+.3,nxt(5),'KHÔNG CÓ TÊN',70)
+stamp(540,1130,C(10,'Quân',1)+.3,BE(10),'KHÔNG CÓ TÊN',70)
 person(300,640,-3,'THEODOR MOMMSEN','sử gia Đức','tranh 1881'+PD,C(11,'Theodor'),BE(11),F_MOM,.3,15,sil=240)
-note(780,640,440,520,2,'THUYẾT ĐẦU TIÊN · 1885','Bị tiêu diệt ở miền bắc Britannia ngay sau năm 108. Dựa vào lời của Fronto.',C(11,'Ông'),BE(11),16,32,26)
+note(780,640,440,520,2,'THUYẾT ĐẦU TIÊN · 1885','Bị tiêu diệt ở miền bắc Britannia ngay sau năm 108. Dựa vào lời của Fronto.',BS(11)+.2,BE(11),16,32,26,bt=C(11,'Ông'))
 tag('GIẢ THUYẾT LÀM NÊN TRUYỀN THUYẾT',540,1190,C(11,'Giả'),BE(11),GOLDT,DK,28,0)
 # ---- D6 Hadrian, Nijmegen (beat 12, 13)
 wide(540,620,920,500,-1,'HADRIAN ĐẾN BRITANNIA · KHOẢNG NĂM 122',F_HAD,.3,BS(12),BE(12),17,'Tượng bán thân Hadrian, Sevilla'+PD,sil=380)
@@ -140,6 +148,7 @@ tag('CÓ NGƯỜI NGHĨ: ĐỂ ĐỐI PHÓ MỘT THẢM HỌA',540,1270,C(12,'C�
 note(540,660,920,640,1,'NIJMEGEN · SÔNG RHINE','',BS(13),BE(13),18,40)
 ITEMS[-1][1]['rows']+=rowsn(['Năm 1959, Bogaers: gạch đóng dấu Quân đoàn IX Hispana.','Hơn 100 gạch ghi một đội quân từ Britannia, khoảng năm 104 đến 120.','Aachen: bàn thờ của sĩ quan cấp cao Lucius Latinius Macer.'],[C(13,'Jules'),C(13,'Sau'),C(13,'Aachen')],100,120,28)
 # ---- D7 hai cách đọc (beat 14, 15)
+note(540,1310,920,210,0,'ĐÃ Ở BÊN SÔNG RHINE · THUYẾT MOMMSEN LUNG LAY','',BS(14)+.3,C(14,'Cách')+5,37,28)
 note(540,540,920,380,-1,'CÁCH ĐỌC 1 · CẢ QUÂN ĐOÀN','Cả quân đoàn đã chuyển đến sông Rhine. Chỉ một quân đoàn mới cần sĩ quan như Macer.',C(14,'Cách'),BE(15),19,34,28)
 note(540,980,920,400,1,'CÁCH ĐỌC 2 · MỘT ĐỘI NHỎ','Haalebos, Hodgson: chỉ một đội trích từ quân đoàn đi, và Macer chỉ huy đội ấy.',C(15,'Cách'),BE(15),20,34,28)
 tag('NIÊN ĐẠI GẠCH CŨNG TRANH CÃI · SAU 104 HAY NHỮNG NĂM 80',540,1290,C(15,'Chỗ'),BE(15),(220,80,70,255),DK,24,0)
@@ -148,7 +157,7 @@ note(540,600,920,500,-1,'LUCIUS AEMILIUS CARUS','',BS(16),BE(16),21,38)
 ITEMS[-1][1]['rows']+=rowsn(['Tribune (sĩ quan cấp cao trẻ) của Quân đoàn IX, rồi consul năm 144.','Theo một số học giả: phục vụ sau năm 122.'],[C(16,'Lucius'),C(16,'Theo')],100,110,28)
 stamp(540,1130,C(17,'Nhưng')+.8,C(17,'Còn')-.1,'CHƯA CHỐT',70)
 note(300,620,440,420,-2,'BAR KOKHBA · JUDAEA · ~132','Do học giả Birley nêu.',C(17,'Một'),BE(17),22,28,26)
-note(780,620,440,420,2,'ELEGEIA · ARMENIA · ĐẦU THẬP NIÊN 160','',C(17,'Hai'),BE(17),23,28,26)
+note(780,620,440,420,2,'ELEGEIA · ARMENIA · ĐẦU THẬP NIÊN 160','Dio chép: một quân đoàn bị tiêu diệt, không nêu tên.',C(17,'Hai'),BE(17),23,28,26)
 tag('HAI GIẢ THUYẾT ĐẶT CÁI CHẾT Ở PHƯƠNG ĐÔNG',540,1190,C(17,'Còn'),BE(17),GOLDT,DK,26,0)
 # ---- D9 loại trừ (beat 18-20)
 note(540,620,920,520,-1,'TRẬN ELEGEIA · CASSIUS DIO','',BS(18),BE(18),24,36)
@@ -162,7 +171,7 @@ for k,(lab,key,occ) in enumerate([('ELEGEIA','Dio',0),('BAR KOKHBA','Dio',0),('H
 note(300,600,440,500,-2,'A · BỊ TIÊU DIỆT Ở BRITANNIA · ~122','Chưa có dấu vết khảo cổ của cuộc tiêu diệt.',C(21,'Quân'),BE(21),30,28,26)
 note(780,600,440,500,2,'B · CHUYỂN SANG SÔNG RHINE RỒI TAN DẦN','Khó nói quân đoàn kết thúc ra sao.',C(21,'Hoặc'),BE(21),31,28,26)
 tag('MỖI THUYẾT KHỚP MỘT LOẠI DẤU VẾT, YẾU Ở MỘT CHỖ',540,1190,C(21,'Mỗi'),BE(21),GOLDT,DK,24,0)
-note(540,560,920,560,-1,'CHẮC CHẮN','',BS(22),BE(22),32,40)
+note(540,640,920,560,-1,'CHẮC CHẮN','',BS(22),BE(22),32,40)
 ITEMS[-1][1]['rows']+=rowsn(['Còn ở York năm 108.','Một đội hoặc cả quân đoàn từng ở sông Rhine.','Nửa sau thế kỷ hai không còn trong danh sách.','Không tài liệu cổ nào kể chuyện hành quân mất tích.'],[C(22,'còn'),C(22,'một',1),C(22,'nửa'),C(22,'tài')],100,110,28)
 note(540,1130,920,520,1,'NHIỀU KHẢ NĂNG NHẤT · phân tích của kênh','',BS(23),BE(23),33,30)
 ITEMS[-1][1]['rows']+=rowsn(['Chấm dứt khoảng năm 120 đến 130, ở Britannia hoặc sông Rhine, không phải phương Đông.','Kênh nghiêng về thuyết sông Rhine: giải thích cả gạch lẫn bàn thờ.','Nhưng Hodgson đọc ngược lại.'],[C(23,'chấm'),C(23,'Kênh'),C(23,'Nhưng')],90,110,27)
@@ -171,6 +180,7 @@ ITEMS.append(('glow',(540,1130,940,540),C(23,'Kênh')+.5,nxt(10),0))
 note(540,560,920,300,-1,'CHƯA THỂ BIẾT','Thua trận hay quyết định hành chính. Ở đâu, năm nào. Đại bàng của nó ở đâu.',BS(24),BE(24),34,38,27)
 note(540,930,920,330,1,'KÊNH SẼ ĐỔI Ý NẾU','Tìm thấy chữ khắc có niên đại chắc chắn của Quân đoàn IX sau năm 130, hoặc lớp tro cùng hài cốt khoảng năm 120 ở Britannia gắn với quân đoàn.',C(24,'Kênh'),BE(24),35,36,26)
 note(540,600,920,360,-1,'PHÉP THỬ CHƯA LÀM','Xác định niên đại độc lập cho gạch ở Nijmegen: thuộc những năm 80 hay những năm 110?',BS(25),BE(25),36,36,28)
+txt_('CÂU CHUYỆN HÀNH QUÂN VÀO SƯƠNG MÙ VẪN SỐNG',BS(26)+.3,900,30,(190,176,148,255),C(26,'Nhưng')+.1,24,fo(BVN,30))
 txt_('DẤU CHÂN ĐI TỪ YORK RA SÔNG RHINE, RỒI DỪNG LẠI.',C(26,'Nhưng')+.2,900,34,GOLD,None,24,fo(BVN,34))
 txt_('HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 4',C(26,'Cảm')+.2,1010,30,(190,176,148,255),None,28,fo(BVN,30))
 EV.append((C(26,'Nhưng'),'thud'))

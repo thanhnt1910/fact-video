@@ -84,12 +84,7 @@ Gọi tên người nêu thuyết (chủ kênh đã đồng ý): Mancini, Vergil
 
 Chưa đối chiếu, bỏ khỏi lời kể nếu không tra được: tuổi hai bộ xương 1933 (nguồn ghi lệch: 10 và 13, hay 10 và 12), niên đại Molinet, tác giả Croyland, ngày bản Mancini được phát hiện (1934, Lille, một nguồn).
 
-## 9. Cách đọc tên nước ngoài với giọng Hải Đăng
-Cơ chế sẵn có: `vieneu_doan.py` đọc trường `tts` của đoạn nếu có, còn `text` chỉ dùng cho phụ đề. Quy trình:
-1. Lời kể có hai trường: `text` (tên gốc, hiện trên phụ đề) và `tts` (tên viết theo âm tiếng Việt, chỉ để đọc).
-2. Giữ một **bảng phiên âm cố định** cho cả series (đề xuất đặt ở `quy-tac/series/bi-an-the-gioi.md`), ví dụ: Richard đọc "Ri-chớt", Edward "Ét-uốt", Buckingham "Bắc-king-hem", Tyrrell "Ti-rồ", Mancini "Man-xi-ni", Henry "Hen-ri", Tudor "Tiu-đo", Tower London "Tháp Lôn-đôn", Westminster "Oét-min-xtơ". Chữ viết trong `tts` dùng dấu gạch nối để giọng đọc không nuốt âm.
-3. Trước khi ghép: đọc thử một đoạn thử chứa toàn bộ tên, chạy nhận dạng không gợi ý để xem có nghe ra tên không, rồi gửi chủ kênh nghe. Tên nào lệch thì sửa cách viết `tts` và đọc lại đúng đoạn đó, không đọc lại cả tập.
-4. Phụ đề giữ tên gốc; tập 1 làm tương tự với tên Nhật.
-Việc cần chủ kênh làm: nghe đoạn thử và chọn cách phiên âm nghe tự nhiên nhất (bảng trên là đề xuất, chưa nghe thử).
+## 9. Cách đọc tên nước ngoài (ĐÃ CHỐT 1/12)
+Giữ nguyên tên gốc trong lời đọc (cách C), không viết phiên âm. Không dùng trường `tts`. Kiểm bằng tai từng tên khi đọc thử; tên nào đọc sai thì bớt dùng, gọi theo vai.
 
 Nguồn đã dùng: Wikipedia EN (Princes in the Tower, Titulus Regius, Buckingham's rebellion, Croyland Chronicle, Perkin Warbeck, James Tyrrell); Britannica (Richard III, Usurpation); Westminster Abbey; Historic Royal Palaces; Spectator 1936 (Armstrong, Mancini); Cambridge (Traditio, Archaeologia); History.co.uk; Retrospect Journal; The Richard III Society (richardiii.net); Time 1933.

@@ -18,43 +18,68 @@ def fade_win(t, a, b, f=0.4): return min(ramp(t, a, a + f), 1 - ramp(t, b - f, b
 def ease_out(x): return 1 - (1 - x) ** 3
 rng = np.random.default_rng(5)
 
-# ---------------- background + baked loop (rain 2 s, lamp breathing 4 s) ----
-src = Image.open("bg_src.png").convert("RGB")
-S = W / src.width
-bg = src.resize((W, round(src.height * S)), Image.LANCZOS).crop((0, 0, W, H))
-bgf = np.asarray(bg, np.float32)
-# rain only over the blue glass: hue mask
-r, g, b = bgf[..., 0], bgf[..., 1], bgf[..., 2]
-m = ((b > r + 25) & (b > g + 15)).astype(np.float32)
-m[int(805):, :] = 0; m[:, :int(450 * S)] = 0
-WIN = Image.open('win_mask.png').convert('L')
-m = m * (np.asarray(WIN, np.float32) / 255)
-mask = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 255
+# ---------------- scene (from config; defaults = rainy-night room of the 60-min video) ----
+SC = {"bg": "bg_src.png", "mask": "win_mask.png", "effect": "rain", "rain_hue": True,
+      "petals": True, "lamp": [272, 519], "lamp_r": 380, "dark": 0.38}
+SC.update(CFG.get("scene", {}))
 
-LOOP = 120
-n = 650
-xs = rng.uniform(0, W + 100, n); ys = rng.uniform(0, H, n)
-ks = rng.integers(2, 5, n)            # wraps per 120 frames -> seamless
-ln = rng.uniform(16, 40, n); al = rng.integers(40, 100, n)
-lamp = (round(237 * S), round(452 * S))
+# ---------------- background + baked loop (effect + lamp breathing, seamless) ----
+src = Image.open(SC["bg"]).convert("RGB")
+S = W / src.width
+bg = src.resize((W, round(src.height * S)), Image.LANCZOS)
+bg = bg.crop((0, (bg.height - H) // 2, W, (bg.height - H) // 2 + H)) if bg.height >= H else bg.resize((W, H), Image.LANCZOS)
+bgf = np.asarray(bg, np.float32)
+WIN = Image.open(SC["mask"]).convert("L")
+m = np.asarray(WIN, np.float32) / 255
+if SC["effect"] == "rain" and SC.get("rain_hue"):          # rain only over the blue glass
+    r, g, b = bgf[..., 0], bgf[..., 1], bgf[..., 2]
+    m = m * ((b > r + 25) & (b > g + 15)).astype(np.float32)
+mask = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 255
+ys_, xs_ = np.nonzero(m > 0.5)
+MY0, MY1 = (int(ys_.min()), int(ys_.max())) if len(ys_) else (0, H)
+MX0, MX1 = (int(xs_.min()), int(xs_.max())) if len(xs_) else (0, W)
+
 yy, xx = np.mgrid[0:H, 0:W]
-dist = np.sqrt((xx - lamp[0]) ** 2 + (yy - lamp[1]) ** 2)
-glow = (np.clip(1 - dist / 380, 0, 1) ** 2)[..., None] * np.array([255, 180, 100], np.float32)
-# soft darkening behind the clock for readability
+if SC.get("lamp"):
+    dist = np.sqrt((xx - SC["lamp"][0]) ** 2 + (yy - SC["lamp"][1]) ** 2)
+    glow = (np.clip(1 - dist / SC["lamp_r"], 0, 1) ** 2)[..., None] * np.array([255, 180, 100], np.float32)
+else:
+    glow = np.zeros((H, W, 1), np.float32)
 cv = np.clip(1 - np.sqrt(((xx - 960) / 760) ** 2 + ((yy - 520) / 330) ** 2), 0, 1) ** 1.5
-dark = 1 - 0.38 * cv[..., None]
-base = bgf * dark
+base = bgf * (1 - SC["dark"] * cv[..., None])       # soft darkening behind the clock
+
+if SC["effect"] == "rain":
+    LOOP = 120; n = 650
+    xs = rng.uniform(0, W + 100, n); ys = rng.uniform(0, H, n)
+    ks = rng.integers(2, 5, n)                     # whole wraps per loop -> seamless
+    ln = rng.uniform(16, 40, n); al = rng.integers(40, 100, n)
+else:                                              # snow
+    LOOP = 240; n = 420
+    span = MY1 - MY0 + 40
+    xs = rng.uniform(MX0 - 40, MX1 + 40, n); ys = rng.uniform(0, span, n)
+    ks = rng.choice([1, 1, 1, 2], n)
+    sz = np.where(ks == 2, rng.uniform(2.2, 3.6, n), rng.uniform(1.2, 2.4, n))
+    al = rng.integers(150, 240, n); amp = rng.uniform(4, 14, n)
+    mm = rng.integers(1, 3, n); ph = rng.uniform(0, 2 * np.pi, n)
 print("baking loop…", file=sys.stderr)
 LOOPF = []
 for f in range(LOOP):
     lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
     for i in range(n):
-        y = (ys[i] + ks[i] * (H + 60) * f / LOOP) % (H + 60) - 50
-        x = xs[i] - (y + 50) * 0.05
-        d.line([(x, y), (x - ln[i] * 0.05, y + ln[i])], fill=int(al[i]), width=2)
-    rain = np.asarray(lay, np.float32)[..., None] / 255 * mask
+        if SC["effect"] == "rain":
+            y = (ys[i] + ks[i] * (H + 60) * f / LOOP) % (H + 60) - 50
+            x = xs[i] - (y + 50) * 0.05
+            d.line([(x, y), (x - ln[i] * 0.05, y + ln[i])], fill=int(al[i]), width=2)
+        else:
+            y = MY0 - 20 + (ys[i] + ks[i] * span * f / LOOP) % span
+            x = xs[i] + amp[i] * math.sin(2 * math.pi * mm[i] * f / LOOP + ph[i])
+            d.ellipse([x - sz[i], y - sz[i], x + sz[i], y + sz[i]], fill=int(al[i]))
+    if SC["effect"] == "snow":
+        lay = lay.filter(ImageFilter.GaussianBlur(0.6))
+    fx = np.asarray(lay, np.float32)[..., None] / 255 * mask
     k = 0.11 + 0.035 * math.sin(2 * math.pi * f / LOOP) + 0.01 * math.sin(2 * math.pi * f * 7 / LOOP)
-    fr = base + rain * (np.array([200, 215, 255], np.float32) - base) * 0.9 + glow * k
+    col = np.array([200, 215, 255] if SC["effect"] == "rain" else [245, 248, 255], np.float32)
+    fr = base + fx * (col - base) * 0.9 + glow * k
     LOOPF.append(Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)))
 
 # ---------------- sakura petals (procedural, no repetition needed) ----------
@@ -70,6 +95,7 @@ def petal(sz):
     return im
 PET = [petal(s) for s in P["size"]]
 def draw_petals(c, t):
+    if not SC.get("petals"): return
     lay = Image.new("RGBA", c.size, (0, 0, 0, 0))
     for i in range(NP):
         u = (t / P["per"][i] + P["ph"][i]) % 1.0

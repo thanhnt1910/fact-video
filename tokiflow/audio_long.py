@@ -6,7 +6,7 @@ SR = 48000
 CFG = json.load(open(sys.argv[1]))
 D = CFG["duration_sec"]; T0 = CFG["intro_sec"] + CFG["countdown_from"]; T1 = T0 + D
 TOTAL = T1 + CFG["outro_sec"]
-rng = np.random.default_rng(11)
+rng = np.random.default_rng(CFG.get("music_seed", 11))
 def db(x): return 10 ** (x / 20)
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
 

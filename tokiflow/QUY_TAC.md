@@ -53,6 +53,7 @@ File mô tả mỗi video: `tokiflow/youtube_<mã>.md` (tiêu đề, mô tả, t
 - Đồng hồ: chữ số màu trắng dịu, quầng sáng nhẹ (không quá sáng). Logo góc trên trái chỉ có biểu tượng và chữ トキフロータイマー (không có dòng TokiFlowTimer).
 - Hiệu ứng (mưa, tuyết, hoa rơi) **chỉ ở ngoài cửa sổ**, sau lớp kính, có mặt nạ để đồ vật trong phòng che đúng.
 - Tranh nền anime, không chữ; soi ảnh ở cỡ lớn trước khi dùng (vật lơ lửng, đồ vật sai chỗ, chữ vô nghĩa).
+- **Vẽ xong phải gửi chủ kênh duyệt ảnh trước, chỉ dựng video sau khi chủ kênh chọn ảnh** (chủ kênh yêu cầu 01/12/2026).
 
 ## 3. Đăng YouTube
 

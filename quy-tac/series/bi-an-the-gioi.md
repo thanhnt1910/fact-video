@@ -1,0 +1,30 @@
+# Series "Hồ sơ bí ẩn thế giới" (chủ kênh chốt 1/12/2026)
+
+Mỗi tập là một vụ bí ẩn hoặc vụ án của lịch sử thế giới (không làm Việt Nam). Mọi tập đi theo nguyên tắc cốt lõi: đúng sử là điều kiện bắt buộc, còn tò mò và giọng trinh thám là cách kể.
+
+## 1. Thế nào là "bí ẩn" đủ điều kiện
+Chỉ làm khi có ít nhất một trong hai điều, và đã tra nguồn xong trước khi gửi duyệt cổng A:
+- Hai nguồn trở lên chép khác nhau về cùng một việc.
+- Sử liệu thật sự có khoảng trống ở chỗ then chốt.
+Không làm tin đồn, truyền thuyết không có nguồn, hay giả thuyết một người nêu mà giới nghiên cứu không bàn.
+
+## 2. Mỗi tập đủ ba phần: lý do, phân tích, kết luận
+1. **Lý do (vì sao đây là bí ẩn):** điều gì xảy ra, nguồn nào chép, chỗ nào lệch hoặc trống. Người xem phải hiểu vì sao câu hỏi khó trả lời.
+2. **Phân tích:** mỗi nguồn kể ai viết, viết khi nào, cách sự kiện bao xa, có lợi ích gì. Mỗi giả thuyết nêu ai đưa ra, dựa vào đâu, yếu ở đâu. Loại trừ bằng các tiêu chí nói ra rõ ràng (động cơ, cơ hội, bằng chứng trực tiếp, thời điểm).
+3. **Kết luận có bậc:** tách ba loại. Điều chắc chắn (nguồn trực tiếp, nhiều nguồn khớp). Điều nhiều khả năng nhất (nêu giả thuyết đứng vững nhất và vì sao). Điều chưa thể biết (nói thẳng). Phần "nhiều khả năng" ghi rõ là phân tích của kênh. Không ép ra một đáp án chắc khi bằng chứng không cho phép; một tập vẫn có kết luận khi nó nói rõ "đến đâu thì biết, từ đâu thì không".
+
+## 3. Giữ tò mò thật
+- Mở bằng một điều thật khiến người ta hỏi "vì sao", thường là chi tiết lạ có nguồn hoặc chỗ hai nguồn nói trái nhau. Không mở bằng lời hứa suông.
+- Một câu hỏi xuyên suốt cả tập. Mỗi khoảng chừng 20 đến 30 giây có một manh mối mới hoặc một chỗ đảo chiều (nguồn mới, giả thuyết bị loại, chi tiết không khớp).
+- Hứa gì phải trả đúng cuối tập. Không giấu dữ kiện quan trọng chỉ để kéo dài, không câu chữ kiểu "bạn sẽ không tin", "sự thật gây sốc".
+- Nói trước hình dạng cuộc điều tra ("có ba giả thuyết, ta xét từng cái") là được; spoil đáp án thì không.
+
+## 4. Giọng kể kiểu phim trinh thám
+- Điềm tĩnh, chậm, chắc, như người mở hồ sơ. Câu ngắn ở chỗ căng, câu dài ở chỗ phân tích. Có khoảng lặng bằng ngắt câu, không bằng nhạc gào.
+- Dùng ngôn ngữ điều tra vừa phải: hồ sơ, nhân chứng, manh mối, lời khai. Không lạm dụng đến mức sáo.
+- Phân biệt rõ trong lời kể: nguồn nói gì, sử gia suy ra gì, kênh phân tích gì. Mỗi lần chuyển phải có chữ báo hiệu.
+- Giữ các giới hạn cứng: không bịa lời thoại hay nội tâm, không tả máu me, không đùa nỗi đau.
+- Hình ảnh và nhạc: u tối, nhiều chiều sâu nhưng không rùng rợn; chọn theo `quy-tac/dang-bai-va-bia.md`.
+
+## 5. Gửi duyệt
+Theo bốn cổng trong CLAUDE.md. Hồ sơ cổng B có thêm bảng "giả thuyết": ai nêu, bằng chứng, chỗ yếu, mức độ (chắc chắn, nhiều khả năng, chưa biết). Định dạng (dọc hay dài), giọng đọc, kiểu hình: chưa chốt, chủ kênh quyết khi duyệt cổng A tập đầu.

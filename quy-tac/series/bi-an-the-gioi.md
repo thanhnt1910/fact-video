@@ -27,4 +27,4 @@ Không làm tin đồn, truyền thuyết không có nguồn, hay giả thuyết
 - Hình ảnh và nhạc: u tối, nhiều chiều sâu nhưng không rùng rợn; chọn theo `quy-tac/dang-bai-va-bia.md`.
 
 ## 5. Gửi duyệt
-Theo bốn cổng trong CLAUDE.md. Hồ sơ cổng B có thêm bảng "giả thuyết": ai nêu, bằng chứng, chỗ yếu, mức độ (chắc chắn, nhiều khả năng, chưa biết). Định dạng (dọc hay dài), giọng đọc, kiểu hình: chưa chốt, chủ kênh quyết khi duyệt cổng A tập đầu.
+Theo bốn cổng trong CLAUDE.md. Hồ sơ cổng B có thêm bảng "giả thuyết": ai nêu, bằng chứng, chỗ yếu, mức độ (chắc chắn, nhiều khả năng, chưa biết). Giọng đọc: Gemini Rasalgethi (chủ kênh chọn 1/12/2026 sau khi nghe thử Algenib, Alnilam, Rasalgethi, Orus; Charon bị loại vì không hợp). Style khi đọc: nam miền Bắc, trầm, chậm, như người đọc hồ sơ, không kịch tính hóa. Kiểu hình: bảng điều tra (thẻ giấy, chỉ đỏ, dấu LOẠI), bản thử ở `phim_ban_do/trinhtham/ht_demo.py`; không dùng kiểu cảnh minh họa như HD2. Định dạng dọc hay dài: chưa chốt.

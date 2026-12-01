@@ -258,6 +258,19 @@ txt_('VÌ SAO MITSUHIDE PHẢN NOBUNAGA?',cue(n,'Câu')+.2,1010,40,GOLD,None,26,
 txt_('HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 1',cue(n,'Cảm')+.2,1090,30,(190,176,148,255),None,28,fo(BVN,30))
 EV.append((cue(n,'Câu'),'thud'))
 
+
+# ---- nền bảng điều tra bằng nút chai (thay nền đen phẳng)
+def _cork():
+    r=np.random.default_rng(21);h,w=HH,W
+    big=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),40)*55
+    mid=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),6)*14
+    fine=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),1.2)*9
+    sp=(r.random((h,w))>.9965).astype(np.float32);sp=cv2.GaussianBlur(sp,(0,0),2.2)*160   # đốm nút chai sáng
+    dk=(r.random((h,w))>.997).astype(np.float32);dk=cv2.GaussianBlur(dk,(0,0),2.5)*-170
+    v=big+mid+fine+sp+dk
+    base=np.array([60,46,34],np.float32)
+    return np.clip(base+v[...,None]*np.array([1.0,.85,.65],np.float32),12,150)
+H.BASE=_cork()
 # ---- nền ảnh tư liệu và lửa
 def _cover(path,w,h,fy=.5):
     im=Image.open(path).convert('RGB');sc=max(w/im.width,h/im.height);im=im.resize((int(im.width*sc)+1,int(im.height*sc)+1),Image.LANCZOS)
@@ -274,11 +287,12 @@ def fire_env(t):
     return a,b
 def draw_bg(S,t):
     a,b=fire_env(t)
-    for key,al,path,fy in (('fl',a,R+'assets/tu_lieu/bi1/ung_vien/Oda_Udaijin_Taira_no_Nobunaga_in_Flames_at_the_Temple_Honnoji_LACMA_M..jpg',.45),('hn',b,R+'assets/tu_lieu/bi1/ung_vien/Honnoj.jpg',.5)):
+    ti=cue(217001,'Oda')-.3;c0=1-ease((t-ti)/1.6) if t>ti else 1.
+    for key,al,path,fy in (('in',c0*.9,R+'assets/tu_lieu/bi1/ung_vien/Honnoj.jpg',.5),('fl',a,R+'assets/tu_lieu/bi1/ung_vien/Oda_Udaijin_Taira_no_Nobunaga_in_Flames_at_the_Temple_Honnoji_LACMA_M..jpg',.45),('hn',b,R+'assets/tu_lieu/bi1/ung_vien/Honnoj.jpg',.5)):
         if al<=0.01: continue
         im=bgimg(key,path,fy);z=1+.03*(t%60)/60;ox=int(80*math.sin(t*.12)+80);oy=int(60*math.cos(t*.1)+80)
         crop=im[oy:oy+HH,ox:ox+W] if oy+HH<=im.shape[0] and ox+W<=im.shape[1] else im[:HH,:W]
-        crop=cv2.GaussianBlur(crop,(0,0),1.2)*np.array([.5,.38,.30],np.float32)*(.85+.15*math.sin(t*17))
+        crop=cv2.GaussianBlur(crop,(0,0),1.2)*(np.array([.5,.38,.30],np.float32) if key!='in' else np.array([.36,.34,.34],np.float32))*(.85+.15*math.sin(t*17))
         S[:]=S*(1-.62*al)+crop*(.62 if key=='fl' else .42)*al
 EMB=[(np.random.default_rng(5).uniform(0,W),0,0,0,0)]
 _r5=np.random.default_rng(5);EMB=[(_r5.uniform(0,W),_r5.uniform(0,HH),_r5.uniform(40,140),_r5.uniform(0,6.28),_r5.uniform(1.5,4)) for _ in range(140)]

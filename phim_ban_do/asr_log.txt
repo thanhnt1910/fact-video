@@ -1,14 +1,2 @@
-Traceback (most recent call last):
-  File "/home/runner/work/fact-video/fact-video/phim_ban_do/phude_asr.py", line 26, in <module>
-    if __name__ == '__main__': main()
-                               ^^^^^^
-  File "/home/runner/work/fact-video/fact-video/phim_ban_do/phude_asr.py", line 9, in main
-    m = WhisperModel(mo, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 681, in __init__
-    model_path = download_model(
-                 ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/utils.py", line 86, in download_model
-    raise ValueError(
-ValueError: Invalid model size 'ASR', expected one of: tiny.en, tiny, base.en, base, small.en, small, medium.en, medium, large-v1, large-v2, large-v3, large, distil-large-v2, distil-medium.en, distil-small.en, distil-large-v3, distil-large-v3.5, large-v3-turbo, turbo
-LỖI 1
+0 1
+xong 1

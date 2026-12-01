@@ -321,6 +321,6 @@ if __name__=='__main__':
         for it in ITEMS: print(it[0],round(it[2],2),round(it[3],2) if it[3] else None)
     else:
         out,f0,f1=sys.argv[2],int(sys.argv[3]),min(int(sys.argv[4]),NF)
-        wr=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-crf','21',out],stdin=subprocess.PIPE)
+        wr=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{HH}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-crf','27','-maxrate','5M','-bufsize','10M',out],stdin=subprocess.PIPE)
         for f in range(f0,f1): wr.stdin.write(khung(f).tobytes())
         wr.stdin.close();wr.wait()

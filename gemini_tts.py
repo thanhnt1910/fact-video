@@ -152,6 +152,8 @@ def synth(text, style, voice, key=None, log=print):
     else:
         order = ([_WORKING["way"]] if "way" in _WORKING else []) + \
                 [("i", m) for m in MODELS_NEW] + [("g", m) for m in MODELS_OLD]
+    _fm = os.environ.get("GEMINI_FORCE_MODEL", "").strip()   # chủ kênh cho thử một model cụ thể (ke-hoach/thu-giong-hai/ep_model.txt)
+    if _fm: order = [("g", _fm)] if _fm in MODELS_OLD else [("i", _fm)]
     errs = []
     for way in order:
         kind, model = way

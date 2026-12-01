@@ -28,7 +28,7 @@ Câu hỏi xuyên suốt: **vì sao Akechi Mitsuhide quay lại giết chủ và
 | Triều đình / Yoshiaki / Dòng Tên / Ieyasu / Hideyoshi | Nhiều tác giả | Suy diễn | Không có chứng cứ; tài chính, thế lực không khớp (Wikipedia EN) | Rất yếu |
 | Ngăn "tàn bạo" của Nobunaga | Owada? (CẦN kiểm: nguồn tôi thấy chỉ ghi Owada Tetsuo bác thuyết oán hận) | Hành vi Nobunaga | Không có chứng cứ lòng người | Yếu |
 | Nobunaga bảo đánh Ieyasu, Mitsuhide từ chối | Itō (giả thuyết trong tọa đàm Bungei Shunjū) | Fróis | Mới là giả thuyết | Chưa rõ |
-| Shikoku (đổi chính sách) | Fujita Tatsuo, Kirino Sakuto, Asakura; Hongō vẫn nói chưa có chứng cứ quyết định | Thư từ đương thời | Phần chuyển Mitsuhide sang Izumo/Iwami chỉ có Akechi gunki; việc Nobunaga không chờ hồi đáp là suy diễn | Mạnh nhất hiện nay |
+| Shikoku (đổi chính sách) | Fujita Tatsuo, Kirino Sakuto; Asakura Yoshikage (ủng hộ) | Thư từ đương thời | Phần chuyển Mitsuhide sang Izumo/Iwami chỉ có Akechi gunki; việc Nobunaga không chờ hồi đáp là suy diễn | Mạnh nhất hiện nay |
 
 ## 4. Điểm lệch giữa nguồn
 - Quân Nobunaga: Wikipedia EN ghi ~70 ở bảng, ~150 ở văn bản. Kể khoảng chừng và nêu lệch, không chốt.

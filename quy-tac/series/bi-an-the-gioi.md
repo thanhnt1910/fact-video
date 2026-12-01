@@ -11,7 +11,7 @@ Không làm tin đồn, truyền thuyết không có nguồn, hay giả thuyết
 ## 2. Mỗi tập đủ ba phần: lý do, phân tích, kết luận
 1. **Lý do (vì sao đây là bí ẩn):** điều gì xảy ra, nguồn nào chép, chỗ nào lệch hoặc trống. Người xem phải hiểu vì sao câu hỏi khó trả lời.
 2. **Phân tích:** mỗi nguồn kể ai viết, viết khi nào, cách sự kiện bao xa, có lợi ích gì. Mỗi giả thuyết nêu ai đưa ra, dựa vào đâu, yếu ở đâu. Loại trừ bằng các tiêu chí nói ra rõ ràng (động cơ, cơ hội, bằng chứng trực tiếp, thời điểm).
-3. **Kết luận có bậc:** tách ba loại. Điều chắc chắn (nguồn trực tiếp, nhiều nguồn khớp). Điều nhiều khả năng nhất (nêu giả thuyết đứng vững nhất và vì sao). Điều chưa thể biết (nói thẳng). Phần "nhiều khả năng" ghi rõ là phân tích của kênh. Không ép ra một đáp án chắc khi bằng chứng không cho phép; một tập vẫn có kết luận khi nó nói rõ "đến đâu thì biết, từ đâu thì không".
+3. **Kết luận có bậc:** tách ba loại. Điều chắc chắn (nguồn trực tiếp, nhiều nguồn khớp). Điều nhiều khả năng nhất (nêu giả thuyết đứng vững nhất và vì sao). Điều chưa thể biết (nói thẳng). Phần "nhiều khả năng" ghi rõ là phân tích của kênh. Mỗi tập phải chốt một đáp án mạnh nhất (chủ kênh yêu cầu 1/12/2026), nói rõ vì sao nó mạnh hơn các thuyết khác. Đáp án đó ghi đúng bậc của nó; không nâng "nhiều khả năng" thành "chắc chắn" khi bằng chứng không cho phép.
 
 ## 3. Giữ tò mò thật
 - Mở bằng một điều thật khiến người ta hỏi "vì sao", thường là chi tiết lạ có nguồn hoặc chỗ hai nguồn nói trái nhau. Không mở bằng lời hứa suông.

@@ -28,3 +28,9 @@ Không làm tin đồn, truyền thuyết không có nguồn, hay giả thuyết
 
 ## 5. Gửi duyệt
 Theo bốn cổng trong CLAUDE.md. Hồ sơ cổng B có thêm bảng "giả thuyết": ai nêu, bằng chứng, chỗ yếu, mức độ (chắc chắn, nhiều khả năng, chưa biết). Giọng đọc: VieNeu-TTS Hải Đăng (nam, Bắc; chủ kênh chốt 1/12/2026 vì Gemini flash đọc không đều, có đoạn ngả giọng Nam; Gemini Pro không dùng được trên khóa miễn phí, hạn mức 0). Đọc từng đoạn bằng `vieneu_doan.py` (cấu hình `ke-hoach/thu-giong-hai/vieneu_doan.txt`), kết quả ở `assets/thu_giong_hai/hai_dang/`. Tên người và địa danh nước ngoài: giữ nguyên chữ gốc trong lời đọc, không phiên âm kiểu gạch nối (chủ kênh chọn 1/12/2026 sau khi nghe thử 3 cách: gạch nối, âm Việt không gạch nối, tên gốc; tên gốc nghe hợp lý nhất). Vẫn kiểm bằng tai từng tên trước khi đăng; tên nào đọc sai thì bớt dùng, gọi theo vai. Đã thử và bỏ: Gemini Rasalgethi, Algenib, Alnilam, Orus, Charon. Kiểu hình: bảng điều tra (thẻ giấy, chỉ đỏ, dấu LOẠI), bản thử ở `phim_ban_do/trinhtham/ht_demo.py`; không dùng kiểu cảnh minh họa như HD2. Định dạng dọc hay dài: chưa chốt.
+
+## 6. Ba thủ pháp cố định (chủ kênh chốt 1/12/2026, áp dụng từ tập 3; chọn cách dùng theo từng chuyện, không bắt buộc đúng chữ)
+- **Hỏi cung người kể:** với nguồn chính (nhân chứng hoặc người chép), nói rõ ai viết, viết lúc nào, cách sự việc bao lâu, có lợi ích gì. Phân biệt điều ông thấy với điều ông kết luận.
+- **"Kênh sẽ đổi ý nếu":** sau kết luận, nêu bằng chứng cụ thể nào xuất hiện thì kênh đổi ý. Giữ đúng bậc kết luận.
+- **Phép thử chưa làm:** nêu một phép thử khoa học hoặc khảo cổ có thể giải quyết hoặc thu hẹp câu hỏi mà đến nay chưa làm. Chỉ nêu khi có thật, không bịa phép thử.
+- Mỗi tập nên có thêm một cách đọc riêng của chuyện đó (tập 2: vòng tròn của bằng chứng; tập 3: hiện trường như một bức thư), không lặp khuôn của tập trước.

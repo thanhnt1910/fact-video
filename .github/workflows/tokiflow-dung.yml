@@ -1,0 +1,92 @@
+name: TokiFlow dựng video và tạo Release
+
+# Chạy khi đẩy thay đổi tokiflow/dung.txt (dòng 1: file cấu hình, dòng 2: tên tag release)
+on:
+  push:
+    branches: [tokiflow-cf]
+    paths: [tokiflow/dung.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PARTS: 8
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Cài đặt
+        run: |
+          for i in 1 2 3; do timeout 200 pip install -q numpy pillow imageio-ffmpeg && break; sleep 10; done
+          which ffmpeg || sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 && echo "libx264 OK"
+      - name: Dựng đoạn ${{ matrix.part }}
+        working-directory: tokiflow
+        run: python render2.py "$(sed -n 1p dung.txt)" --part ${{ matrix.part }}/${{ env.PARTS }} --out part_${{ matrix.part }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: tokiflow/part_${{ matrix.part }}.mp4
+          retention-days: 2
+          compression-level: 0
+
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Cài đặt
+        run: |
+          for i in 1 2 3; do timeout 200 pip install -q numpy imageio-ffmpeg && break; sleep 10; done
+          which ffmpeg || sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - name: Nhạc và âm báo
+        working-directory: tokiflow
+        run: python audio_long.py "$(sed -n 1p dung.txt)" audio.m4a
+      - uses: actions/upload-artifact@v4
+        with: { name: audio, path: tokiflow/audio.m4a, retention-days: 2, compression-level: 0 }
+
+  release:
+    needs: [render, audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Cài ffmpeg
+        run: |
+          for i in 1 2 3; do timeout 200 pip install -q imageio-ffmpeg && break; sleep 10; done
+          which ffmpeg || sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { path: build, merge-multiple: true }
+      - name: Ghép video
+        run: |
+          cd build
+          for k in $(seq 0 $((PARTS-1))); do echo "file 'part_$k.mp4'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i audio.m4a -map 0:v -map 1:a -c copy -movflags +faststart ../video.mp4
+          ffmpeg -i ../video.mp4 2>&1 | grep -E "Duration|Stream" || true
+          ls -la ../video.mp4
+      - name: Tạo Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(sed -n 2p tokiflow/dung.txt)"
+          NAME="$(sed -n 3p tokiflow/dung.txt)"
+          mv video.mp4 "$NAME.mp4"
+          cp tokiflow/bg_src.png hinh_nen.png
+          gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$NAME" \
+            --notes-file "$(sed -n 4p tokiflow/dung.txt)" \
+            "$NAME.mp4" hinh_nen.png "$(sed -n 5p tokiflow/dung.txt)" "$(sed -n 4p tokiflow/dung.txt)"

@@ -1,0 +1,202 @@
+"""TokiFlowTimer demo v2: user's anime background + rain on glass, sakura petals, lamp glow, glowing timer."""
+import json, math, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+
+CFG = json.load(open(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else "demo.json"))
+W, H, FPS = 1920, 1080, 30
+D = CFG["duration_sec"]; T0 = CFG["intro_sec"] + CFG["countdown_from"]; T1 = T0 + D
+TOTAL = T1 + CFG["outro_sec"]
+import os
+FONT_LOCAL = "fonts/NotoSansJP-{}-subset.otf"          # subset of Noto Sans CJK JP (SIL OFL)
+FONT_SYS = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
+def font(w, s):
+    if os.path.exists(FONT_LOCAL.format(w)): return ImageFont.truetype(FONT_LOCAL.format(w), s)
+    return ImageFont.truetype(FONT_SYS.format(w), s, index=0)
+def ramp(t, a, b): return min(1.0, max(0.0, (t - a) / (b - a)))
+def fade_win(t, a, b, f=0.4): return min(ramp(t, a, a + f), 1 - ramp(t, b - f, b))
+def ease_out(x): return 1 - (1 - x) ** 3
+rng = np.random.default_rng(5)
+
+# ---------------- background + baked loop (rain 2 s, lamp breathing 4 s) ----
+src = Image.open("bg_src.png").convert("RGB")
+S = W / src.width
+bg = src.resize((W, round(src.height * S)), Image.LANCZOS).crop((0, 0, W, H))
+bgf = np.asarray(bg, np.float32)
+# rain only over the blue glass: hue mask
+r, g, b = bgf[..., 0], bgf[..., 1], bgf[..., 2]
+m = ((b > r + 25) & (b > g + 15)).astype(np.float32)
+m[int(805):, :] = 0; m[:, :int(450 * S)] = 0
+WIN = Image.open('win_mask.png').convert('L')
+m = m * (np.asarray(WIN, np.float32) / 255)
+mask = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 255
+
+LOOP = 120
+n = 650
+xs = rng.uniform(0, W + 100, n); ys = rng.uniform(0, H, n)
+ks = rng.integers(2, 5, n)            # wraps per 120 frames -> seamless
+ln = rng.uniform(16, 40, n); al = rng.integers(40, 100, n)
+lamp = (round(237 * S), round(452 * S))
+yy, xx = np.mgrid[0:H, 0:W]
+dist = np.sqrt((xx - lamp[0]) ** 2 + (yy - lamp[1]) ** 2)
+glow = (np.clip(1 - dist / 380, 0, 1) ** 2)[..., None] * np.array([255, 180, 100], np.float32)
+# soft darkening behind the clock for readability
+cv = np.clip(1 - np.sqrt(((xx - 960) / 760) ** 2 + ((yy - 520) / 330) ** 2), 0, 1) ** 1.5
+dark = 1 - 0.38 * cv[..., None]
+base = bgf * dark
+print("baking loop…", file=sys.stderr)
+LOOPF = []
+for f in range(LOOP):
+    lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
+    for i in range(n):
+        y = (ys[i] + ks[i] * (H + 60) * f / LOOP) % (H + 60) - 50
+        x = xs[i] - (y + 50) * 0.05
+        d.line([(x, y), (x - ln[i] * 0.05, y + ln[i])], fill=int(al[i]), width=2)
+    rain = np.asarray(lay, np.float32)[..., None] / 255 * mask
+    k = 0.11 + 0.035 * math.sin(2 * math.pi * f / LOOP) + 0.01 * math.sin(2 * math.pi * f * 7 / LOOP)
+    fr = base + rain * (np.array([200, 215, 255], np.float32) - base) * 0.9 + glow * k
+    LOOPF.append(Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)))
+
+# ---------------- sakura petals (procedural, no repetition needed) ----------
+NP = 22
+P = dict(x0=rng.uniform(1350, 2050, NP), per=rng.uniform(12, 20, NP), ph=rng.uniform(0, 1, NP),
+         drift=rng.uniform(250, 650, NP), sway=rng.uniform(10, 30, NP), sw=rng.uniform(0.4, 0.9, NP),
+         size=rng.uniform(5, 9, NP), spin=rng.uniform(0.6, 1.8, NP), a=rng.uniform(170, 235, NP))
+def petal(sz):
+    im = Image.new("RGBA", (int(sz * 2.4), int(sz * 2.4)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c = im.width / 2
+    d.ellipse([c - sz, c - sz * 0.55, c + sz, c + sz * 0.55], fill=(255, 190, 220, 255))
+    d.ellipse([c - sz * 0.5, c - sz * 0.25, c + sz * 0.3, c + sz * 0.2], fill=(255, 225, 240, 255))
+    return im
+PET = [petal(s) for s in P["size"]]
+def draw_petals(c, t):
+    lay = Image.new("RGBA", c.size, (0, 0, 0, 0))
+    for i in range(NP):
+        u = (t / P["per"][i] + P["ph"][i]) % 1.0
+        y = -40 + u * (H + 80)
+        x = P["x0"][i] - u * P["drift"][i] + P["sway"][i] * math.sin(2 * math.pi * (t * P["sw"][i] + P["ph"][i]))
+        ang = (t * P["spin"][i] * 90 + i * 37) % 360
+        flat = 0.35 + 0.65 * abs(math.cos(t * P["spin"][i] + i))
+        im = PET[i].resize((PET[i].width, max(2, int(PET[i].height * flat)))).rotate(ang, expand=True)
+        a = im.getchannel("A").point(lambda v, k=P["a"][i] / 255: int(v * k)); im.putalpha(a)
+        lay.alpha_composite(im, (max(0, int(x - im.width / 2)), max(0, int(y - im.height / 2))))
+    lay.putalpha(ImageChops.multiply(lay.getchannel("A"), WIN))   # only behind the glass
+    c.alpha_composite(lay)
+
+# ---------------- glowing text --------------------------------------------
+def glow_text(s, fnt, col=(255, 255, 255), glow=(60, 170, 255), gr=16, gs=1.0):
+    l, t, r_, b_ = fnt.getbbox(s); pad = gr * 3
+    im = Image.new("RGBA", (r_ - l + pad * 2, b_ - t + pad * 2), (0, 0, 0, 0))
+    txt = Image.new("L", im.size, 0); ImageDraw.Draw(txt).text((pad - l, pad - t), s, font=fnt, fill=255)
+    if glow:
+        gl = txt.filter(ImageFilter.GaussianBlur(gr)).point(lambda v: min(255, int(v * 1.6 * gs)))
+        im.paste(Image.new("RGBA", im.size, glow + (255,)), (0, 0), gl)
+    sh = txt.filter(ImageFilter.GaussianBlur(5)).point(lambda v: int(v * 0.5))
+    im = Image.alpha_composite(im, Image.merge("RGBA", [Image.new("L", im.size, 5)] * 3 + [sh]))
+    im.paste(Image.new("RGBA", im.size, col + (255,)), (0, 0), txt)
+    return im
+
+def put(c, im, cx, cy, alpha=1.0, scale=1.0):
+    if alpha <= 0.003: return
+    if scale != 1.0: im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+    if alpha < 1:
+        im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+    c.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+F_DIG = font("Bold", 270)
+DIG = {k: {ch: glow_text(ch, F_DIG, col, gl, 18, 0.55) for ch in "0123456789:"}
+       for k, col, gl in [("w", (226, 232, 245), (30, 110, 200)), ("o", (240, 222, 204), (200, 120, 70))]}
+CELL = max(DIG["w"][c].width for c in "0123456789") - 86
+COLON = DIG["w"][":"].width - 124
+import functools
+@functools.lru_cache(maxsize=4)
+def clock(sec, warm):
+    s = f"{sec // 60:02d}:{sec % 60:02d}"; g = DIG["o" if warm else "w"]
+    im = Image.new("RGBA", (CELL * 4 + COLON + 120, g["0"].height), (0, 0, 0, 0)); x = 60
+    for ch in s:
+        cw = COLON if ch == ":" else CELL; gi = g[ch]
+        im.alpha_composite(gi, (int(x + cw / 2 - gi.width / 2), 0)); x += cw
+    return im
+
+LABEL = glow_text(CFG["label"], font("Bold", 64), (215, 222, 238), glow=(30, 110, 200), gr=10, gs=0.4)
+INTRO = glow_text(CFG["intro_text"], font("Bold", 76), gr=12, gs=0.7)
+CDN = {k: glow_text(str(k), font("Bold", 340), gr=22) for k in (1, 2, 3)}
+END = glow_text(CFG["end_text"], font("Bold", 220), glow=(255, 160, 200), gr=20)
+ENDSUB = glow_text(CFG["end_sub"], font("Medium", 56), glow=(255, 160, 200), gr=8, gs=0.5)
+LOGO = glow_text("トキフロータイマー", font("Bold", 44), glow=(40, 120, 255), gr=8, gs=0.5)
+LOGO2 = glow_text("TokiFlowTimer", font("Medium", 24), glow=None)
+WARN = glow_text(CFG["warnings"][0]["text"], font("Bold", 46), glow=(255, 160, 200), gr=8, gs=0.5)
+
+def label_with_lines(c, cy, a):
+    ov = Image.new("RGBA", c.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    hw = LABEL.width / 2 - 20
+    for sgn in (-1, 1):
+        x0 = 960 + sgn * (hw + 30); x1 = 960 + sgn * (hw + 200)
+        d.line([(min(x0, x1), cy), (max(x0, x1), cy)], fill=(230, 240, 255, int(200 * a)), width=3)
+    c.alpha_composite(ov); put(c, LABEL, 960, cy, a)
+
+def bar(c, frac, a):
+    X0, Y0 = 960 - 500, 790 - 40                      # local canvas origin
+    ov = Image.new("RGBA", (1000, 80), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    x0, x1, y = 30, 970, 40
+    d.rounded_rectangle([x0 - 4, y - 14, x1 + 4, y + 14], 14, outline=(150, 210, 255, int(200 * a)), width=3, fill=(10, 20, 60, int(120 * a)))
+    if frac > 0:
+        xe = max(x0 + 22, x0 + 6 + (x1 - x0 - 12) * frac)
+        gl = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+        ImageDraw.Draw(gl).rounded_rectangle([x0 + 2, y - 12, xe + 4, y + 12], 12, fill=(40, 180, 255, int(170 * a)))
+        ov.alpha_composite(gl.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(ov)
+        d.rounded_rectangle([x0 + 6, y - 8, xe, y + 8], 8, fill=(70, 200, 255, int(255 * a)))
+        d.rounded_rectangle([x0 + 10, y - 6, xe - 4, y - 1], 2, fill=(200, 240, 255, int(160 * a)))
+    c.alpha_composite(ov, (X0, Y0))
+
+def frame(i):
+    t = i / FPS
+    c = LOOPF[i % LOOP].convert("RGBA")
+    draw_petals(c, t)
+    put(c, LOGO, 270 + LOGO.width / 2 - 24, 96, 0.95)
+    put(c, INTRO, 960, 500, fade_win(t, 0.4, CFG["intro_sec"], 0.5))
+    for k, num in enumerate((3, 2, 1)):
+        a0 = CFG["intro_sec"] + k
+        if a0 <= t < a0 + 1:
+            p = t - a0
+            put(c, CDN[num], 960, 480, 1 - ramp(p, 0.6, 0.98), 1.25 - 0.25 * ease_out(min(1, p / 0.35)))
+    pa = ramp(t, T0 - 0.25, T0 + 0.25)
+    if pa > 0:
+        if t < T1 + 0.7:
+            rem = max(0, math.ceil(D - (t - T0) - 1e-9)) if t >= T0 else D
+            a = pa * (1 - ramp(t, T1 + 0.4, T1 + 0.7))
+            put(c, clock(rem, rem <= CFG["tick_last_sec"]), 960, 470, a * 0.92)
+            label_with_lines(c, 665, a)
+            bar(c, min(1, max(0, (t - T0) / D)), a)
+        else:
+            a = ramp(t, T1 + 0.7, T1 + 1.1)
+            put(c, END, 960, 470, a, 1.08 - 0.08 * ease_out(min(1, (t - T1 - 0.7) / 0.5)))
+            put(c, ENDSUB, 960, 660, ramp(t, T1 + 1.1, T1 + 1.6))
+    WR = CFG["warnings"][0]["remaining"]; wa = fade_win(t, T1 - WR, T1 - WR + 4.0, 0.4)
+    if wa > 0:
+        ov = Image.new("RGBA", c.size, (0, 0, 0, 0)); hw = WARN.width / 2 - 30
+        ImageDraw.Draw(ov).rounded_rectangle([960 - hw - 20, 862, 960 + hw + 20, 932], 35, fill=(15, 15, 50, int(170 * wa)), outline=(255, 170, 210, int(200 * wa)), width=2)
+        c.alpha_composite(ov); put(c, WARN, 960, 896, wa)
+    out = c.convert("RGB")
+    fade = min(ramp(t, 0, 0.8), 1 - ramp(t, TOTAL - 1.5, TOTAL))
+    return out if fade >= 1 else Image.blend(Image.new("RGB", out.size), out, fade)
+
+if __name__ == "__main__":
+    if "--preview" in sys.argv:
+        for ts in [1.5, 3.25, 20.4, 37.0, 63.2, 69.0]:
+            frame(int(ts * FPS)).save(f"p2_{ts:05.1f}.png")
+        sys.exit()
+    nfr = int(round(TOTAL * FPS))
+    a0, a1, outname = 0, nfr, "v2_tmp.mp4"
+    if "--part" in sys.argv:
+        k, K = map(int, sys.argv[sys.argv.index("--part") + 1].split("/"))
+        per = (nfr + K - 1) // K; a0, a1 = k * per, min(nfr, (k + 1) * per)
+        outname = sys.argv[sys.argv.index("--out") + 1]
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                          "-pix_fmt", "yuv420p", outname], stdin=subprocess.PIPE)
+    for i in range(a0, a1):
+        p.stdin.write(frame(i).tobytes())
+        if i % 3000 == 0: print(f"{i}/{a1}", file=sys.stderr, flush=True)
+    p.stdin.close(); sys.exit(p.wait())

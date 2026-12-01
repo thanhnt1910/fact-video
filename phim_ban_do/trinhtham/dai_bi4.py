@@ -159,8 +159,8 @@ for k,(lab,key,occ) in enumerate([('ELEGEIA','Dio',0),('BAR KOKHBA','Dio',0),('H
     card(mk(220+k*320,1060,290,200,[-2,1,-2][k],[row(lab,C(20,key,occ) if k<2 else C(20,'Chuyện'),66,30,INK,True,fo(OSW,30,700),16)],seed=26+k),(C(20,'Các') if k<2 else C(20,'Chuyện'))-.1,nxt(9),-60)
     stamp(220+k*320,1060,(C(20,'Dio')+.2 if k<2 else C(20,'không',1)),nxt(9),'LOẠI' if k==2 else 'YẾU',54)
 # ---- D10 kết luận (beat 21-23)
-note(300,600,440,500,-2,'A · BỊ TIÊU DIỆT Ở BRITANNIA · ~122','Chưa có dấu vết khảo cổ của cuộc tiêu diệt.',C(21,'Thuyết'),BE(21),30,28,26)
-note(780,600,440,500,2,'B · CHUYỂN SANG SÔNG RHINE RỒI TAN DẦN','Khó nói quân đoàn kết thúc ra sao.',C(21,'Thuyết',1),BE(21),31,28,26)
+note(300,600,440,500,-2,'A · BỊ TIÊU DIỆT Ở BRITANNIA · ~122','Chưa có dấu vết khảo cổ của cuộc tiêu diệt.',C(21,'Quân'),BE(21),30,28,26)
+note(780,600,440,500,2,'B · CHUYỂN SANG SÔNG RHINE RỒI TAN DẦN','Khó nói quân đoàn kết thúc ra sao.',C(21,'Hoặc'),BE(21),31,28,26)
 tag('MỖI THUYẾT KHỚP MỘT LOẠI DẤU VẾT, YẾU Ở MỘT CHỖ',540,1190,C(21,'Mỗi'),BE(21),GOLDT,DK,24,0)
 note(540,560,920,560,-1,'CHẮC CHẮN','',BS(22),BE(22),32,40)
 ITEMS[-1][1]['rows']+=rowsn(['Còn ở York năm 108.','Một đội hoặc cả quân đoàn từng ở sông Rhine.','Nửa sau thế kỷ hai không còn trong danh sách.','Không tài liệu cổ nào kể chuyện hành quân mất tích.'],[C(22,'còn'),C(22,'một',1),C(22,'nửa'),C(22,'tài')],100,110,28)
@@ -298,7 +298,7 @@ def draw_item(S,it,t):
         cx,cy,w,h=d;g=.45+.3*math.sin((t-t0)*5);u=min(1,(t-t0)/.5)*(1-ease((t-(t1-.35))/.35));ov=np.zeros((HH,W),np.float32);cv2.rectangle(ov,(cx-w//2,cy-h//2),(cx+w//2,cy+h//2),1,10);ov=cv2.GaussianBlur(ov,(0,0),12)[...,None]*g*u
         S[:]=S+ov*np.array([255,205,110],np.float32)*.9
 def darkness(t):
-    t0=cue(320001,'Hơn')-.3;return .32+.68*ease((t-t0)/1.0)
+    t0=cue(320001,'Nhưng')-.3;return .32+.68*ease((t-t0)/1.0)
 def tagdark(spec):
     pass
 

@@ -5,9 +5,10 @@ def get(u):
     return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
 def api(**p):
     p['format']='json';return json.loads(get(API+'?'+urllib.parse.urlencode(p)))
-out='assets/tu_lieu/bi1/ung_vien';os.makedirs(out,exist_ok=True)
-Q=[l.strip() for l in open('ke-hoach/thu-giong-hai/lay_anh.txt').read().splitlines()[1:] if l.strip()]
-mp='assets/tu_lieu/bi1/ung_vien.json'
+_L=open('ke-hoach/thu-giong-hai/lay_anh.txt').read().splitlines();_H=_L[0].split();BIX=_H[1] if len(_H)>1 else 'bi1'
+out=f'assets/tu_lieu/{BIX}/ung_vien';os.makedirs(out,exist_ok=True)
+Q=[l.strip() for l in _L[1:] if l.strip()]
+mp=f'assets/tu_lieu/{BIX}/ung_vien.json'
 man=json.load(open(mp)) if os.path.exists(mp) else []
 for q in Q:
     r=api(action='query',list='search',srsearch=q,srnamespace=6,srlimit=6)
@@ -23,4 +24,4 @@ for q in Q:
             man.append(dict(q=q,title=t,file=fn,w=ii['width'],h=ii['height'],lic=em.get('LicenseShortName',{}).get('value'),artist=re.sub('<[^>]+>','',em.get('Artist',{}).get('value',''))[:80],date=re.sub('<[^>]+>','',em.get('DateTimeOriginal',{}).get('value',''))[:60],url=ii.get('descriptionurl')))
             print('ok',t)
         except Exception as ex: print('lỗi',t,ex)
-json.dump(man,open('assets/tu_lieu/bi1/ung_vien.json','w'),ensure_ascii=False,indent=1)
+json.dump(man,open(mp,'w'),ensure_ascii=False,indent=1)

@@ -79,7 +79,8 @@ def note(cx,cy,w,h,tilt,head,body,t,t1,seed,hs=32,bsz=28,hcol=INK,bcol=INK,bt=No
     card(mk(cx,cy,w,h,tilt,rr,seed=seed),t,t1,-70)
 def wide(cx,cy,w,h,tilt,head,imgf,fy,t,t1,seed,cap=None,sil=None):
     sil=sil or h-120
-    card(mk(cx,cy,w,h,tilt,[row(head,t+.2,sil+44,34,INK,True,fo(OSW,34,700),16)]+([row(cap,t+.8,sil+86,22,(110,96,76,255),True,None,40)] if cap else []),sil=sil,seed=seed),t,t1);ITEMS[-1][1]['img']=(IMG+imgf,fy)
+    if cap and h<sil+140: cy+=(sil+140-h)/2; h=sil+140
+    card(mk(cx,cy,w,h,tilt,[row(head,t+.2,sil+38,34,INK,True,fo(OSW,34,700),16)]+([row(cap,t+.8,sil+94,22,(110,96,76,255),True,None,40)] if cap else []),sil=sil,seed=seed),t,t1);ITEMS[-1][1]['img']=(IMG+imgf,fy)
 
 def IM(p):
     import glob
@@ -92,10 +93,10 @@ def rowsn(items,t0s,y0,dy,size=29,w=840,col=INK,x=40,cps=30):
     return r
 # ---- D1 mở đầu (beat 1)
 tdark=C(1,'Hơn')
-txt_('HỒ SƠ SỐ 03',BS(1)+.3,800,92,(236,230,214,255),tdark+.1,12,fo(OSW,92,700))
-txt_('NĂM 1590 · ĐẢO ROANOKE',C(1,'trên'),930,34,(214,200,168,255),tdark+.1,24)
-txt_('NƯỚC MỸ NGÀY NAY',C(1,'ngoài'),1000,30,(170,156,128,255),tdark+.1,24)
-wide(540,640,920,520,-1,'BỜ BIỂN BẮC CAROLINA · NƯỚC MỸ NGÀY NAY',F_DEBRY,.5,C(1,'Ngày')+.2,nxt(1),1,'Theodor de Bry · 1591'+PD,sil=400)
+txt_('HỒ SƠ SỐ 03',BS(1)+.3,930,92,(236,230,214,255),tdark+.1,12,fo(OSW,92,700))
+txt_('NĂM 1590 · ĐẢO ROANOKE',C(1,'trên'),1090,34,(214,200,168,255),tdark+.1,24)
+txt_('NƯỚC MỸ NGÀY NAY',C(1,'ngoài'),1145,30,(170,156,128,255),tdark+.1,24)
+wide(540,590,920,470,-1,'BỜ BIỂN BẮC CAROLINA · NƯỚC MỸ NGÀY NAY',F_DEBRY,.5,C(1,'Ngày')+.2,nxt(1),1,'Theodor de Bry · 1591'+PD,sil=350)
 tag('HƠN 100 NGƯỜI BIẾN MẤT',540,1230,C(1,'Hơn'),nxt(1),RDT,(232,222,200,255),30,-2)
 tag('CHỈ ĐỂ LẠI MỘT CHỮ KHẮC',540,1310,C(1,'chữ',0),nxt(1),(176,28,28,255),(232,222,200,255),27,2)
 # ---- D2 ai và vì sao ở đó (beat 2, 3)

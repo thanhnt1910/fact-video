@@ -15,47 +15,30 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
-còn thiếu 15 câu
+   [giọng] model đã khóa cho video: gemini-3.8-flash-tts (interactions), chọn lúc 2026-12-01 06:16:14
+   [giọng] 6 đoạn chưa có hash đầy đủ (tạo trước khi có nhật ký): 217003…217012; dùng GIONG_TAO_LAI để đọc lại có kiểm soát
+còn thiếu 6 câu
    [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 1h43m51s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
-   [gemini] dùng gemini-3.8-flash-tts (interactions)
-   [giọng] ĐÃ KHÓA model cho video: gemini-3.8-flash-tts (interactions)
-   [giọng] nhóm 217001-217001: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:14
-OK cụm 217001 - 217001 19.0 giây
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 1h28m20s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
    [gemini] khóa …DmvQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 1h43m45s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
-   [giọng] nhóm 217002-217002: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:22
-OK cụm 217002 - 217002 24.2 giây
-   [giọng] nhóm 217003-217003: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:32
-OK cụm 217003 - 217003 33.0 giây
-   [giọng] nhóm 217004-217004: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:36
-OK cụm 217004 - 217004 9.2 giây
-   [giọng] nhóm 217005-217005: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:47
-OK cụm 217005 - 217005 36.2 giây
-   [giọng] nhóm 217006-217006: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:16:55
-OK cụm 217006 - 217006 24.7 giây
-   [gemini] khóa …2eGQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …2eGQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 4s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
-   [giọng] nhóm 217007-217007: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:17:05
-OK cụm 217007 - 217007 34.0 giây
-   [giọng] nhóm 217008-217008: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:17:14
-OK cụm 217008 - 217008 25.5 giây
-   [giọng] nhóm 217009-217009: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:17:25
-OK cụm 217009 - 217009 36.9 giây
-   [giọng] nhóm 217010-217010: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:17:33
+   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 1h28m20s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
+   [gemini] dùng gemini-3.8-flash-tts (interactions)
+   [giọng] nhóm 217003-217003: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:31:48
+OK cụm 217003 - 217003 33.3 giây
+   [giọng] nhóm 217005-217005: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:31:59
+OK cụm 217005 - 217005 34.8 giây
+   [giọng] nhóm 217009-217009: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:32:10
+OK cụm 217009 - 217009 35.3 giây
+   [giọng] nhóm 217010-217010: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:32:19
 OK cụm 217010 - 217010 28.4 giây
-   [giọng] nhóm 217011-217011: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:18:17
-OK cụm 217011 - 217011 36.5 giây
-   [giọng] nhóm 217012-217012: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:18:25
-OK cụm 217012 - 217012 27.1 giây
-   [giọng] nhóm 217013-217013: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:18:34
-OK cụm 217013 - 217013 25.8 giây
-   [giọng] nhóm 217014-217014: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:18:43
-OK cụm 217014 - 217014 30.8 giây
-   [giọng] nhóm 217015-217015: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=e32ea7ef/thu dự_phòng=False lúc 2026-12-01 06:18:48
-OK cụm 217015 - 217015 9.3 giây
+   [giọng] nhóm 217011-217011: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:32:32
+OK cụm 217011 - 217011 40.9 giây
+   [gemini] khóa …2eGQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …2eGQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 27s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
+   [giọng] nhóm 217012-217012: model=gemini-3.8-flash-tts (interactions) voice=Rasalgethi style=908e645b/thu dự_phòng=False lúc 2026-12-01 06:32:41
+OK cụm 217012 - 217012 28.8 giây
 [báo cáo giọng] 15/15 đoạn có nhật ký tạo giọng
    model: gemini-3.8-flash-tts
    cach_goi: interactions
    voice: Rasalgethi
-   style_id: e32ea7ef
+   style_id: 908e645b, e32ea7ef   <-- KHÔNG ĐỒNG NHẤT

@@ -61,9 +61,9 @@ Sửa theo góp ý 1/12 ("người chưa biết gì sẽ không hiểu"): kể c
 2. Đoạn 5 đến 7: lần cuối thấy hai cậu; vì sao khó trả lời.
 3. Đoạn 8 đến 10: dấu vết tháng 10, Richard im lặng.
 4. Đoạn 11 đến 15: sau Bosworth, câu chuyện lớn dần, vì sao cần dè dặt, Thornton lật lại.
-5. Đoạn 16 đến 19: bộ xương, vòng tròn bằng chứng, 1933, dây chuyền.
-6. Đoạn 20 đến 22: còn lại ba điều thời đó; các khả năng khác.
-7. Đoạn 23 đến 26: kết luận ba bậc, "kênh sẽ đổi ý nếu", câu cuối.
+5. Đoạn 16 đến 18: bộ xương, vòng tròn bằng chứng, 1933, dây chuyền.
+6. Đoạn 19, 20: còn lại ba điều thời đó; các khả năng khác.
+7. Đoạn 21 đến 25: kết luận ba bậc, "kênh sẽ đổi ý nếu", câu cuối.
 
 ## Bảng phân tích
 | Đoạn | Nội dung | Loại | Nguồn / ghi chú |

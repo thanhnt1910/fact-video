@@ -58,11 +58,11 @@ n=217001;tdark_end=cue(n,'Oda')
 txt_('HỒ SƠ SỐ 01',bs(n)+.3,800,92,(236,230,214,255),tdark_end+.1,12,fo(OSW,92,700))
 txt_('NGÀY 2 THÁNG 6 · THIÊN CHÍNH 10 (1582)',cue(n,'Rạng'),930,34,(214,200,168,255),tdark_end+.1,24)
 txt_('KINH ĐÔ · CHÙA HONNŌ-JI',cue(n,'Honnoji')if False else cue(n,'chùa'),1000,30,(170,156,128,255),tdark_end+.1,24)
-card(mk(300,610,400,520,-4,[row('ODA NOBUNAGA',cue(n,'Oda'),345,40,INK,True,fo(OSW,40,700),16),row('chết tại Honnō-ji',cue(n,'chết'),415,27,(90,30,30,255),True,None,18)],sil=290,seed=1),cue(n,'Oda')-.2,e(2))
+card(mk(300,610,400,520,-4,[row('ODA NOBUNAGA',cue(n,'Oda'),345,40,INK,True,fo(OSW,40,700),16),row('chết tại Honnō-ji',cue(n,'chết'),415,27,(90,30,30,255),True,None,18),row('Kanō Sōshū · 1583 · tư liệu công cộng',cue(n,'chết')+.5,468,18,(110,96,76,255),True,None,40)],sil=290,seed=1),cue(n,'Oda')-.2,e(2));ITEMS[-1][1]['img']=(R+'assets/tu_lieu/bi1/ung_vien/Odanobunaga.jpg',.38)
 tag('THI THỂ: KHÔNG TÌM THẤY',300,930,cue(n,'thể'),e(2),(176,28,28,255),(232,222,200,255),27,-5)
 # ---- D2 người ra tay
 n=217002
-card(mk(770,590,400,520,3.5,[row('AKECHI MITSUHIDE',cue(n,'Akechi'),345,36,INK,True,fo(OSW,36,700),16),row('ra tay',cue(n,'ra',1),415,27,(90,30,30,255),True,None,18)],sil=290,seed=2),cue(n,'Akechi')-.2,e(2))
+card(mk(770,590,400,520,3.5,[row('AKECHI MITSUHIDE',cue(n,'Akechi'),345,36,INK,True,fo(OSW,36,700),16),row('ra tay',cue(n,'ra',1),415,27,(90,30,30,255),True,None,18),row('Utagawa Yoshiiku · 1867 · tư liệu công cộng',cue(n,'Akechi')+.8,468,18,(110,96,76,255),True,None,40)],sil=290,seed=2),cue(n,'Akechi')-.2,e(2));ITEMS[-1][1]['img']=(R+'assets/tu_lieu/bi1/ung_vien/Akechi_Mitsuhide_5.jpg',.17)
 line((300,330),(770,310),cue(n,'Akechi')+.6,1.0,e(2))
 card(mk(300,1190,440,330,-1.5,[row('TĂNG VIỆN Ở NARA',cue(n,'tăng'),24,34,INK,True,fo(OSW,34,700),16)]+rows_w('Mitsuhide kéo quân đi, nói là đánh nhà Mōri ở phía tây.',cue(n,'với'),95,26,370,INK,False,28,30),seed=41),cue(n,'tăng')-.2,e(2))
 card(mk(780,1190,440,330,1.5,[row('SHINCHŌ KŌKI',cue(n,'Shinchō'),24,34,INK,True,fo(OSW,34,700),16)]+rows_w('Nghe tên quân Akechi, Nobunaga nói: không cần bàn nữa.',cue(n,'chỉ'),95,26,370,INK,False,28,30),seed=42),cue(n,'Shinchō')-.2,e(2))
@@ -148,17 +148,76 @@ line((810,845),(810,945),cue(n2,'nuôi'),.7,e(9),sag=0)            # Toshimitsu 
 line((730,1030),(350,1030),cue(n2,'vợ'),1.0,e(9),sag=20)         # Ishiya - Chōsokabe
 line((270,845),(270,945),cue(n1,'giữa')+.1,.7,e(9),sag=0)        # Mitsuhide - Chōsokabe (đứng giữa)
 tag('thông gia',540,1030,cue(n2,'thông'),e(11),(236,190,90,255),(24,22,18,235),24,0) if False else None
-# ---- D10 đổi ý (dòng thời gian dọc)
+# ---- D10 đổi ý (bản đồ)
 n=217010
+MAPBOX=(100,290,880,640);MAPLL=(132.4,136.9,32.8,35.5)
+def pj(lon,lat):
+    x0,y0,w,h=MAPBOX;a,b,c,d=MAPLL;return (x0+(lon-a)/(b-a)*w,y0+(d-lat)/(d-c)*h)
+HONSHU=[(135.8,33.43),(135.15,34.2),(135.4,34.6),(135.2,34.68),(134.7,34.75),(133.95,34.55),(133.4,34.4),(132.4,34.3),(132.2,34.0),(131.0,33.95),(130.9,34.0),(131.4,34.4),(131.8,34.7),(132.7,35.5),(133.2,35.58),(134.2,35.55),(135.2,35.75),(135.8,35.6),(136.05,35.65),(136.1,35.4),(136.7,35.0),(136.8,34.8),(136.9,34.3),(136.2,33.7)]
+SHIKOKU=[(134.6,34.2),(134.6,33.9),(134.2,33.25),(133.55,33.5),(133.0,32.72),(132.5,33.2),(132.0,33.35),(132.7,33.85),(133.0,34.1),(134.0,34.35)]
+AWAJI=[(134.9,34.6),(135.0,34.45),(134.8,34.2),(134.65,34.35),(134.75,34.55)]
+BIWA=[(135.9,35.0),(136.15,35.2),(136.1,35.5),(135.95,35.45),(135.85,35.2)]
+PTS={'Kyoto':(135.77,35.01),'Osaka':(135.5,34.69),'Awa':(134.55,34.07),'Tosa':(133.53,33.56),'Kameyama':(135.58,35.03)}
+_MAPBG=[None]
+def map_bg():
+    if _MAPBG[0] is not None: return _MAPBG[0]
+    x0,y0,w,h=MAPBOX;r=np.random.default_rng(11)
+    base=np.zeros((h,w,3),np.float32);base[:]=(176,186,176)
+    base+=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),2)[...,None]*4
+    im=np.clip(base,0,255).astype(np.uint8);P=lambda pts:np.array([[int(pj(*p)[0]-x0),int(pj(*p)[1]-y0)] for p in pts],np.int32)
+    for poly in (HONSHU,SHIKOKU,AWAJI):
+        cv2.fillPoly(im,[P(poly)],(214,198,160));cv2.polylines(im,[P(poly)],True,(110,90,60),3,cv2.LINE_AA)
+    cv2.fillPoly(im,[P(BIWA)],(176,186,176));cv2.polylines(im,[P(BIWA)],True,(110,90,60),2,cv2.LINE_AA)
+    for k in range(1,6):cv2.line(im,(0,int(h*k/6)),(w,int(h*k/6)),(160,170,160),1,cv2.LINE_AA);cv2.line(im,(int(w*k/6),0),(int(w*k/6),h),(160,170,160),1,cv2.LINE_AA)
+    cv2.rectangle(im,(0,0),(w-1,h-1),(90,76,56),6);_MAPBG[0]=im;return im
+def bez(p0,p1,bend,u):
+    mx,my=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2;dx,dy=p1[0]-p0[0],p1[1]-p0[1];L=math.hypot(dx,dy)+1e-6;c=(mx-dy/L*bend,my+dx/L*bend)
+    return [((1-v)**2*p0[0]+2*(1-v)*v*c[0]+v*v*p1[0],(1-v)**2*p0[1]+2*(1-v)*v*c[1]+v*v*p1[1]) for v in np.linspace(0,u,max(2,int(40*u)+2))]
+def draw_map(S,t,t0,t1,spec):
+    if t<t0 or t>=t1: return
+    x0,y0,w,h=MAPBOX;al=ease((t-t0)/.6)*(1-ease((t-t1+.3)/.3));im=map_bg().copy()
+    L=lambda p:(int(pj(*p)[0]-x0),int(pj(*p)[1]-y0))
+    pil=Image.fromarray(im);d=ImageDraw.Draw(pil)
+    lf=fo(BVN,24);sf=fo(OSW,28,700)
+    for tx,lon,lat in (('SHIKOKU',133.3,33.95),('HONSHŪ',133.2,35.2),('Biển Seto',133.6,34.28)):
+        q=L((lon,lat));d.text((q[0]-40,q[1]),tx,font=fo(OSW,26,700) if tx!='Biển Seto' else fo(BVN,20),fill=(120,100,70) if tx!='Biển Seto' else (90,110,120))
+    d.text((24,16),'Sơ đồ minh họa, không đúng tỷ lệ · Kinki và Shikoku 1582',font=fo(BVN,22),fill=(70,56,40))
+    im=np.asarray(pil).copy()
+    for (ta,tb,a_,b_,bend,col) in spec['routes']:
+        if t<ta: continue
+        u=min(1,(t-ta)/max(.1,tb-ta));pts=bez(L(PTS[a_]),L(PTS[b_]),bend,ease(u));pts_i=np.array(pts,np.int32)
+        for q in range(len(pts_i)-1):
+            if (q//2)%2==0 or u>=1: cv2.line(im,tuple(pts_i[q]),tuple(pts_i[q+1]),col,6,cv2.LINE_AA)
+        if len(pts_i)>2:
+            p2,p1=pts_i[-2],pts_i[-1];ang=math.atan2(p1[1]-p2[1],p1[0]-p2[0])
+            tri=np.array([p1,(p1[0]-22*math.cos(ang-.45),p1[1]-22*math.sin(ang-.45)),(p1[0]-22*math.cos(ang+.45),p1[1]-22*math.sin(ang+.45))],np.int32);cv2.fillPoly(im,[tri],col,cv2.LINE_AA)
+    pil=Image.fromarray(im);d=ImageDraw.Draw(pil)
+    for (ta,nm,lab,dx,dy,col) in spec['pins']:
+        if t<ta: continue
+        u=ease((t-ta)/.4);p=L(PTS[nm]);r_=int(13*u+(5*math.sin((t-ta)*6) if u>=1 and nm in spec['pulse'] and t>spec['pulse_t'] else 0))
+        d.ellipse((p[0]-r_,p[1]-r_,p[0]+r_,p[1]+r_),fill=col,outline=(30,20,16),width=3)
+        if u>0.6:
+            tw=d.textlength(lab,font=lf);bx,by=p[0]+dx,p[1]+dy
+            d.rectangle((bx-8,by-4,bx+tw+8,by+32),fill=(236,226,200),outline=(90,76,56),width=2);d.text((bx,by),lab,font=lf,fill=(30,24,18))
+    for (ta,nm,dx,dy) in spec['xs']:
+        if t<ta: continue
+        p=L(PTS[nm]);u=ease((t-ta)/.3);rr=int(26*u);
+        d.line((p[0]-rr,p[1]-rr,p[0]+rr,p[1]+rr),fill=(190,30,30),width=9);d.line((p[0]-rr,p[1]+rr,p[0]+rr,p[1]-rr),fill=(190,30,30),width=9)
+    arr=np.asarray(pil).astype(np.float32)
+    sub=S[y0:y0+h,x0:x0+w];yy_=int((1-al)*-60)
+    sub[:]=sub*(1-al)+arr*al;return
+MAPSPEC=dict(routes=[(cue(n,'nghiêng')-.2,cue(n,'nghiêng')+1.6,'Kyoto','Awa',-90,(214,170,60)),(cue(n,'Nobutaka'),cue(n,'Nobutaka')+1.5,'Osaka','Awa',70,(190,40,40))],
+ pins=[(dstart(10)+.2,'Kyoto','KYOTO · Honnō-ji',-60,-52,(190,40,40)),(dstart(10)+.8,'Osaka','OSAKA',-110,6,(60,60,60)),(cue(n,'Awa'),'Awa','AWA · Miyoshi',-170,-10,(214,170,60)),(cue(n,'Motochika')-.3,'Tosa','TOSA · Chōsokabe',-30,28,(60,60,60)),(cue(n,'gạt')-.5,'Kameyama','Mitsuhide',-120,-48,(190,40,40))],
+ xs=[(cue(n,'từ')+.1,'Tosa',0,0)],pulse=['Kameyama'],pulse_t=cue(n,'gạt'))
+ITEMS.append(('map',MAPSPEC,dstart(10),e(10),0))
+def cap(y,txt,t,k): card(mk(540,y,900,84,[-.6,.5,-.4][k],rows_w(txt,t+.15,26,26,840,INK,False,34,30),seed=160+k),t,e(10),-60)
+cap(1010,'1581 · Nobunaga nghiêng về Miyoshi ở Awa (Hideyoshi ủng hộ).',cue(n,'Từ'),0)
+cap(1110,'Đầu 1582 · Chōsokabe Motochika từ chối nhượng bộ.',cue(n,'Đầu'),1)
+cap(1210,'Tháng 5 · Nobutaka được giao chỉ huy đạo quân đánh Shikoku.',cue(n,'Đến'),2)
+tag('MITSUHIDE BỊ GẠT KHỎI CHÍNH SÁCH ÔNG GÂY DỰNG',540,1310,cue(n,'gạt'),e(10),(220,80,70,255),(24,22,18,235),27,0)
 def tl_node(y,label,t0,t1,col=INK,size=30,bold=False):
     ITEMS.append(('tnode',(y,),t0,t1,0))
     card(mk(620,y,740,150,0,rows_w(label,t0+.15,24,size,680,col,False,28,28),seed=int(y)),t0,t1,0)
-ITEMS.append(('tline',(300,1300),dstart(10),e(10),0))
-tl_node(380,'1581 · Nobunaga đổi ý, nghiêng về Miyoshi Yasunaga ở Awa, người được Hideyoshi ủng hộ.',cue(n,'Từ'),e(10))
-tl_node(640,'Đầu 1582 · Chōsokabe Motochika từ chối nhượng bộ.',cue(n,'Đầu'),e(10))
-tl_node(900,'Tháng 5 · Con trai Nobunaga là Nobutaka làm tổng chỉ huy đạo quân đánh Shikoku.',cue(n,'Đến'),e(10))
-tag('MITSUHIDE BỊ GẠT KHỎI CHÍNH SÁCH ÔNG GÂY DỰNG',540,1160,cue(n,'gạt'),e(10),(220,80,70,255),(24,22,18,235),27,0)
-tag('cách đọc của thuyết này',540,1215,cue(n,'gạt')+.6,e(10),(190,176,148,255),(24,22,18,0),22,0)
 # ---- D11 bằng chứng 2014
 n=217011;na=218111;nb_=219111;nc_=218112
 ITEMS.append(('tline',(300,1300),dstart(11),e(11),0))
@@ -195,6 +254,41 @@ n=217015
 txt_('VÌ SAO MITSUHIDE PHẢN NOBUNAGA?',cue(n,'Câu')+.2,1010,40,GOLD,None,26,fo(BVN,40))
 txt_('HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 1',cue(n,'Cảm')+.2,1090,30,(190,176,148,255),None,28,fo(BVN,30))
 EV.append((cue(n,'Câu'),'thud'))
+
+# ---- nền ảnh tư liệu và lửa
+def _cover(path,w,h,fy=.5):
+    im=Image.open(path).convert('RGB');sc=max(w/im.width,h/im.height);im=im.resize((int(im.width*sc)+1,int(im.height*sc)+1),Image.LANCZOS)
+    x0=(im.width-w)//2;y0=int(max(0,min(im.height-h,fy*im.height-h/2)));return np.asarray(im.crop((x0,y0,x0+w,y0+h))).astype(np.float32)
+_BG={}
+def bgimg(key,path,fy):
+    if key not in _BG: _BG[key]=_cover(path,1240,2100,fy)
+    return _BG[key]
+FIRE_W=(cue(217001,'cháy'),dstart(2)+1.2)   # lửa D1
+END_W=(dstart(15)-.3,TEND)
+def fire_env(t):
+    a=ease((t-FIRE_W[0])/1.2)*(1-ease((t-FIRE_W[1]+1.0)/1.0)) if FIRE_W[0]<=t<=FIRE_W[1] else 0.
+    b=ease((t-END_W[0])/1.5) if t>=END_W[0] else 0.
+    return a,b
+def draw_bg(S,t):
+    a,b=fire_env(t)
+    for key,al,path,fy in (('fl',a,R+'assets/tu_lieu/bi1/ung_vien/Oda_Udaijin_Taira_no_Nobunaga_in_Flames_at_the_Temple_Honnoji_LACMA_M..jpg',.45),('hn',b,R+'assets/tu_lieu/bi1/ung_vien/Honnoj.jpg',.5)):
+        if al<=0.01: continue
+        im=bgimg(key,path,fy);z=1+.03*(t%60)/60;ox=int(80*math.sin(t*.12)+80);oy=int(60*math.cos(t*.1)+80)
+        crop=im[oy:oy+HH,ox:ox+W] if oy+HH<=im.shape[0] and ox+W<=im.shape[1] else im[:HH,:W]
+        crop=cv2.GaussianBlur(crop,(0,0),1.2)*np.array([.5,.38,.30],np.float32)*(.85+.15*math.sin(t*17))
+        S[:]=S*(1-.62*al)+crop*.62*al
+EMB=[(np.random.default_rng(5).uniform(0,W),0,0,0,0)]
+_r5=np.random.default_rng(5);EMB=[(_r5.uniform(0,W),_r5.uniform(0,HH),_r5.uniform(40,140),_r5.uniform(0,6.28),_r5.uniform(1.5,4)) for _ in range(140)]
+def draw_embers(S,t):
+    a,b=fire_env(t);k=max(a,b*.8)
+    if k<=0.01: return
+    dl=np.zeros((HH,W,1),np.float32)
+    for x,y,sp,ph,sz in EMB:
+        py=int((y-t*sp)%HH);px=int((x+40*math.sin(t*.7+ph))%W);v=(.5+.5*math.sin(t*9+ph))*(py/HH)
+        cv2.circle(dl,(px,py),int(sz),v,-1,cv2.LINE_AA)
+    dl=cv2.GaussianBlur(dl,(0,0),1.5)[...,None] if dl.ndim==2 else cv2.GaussianBlur(dl,(0,0),1.5).reshape(HH,W,1)
+    glow=np.clip((np.arange(HH)-HH*.55)/(HH*.45),0,1)[:,None,None]**2*(.7+.3*math.sin(t*13))*k*60
+    S[:]=S+dl*np.array([255,150,50],np.float32)*1.6*k+glow*np.array([1.0,.45,.12],np.float32)
 # ============================================ VẼ ============================
 STc={}
 def stamp_cached(txt,fs):
@@ -241,11 +335,12 @@ def sub_img(c):
 def subtitle(S,t):
     for a,z,c in CH:
         if a-.02<=t<=z+.12 or (z<t<a and False):
-            rgb,al,hh=sub_img(c);y=1440;gr=np.clip(np.minimum((np.arange(1400,1600)-1400)/25,(1600-np.arange(1400,1600))/25),0,1)[:,None,None];S[1400:1600]*=1-.42*gr
+            rgb,al,hh=sub_img(c);y=1455;gr=np.clip(np.minimum((np.arange(1415,1615)-1415)/25,(1615-np.arange(1415,1615))/25),0,1)[:,None,None];S[1415:1615]*=1-.42*gr
             sub=S[y:y+hh];sub[:]=sub*(1-al)+rgb*al;return
 def draw_item(S,it,t):
     k,d,t0,t1,dy0=it
     if k=='card': put(S,d,t,t0,t1,dy0)
+    elif k=='map': draw_map(S,t,t0,t1,d)
     elif k=='stamp': draw_stamp(S,d[0],d[1],t,t0,t1,d[2],d[3])
     elif k=='line':
         if t<t0 or t>t1: return
@@ -285,11 +380,29 @@ def darkness(t): # đầu: nền tối cho đến khi hiện Nobunaga
     t0=cue(217001,'Oda')-.3;return .32+.68*ease((t-t0)/1.0)
 def tagdark(spec):
     pass
+
+# ---- camera: đẩy chậm theo cảnh, giật nhẹ khi đóng dấu, dí vào dấu hỏi
+PUNCH=[it[2] for it in ITEMS if it[0]=='stamp']+[cue(217003,'vì'),cue(219032,'Không'),cue(217014,'nhiều')]
+SCN=[(dstart(d),nxt(d)) for d in range(1,16)]
+def cam(t):
+    z=1.0+.012*math.sin(t*.4);fx,fy=W/2,HH*.42
+    for k,(a,b) in enumerate(SCN):
+        if a<=t<b:
+            p=ease((t-a)/max(.5,b-a));z+=.05*p;fx=W/2+(60 if k%2 else -60)*p;fy=HH*(.40+.04*p);break
+    for ts in PUNCH:
+        if t>=ts-.02:
+            dt=t-ts;z+=.05*min(1,dt/.07)*math.exp(-dt/.32)
+    # dí vào chữ ? cuối câu "là vì sao"
+    tq=cue(217003,'vì')
+    if tq<=t<tq+3.0: z+=.06*ease((t-tq)/.8)*(1-ease((t-tq-2.2)/.8));fx=fx*.6+800*.4;fy=fy*.6+800*.4
+    return z,fx,fy
 def khung(f):
     t=f/FPS;L=H.lamp(t);S=H.BASE*L
     S=S*(1.0 if True else 1)
     k=darkness(t);S=S*k
+    draw_bg(S,t)
     for it in ITEMS: draw_item(S,it,t)
+    draw_embers(S,t)
     S=S*(.62+.55*np.clip((L-.30)/1.0,0,1)) if False else S
     # bụi
     dl=np.zeros((HH,W,1),np.float32)
@@ -300,9 +413,9 @@ def khung(f):
     sx=sy=0.
     for it in ITEMS:
         if it[0]=='stamp' and it[2]<=t<it[2]+.22: sx+=7*math.sin((t-it[2])*90);sy+=5*math.cos((t-it[2])*70)
-    z=1.0+.012*math.sin(t*.4)
-    m=np.float32([[z,0,W/2-z*(W/2)+sx],[0,z,HH/2-z*(HH/2)+sy]]);S=cv2.warpAffine(S,m,(W,HH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-    S=np.concatenate([S[70:],S[-70:]],0)
+    z,fx,fy=cam(t)
+    m=np.float32([[z,0,fx-z*fx+sx],[0,z,fy-z*fy+sy]]);S=cv2.warpAffine(S,m,(W,HH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    S=np.concatenate([S[40:],S[-40:]],0)
     subtitle(S,t)
     y,x=150,W-44-130;S[y:y+130,x:x+130]=S[y:y+130,x:x+130]*(1-H.LOGO[...,3:4]*.8)+H.LOGO[...,:3]*255*H.LOGO[...,3:4]*.8
     r=np.random.default_rng(f);S=S+r.normal(0,5,(HH,W,1)).astype(np.float32)

@@ -33,12 +33,26 @@ DUST=[(rng.uniform(0,W),rng.uniform(0,H),rng.uniform(.3,1),rng.uniform(5,25),rng
 # ---------- thẻ giấy
 def paper(w,h,seed):
     r=np.random.default_rng(seed);n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),1.5)*5
-    a=np.stack([PAPER[0]+n,PAPER[1]+n,PAPER[2]+n],-1);a=np.clip(a,0,255).astype(np.uint8)
+    a=np.stack([PAPER[0]+n,PAPER[1]+n,PAPER[2]+n],-1).astype(np.float32)
+    for _ in range(3):
+        cx_,cy_=int(r.uniform(0,w)),int(r.uniform(0,h));rad=max(8,int(r.uniform(.12,.3)*min(w,h)))
+        m_=np.zeros((h,w),np.float32);cv2.circle(m_,(cx_,cy_),rad,1.0,-1);m_=cv2.GaussianBlur(m_,(0,0),rad*.45)*r.uniform(.06,.14)
+        a=a*(1-m_[...,None]*np.array([.12,.30,.55],np.float32))
+    fy=int(h*r.uniform(.35,.65));a[fy:fy+2]*=.93;a[fy+2:fy+4]*=1.04
+    a=np.clip(a,0,255).astype(np.uint8)
     im=Image.fromarray(a).convert('RGBA');d=ImageDraw.Draw(im);d.rectangle((0,0,w-1,h-1),outline=(120,100,70,255),width=3);return im
 def ct(d,w,y,txt,f,col):
     d.text(((w-d.textlength(txt,font=f))/2,y),txt,font=f,fill=col)
 def silhouette(d,cx,cy,s,col=(70,62,56,255)):
     d.ellipse((cx-.55*s,cy-1.1*s,cx+.55*s,cy+.05*s),fill=col);d.pieslice((cx-1.3*s,cy+.15*s,cx+1.3*s,cy+2.7*s),180,360,fill=col)
+PH={}
+def photo(path,bw,bh,fy):
+    k=(path,bw,bh,fy)
+    if k in PH: return PH[k]
+    im=Image.open(path).convert('RGB');sc=max(bw/im.width,bh/im.height);im=im.resize((int(im.width*sc)+1,int(im.height*sc)+1),Image.LANCZOS)
+    y0=int(max(0,min(im.height-bh,fy*im.height-bh/2)));x0=(im.width-bw)//2;im=im.crop((x0,y0,x0+bw,y0+bh))
+    a=np.asarray(im).astype(np.float32);a=a*.92+np.array([14,10,4],np.float32)  # hơi ngả sepia
+    PH[k]=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA');return PH[k]
 CACHE={}
 def card(spec,t):
     w,h=spec['w'],spec['h'];cnt=tuple(r['ty'].n(t) if 'ty' in r else 0 for r in spec['rows']);bar=tuple(1 if ('bar' in r and t>=r['bar']) else 0 for r in spec['rows'])
@@ -47,7 +61,10 @@ def card(spec,t):
     im=paper(w,h,spec['seed']);d=ImageDraw.Draw(im)
     if spec.get('dark'):
         im=Image.new('RGBA',(w,h),tuple(spec['dark']));d=ImageDraw.Draw(im);d.rectangle((0,0,w-1,h-1),outline=(214,172,84,255),width=3)
-    if spec.get('sil'):
+    if spec.get('img'):
+        d.rectangle((24,24,w-24,24+spec['sil']),fill=(30,28,24,255));ph=photo(spec['img'][0],w-48,spec['sil'],spec['img'][1]);im.paste(ph,(24,24))
+        d=ImageDraw.Draw(im);d.rectangle((24,24,w-24,24+spec['sil']),outline=(90,76,56,255),width=2)
+    elif spec.get('sil'):
         d.rectangle((24,24,w-24,24+spec['sil']),fill=(168,156,132,255),outline=(90,76,56,255),width=2);silhouette(d,w/2,24+spec['sil']*.45,spec['sil']*.2)
     for r,c in zip(spec['rows'],cnt):
         f=r['font'];txt=r['ty'].text[:c]

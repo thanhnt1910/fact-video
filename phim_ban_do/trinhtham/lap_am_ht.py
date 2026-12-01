@@ -6,7 +6,7 @@ def wav(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-
 out=[];T=0.;TL=[];lead=.06;tail=.10
 for i,x in enumerate(d):
     n=str(x['n']);w=asr[n];a=max(0,w[0][1]-lead);e=w[-1][2]+tail
-    y=wav(f'assets/thu_giong_hai/rasalgethi/{n}.mp3');seg=y[int(a*SR):int(e*SR)]
+    y=wav(f'assets/thu_giong_hai/'+os.environ.get('VOICE_DIR','rasalgethi')+f'/{n}.mp3');seg=y[int(a*SR):int(e*SR)]
     TL.append({'n':x['n'],'doan':x['doan'],'text':x.get('hien',x['text']),'t0':round(T+lead,3),'t1':round(T+(w[-1][2]-a),3),'words':[[t[0],round(T+t[1]-a,3),round(T+t[2]-a,3)] for t in w]})
     out.append(seg);T+=len(seg)/SR
     nxt=d[i+1]['doan'] if i+1<len(d) else None

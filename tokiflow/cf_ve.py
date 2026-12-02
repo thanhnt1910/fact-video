@@ -10,10 +10,13 @@ ACC = [a for a in ACC if a[0] and a[1]]
 log = []
 def p(m): print(m); log.append(m)
 
-def call(acc, tok, prompt, seed, w, h, MODEL):
+def call(acc, tok, prompt, seed, w, h, MODEL, ref=None):
     fields = {"prompt": prompt[:2000], "width": str(w), "height": str(h), "seed": str(seed)}
     bnd = uuid.uuid4().hex
-    body = b"".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items()) + f"--{bnd}--\r\n".encode()
+    body = b"".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+    if ref:
+        body += f'--{bnd}\r\nContent-Disposition: form-data; name="input_image_0"; filename="ref.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + Path(ref).read_bytes() + b"\r\n"
+    body += f"--{bnd}--\r\n".encode()
     req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/form-data; boundary={bnd}"})
     with urllib.request.urlopen(req, timeout=300) as r:
@@ -33,7 +36,7 @@ for MODEL, tag, name, prompt, seed in JOBS:
         for size in ((1920, 1088), (1344, 768)):
             while ai < len(ACC) and not done:
                 try:
-                    data = call(*ACC[ai], prompt, seed, *size, MODEL)
+                    data = call(*ACC[ai], prompt, seed, *size, MODEL, "tokiflow/refs/girl_style.jpg" if name.endswith("_ref") else None)
                     f = OUT / f"{name}_{tag}_s{seed}.png"; f.write_bytes(data)
                     p(f"✅ {f} {size} {len(data)//1024} KB (tài khoản {ai+1})"); done = True
                 except urllib.error.HTTPError as e:

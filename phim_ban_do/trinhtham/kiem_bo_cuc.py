@@ -26,6 +26,7 @@ for it in D.ITEMS:
             if not head: head=txt
             miss={c for c in txt if c.strip() and ord(c)>127 and ord(c) not in cmap(f)}
             if miss: ERR.append(f'❌ thiếu glyph {sorted(miss)} trong "{txt}" @{t0:.1f}s')
+            if r['font'].path.endswith('BeVietnamPro-Bold.ttf') and r['y']<50 and 'dark' not in d and 'sil' not in d: ERR.append(f'❌ chữ "{txt[:30]}" sát mép trên thẻ (y={r["y"]}), đè đinh ghim hoặc bị cắt @{t0:.1f}s')
             if txt and 'dark' not in d:
                 wd=f.getlength(txt);lim=d['w']-(50 if r['center'] else r['x']+30)
                 if wd>lim: ERR.append(f'❌ chữ dài {int(wd)}>{int(lim)} px bị che/cắt: "{txt}" @{t0:.1f}s')

@@ -74,9 +74,17 @@ def person(cx,cy,tilt,name,sub,credit,t,t1,img=None,fy=.4,seed=1,w=400,h=440,sil
     card(mk(cx,cy,w,h,tilt,[row(name,t+.1,sil+44,ns,INK,True,fo(OSW,ns,700),16),row(sub,t+.6,sil+104,25,(90,30,30,255),True,None,20),row(credit,t+1.0,sil+150,17,(110,96,76,255),True,None,40)],sil=sil,seed=seed),t,t1)
     if img: ITEMS[-1][1]['img']=(IMG+img,fy)
 def note(cx,cy,w,h,tilt,head,body,t,t1,seed,hs=32,bsz=28,hcol=INK,bcol=INK,bt=None,center=False):
-    rr=[row(head,t+.1,22,hs,hcol,True,fo(OSW,hs,700),16)] if head else []
-    if body: rr+=rows_w(body,(bt if bt is not None else t+.5),(86 if head else 26),bsz,w-70,bcol,center,30,30)
+    # tiêu đề tự co/xuống dòng cho vừa thẻ; thẻ không bao giờ cao hơn y=345 (tránh thẻ mục và logo)
+    if cy-h/2<345: cy=345+h/2
+    mw=w-70;f=fo(OSW,hs,700);lines=[head] if head else []
+    if head and f.getlength(head)>mw:
+        h2=max(24,hs-8);f2=fo(OSW,h2,700);lines=wrap(head,f2,mw);hs=h2
+        if len(lines)>2: lines=wrap(head,fo(OSW,22,700),mw);hs=22
+    rr=[row(l,t+.1+.2*i,22+int(i*hs*1.25),hs,hcol,True,fo(OSW,hs,700),16) for i,l in enumerate(lines)]
+    by=(86 if head else 62)+int(max(0,len(lines)-1)*hs*1.25)
+    if body: rr+=rows_w(body,(bt if bt is not None else t+.5),by,bsz,w-70,bcol,center,30,30)
     card(mk(cx,cy,w,h,tilt,rr,seed=seed),t,t1,-70)
+    if len(lines)>1 and body is None: pass
 def wide(cx,cy,w,h,tilt,head,imgf,fy,t,t1,seed,cap=None,sil=None):
     sil=sil or h-120
     if cap and h<sil+140: cy+=(sil+140-h)/2; h=sil+140
@@ -106,7 +114,7 @@ line((470,640),(610,640),C(2,'dưới'),.8,BE(2),sag=14)
 tag('ELEANOR, CON GÁI WHITE, CÙNG CHỒNG',540,1190,C(2,'Trong'),BE(2),GOLDT,DK,26,0)
 note(540,640,920,520,-1,'ĐỢT ĐẦU · 1585–1586','',BS(3),BE(3),5,38)
 ITEMS[-1][1]['rows']+=rows_w('Toàn đàn ông, lập trại trên đảo Roanoke.',C(3,'Năm'),100,30,840,INK,False,30,40)+rows_w('Thiếu lương thực, quan hệ với người bản địa xấu đi.',C(3,'Họ'),180,30,840,INK,False,30,40)+rows_w('Tháng 6/1586: chiến tranh, thủ lĩnh bản địa bị giết.',C(3,'Đến'),290,30,840,(120,40,40,255),False,30,40)+rows_w('Đoàn rời đảo. Để lại 15 người giữ đất.',C(3,'Đoàn'),400,30,840,INK,False,30,40)
-tag('KHÔNG PHẢI LẦN ĐẦU',540,1190,C(3,'Đây'),BE(3),GOLDT,DK,28,0)
+tag('KHÔNG PHẢI LẦN ĐẦU',540,1275,C(3,'Đây'),BE(3),GOLDT,DK,28,0)
 # ---- D3 bị bỏ lại (beat 4-7)
 wide(540,640,920,500,1,'ĐỊNH ĐẾN CHESAPEAKE · BỊ BỎ LẠI Ở ROANOKE',F_DEBRY,.5,BS(4),BE(4),6,'Theodor de Bry · 1591'+PD,sil=380)
 tag('HOA TIÊU FERNANDES KHÔNG CHỞ TIẾP',540,1190,C(4,'Còn'),BE(4),(220,80,70,255),DK,26,0)
@@ -122,7 +130,7 @@ ITEMS[-1][1]['rows']+=rows_w('Rời Roanoke: khắc TÊN NƠI ĐẾN lên cây h
 tag('HÃY NHỚ MẬT MÃ NÀY',540,1190,C(7,'Hãy'),BE(7),GOLDT,DK,32,0)
 # ---- D4 ba năm không quay lại (beat 8-10)
 wide(540,640,920,500,-1,'HẠM ĐỘI ARMADA · 1588',F_ARM,.5,BS(8),BE(8),12,'Tranh thế kỷ 16'+PD,sil=380)
-tag('TÀU BỊ GIỮ Ở NHÀ',540,1190,C(8,'Nữ'),BE(8),RDT,(232,222,200,255),28,-1)
+tag('TÀU BỊ GIỮ Ở NHÀ',540,1100,C(8,'Nữ'),BE(8),RDT,(232,222,200,255),28,-1)
 note(540,1290,920,200,1,None,'Hai tàu nhỏ bị tàu Pháp đánh, White bị thương. Raleigh chuyển sang Ireland.',C(8,'Chúng'),BE(8),13,28,28,INK,INK,None,True)
 note(540,640,920,520,-1,'THÁNG 3/1590 · ĐI NHỜ TÀU TƯ NHÂN','',BS(9),BE(9),14,34)
 ITEMS[-1][1]['rows']+=rows_w('White chỉ là hành khách, không mang theo người hay hàng.',C(9,'chỉ'),100,29,840,INK,False,30,40)+rows_w('15/8: thấy khói trên bờ. Họ hy vọng.',C(9,'Ngày'),210,30,840,INK,False,30,40)+rows_w('17/8: xuồng lật ở cửa luồng, bảy người chết.',C(9,'Hai'),320,30,840,(150,30,30,255),False,30,40)
@@ -132,7 +140,7 @@ tag('CROATOAN · TRÊN CỘT RÀO',540,1270,C(10,'Croatoan'),BE(10),(236,190,90,
 # ---- D5 đọc bức thư (beat 11-13)
 person(300,640,-3,'CROATOAN','đảo Hatteras ngày nay','cộng đồng bản địa, quê Manteo',C(11,'Croatoan'),BE(11),None,seed=16,sil=210)
 person(780,640,3,'MANTEO','đi cùng đoàn Anh','người Croatoan',C(11,'Manteo'),BE(11),None,seed=17,sil=210)
-stamp(540,1190,C(11,'Không')-.1,nxt(5),'KHÔNG CÓ CHỮ THẬP',52)
+stamp(540,1190,C(11,'Không')-.1,min(BE(11),C(11,'Không')+8),'KHÔNG CÓ CHỮ THẬP',52)
 note(540,640,920,300,0,'ĐỌC HIỆN TRƯỜNG NHƯ ĐỌC MỘT BỨC THƯ','',BS(12),BE(12),18,36)
 ITEMS[-1][1]['rows']+=rows_w('Mỗi dấu vết là một dòng. Dòng nào khớp mật mã, dòng nào không, dòng nào do người khác chen vào?',C(12,'Mỗi'),100,28,840,INK,False,30,40)
 note(540,520,920,300,-1,'DÒNG 1 · TÊN NƠI ĐẾN, KHÔNG CHỮ THẬP','Rời đi, không báo nguy.',BS(13),BE(13),19,30,30)
@@ -148,7 +156,7 @@ ITEMS[-1][1]['rows']+=rowsn(['Rương chôn bị đào lên và phá.','3 trong 
 tag('AI ĐÃ ĐÀO SAU KHI HỌ ĐI?',540,1290,C(15,'Nghĩa'),BE(15),(220,80,70,255),DK,28,0)
 note(540,500,920,360,-1,'WHITE KHÔNG TỚI ĐƯỢC CROATOAN','',BS(16),BE(16),23,34)
 ITEMS[-1][1]['rows']+=rowsn(['Bão nổi, đứt dây neo, mất neo.','Thiếu nước ngọt, đổi hướng.','Cuối tháng 10: về nước Anh.'],[C(16,'Nhưng'),C(16,'Thiếu'),C(16,'cuối')],90,70,30)
-stamp(540,1000,C(16,'Bão')-.2,nxt(6),'KHÔNG KIỂM CHỨNG',52)
+stamp(540,1000,C(16,'Bão')-.2,min(BE(16),C(16,'Bão')+8),'KHÔNG KIỂM CHỨNG',52)
 # ---- D7 hỏi cung, hạn, loại trừ (beat 17-19)
 person(300,600,-3,'JOHN WHITE','nhân chứng duy nhất','viết lại vài năm sau · in năm 1600',BS(17),BE(17),None,seed=24,sil=210)
 note(780,600,440,440,2,'ÔNG THẤY','Nhà tháo dỡ. Hai chữ khắc. Không chữ thập.',C(17,'Theo'),BE(17),25,32,27)
@@ -160,19 +168,19 @@ note(540,470,920,330,-1,'4 CÂU HỎI LOẠI TRỪ','',BS(19),BE(19),28,34)
 ITEMS[-1][1]['rows']+=rowsn(['1  Rời đi có chủ ý? 2  Khớp mật mã?','3  Có mộ hay thi thể? 4  Có nơi đến được?'],[C(19,'Kênh'),C(19,'Có',2)],90,70,27)
 for k,(lab,key) in enumerate([('BÃO','Bão'),('BỆNH, ĐÓI','bệnh'),('TÂY BAN NHA','Tây')]):
     card(mk(220+k*320,1000,290,200,[-2,1,-2][k],[row(lab,C(19,key),66,32,INK,True,fo(OSW,32,700),16)],seed=29+k),C(19,key)-.1,nxt(7),-60)
-    stamp(220+k*320,1000,C(19,key)+.5,nxt(7),'LOẠI',54)
+    stamp(220+k*320,1000,C(19,key)+.5,min(nxt(7),C(19,key)+9),'LOẠI',54)
 # ---- D8 ba nơi họ có thể đến (beat 20-22)
 note(540,560,920,380,-1,'1 · VỊNH CHESAPEAKE','',BS(20),BE(20),32,38)
 ITEMS[-1][1]['rows']+=rowsn(['Điểm đến ban đầu của White. Xa, qua biển hở.','Trong đoàn không có thủy thủ. Không có dấu vết khảo cổ.'],[C(20,'Thứ'),C(20,'Nhưng')],100,100,28)
-stamp(540,1000,C(20,'Thuyết')-.1,nxt(8),'YẾU',90)
+stamp(540,1000,C(20,'Thuyết')-.1,min(BE(20),C(20,'Thuyết')+8),'YẾU',90)
 note(540,640,920,300,1,'2 · ĐẤT LIỀN · SITE X','',BS(21),BE(21),33,36)
 ITEMS[-1][1]['rows']+=rowsn(['Gốm Anh, một cái móc, một đầu dây giày.','Phê bình: người bản địa cũng thu nhặt đồ châu Âu.'],[C(21,'Gần'),C(21,'Nhưng')],90,80,27)
-wide(540,1080,920,420,-1,'MẢNH VÁ TRÊN BẢN ĐỒ WHITE 1585 · DƯỚI LÀ KÝ HIỆU PHÁO ĐÀI',F_PATCH,.5,C(21,'Năm'),BE(21),34,'British Museum'+PD,sil=300)
+wide(540,1080,920,420,-1,'MẢNH VÁ TRÊN BẢN ĐỒ WHITE · 1585',F_PATCH,.5,C(21,'Năm'),BE(21),34,'British Museum'+PD,sil=300)
 note(540,640,920,520,0,'3 · CROATOAN · CAPE CREEK','',BS(22),BE(22),35,38)
 ITEMS[-1][1]['rows']+=rowsn(['Mark Horton: đồ sắt, súng thế kỷ 16, hạt cườm Venice.','Chuôi kiếm, nhẫn vàng, đá phiến có chữ M.','Lẫn đồ thế kỷ 17. Chưa buộc được vào đoàn 1587.'],[C(22,'Ở'),C(22,'một',1),C(22,'Nhưng')],100,110,28)
 tag('CHUYÊN GIA KHÁC: CHƯA ĐƯỢC THUYẾT PHỤC',540,1250,C(22,'Một',1),BE(22),(220,80,70,255),DK,26,0)
 # ---- D9 lời kể về sau (beat 23)
-note(540,500,920,260,-1,'JAMESTOWN · 1607','Nhiều người Powhatan nói thủ lĩnh đã ra lệnh giết. Sử gia chưa chắc đó là sự thật hay lời dọa.',C(23,'Nhiều'),BE(23),36,34,26)
+note(540,500,920,260,-1,'JAMESTOWN · 1607','Nhiều người Powhatan nói thủ lĩnh đã ra lệnh giết. Sử gia chưa chắc đó là sự thật hay lời dọa.',BS(23)+.3,BE(23),36,34,26,bt=C(23,'Nhiều'))
 note(540,790,920,260,1,'STRACHEY · BẢY NGƯỜI THOÁT','Bốn đàn ông, hai cậu bé và một thiếu nữ.',C(23,'William'),BE(23),37,34,28)
 note(540,1080,920,300,-1,'LAWSON · 1709','Người Hatteras kể tổ tiên có người da trắng biết đọc sách. Có người mắt xám.',C(23,'John'),BE(23),38,34,28)
 # ---- D10 kết luận (beat 24, 25)
@@ -185,6 +193,7 @@ ITEMS.append(('glow',(540,1130,940,540),C(25,'Thuyết')+.5,nxt(10),0))
 note(540,560,920,300,-1,'CHƯA THỂ BIẾT','Họ đi đâu cụ thể, đi cùng nhau hay tách nhóm, ai sống sót và bao lâu. Số phận Virginia Dare.',BS(26),BE(26),41,38,27)
 note(540,930,920,330,1,'KÊNH SẼ ĐỔI Ý NẾU','Tìm thấy khu mộ hay nền nhà kiểu Anh, niên đại trước năm 1600, ở nơi không phải Roanoke.',C(26,'Kênh'),BE(26),42,36,27)
 note(540,1280,920,270,-1,'PHÉP THỬ CHƯA LÀM','Xác định niên đại chính xác cho đồ vật ở Cape Creek và Site X.',C(26,'Một'),BE(26),43,32,27)
+txt_('CROATOAN · MỘT TỪ KHẮC TRÊN CỌC GỖ',BS(27)+.3,900,30,(190,176,148,255),C(27,'Bức')+.1,24,fo(BVN,30))
 txt_('BỨC THƯ CHỈ CÓ MỘT DÒNG. AI ĐÃ MANG HỌ ĐI?',C(27,'Bức')+.2,900,34,GOLD,None,24,fo(BVN,34))
 txt_('HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 3',C(27,'Cảm')+.2,1010,30,(190,176,148,255),None,28,fo(BVN,30))
 EV.append((C(27,'Bức'),'thud'))

@@ -81,7 +81,7 @@ def note(cx,cy,w,h,tilt,head,body,t,t1,seed,hs=32,bsz=28,hcol=INK,bcol=INK,bt=No
         h2=max(24,hs-8);f2=fo(OSW,h2,700);lines=wrap(head,f2,mw);hs=h2
         if len(lines)>2: lines=wrap(head,fo(OSW,22,700),mw);hs=22
     rr=[row(l,t+.1+.2*i,22+int(i*hs*1.25),hs,hcol,True,fo(OSW,hs,700),16) for i,l in enumerate(lines)]
-    by=(86 if head else 26)+int((len(lines)-1)*hs*1.25)
+    by=(86 if head else 62)+int(max(0,len(lines)-1)*hs*1.25)
     if body: rr+=rows_w(body,(bt if bt is not None else t+.5),by,bsz,w-70,bcol,center,30,30)
     card(mk(cx,cy,w,h,tilt,rr,seed=seed),t,t1,-70)
     if len(lines)>1 and body is None: pass

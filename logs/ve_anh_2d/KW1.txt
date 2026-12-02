@@ -10,11 +10,5 @@ Traceback (most recent call last):
     _kaggle(["kernels", "push", "-p", str(work / "k")], env)
   File "/home/runner/work/fact-video/fact-video/kaggle_draw.py", line 181, in _kaggle
     raise RuntimeError(f"kaggle {' '.join(args[:2])}: {(r.stderr or r.stdout)[-500:]}")
-RuntimeError: kaggle kernels push: 64/lib/python3.12/site-packages/kaggle/__init__.py", line 3, in <module>
-    from kaggle.api.kaggle_api_extended import KaggleApi
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 266, in <module>
-    from ..models.upload_file import UploadFile
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py", line 22, in <module>
-    import six
-ModuleNotFoundError: No module named 'six'
+RuntimeError: kaggle kernels push: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python: No module named kaggle.__main__; 'kaggle' is a package and cannot be directly executed
 

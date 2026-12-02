@@ -164,3 +164,5 @@ Chủ kênh quyết bỏ. Lý do: mâu thuẫn với `giong-van.md` mục 1 (vi�
 - Thêm: kể lịch sử kèm phân tích, trong ngưỡng năm điều kiện của `giong-van.md`.
 
 - 18/11/2026 (bổ sung): kịch bản bắt buộc kể kèm phân tích, ghi ở `nguyen-tac-cot-loi.md` mục 10b; cổng C gửi thêm bảng phân tích (`CLAUDE.md` mục 4).
+
+- 2/12/2026: bìa loạt Hồ sơ bí ẩn thế giới chuyển từ ngang 1920×1080 sang dọc 1080×1920 (video dọc 9:16, như bìa tập 1); do Claude ghi nhầm ngang, chủ kênh chỉ ra.

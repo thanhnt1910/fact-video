@@ -1,0 +1,32 @@
+# Bìa dọc 1080x1920 cho series Hồ sơ bí ẩn thế giới (cùng bố cục bìa tập 1: số hồ sơ, ảnh nghiêng, tiêu đề).
+# python assets/bia/tao_bia_bi_doc.py bi3|bi4  ->  assets/bia/BI3/bia_bi3.jpg ...
+import sys,os,glob
+from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageOps,ImageFilter
+R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))+'/'
+W,H=1080,1920
+CFG=dict(
+ bi3=dict(so='HỒ SƠ SỐ 03',src='assets/tu_lieu/bi3/ung_vien/Map_of_Virginia__Theodorus*',cen=(.42,.62),
+          lines=[('HƠN 100 NGƯỜI',0),('CHỈ ĐỂ LẠI',0),('MỘT CHỮ',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 3'),
+ bi4=dict(so='HỒ SƠ SỐ 04',src='assets/tu_lieu/bi4/ung_vien/Trajan_s_Column_-_NMR_-_panel_016*',cen=(.62,.45),
+          lines=[('QUÂN ĐOÀN IX',0),('BIẾN MẤT',0),('Ở ĐÂU?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 4'))
+k=sys.argv[1];c=CFG[k]
+F=lambda s,v:(lambda f:(f.set_variation_by_axes([v]),f)[1])(ImageFont.truetype(R+'assets/bia/fonts/Oswald.ttf',s,))
+bg=Image.new('RGB',(W,H),(16,17,17));d=ImageDraw.Draw(bg)
+def ctr(y,t,f,fill): d.text(((W-d.textlength(t,font=f))/2,y),t,font=f,fill=fill)
+ctr(270,c['so'],F(80,500),(236,190,90))
+im=Image.open(sorted(glob.glob(R+c['src']))[0]).convert('RGB')
+im=ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(.6)).enhance(1.1)
+pw,ph=700,640;im=ImageOps.fit(im,(pw,ph),Image.LANCZOS,centering=c['cen'])
+card=Image.new('RGB',(pw+36,ph+36),(224,212,186));card.paste(im,(18,18))
+card=card.convert('RGBA').rotate(2.2,expand=True,resample=Image.BICUBIC)
+sh=Image.new('RGBA',card.size,(0,0,0,0));sh.paste((0,0,0,170),(0,0),card.split()[3]);sh=sh.filter(ImageFilter.GaussianBlur(16))
+x=(W-card.size[0])//2;y=400
+bg.paste(sh,(x+10,y+16),sh);bg.paste(card,(x,y),card)
+f=F(124,700);yy=1150
+for t,red in c['lines']:
+    ctr(yy,t,f,(212,44,40) if red else (240,236,224));yy+=150
+ctr(1700,c['tap'],F(44,400),(190,176,148))
+lg=Image.open(R+'assets/logo/nguoi-gac-su.png').convert('RGBA').resize((130,130));a=lg.split()[3].point(lambda v:int(v*.8));lg.putalpha(a);bg.paste(lg,(W-44-130,150),lg)
+out=R+f'assets/bia/{k.upper()}/bia_{k}.jpg'
+if os.path.exists(out) and Image.open(out).size==(1920,1080): os.replace(out,out.replace('.jpg','_ngang.jpg'))
+bg.save(out,quality=93);print(out)

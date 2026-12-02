@@ -1,45 +1,81 @@
-[{"stream_name":"stdout","time":8.113929113,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 12.9 MB/s eta 0:00:00\n"}
-,{"stream_name":"stdout","time":8.344881209,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 71.0 MB/s eta 0:00:00\n"}
-,{"stream_name":"stdout","time":8.439133202,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 394.3/394.3 kB 19.8 MB/s eta 0:00:00\n"}
-,{"stream_name":"stdout","time":8.535634609,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 15.0 MB/s eta 0:00:00\n"}
-,{"stream_name":"stdout","time":8.633927307,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 846.4/846.4 kB 35.4 MB/s eta 0:00:00\n"}
-,{"stream_name":"stderr","time":31.195198309,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
-,{"stream_name":"stderr","time":31.195226838,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
-,{"stream_name":"stderr","time":31.195230761,"data":"grpcio-tools 1.71.2 requires protobuf\u003c6.0dev,\u003e=5.26.1, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":31.195233425,"data":"google-cloud-aiplatform 2.3.0 requires protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,\u003c7.0.0,\u003e=3.20.2, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":31.195237161,"data":"google-ai-generativelanguage 0.6.15 requires protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,\u003c6.0.0dev,\u003e=3.20.2, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":31.195255397,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":31.19525963,"data":"grpcio-status 1.71.2 requires protobuf\u003c6.0dev,\u003e=5.26.1, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stdout","time":64.969590701,"data":"[    64s] cài xong thư viện\n"}
-,{"stream_name":"stdout","time":65.01958996,"data":"[    64s] GPU: Tesla T4\n"}
-,{"stream_name":"stderr","time":65.019854894,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
-,{"stream_name":"stderr","time":65.019878867,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
-,{"stream_name":"stderr","time":142.216233762,"data":"\rFetching 17 files:   0%|          | 0/17 [00:00\u003c?, ?it/s]\rFetching 17 files:  12%|█▏        | 2/17 [00:00\u003c00:02,  7.19it/s]\rFetching 17 files:  47%|████▋     | 8/17 [00:00\u003c00:00, 16.27it/s]\rFetching 17 files:  71%|███████   | 12/17 [00:00\u003c00:00, 15.71it/s]\rFetching 17 files:  82%|████████▏ | 14/17 [00:08\u003c00:02,  1.04it/s]\rFetching 17 files:  88%|████████▊ | 15/17 [00:42\u003c00:11,  5.79s/it]\rFetching 17 files:  94%|█████████▍| 16/17 [01:15\u003c00:10, 10.48s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:15\u003c00:00,  4.46s/it]\n"}
-,{"stream_name":"stderr","time":143.875651366,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rLoading pipeline components...:  20%|██        | 1/5 [00:01\u003c00:05,  1.39s/it]\n"}
-,{"stream_name":"stderr","time":148.165131764,"data":"\rLoading weights:   0%|          | 0/398 [00:00\u003c?, ?it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":148.348964625,"data":"\rLoading weights:   0%|          | 1/398 [00:04\u003c28:22,  4.29s/it]\u001b[A\n"}
-,{"stream_name":"stderr","time":151.079022082,"data":"\rLoading weights:  51%|█████     | 201/398 [00:04\u003c00:03, 62.99it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":154.110846575,"data":"\rLoading weights:  67%|██████▋   | 266/398 [00:07\u003c00:03, 41.43it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":155.785704697,"data":"\rLoading weights:  76%|███████▌  | 302/398 [00:10\u003c00:03, 27.65it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":156.574957471,"data":"\rLoading weights:  82%|████████▏ | 325/398 [00:11\u003c00:03, 23.91it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":157.371632646,"data":"\rLoading weights:  85%|████████▌ | 340/398 [00:12\u003c00:02, 23.16it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":158.194108012,"data":"\rLoading weights:  88%|████████▊ | 351/398 [00:13\u003c00:02, 21.46it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":158.991371247,"data":"\rLoading weights:  90%|█████████ | 359/398 [00:14\u003c00:02, 18.99it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":159.740112909,"data":"\rLoading weights:  92%|█████████▏| 366/398 [00:15\u003c00:01, 16.68it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":160.567329544,"data":"\rLoading weights:  95%|█████████▍| 377/398 [00:15\u003c00:01, 16.22it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":160.582226978,"data":"\rLoading weights:  97%|█████████▋| 388/398 [00:16\u003c00:00, 15.44it/s]\u001b[A\rLoading weights: 100%|██████████| 398/398 [00:16\u003c00:00, 23.82it/s]\n"}
-,{"stream_name":"stderr","time":192.295541881,"data":"\rLoading pipeline components...:  40%|████      | 2/5 [00:18\u003c00:31, 10.62s/it]\rLoading pipeline components...:  60%|██████    | 3/5 [00:49\u003c00:39, 19.84s/it]\rLoading pipeline components...:  80%|████████  | 4/5 [00:50\u003c00:12, 12.32s/it]The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
-,{"stream_name":"stderr","time":193.004130399,"data":"\rLoading pipeline components...: 100%|██████████| 5/5 [00:50\u003c00:00,  8.13s/it]\rLoading pipeline components...: 100%|██████████| 5/5 [00:50\u003c00:00, 10.16s/it]\n"}
-,{"stream_name":"stdout","time":193.036540814,"data":"[   192s] tải xong FLUX.2 klein 4B\n"}
-,{"stream_name":"stderr","time":212.106131436,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:09\u003c00:28,  9.49s/it]\r 50%|█████     | 2/4 [00:11\u003c00:10,  5.01s/it]\r 75%|███████▌  | 3/4 [00:13\u003c00:03,  3.59s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  2.93s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  3.79s/it]\n"}
-,{"stream_name":"stdout","time":222.92642847,"data":"[   222s] vẽ xong ed76de247561eb30 30s torch.float16\n"}
-,{"stream_name":"stderr","time":240.323318488,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:09\u003c00:27,  9.08s/it]\r 50%|█████     | 2/4 [00:11\u003c00:09,  4.87s/it]\r 75%|███████▌  | 3/4 [00:12\u003c00:03,  3.54s/it]\r100%|██████████| 4/4 [00:14\u003c00:00,  2.92s/it]\r100%|██████████| 4/4 [00:14\u003c00:00,  3.73s/it]\n"}
-,{"stream_name":"stdout","time":249.936996604,"data":"[   249s] vẽ xong 1f1787427421e5de 27s torch.float16\n"}
-,{"stream_name":"stdout","time":249.937204556,"data":"[   249s] XONG 2 / 2\n"}
-,{"stream_name":"stderr","time":259.004184964,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":259.004213649,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":259.290062022,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":259.290101544,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":260.125970034,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":261.13993678,"data":"[NbConvertApp] Writing 288145 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":10.200458166,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 76.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.329323032,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 101.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.357354286,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 389.4/389.4 kB 21.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.401779336,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 50.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.430691111,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 17.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.469223299,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 30.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.523197773,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 63.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":10.582989223,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 67.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stderr","time":36.465908363,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":36.465942268,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":36.465946182,"data":"grpcio-tools 1.71.2 requires protobuf\u003c6.0dev,\u003e=5.26.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465948994,"data":"google-cloud-aiplatform 2.3.0 requires protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,\u003c7.0.0,\u003e=3.20.2, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465951593,"data":"gradio 6.26.0 requires huggingface-hub\u003c2.0,\u003e=1.16.0, but you have huggingface-hub 2.5.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465954185,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.5.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465956678,"data":"google-ai-generativelanguage 0.6.15 requires protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,\u003c6.0.0dev,\u003e=3.20.2, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465960677,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465963063,"data":"gradio-client 2.6.1 requires huggingface-hub\u003c2.0,\u003e=0.19.3, but you have huggingface-hub 2.5.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":36.465965483,"data":"grpcio-status 1.71.2 requires protobuf\u003c6.0dev,\u003e=5.26.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":83.273426072,"data":"[    82s] cài xong thư viện\n"}
+,{"stream_name":"stdout","time":83.326319596,"data":"[    82s] GPU: Tesla T4\n"}
+,{"stream_name":"stderr","time":83.326574859,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
+,{"stream_name":"stderr","time":83.326605,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
+,{"stream_name":"stderr","time":158.420317758,"data":"\rFetching 17 files:   0%|          | 0/17 [00:00\u003c?, ?it/s]\rFetching 17 files:  12%|█▏        | 2/17 [00:00\u003c00:01, 14.32it/s]\rFetching 17 files:  24%|██▎       | 4/17 [00:00\u003c00:00, 14.09it/s]\rFetching 17 files:  47%|████▋     | 8/17 [00:00\u003c00:00, 23.68it/s]\rFetching 17 files:  71%|███████   | 12/17 [00:00\u003c00:00, 26.86it/s]\rFetching 17 files:  82%|████████▏ | 14/17 [00:19\u003c00:00, 26.86it/s]\rFetching 17 files:  88%|████████▊ | 15/17 [00:47\u003c00:10,  5.32s/it]\rFetching 17 files:  94%|█████████▍| 16/17 [01:11\u003c00:07,  7.80s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:14\u003c00:00,  7.07s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:14\u003c00:00,  4.38s/it]\n"}
+,{"stream_name":"stderr","time":169.94655034,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rLoading pipeline components...:  20%|██        | 1/5 [00:11\u003c00:44, 11.04s/it]\rLoading pipeline components...:  40%|████      | 2/5 [00:11\u003c00:14,  4.83s/it]The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
+,{"stream_name":"stderr","time":170.896283285,"data":"\rLoading pipeline components...:  60%|██████    | 3/5 [00:12\u003c00:05,  2.92s/it]\n"}
+,{"stream_name":"stderr","time":176.745595249,"data":"\rLoading weights:   0%|          | 0/398 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":176.89027675,"data":"\rLoading weights:   0%|          | 1/398 [00:05\u003c38:42,  5.85s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":180.313332784,"data":"\rLoading weights:  31%|███       | 124/398 [00:05\u003c00:09, 29.18it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":182.727117355,"data":"\rLoading weights:  44%|████▎     | 174/398 [00:09\u003c00:10, 21.38it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":183.569839546,"data":"\rLoading weights:  51%|█████     | 202/398 [00:11\u003c00:10, 17.95it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":184.450941854,"data":"\rLoading weights:  55%|█████▌    | 220/398 [00:12\u003c00:09, 18.46it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":185.177757433,"data":"\rLoading weights:  58%|█████▊    | 232/398 [00:13\u003c00:09, 17.58it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":185.984307657,"data":"\rLoading weights:  61%|██████    | 241/398 [00:14\u003c00:09, 16.66it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":186.743897425,"data":"\rLoading weights:  62%|██████▏   | 247/398 [00:15\u003c00:10, 14.64it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":187.515137081,"data":"\rLoading weights:  64%|██████▍   | 256/398 [00:15\u003c00:10, 14.01it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":187.621511875,"data":"\rLoading weights:  67%|██████▋   | 267/398 [00:16\u003c00:09, 14.07it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":188.384119255,"data":"\rLoading weights:  69%|██████▉   | 275/398 [00:16\u003c00:07, 16.92it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":189.150310043,"data":"\rLoading weights:  70%|███████   | 280/398 [00:17\u003c00:08, 13.57it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":189.91880696,"data":"\rLoading weights:  73%|███████▎  | 289/398 [00:18\u003c00:08, 12.99it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":190.027968042,"data":"\rLoading weights:  75%|███████▌  | 300/398 [00:19\u003c00:07, 13.41it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":190.809709611,"data":"\rLoading weights:  78%|███████▊  | 309/398 [00:19\u003c00:05, 17.52it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":191.549202684,"data":"\rLoading weights:  79%|███████▉  | 314/398 [00:19\u003c00:06, 13.31it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":191.655201703,"data":"\rLoading weights:  81%|████████  | 322/398 [00:20\u003c00:06, 12.46it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":192.36883164,"data":"\rLoading weights:  83%|████████▎ | 331/398 [00:20\u003c00:03, 17.16it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":192.480195699,"data":"\rLoading weights:  84%|████████▍ | 336/398 [00:21\u003c00:04, 13.26it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":193.202437303,"data":"\rLoading weights:  86%|████████▌ | 342/398 [00:21\u003c00:03, 16.47it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":193.9664781,"data":"\rLoading weights:  87%|████████▋ | 346/398 [00:22\u003c00:04, 11.85it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":194.740547407,"data":"\rLoading weights:  89%|████████▉ | 355/398 [00:23\u003c00:03, 11.82it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":195.574988357,"data":"\rLoading weights:  92%|█████████▏| 366/398 [00:23\u003c00:02, 12.68it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":196.35842289,"data":"\rLoading weights:  95%|█████████▍| 377/398 [00:24\u003c00:01, 12.86it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":196.412213097,"data":"\rLoading weights:  97%|█████████▋| 388/398 [00:25\u003c00:00, 13.24it/s]\u001b[A\rLoading weights: 100%|██████████| 398/398 [00:25\u003c00:00, 15.60it/s]\n"}
+,{"stream_name":"stderr","time":196.558895855,"data":"\rLoading pipeline components...: 100%|██████████| 5/5 [00:38\u003c00:00,  8.62s/it]\rLoading pipeline components...: 100%|██████████| 5/5 [00:38\u003c00:00,  7.63s/it]\n"}
+,{"stream_name":"stdout","time":196.590422533,"data":"[   195s] tải xong FLUX.2 klein 4B\n"}
+,{"stream_name":"stderr","time":216.616987875,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:09\u003c00:28,  9.62s/it]\r 50%|█████     | 2/4 [00:11\u003c00:10,  5.11s/it]\r 75%|███████▌  | 3/4 [00:13\u003c00:03,  3.68s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  3.01s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  3.89s/it]\n"}
+,{"stream_name":"stdout","time":227.867160338,"data":"[   227s] vẽ xong 001 31s torch.float16\n"}
+,{"stream_name":"stderr","time":245.725215072,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:09\u003c00:27,  9.29s/it]\r 50%|█████     | 2/4 [00:11\u003c00:10,  5.01s/it]\r 75%|███████▌  | 3/4 [00:13\u003c00:03,  3.65s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  3.01s/it]\r100%|██████████| 4/4 [00:15\u003c00:00,  3.84s/it]\n"}
+,{"stream_name":"stdout","time":255.204795931,"data":"[   254s] vẽ xong 002 27s torch.float16\n"}
+,{"stream_name":"stderr","time":272.201332716,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:08\u003c00:24,  8.31s/it]\r 50%|█████     | 2/4 [00:10\u003c00:09,  4.64s/it]\r 75%|███████▌  | 3/4 [00:12\u003c00:03,  3.46s/it]\r100%|██████████| 4/4 [00:14\u003c00:00,  2.90s/it]\r100%|██████████| 4/4 [00:14\u003c00:00,  3.62s/it]\n"}
+,{"stream_name":"stdout","time":281.648823083,"data":"[   280s] vẽ xong 003 26s torch.float16\n"}
+,{"stream_name":"stderr","time":297.954962632,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:07\u003c00:22,  7.58s/it]\r 50%|█████     | 2/4 [00:09\u003c00:08,  4.34s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.32s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.84s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.46s/it]\n"}
+,{"stream_name":"stdout","time":307.787276506,"data":"[   307s] vẽ xong 004 26s torch.float16\n"}
+,{"stream_name":"stderr","time":323.585992182,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:20,  6.98s/it]\r 50%|█████     | 2/4 [00:09\u003c00:08,  4.12s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.22s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.80s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.35s/it]\n"}
+,{"stream_name":"stdout","time":333.31012045,"data":"[   332s] vẽ xong 005 26s torch.float16\n"}
+,{"stream_name":"stderr","time":348.883354896,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:20,  6.69s/it]\r 50%|█████     | 2/4 [00:08\u003c00:08,  4.02s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.18s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.79s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.30s/it]\n"}
+,{"stream_name":"stdout","time":358.543969064,"data":"[   357s] vẽ xong 006 25s torch.float16\n"}
+,{"stream_name":"stderr","time":374.185356825,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:19,  6.57s/it]\r 50%|█████     | 2/4 [00:08\u003c00:08,  4.01s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.20s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.83s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.32s/it]\n"}
+,{"stream_name":"stdout","time":383.964398416,"data":"[   383s] vẽ xong 007 25s torch.float16\n"}
+,{"stream_name":"stderr","time":399.602133493,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:19,  6.46s/it]\r 50%|█████     | 2/4 [00:08\u003c00:07,  3.99s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.21s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.85s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.33s/it]\n"}
+,{"stream_name":"stdout","time":409.48188441,"data":"[   408s] vẽ xong 008 26s torch.float16\n"}
+,{"stream_name":"stderr","time":425.217292578,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:19,  6.54s/it]\r 50%|█████     | 2/4 [00:08\u003c00:08,  4.03s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.24s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.87s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.36s/it]\n"}
+,{"stream_name":"stdout","time":435.077149506,"data":"[   434s] vẽ xong 009 26s torch.float16\n"}
+,{"stream_name":"stderr","time":450.698651682,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:06\u003c00:19,  6.54s/it]\r 50%|█████     | 2/4 [00:08\u003c00:08,  4.01s/it]\r 75%|███████▌  | 3/4 [00:11\u003c00:03,  3.20s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  2.83s/it]\r100%|██████████| 4/4 [00:13\u003c00:00,  3.32s/it]\n"}
+,{"stream_name":"stdout","time":460.386830543,"data":"[   459s] vẽ xong 010 25s torch.float16\n"}
+,{"stream_name":"stdout","time":460.386999052,"data":"[   459s] XONG 10 / 10\n"}
+,{"stream_name":"stderr","time":473.023629958,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":473.023667542,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":473.549261957,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":473.549294645,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":475.863074859,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":477.214916685,"data":"[NbConvertApp] Writing 296337 bytes to __results__.html\n"}
 ]

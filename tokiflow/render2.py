@@ -45,7 +45,8 @@ if SC.get("lamp"):
     glow = (np.clip(1 - dist / SC["lamp_r"], 0, 1) ** 2)[..., None] * np.array([255, 180, 100], np.float32)
 else:
     glow = np.zeros((H, W, 1), np.float32)
-cv = np.clip(1 - np.sqrt(((xx - 960) / 760) ** 2 + ((yy - 520) / 330) ** 2), 0, 1) ** 1.5
+DC = SC.get("dark_c", [960, 520, 760, 330])
+cv = np.clip(1 - np.sqrt(((xx - DC[0]) / DC[2]) ** 2 + ((yy - DC[1]) / DC[3]) ** 2), 0, 1) ** 1.5
 base = bgf * (1 - SC["dark"] * cv[..., None])       # soft darkening behind the clock
 
 if SC["effect"] == "rain":
@@ -156,7 +157,7 @@ def put(c, im, cx, cy, alpha=1.0, scale=1.0):
 F_DIG = font("Bold", 270)
 HALO = tuple(SC.get("halo", (40, 160, 255))); HALO_GS = SC.get("halo_gs", None)
 DIG = {k: {ch: glow_text(ch, F_DIG, col, gl, 18, SC.get("halo_gs", 0.55)) for ch in "0123456789:"}
-       for k, col, gl in [("w", (226, 232, 245), tuple(SC.get("halo", (30, 110, 200)))), ("o", (240, 222, 204), tuple(SC.get("halo_warm", (200, 120, 70))))]}
+       for k, col, gl in [("w", tuple(SC.get("digit_col", (226, 232, 245))), tuple(SC.get("halo", (30, 110, 200)))), ("o", tuple(SC.get("digit_col_warm", (240, 222, 204))), tuple(SC.get("halo_warm", (200, 120, 70))))]}
 CELL = max(DIG["w"][c].width for c in "0123456789") - 86
 COLON = DIG["w"][":"].width - 124
 import functools
@@ -169,7 +170,7 @@ def clock(sec, warm):
         im.alpha_composite(gi, (int(x + cw / 2 - gi.width / 2), 0)); x += cw
     return im
 
-LABEL = glow_text(CFG["label"], font("Bold", 64), (215, 222, 238), glow=tuple(SC.get("halo", (30, 110, 200))), gr=10, gs=SC.get("label_gs", 0.4))
+LABEL = glow_text(CFG["label"], font("Bold", 64), tuple(SC.get("digit_col", (215, 222, 238))), glow=tuple(SC.get("halo", (30, 110, 200))), gr=10, gs=SC.get("label_gs", 0.4))
 HL = tuple(SC["halo"]) if "halo" in SC else None
 INTRO = glow_text(CFG["intro_text"], font("Bold", 76), glow=HL or (60, 170, 255), gr=12, gs=0.9 if HL else 0.7)
 CDN = {k: glow_text(str(k), font("Bold", 340), glow=HL or (60, 170, 255), gr=22) for k in (1, 2, 3)}
@@ -383,6 +384,16 @@ def frame(i):
         ux, uy, us = SC["ui"]; bx = (200, 300, 1720, 880)
         cr = ui.crop(bx); cr = cr.resize((int(cr.width * us), int(cr.height * us)), Image.LANCZOS)
         ui = Image.new("RGBA", c.size, (0, 0, 0, 0)); ui.alpha_composite(cr, (int(ux - 760 * us), int(uy - 290 * us)))
+    if SC.get("ui_panel"):                       # frosted dark card behind the timer block
+        bb = ui.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+        if bb:
+            px0, py0, px1, py1 = max(0, bb[0] - 26), max(0, bb[1] - 18), min(W, bb[2] + 26), min(H, bb[3] + 18)
+            reg_ = c.crop((px0, py0, px1, py1)).filter(ImageFilter.GaussianBlur(9))
+            reg_ = Image.blend(reg_, Image.new("RGBA", reg_.size, (22, 26, 40, 255)), SC.get("panel_a", 0.42))
+            mk = Image.new("L", reg_.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, reg_.width - 1, reg_.height - 1], 26, fill=255)
+            pa_ = ramp(t, T0 - 0.25, T0 + 0.25) * (1 - ramp(t, T1 + 0.4, T1 + 0.7)) if t < T1 + 0.7 else 0
+            mk = mk.point(lambda v: int(v * pa_))
+            c.paste(reg_, (px0, py0), mk)
     c.alpha_composite(ui)
     WR = CFG["warnings"][0]["remaining"]; wa = fade_win(t, T1 - WR, T1 - WR + 4.0, 0.4)
     if wa > 0:

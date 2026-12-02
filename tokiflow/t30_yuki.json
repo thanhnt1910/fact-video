@@ -32,7 +32,7 @@
     "effect": "snowroom",
     "petals": false,
     "lamp": null,
-    "dark": 0.0,
+    "dark": 0.34,
     "halo": [
       18,
       26,
@@ -43,8 +43,8 @@
       30,
       10
     ],
-    "halo_gs": 1.2,
-    "label_gs": 0.8,
+    "halo_gs": 1.5,
+    "label_gs": 1.2,
     "logo_icon": true,
     "bar_half": 380,
     "life": true,
@@ -73,10 +73,28 @@
     "sway": 2.6,
     "puff_period": 37.0,
     "ui": [
-      1300,
-      470,
-      0.72
-    ]
+      1290,
+      430,
+      1.0
+    ],
+    "digit_col": [
+      246,
+      248,
+      252
+    ],
+    "digit_col_warm": [
+      255,
+      226,
+      200
+    ],
+    "ui_panel": false,
+    "dark_c": [
+      1290,
+      400,
+      560,
+      300
+    ],
+    "bar_y": 745
   },
   "bgm_style": "wafu_piano",
   "bpm": 62,

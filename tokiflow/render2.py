@@ -53,7 +53,7 @@ if SC["effect"] == "rain":
     xs = rng.uniform(0, W + 100, n); ys = rng.uniform(0, H, n)
     ks = rng.integers(2, 5, n)                     # whole wraps per loop -> seamless
     ln = rng.uniform(16, 40, n); al = rng.integers(40, 100, n)
-elif SC["effect"] == "mist":
+elif SC["effect"] in ("mist", "snowroom"):
     LOOP = 1; n = 0
     def _tile_noise(gw, gh, seed):
         r = np.random.default_rng(seed).random((gh, gw))
@@ -64,7 +64,7 @@ elif SC["effect"] == "mist":
     fog = np.clip((fog - 0.35) / 0.4, 0, 1)
     band = np.exp(-((np.arange(H) - SC.get("mist_y", 500)) / SC.get("mist_h", 85)) ** 2)[:, None]
     FOG = (fog * band * SC.get("mist_a", 0.5) + 0.04)[..., None] * mask    # alpha, inside window only
-    FOGC = np.array([238, 240, 236], np.float32)
+    FOGC = np.array(SC.get("fog_c", [238, 240, 236]), np.float32)
     if SC.get("life"):
         # second, low ground fog over the rice field (moves the other way)
         fog2 = 0.6 * _tile_noise(10, 6, 7) + 0.4 * _tile_noise(22, 12, 8)
@@ -204,6 +204,8 @@ def bar(c, frac, a):
     c.alpha_composite(ov, (X0, Y0))
 
 def background(i, t):
+    if SC["effect"] == "snowroom":
+        return snowroom(t)
     if SC["effect"] != "mist":
         return LOOPF[i % LOOP].convert("RGBA")
     sh = int(t * SC.get("mist_speed", 14)) % W
@@ -233,7 +235,7 @@ def background(i, t):
 def draw_life(c, t):
     if not SC.get("life"): return
     lay = Image.new("RGBA", (W, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)   # sky strip y 0..360
-    for k, (per, ph, y0b, sz) in enumerate([(52, 0.10, 150, 15), (52, 0.16, 180, 11), (71, 0.55, 110, 13), (71, 0.60, 140, 10)]):
+    for k, (per, ph, y0b, sz) in enumerate([] if SC.get("no_birds") else ([(52, 0.10, 150, 15), (52, 0.16, 180, 11), (71, 0.55, 110, 13), (71, 0.60, 140, 10)])):
         u = ((t / per + ph) % 1.0) / 0.42              # visible only for ~42% of the cycle
         if u > 1: continue
         x = MX1 - 20 - u * (MX1 - MX0 - 40)
@@ -250,18 +252,112 @@ def draw_life(c, t):
         x = sw_ + 8 * math.sin(2 * math.pi * (u * 1.4 + k * 0.17)) + 14 * u
         y = sh_ + 20 - u * sh_
         r = 7 + 15 * u
-        al = int(120 * math.sin(math.pi * min(1, u * 1.15)) ** 1.5)
+        al = int(SC.get("steam_a", 120) * math.sin(math.pi * min(1, u * 1.15)) ** 1.5)
         sd.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, al))
     st = st.filter(ImageFilter.GaussianBlur(7))
     c.alpha_composite(st, (sx - sw_, sy - sh_ - 20))
 
 BASE_NP = np.asarray(LOOPF[0], np.float32)
 
+# ======================= snowy tatami room ("snowroom") =======================
+if SC["effect"] == "snowroom":
+    import cv2
+    _r = np.random.default_rng(77)
+    BX0, BY0, BX1, BY1 = MX0, MY0, MX1 + 1, MY1 + 1; BW, BH = BX1 - BX0, BY1 - BY0
+    SNOW = [dict(n=210, v=24, sz=(0.9, 1.7), al=(110, 185), sw=(2, 7), f=(0.15, 0.4)),
+            dict(n=75, v=58, sz=(2.2, 3.5), al=(205, 245), sw=(6, 18), f=(0.2, 0.5))]
+    for L in SNOW:
+        n_ = L["n"]
+        L.update(x=_r.uniform(0, BW + 80, n_), y=_r.uniform(0, BH + 30, n_), sz_=_r.uniform(*L["sz"], n_),
+                 al_=_r.integers(*L["al"], n_), sw_=_r.uniform(*L["sw"], n_), f_=_r.uniform(*L["f"], n_), ph=_r.uniform(0, 6.28, n_))
+    PUFF_PTS = SC.get("puffs", [[1650, 150], [1710, 300], [1625, 420], [1745, 480], [1180, 110], [1330, 240]])
+    PUFF_T = SC.get("puff_period", 37.0)
+    LANT = SC.get("lantern", [585, 126]); LR = SC.get("lantern_r", 380)
+    _d = np.sqrt((xx - LANT[0]) ** 2 + ((yy - LANT[1]) * 1.1) ** 2)
+    GL = (np.clip(1 - _d / LR, 0, 1) ** 2)[..., None] * np.array([255, 190, 110], np.float32)
+    CAT = SC.get("cat", [1250, 800, 1800, 1045])
+    _cw, _ch = CAT[2] - CAT[0], CAT[3] - CAT[1]
+    _fy = np.clip(np.minimum(np.arange(_ch), np.arange(_ch)[::-1]) / 14.0, 0, 1)[:, None]
+    _fx = np.clip(np.minimum(np.arange(_cw), np.arange(_cw)[::-1]) / 14.0, 0, 1)[None, :]
+    CATF = (_fy * _fx)[..., None].astype(np.float32)
+    # sway profile for the pine branches in the right pane (and a tiny bit for the tops of centre pines)
+    _xs = np.arange(BX0, BX1)[None, :]; _ys = np.arange(BY0, BY1)[:, None]
+    SWAY = (np.where(_xs >= 1545, 1.0, 0.0) * np.clip(_ys / 250.0, 0.25, 1) * (_ys < 600)
+            + np.where(_xs < 1545, 0.22, 0.0) * (_ys < 250)).astype(np.float32)
+    DUST = dict(x=_r.uniform(-1, 1, 26), y=_r.uniform(0, 1, 26), ph=_r.uniform(0, 6.28, 26), sp=_r.uniform(5, 10, 26), sz=_r.uniform(1.3, 2.6, 26))
+
+def snowroom(t):
+    out = BASE_NP.copy()
+    # cat breathing: region scaled slightly about its bottom centre, feathered back in
+    x0, y0, x1, y1 = CAT
+    a = 0.0055 + 0.0055 * math.sin(2 * math.pi * t / 4.2)
+    reg0 = out[y0:y1, x0:x1]
+    nh, nw = int(round(_ch * (1 + a))), int(round(_cw * (1 + a * 0.35)))
+    sc = cv2.resize(reg0, (nw, nh), interpolation=cv2.INTER_LINEAR)[nh - _ch:, (nw - _cw) // 2:(nw - _cw) // 2 + _cw]
+    out[y0:y1, x0:x1] = reg0 * (1 - CATF) + sc * CATF
+    # lantern glow breathing
+    k = 0.075 + 0.04 * math.sin(2 * math.pi * t / 9.0) + 0.012 * math.sin(2 * math.pi * t / 2.7 + 1.0)
+    out += GL * k
+    reg = out[BY0:BY1, BX0:BX1]
+    m_ = mask[BY0:BY1, BX0:BX1]
+    # branches / pines swaying in the wind
+    dx = SWAY * (SC.get("sway", 2.6) * np.sin(2 * np.pi * (t / 7.0 + _ys / 320.0)) + 0.8 * np.sin(2 * np.pi * (t / 3.3 + _ys / 140.0)))
+    cols = np.clip(_xs + np.round(dx).astype(int), 0, W - 1)
+    warped = BASE_NP[_ys, cols]
+    reg = reg * (1 - m_) + warped * m_
+    # low mist
+    sh = int(t * SC.get("mist_speed", 12)) % W
+    af = np.roll(FOG, sh, axis=1)[BY0:BY1, BX0:BX1]
+    reg = reg + af * (FOGC - reg)
+    # falling snow (two depth layers) + puffs shaken off the branches
+    lay = Image.new("L", (BW, BH), 0); d = ImageDraw.Draw(lay)
+    for L in SNOW:
+        yy_ = (L["y"] + L["v"] * t) % (BH + 30) - 15
+        xx_ = (L["x"] - 9.0 * t + L["sw_"] * np.sin(2 * np.pi * L["f_"] * t + L["ph"])) % (BW + 80) - 40
+        for x, y, r_, al_ in zip(xx_, yy_, L["sz_"], L["al_"]):
+            d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=int(al_))
+    pk = int((t - 14.0) // PUFF_T) if t >= 14.0 else -1
+    if pk >= 0:
+        tau = (t - 14.0) - pk * PUFF_T
+        if tau < 3.0:
+            pts = [PUFF_PTS[(pk + j) % len(PUFF_PTS)] for j in range(2)]
+            pr = np.random.default_rng(1000 + pk)
+            fade = 1 - tau / 3.0
+            for (px, py) in pts:
+                bx, by = px - BX0, py - BY0
+                for _ in range(26):
+                    vx, vy0, s0 = pr.uniform(-22, 22), pr.uniform(-10, 8), pr.uniform(1.4, 2.8)
+                    x = bx + pr.uniform(-18, 18) + vx * tau; y = by + pr.uniform(-8, 8) + vy0 * tau + 0.5 * 48 * tau * tau
+                    d.ellipse([x - s0, y - s0, x + s0, y + s0], fill=int(230 * fade))
+                pf = Image.new("L", (BW, BH), 0)
+                ImageDraw.Draw(pf).ellipse([bx - 14 - 12 * tau, by - 10 - 8 * tau, bx + 14 + 12 * tau, by + 10 + 8 * tau], fill=int(70 * fade))
+                lay = ImageChops.lighter(lay, pf.filter(ImageFilter.GaussianBlur(6)))
+    lay = lay.filter(ImageFilter.GaussianBlur(0.55))
+    fx = np.asarray(lay, np.float32)[..., None] / 255 * m_
+    reg = reg + fx * (np.array([246, 249, 255], np.float32) - reg) * 0.95
+    out[BY0:BY1, BX0:BX1] = reg
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+
+def draw_dust(c, t):
+    if SC["effect"] != "snowroom": return
+    lay = Image.new("RGBA", (500, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(26):
+        u = (DUST["y"][i] - t * DUST["sp"][i] / 420.0) % 1.0
+        x = 250 + DUST["x"][i] * 210 + 14 * math.sin(2 * math.pi * (t * 0.11 + DUST["ph"][i]))
+        y = 30 + u * 370
+        tw = 0.55 + 0.45 * math.sin(2 * math.pi * (t * 0.23 + DUST["ph"][i]))
+        edge = math.sin(math.pi * u)
+        r_ = DUST["sz"][i]
+        d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=(255, 232, 175, int(150 * tw * edge)))
+    lay = lay.filter(ImageFilter.GaussianBlur(0.6))
+    c.alpha_composite(lay, (LANT[0] - 250 + 10, LANT[1] - 40))
+
 def frame(i):
     t = i / FPS
     c = background(i, t)
     draw_petals(c, t)
     draw_life(c, t)
+    draw_dust(c, t)
     if ICON is not None: c.alpha_composite(ICON, (88, 21))
     put(c, LOGO, 270 + LOGO.width / 2 - 24, 96, 0.95)
     put(c, INTRO, 960, 500, fade_win(t, 0.4, CFG["intro_sec"], 0.5))
@@ -270,18 +366,24 @@ def frame(i):
         if a0 <= t < a0 + 1:
             p = t - a0
             put(c, CDN[num], 960, 480, 1 - ramp(p, 0.6, 0.98), 1.25 - 0.25 * ease_out(min(1, p / 0.35)))
+    ui = Image.new("RGBA", c.size, (0, 0, 0, 0))
     pa = ramp(t, T0 - 0.25, T0 + 0.25)
     if pa > 0:
         if t < T1 + 0.7:
             rem = max(0, math.ceil(D - (t - T0) - 1e-9)) if t >= T0 else D
             a = pa * (1 - ramp(t, T1 + 0.4, T1 + 0.7))
-            put(c, clock(rem, rem <= CFG["tick_last_sec"]), 960, 470, a * 0.92)
-            label_with_lines(c, 665, a)
-            bar(c, min(1, max(0, (t - T0) / D)), a)
+            put(ui, clock(rem, rem <= CFG["tick_last_sec"]), 960, 470, a * 0.92)
+            label_with_lines(ui, 665, a)
+            bar(ui, min(1, max(0, (t - T0) / D)), a)
         else:
             a = ramp(t, T1 + 0.7, T1 + 1.1)
-            put(c, END, 960, 470, a, 1.08 - 0.08 * ease_out(min(1, (t - T1 - 0.7) / 0.5)))
-            put(c, ENDSUB, 960, 660, ramp(t, T1 + 1.1, T1 + 1.6))
+            put(ui, END, 960, 470, a, 1.08 - 0.08 * ease_out(min(1, (t - T1 - 0.7) / 0.5)))
+            put(ui, ENDSUB, 960, 660, ramp(t, T1 + 1.1, T1 + 1.6))
+    if SC.get("ui"):
+        ux, uy, us = SC["ui"]; bx = (200, 300, 1720, 880)
+        cr = ui.crop(bx); cr = cr.resize((int(cr.width * us), int(cr.height * us)), Image.LANCZOS)
+        ui = Image.new("RGBA", c.size, (0, 0, 0, 0)); ui.alpha_composite(cr, (int(ux - 760 * us), int(uy - 290 * us)))
+    c.alpha_composite(ui)
     WR = CFG["warnings"][0]["remaining"]; wa = fade_win(t, T1 - WR, T1 - WR + 4.0, 0.4)
     if wa > 0:
         ov = Image.new("RGBA", c.size, (0, 0, 0, 0)); hw = WARN.width / 2 - 30

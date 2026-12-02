@@ -18,7 +18,7 @@ def write(name, x):
         f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(pcm.tobytes())
 
 # ---------------- seamless music loop ---------------------------------------
-BPM = 72; beat = 60 / BPM; bar = beat * 4
+BPM = CFG.get('bpm', 72); beat = 60 / BPM; bar = beat * 4
 BARS = 64                                  # 64 bars = 213.3 s, then repeats
 L = int(round(BARS * bar * SR))
 out = np.zeros((L, 2))
@@ -43,26 +43,58 @@ def pad(notes, dur):
     s = sum(np.sin(2*np.pi*hz(m+12)*t + k) for k, m in enumerate(notes)) / len(notes)
     return s * np.minimum(1, t/1.2) * np.minimum(1, (dur - t)/1.2)
 
-# two progressions alternate every 16 bars for variety
-PROGS = [[([53,57,60,64,67],41), ([52,55,59,62,67],40), ([50,53,57,60,64],38), ([48,52,55,59,62],36)],
-         [([50,53,57,60,64],38), ([46,50,53,57,60],34), ([48,52,55,59,64],36), ([53,57,60,64,69],41)]]
-penta = [65, 67, 69, 72, 74, 77, 79]
-last = 3
-for b in range(BARS):
-    notes, root = PROGS[(b // 16) % 2][b % 4]
-    t0 = b * bar
-    for k, m in enumerate(notes):
-        add(epiano(hz(m), bar * 0.95, 0.5), t0 + k * 0.03, pan=-0.3 + 0.15 * k)
-    for k, m in enumerate(notes[1:4]):
-        add(epiano(hz(m), beat * 1.4, 0.22), t0 + 2.5 * beat + k * 0.02, pan=0.2)
-    add(bass(hz(root), beat * 2.2), t0, gain=0.3)
-    add(bass(hz(root + 7), beat * 1.2), t0 + 2.5 * beat, gain=0.15)
-    add(pad(notes, bar + 1.0), t0 - 0.5, gain=0.18)
-    if b % 16 >= 2:                         # melody rests 2 bars every 16
-        for bt in (0.0, 1.5, 3.0):
-            if rng.random() < 0.5:
-                last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(penta) - 1))
-                add(epiano(hz(penta[last]), beat * 2.5, 0.32), t0 + bt * beat, pan=0.35)
+
+STYLE = CFG.get("bgm_style", "lofi")
+def piano(f, dur, vel):          # soft felt-piano: few partials, quick-ish decay, gentle attack
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = sum(a * np.sin(2*np.pi*f*k*(1 + 0.0004*k*k)*t) * np.exp(-t / (tau)) for k, a, tau in [(1,1,2.4),(2,0.32,1.2),(3,0.12,0.7),(4,0.05,0.4)])
+    s *= np.minimum(1, t/0.010) * np.minimum(1, (dur - t)/0.25)
+    return s * vel
+def pluck(f, d=1.8, damp=0.9955):   # Karplus-Strong string (koto-like)
+    n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N)
+    buf = np.convolve(buf, np.ones(5) / 5, "same"); o = np.zeros(n)
+    for i in range(n):
+        j = i % N; o[i] = buf[j]; buf[j] = damp * 0.5 * (buf[j] + buf[(j + 1) % N])
+    return o * np.minimum(1, np.arange(n) / (0.004 * SR)) * np.minimum(1, (d - np.arange(n) / SR) / 0.3)
+if STYLE == "wafu_piano":
+    PA = [([50,57,61,66,69],38), ([59,62,66,69,73],35), ([55,59,62,66,71],43), ([57,62,64,67,69],45)]
+    PB = [([55,59,62,66,71],43), ([54,57,62,66,69],42), ([52,55,59,62,67],40), ([57,62,64,67,69],45)]
+    yo = [74, 76, 79, 81, 83, 86, 88]            # D E G A B (yo scale), upper octave
+    last = 3; ARP = [0, 2, 1, 3, 2, 4, 3, 1]
+    for b in range(BARS):
+        notes, root = (PA, PB)[(b // 16) % 2][b % 4]; t0 = b * bar
+        add(bass(hz(root), beat * 3.0), t0, gain=0.34)
+        add(pad(notes, bar + 1.2), t0 - 0.6, gain=0.22)
+        for k, ix in enumerate(ARP):
+            if b % 8 == 7 and k >= 4: continue       # breathe at the end of each 8 bars
+            add(piano(hz(notes[ix]), beat * 1.8, 0.30 + 0.06 * rng.random()), t0 + k * beat * 0.5 + rng.normal(0, 0.008), pan=-0.25 + 0.1 * ix)
+        if b % 16 >= 2:
+            for bt in (0.0, 1.5, 3.0):
+                if rng.random() < 0.4:
+                    last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(yo) - 1))
+                    add(pluck(hz(yo[last] - 12), 2.0), t0 + bt * beat, pan=0.3, gain=0.55)
+else:
+    # two progressions alternate every 16 bars for variety
+    PROGS = [[([53,57,60,64,67],41), ([52,55,59,62,67],40), ([50,53,57,60,64],38), ([48,52,55,59,62],36)],
+             [([50,53,57,60,64],38), ([46,50,53,57,60],34), ([48,52,55,59,64],36), ([53,57,60,64,69],41)]]
+    penta = [65, 67, 69, 72, 74, 77, 79]
+    last = 3
+    for b in range(BARS):
+        notes, root = PROGS[(b // 16) % 2][b % 4]
+        t0 = b * bar
+        for k, m in enumerate(notes):
+            add(epiano(hz(m), bar * 0.95, 0.5), t0 + k * 0.03, pan=-0.3 + 0.15 * k)
+        for k, m in enumerate(notes[1:4]):
+            add(epiano(hz(m), beat * 1.4, 0.22), t0 + 2.5 * beat + k * 0.02, pan=0.2)
+        add(bass(hz(root), beat * 2.2), t0, gain=0.3)
+        add(bass(hz(root + 7), beat * 1.2), t0 + 2.5 * beat, gain=0.15)
+        add(pad(notes, bar + 1.0), t0 - 0.5, gain=0.18)
+        if b % 16 >= 2:                         # melody rests 2 bars every 16
+            for bt in (0.0, 1.5, 3.0):
+                if rng.random() < 0.5:
+                    last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(penta) - 1))
+                    add(epiano(hz(penta[last]), beat * 2.5, 0.32), t0 + bt * beat, pan=0.35)
+
 
 f = np.fft.rfftfreq(L, 1 / SR)
 tone_shape = 1 / (1 + (f / 5000) ** 2) * (1 - 1 / (1 + (f / 35) ** 4))
@@ -78,16 +110,18 @@ for ch in range(2):                          # circular reverb (FFT length = loo
 mix = out + 0.35 * wet
 for ch in range(2):
     mix[:, ch] = np.fft.irfft(np.fft.rfft(mix[:, ch]) * tone_shape, L)
-mix = mix / np.sqrt(np.mean(mix ** 2)) * db(-22)
+mix = mix / np.sqrt(np.mean(mix ** 2)) * db(-22 + CFG.get("music_gain_db", 0))
 write("music_loop.wav", mix)
 
 # ---------------- SFX -------------------------------------------------------
 def tone(dur, partials, attack=0.003):
     n = int(dur * SR); t = np.arange(n) / SR
     return sum(a * np.sin(2*np.pi*fr*ratio*t) * np.minimum(1, t/attack) * np.exp(-t/tau) for ratio, a, tau, fr in partials)
-def pi_():
-    n = int(0.16 * SR); return tone(0.16, [(1,1,0.05,1046.5),(2,0.15,0.03,1046.5)]) * np.minimum(1, (0.16 - np.arange(n)/SR)/0.02)
-def pon(): return tone(1.8, [(1,1,0.55,1568),(2,0.35,0.3,1568),(3,0.12,0.2,1568)])
+def pi_():   # soft round "pi": lower pitch, slow attack, almost pure sine (no click / no sharp highs)
+    d = 0.22; n = int(d * SR)
+    return tone(d, [(1,1,0.09,784.0),(2,0.04,0.05,784.0)], 0.014) * np.minimum(1, (d - np.arange(n)/SR)/0.06)
+def pon():   # soft "poon": 880 Hz, gentle attack, few harmonics
+    return tone(2.2, [(1,1,0.75,880.0),(2,0.10,0.4,880.0),(3,0.02,0.2,880.0)], 0.025)
 def bell(fr, dur):
     s = tone(dur, [(1,1,1.6,fr),(2.0,0.45,1.0,fr),(3.01,0.25,0.6,fr),(4.2,0.15,0.35,fr),(5.43,0.08,0.25,fr)], 0.002)
     k = int(0.015*SR); s[:k] += rng.standard_normal(k) * np.exp(-np.arange(k)/(0.004*SR)) * 0.15
@@ -100,9 +134,16 @@ def chime():
         s = bell(fr, 3.5 if k == 7 else 2.6); i = int((k*step + (0.6 if k >= 4 else 0)) * SR); o[i:i+len(s)] += s
     return o
 start = np.zeros(int((T0 + 2) * SR))
+KAL = [392.0, 329.6, 261.6]
 for k in range(CFG["countdown_from"]):
-    i = int((CFG["intro_sec"] + k) * SR); s = pi_() * db(-14); start[i:i+len(s)] += s
-i = int(T0 * SR); s = pon() * db(-11); start[i:i+len(s)] += s
+    i = int((CFG["intro_sec"] + k) * SR)
+    if CFG.get("countdown_sfx") == "kalimba":
+        f0 = KAL[k % 3]; s = tone(1.3, [(1,1,0.45,f0),(5.4,0.06,0.05,f0),(2,0.08,0.2,f0)], 0.004) * db(-19)
+    else:
+        s = pi_() * db(-19)
+    start[i:i+len(s)] += s
+if CFG.get("start_pon", True):
+    i = int(T0 * SR); s = pon() * db(-17); start[i:i+len(s)] += s
 write("sfx_start.wav", start)
 write("sfx_end.wav", chime() * db(-11))
 

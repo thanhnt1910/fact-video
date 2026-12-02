@@ -1,0 +1,86 @@
+{
+  "title": "30分集中タイマー",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "label": "集中タイム",
+  "duration_sec": 1800,
+  "intro_text": "集中タイム、はじめます",
+  "intro_sec": 3,
+  "countdown_from": 3,
+  "warnings": [
+    {
+      "remaining": 300,
+      "text": "残り5分",
+      "sound": "none"
+    }
+  ],
+  "tick_last_sec": 5,
+  "end_text": "終了",
+  "end_sub": "おつかれさまでした",
+  "end_chime": "school_chime",
+  "bgm": "wafu_piano",
+  "outro_sec": 14,
+  "logo": "トキフロー",
+  "tick_sound": false,
+  "music_seed": 30,
+  "scene": {
+    "bg": "bg_yuki.png",
+    "mask": "mask_yuki.png",
+    "effect": "snowroom",
+    "petals": false,
+    "lamp": null,
+    "dark": 0.0,
+    "halo": [
+      18,
+      26,
+      48
+    ],
+    "halo_warm": [
+      60,
+      30,
+      10
+    ],
+    "halo_gs": 1.2,
+    "label_gs": 0.8,
+    "logo_icon": true,
+    "bar_half": 380,
+    "life": true,
+    "no_birds": true,
+    "steam": [
+      1212,
+      642,
+      46,
+      100
+    ],
+    "steam_a": 150,
+    "fog_c": [
+      232,
+      238,
+      246
+    ],
+    "mist_y": 340,
+    "mist_h": 90,
+    "mist_a": 0.55,
+    "mist_speed": 12,
+    "lantern": [
+      585,
+      126
+    ],
+    "lantern_r": 380,
+    "sway": 2.6,
+    "puff_period": 37.0,
+    "ui": [
+      1300,
+      470,
+      0.72
+    ]
+  },
+  "bgm_style": "wafu_piano",
+  "bpm": 62,
+  "countdown_sfx": "kalimba",
+  "start_pon": false,
+  "music_gain_db": -2.5
+}

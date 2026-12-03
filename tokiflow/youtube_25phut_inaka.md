@@ -46,3 +46,16 @@
 - Nội dung thay đổi/tổng hợp (Altered or synthetic content): chọn **Không** (tranh anime, phi thực tế)
 - Danh sách phát: 集中タイマー｜勉強・作業用
 - Âm thanh: nhạc nền và chuông đều do kênh tự tạo bằng code
+
+## Bình luận ghim (dán rồi ghim)
+
+ご視聴ありがとうございます🌾
+朝霧の田んぼを眺めながら、25分間いっしょに集中しましょう。
+
+📌 チャプター
+0:06 集中タイム スタート
+20:06 残り5分
+25:06 終了
+
+ポモドーロの1セットにちょうどいい長さです。最後に学校のチャイムが鳴ります。
+今日の目標は何ですか？ コメントで教えてください⛩️

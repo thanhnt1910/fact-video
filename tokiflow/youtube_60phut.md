@@ -42,3 +42,16 @@
 - Thumbnail: `thumbnail_60phut.jpg` (1280×720)
 - Nội dung thay đổi/tổng hợp (Altered or synthetic content): không bắt buộc vì đây là tranh anime, không phải cảnh thật; tuỳ chủ kênh.
 - Âm thanh: nhạc nền và chuông đều do kênh tự tạo bằng code, không dùng nhạc của bên thứ ba.
+
+## Bình luận ghim (dán rồi ghim)
+
+ご視聴ありがとうございます☔
+雨の夜の勉強部屋で、60分間いっしょに集中しましょう。
+
+📌 チャプター
+0:06 集中タイム スタート
+55:06 残り5分
+1:00:06 終了
+
+最後に学校のチャイムが鳴ります。途中で音は鳴らないので、安心して取り組んでください。
+今日は何を頑張りますか？ コメントで教えてもらえるとうれしいです🌸

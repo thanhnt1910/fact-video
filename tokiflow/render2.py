@@ -4,6 +4,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 CFG = json.load(open(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else "demo.json"))
+if CFG.get("renderer") == "kw":                      # kiểu kawaii: bộ dựng riêng
+    import runpy; runpy.run_path("render_kw.py", run_name="__main__"); sys.exit()
 W, H, FPS = 1920, 1080, 30
 D = CFG["duration_sec"]; T0 = CFG["intro_sec"] + CFG["countdown_from"]; T1 = T0 + D
 TOTAL = T1 + CFG["outro_sec"]

@@ -1,5 +1,5 @@
-t30_kw_yuki.json
-tokiflow-30phut-kw-yuki-v1
-TokiFlow_30phut_tap_trung_yuki_kawaii
-tokiflow/youtube_30phut_kw_yuki.md
-tokiflow/thumbnail_30phut_kw_yuki.jpg
+t25_kw_ga.json
+tokiflow-25phut-kw-ga-v1
+TokiFlow_25phut_tap_trung_ga_kawaii
+tokiflow/youtube_25phut_kw_ga.md
+tokiflow/thumbnail_25phut_kw_ga.jpg

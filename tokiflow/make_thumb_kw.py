@@ -14,5 +14,5 @@ tag = R.glyph("終了チャイム", R.font(56), (255, 255, 255), R.BROWN, 6, sha
 ov = Image.new("RGBA", c.size, (0, 0, 0, 0))
 ImageDraw.Draw(ov).rounded_rectangle([960 - tag.width / 2 - 30, 690, 960 + tag.width / 2 + 30, 780], 45, fill=(255, 200, 210, 235), outline=R.BROWN + (255,), width=6)
 c.alpha_composite(ov); R.put(c, tag, 960, 735)
-c.alpha_composite(R.ICON, (50, 22))
+R.put_logo(c)
 c.convert("RGB").resize((1280, 720), Image.LANCZOS).save(out, quality=92)

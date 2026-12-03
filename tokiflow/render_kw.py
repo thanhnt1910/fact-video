@@ -25,6 +25,7 @@ y0 = (im.height - H) // 2
 im = im.crop((0, y0, W, y0 + H))
 Y0 = y0
 BASE = np.asarray(im, np.float32)
+EFF = set(SC.get("effects", ["snow", "lantern", "breath"]))
 
 # quầng sáng mờ phía sau đồng hồ (làm sẵn vào nền)
 G = Image.new("L", (W, H), 0)
@@ -45,13 +46,49 @@ WCOL = np.array([255, 205, 130], np.float32)
 XPH = (np.arange(W, dtype=np.float32)[None, :, None]) / 170.0
 
 # vùng "thở": (hộp x0,y0,x1,y1, biên độ, chu kỳ, pha)
-BREATH = [(SC.get("girl", [1170, 725, 1320, 1060]), 0.008, 4.6, 0.0),
-          (DOG, 0.010, 3.2, 1.3)]
+BREATH = [(SC.get("girl", [1170, 725, 1320, 1060]), 0.008, 4.6, 0.0)] + ([(DOG, 0.010, 3.2, 1.3)] if "dog" in SC else [])
 def _feather(w, h, f=14):
     fy = np.clip(np.minimum(np.arange(h), np.arange(h)[::-1]) / f, 0, 1)[:, None]
     fx = np.clip(np.minimum(np.arange(w), np.arange(w)[::-1]) / f, 0, 1)[None, :]
     return (fy * fx)[..., None].astype(np.float32)
 FEATH = [_feather(b[0][2] - b[0][0], b[0][3] - b[0][1]) for b in BREATH]
+
+# ---- hiệu ứng cho cảnh ga tàu quê ----
+_r, _g, _b = BASE[..., 0], BASE[..., 1], BASE[..., 2]
+_yy = np.arange(H)[:, None]
+GRASS = ((_g > _b + 60) & (_r > 150) & (_g > 170) & (_yy > 740) & (_yy < 1010)).astype(np.float32)
+LEAFM = ((_g > _r + 8) & (_g > _b + 70) & (_yy < 340) & (np.arange(W)[None, :] < 600)).astype(np.float32)
+PAVE = ((np.max(BASE, axis=2) - np.min(BASE, axis=2) < 38) & (_r > 150) & (_yy > 880) & (np.arange(W)[None, :] > 860)).astype(np.float32)
+GRASS_F = np.asarray(Image.fromarray((GRASS * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), np.float32)[..., None] / 255
+LEAF_F = np.asarray(Image.fromarray((LEAFM * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)), np.float32)[..., None] / 255
+PAVE_F = np.asarray(Image.fromarray((PAVE * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32)[..., None] / 255
+SKYM = (((_b > _g + 20) & (_b > 200)) | (np.minimum(np.minimum(_r, _g), _b) > 215)) & (_yy < 330)
+SKY_F = np.asarray(Image.fromarray((SKYM * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2)), np.float32)[..., None] / 255
+_cols = np.arange(W)[None, :]
+_rows = np.arange(H)[:, None]
+
+def _cloud_sprite(w, h, seed):
+    rr = np.random.default_rng(seed)
+    S = 3
+    im_ = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im_)
+    base_y = int(h * 0.72) * S
+    n = 6
+    for k in range(n):
+        cx = int((0.15 + 0.7 * k / (n - 1)) * w * S); r = int(rr.uniform(0.22, 0.34) * h * S * (1.25 if 1 <= k <= n - 2 else 0.9))
+        d.ellipse([cx - r, base_y - r * 1.3, cx + r, base_y + r * 0.7], fill=(250, 252, 255, 255))
+    d.rectangle([0, base_y + int(0.2 * h * S), w * S, h * S], fill=(0, 0, 0, 0))
+    a_ = np.asarray(im_, np.float32)
+    ys_ = np.arange(h * S)[:, None] / (h * S)
+    shade = np.clip((ys_ - 0.55) / 0.35, 0, 1)[..., None] * np.array([40, 30, 14], np.float32)   # bóng xanh nhạt phía dưới
+    a_[..., :3] = a_[..., :3] - shade
+    out_ = Image.fromarray(np.clip(a_, 0, 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    al = out_.getchannel("A").point(lambda v: int(v * 0.9))
+    out_.putalpha(al)
+    return out_.filter(ImageFilter.GaussianBlur(0.8))
+CLOUDS = [dict(sp=_cloud_sprite(w, h, sd), x0=x0, y=y, v=v) for (w, h, sd, x0, y, v) in
+          [(340, 110, 1, 200, 70, 6.5), (260, 90, 2, 1150, 190, 5.0), (420, 120, 3, 1700, 40, 7.5), (300, 95, 4, 700, 15, 5.8)]]
+LEAVES = [dict(x0=170, y0=220, T=21.0, off=0.0, sz=16), dict(x0=330, y0=250, T=27.0, off=9.0, sz=13), dict(x0=80, y0=300, T=24.0, off=15.0, sz=14)]
+BIRD_T, BIRD_DUR = 83.0, 26.0
 
 # tuyết
 rng = np.random.default_rng(7)
@@ -64,6 +101,27 @@ for L in LAYERS:
 
 def background(t):
     out = BASE.copy()
+    if "clouds" in EFF:                         # mây phẳng trôi chậm, vẽ trước (dưới đồng hồ, dưới cây)
+        cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for C in CLOUDS:
+            x = (C["x0"] + C["v"] * t) % (W + 600) - 400
+            cl.alpha_composite(C["sp"], (int(x), int(C["y"] + 6 * math.sin(2 * math.pi * t / 40.0 + C["x0"]))))
+        ca = np.asarray(cl, np.float32); al = ca[..., 3:4] / 255 * SKY_F
+        out = out * (1 - al) + ca[..., :3] * al
+    if "grass" in EFF:                          # lúa đung đưa
+        amp = np.clip((_rows - 740) / 260.0, 0.3, 1.0) * SC.get("grass_amp", 5.0)
+        dx = amp * np.sin(2 * np.pi * (_rows / 90.0 - t / 4.5 + _cols / 700.0)) + 0.4 * amp * np.sin(2 * np.pi * (_rows / 37.0 - t / 2.7))
+        cc = np.clip(_cols + np.round(dx).astype(int), 0, W - 1)
+        warped = BASE[_rows, cc]
+        out = out * (1 - GRASS_F) + warped * GRASS_F
+    if "leaves" in EFF:                         # tán lá lay nhẹ
+        dx = 2.4 * np.sin(2 * np.pi * (t / 5.5 + _rows / 160.0)) + 0.9 * np.sin(2 * np.pi * (t / 2.9 + _cols / 120.0))
+        cc = np.clip(_cols + np.round(dx).astype(int), 0, W - 1)
+        warped = BASE[_rows, cc]
+        out = out * (1 - LEAF_F) + warped * LEAF_F
+    if "dapple" in EFF:                         # đốm nắng trên sân ga lung linh
+        wv = 6.0 * np.sin(2 * math.pi * (t / 11.0 + _cols / 260.0 - _rows / 190.0))[..., None] + 3.0 * math.sin(2 * math.pi * t / 7.0)
+        out = out + wv * PAVE_F
     for (bx, amp, per, ph), fe in zip(BREATH, FEATH):
         x0, y0_, x1, y1 = bx; w, h = x1 - x0, y1 - y0_
         a = amp * (1 + math.sin(2 * math.pi * t / per + ph)) / 2
@@ -72,18 +130,44 @@ def background(t):
         sc = np.asarray(Image.fromarray(np.clip(reg0, 0, 255).astype(np.uint8)).resize((nw, nh), Image.BILINEAR), np.float32)
         sc = sc[nh - h:, (nw - w) // 2:(nw - w) // 2 + w]
         out[y0_:y1, x0:x1] = reg0 * (1 - fe) + sc * fe
-    k = 0.10 + 0.07 * np.sin(2 * math.pi * t / 5.5 + XPH)                    # đèn lồng sáng nhấp nhô lệch pha
-    out += WARM_CORE * 0.0 + (WARM_HALO * 0.55 + WARM_CORE * 0.35) * k * (WCOL - out) * 0.9
-    lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
-    for L in LAYERS:
-        yy = (L["y"] + L["v"] * t) % (H + 40) - 20
-        xx = (L["x"] - 10.0 * t + L["sw_"] * np.sin(2 * np.pi * L["f_"] * t + L["ph"])) % (W + 100) - 50
-        for x, y, r, al in zip(xx, yy, L["sz_"], L["al_"]):
-            d.ellipse([x - r, y - r, x + r, y + r], fill=int(al))
-    lay = lay.filter(ImageFilter.GaussianBlur(0.7))
-    fx = np.asarray(lay, np.float32)[..., None] / 255
-    out = out + fx * (np.array([252, 253, 255], np.float32) - out) * 0.95
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+    if "lantern" in EFF:
+        k = 0.10 + 0.07 * np.sin(2 * math.pi * t / 5.5 + XPH)
+        out += (WARM_HALO * 0.55 + WARM_CORE * 0.35) * k * (WCOL - out) * 0.9
+    if "snow" in EFF:
+        lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
+        for L in LAYERS:
+            yy = (L["y"] + L["v"] * t) % (H + 40) - 20
+            xx = (L["x"] - 10.0 * t + L["sw_"] * np.sin(2 * np.pi * L["f_"] * t + L["ph"])) % (W + 100) - 50
+            for x, y, r, al in zip(xx, yy, L["sz_"], L["al_"]):
+                d.ellipse([x - r, y - r, x + r, y + r], fill=int(al))
+        lay = lay.filter(ImageFilter.GaussianBlur(0.7))
+        fx = np.asarray(lay, np.float32)[..., None] / 255
+        out = out + fx * (np.array([252, 253, 255], np.float32) - out) * 0.95
+    img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
+    if "leaves" in EFF or "birds" in EFF:
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        if "leaves" in EFF:                     # vài chiếc lá rơi
+            for Lf in LEAVES:
+                p = ((t + Lf["off"]) % Lf["T"]) / Lf["T"]
+                x = Lf["x0"] + 520 * p + 40 * math.sin(2 * math.pi * p * 3)
+                y = Lf["y0"] + 760 * p
+                if y > 1000: continue
+                ang = 2 * math.pi * p * 2.2; sz = Lf["sz"]; al = int(255 * min(1, p * 8) * min(1, (1 - p) * 8))
+                pts = []
+                for u in np.linspace(0, 2 * math.pi, 14, endpoint=False):
+                    rx, ry = sz * math.cos(u), sz * 0.45 * math.sin(u)
+                    pts.append((x + rx * math.cos(ang) - ry * math.sin(ang), y + rx * math.sin(ang) + ry * math.cos(ang)))
+                d.polygon(pts, fill=(178, 208, 72, al), outline=(110, 140, 50, al))
+        if "birds" in EFF:                      # hai chú chim nhỏ bay ngang trời xa
+            tt = t % BIRD_T
+            if tt < BIRD_DUR:
+                p = tt / BIRD_DUR
+                for k, (dx_, dy_) in enumerate([(0, 0), (70, 22)]):
+                    x = W + 60 - (W + 160) * p + dx_; y = 58 + 14 * math.sin(2 * math.pi * p * 2 + k) + dy_
+                    fl = 7 * math.sin(2 * math.pi * (t * 1.6 + k * 0.3)); sz = 16
+                    d.line([(x - sz, y - 6 + fl), (x, y), (x + sz, y - 6 + fl)], fill=(70, 84, 106, 210), width=3, joint="curve")
+        img.alpha_composite(ov)
+    return img
 
 # ---------------- chữ ----------------
 def glyph(s, fnt, fill, stroke, sw, shadow=True):
@@ -125,6 +209,9 @@ WARN = glyph(CFG["warnings"][0]["text"], font(48), (255, 255, 255), BROWN, 6, sh
 LOGO = glyph("トキフロータイマー", font(40), (255, 255, 255), BROWN, 5, shadow=False)
 ICON = Image.open("logo_icon.png").convert("RGBA").resize((120, 120), Image.LANCZOS)
 
+def put_logo(c):                      # logo góc trên bên phải, mờ, không chữ
+    put(c, ICON, W - 44 - 60, 34 + 60, 0.55)
+
 BAR_W = 380
 def bar(c, frac, a, cy):
     ov = Image.new("RGBA", (1000, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
@@ -138,8 +225,7 @@ def bar(c, frac, a, cy):
 def frame(i):
     t = i / FPS
     c = background(t)
-    c.alpha_composite(ICON, (50, 22))
-    put(c, LOGO, 190 + LOGO.width / 2, 82, 0.95)
+    put_logo(c)
     put(c, INTRO, 960, CY, fade_win(t, 0.4, CFG["intro_sec"], 0.5))
     for k, num in enumerate((3, 2, 1)):
         a0 = CFG["intro_sec"] + k

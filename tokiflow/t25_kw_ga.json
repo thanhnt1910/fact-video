@@ -44,8 +44,8 @@
   ],
   "grass_amp": 5.0
  },
- "bgm_style": "wafu_piano",
- "bpm": 62,
+ "bgm_style": "summer_acoustic",
+ "bpm": 76,
  "countdown_sfx": "kalimba",
  "start_pon": false,
  "music_gain_db": -2.5,

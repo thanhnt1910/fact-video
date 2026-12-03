@@ -80,6 +80,36 @@ if STYLE == "wafu_piano":
                 if rng.random() < 0.4:
                     last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(yo) - 1))
                     add(pluck(hz(yo[last] - 12), 2.0), t0 + bt * beat, pan=0.3, gain=0.55)
+elif STYLE == "summer_acoustic":
+    # guitar gảy ngón + glockenspiel, giọng Sol trưởng, sáng và nhẹ (khác hẳn wafu_piano)
+    def guitar(f, d=1.6):
+        n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N)
+        buf = np.convolve(buf, np.ones(3) / 3, "same"); o = np.zeros(n)
+        for i in range(n):
+            j = i % N; o[i] = buf[j]; buf[j] = 0.9935 * 0.5 * (buf[j] + buf[(j + 1) % N])
+        t_ = np.arange(n) / SR
+        return o * np.minimum(1, t_ / 0.003) * np.minimum(1, (d - t_) / 0.25)
+    def glock(f, d=2.2):
+        n = int(d * SR); t_ = np.arange(n) / SR
+        s_ = np.sin(2*np.pi*f*t_)*np.exp(-t_/1.3) + 0.30*np.sin(2*np.pi*f*2.76*t_)*np.exp(-t_/0.5) + 0.10*np.sin(2*np.pi*f*5.4*t_)*np.exp(-t_/0.2)
+        return s_ * np.minimum(1, t_ / 0.002) * np.minimum(1, (d - t_) / 0.3)
+    CH_A = [(43, [55, 59, 62, 66]), (50, [57, 62, 66, 69]), (52, [55, 59, 64, 67]), (48, [55, 60, 64, 67])]   # G D Em C
+    CH_B = [(48, [55, 60, 64, 67]), (43, [55, 59, 62, 66]), (45, [57, 60, 64, 69]), (50, [57, 62, 66, 69])]   # C G Am D
+    gs = [79, 81, 83, 86, 88, 91]                                   # G A B D E G (cao)
+    last = 2; PICK = [0, 2, 1, 3, 2, 3, 1, 2]
+    for b in range(BARS):
+        root, notes = (CH_A, CH_B)[(b // 16) % 2][b % 4]; t0 = b * bar
+        add(bass_soft(hz(root), beat * 1.8), t0, gain=0.30)
+        add(bass_soft(hz(root + 7), beat * 1.4), t0 + 2 * beat, gain=0.18)
+        add(pad([n_ - 12 for n_ in notes], bar + 1.0), t0 - 0.5, gain=0.12)
+        for k, ix in enumerate(PICK):
+            if b % 8 == 7 and k >= 5: continue
+            add(guitar(hz(notes[ix]), beat * 1.6), t0 + k * beat * 0.5 + rng.normal(0, 0.006), pan=-0.35 + 0.18 * ix, gain=0.62 + 0.08 * rng.random())
+        if b % 16 >= 2:
+            for bt in (0.0, 1.5, 2.5, 3.0):
+                if rng.random() < 0.34:
+                    last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(gs) - 1))
+                    add(glock(hz(gs[last])), t0 + bt * beat, pan=0.35, gain=0.20)
 else:
     # two progressions alternate every 16 bars for variety
     PROGS = [[([53,57,60,64,67],41), ([52,55,59,62,67],40), ([50,53,57,60,64],38), ([48,52,55,59,62],36)],

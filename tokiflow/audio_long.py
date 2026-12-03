@@ -84,9 +84,9 @@ elif STYLE == "summer_acoustic":
     # guitar gảy ngón + glockenspiel, giọng Sol trưởng, sáng và nhẹ (khác hẳn wafu_piano)
     def guitar(f, d=1.6):
         n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N)
-        buf = np.convolve(buf, np.ones(3) / 3, "same"); o = np.zeros(n)
+        buf = np.convolve(buf, np.ones(9) / 9, "same"); o = np.zeros(n)
         for i in range(n):
-            j = i % N; o[i] = buf[j]; buf[j] = 0.9935 * 0.5 * (buf[j] + buf[(j + 1) % N])
+            j = i % N; o[i] = buf[j]; buf[j] = 0.989 * 0.5 * (buf[j] + buf[(j + 1) % N])
         t_ = np.arange(n) / SR
         return o * np.minimum(1, t_ / 0.003) * np.minimum(1, (d - t_) / 0.25)
     def glock(f, d=2.2):
@@ -104,12 +104,12 @@ elif STYLE == "summer_acoustic":
         add(pad([n_ - 12 for n_ in notes], bar + 1.0), t0 - 0.5, gain=0.12)
         for k, ix in enumerate(PICK):
             if b % 8 == 7 and k >= 5: continue
-            add(guitar(hz(notes[ix]), beat * 1.6), t0 + k * beat * 0.5 + rng.normal(0, 0.006), pan=-0.35 + 0.18 * ix, gain=0.62 + 0.08 * rng.random())
+            add(guitar(hz(notes[ix]), beat * 1.6), t0 + k * beat * 0.5 + rng.normal(0, 0.006), pan=-0.35 + 0.18 * ix, gain=0.50 + 0.06 * rng.random())
         if b % 16 >= 2:
             for bt in (0.0, 1.5, 2.5, 3.0):
                 if rng.random() < 0.34:
                     last = int(np.clip(last + rng.choice([-2, -1, 1, 2]), 0, len(gs) - 1))
-                    add(glock(hz(gs[last])), t0 + bt * beat, pan=0.35, gain=0.20)
+                    add(glock(hz(gs[last] - 12)), t0 + bt * beat, pan=0.35, gain=0.16)
 else:
     # two progressions alternate every 16 bars for variety
     PROGS = [[([53,57,60,64,67],41), ([52,55,59,62,67],40), ([50,53,57,60,64],38), ([48,52,55,59,62],36)],
@@ -134,7 +134,7 @@ else:
 
 
 f = np.fft.rfftfreq(L, 1 / SR)
-tone_shape = 1 / (1 + (f / 5000) ** 2) * (1 - 1 / (1 + (f / 35) ** 4))
+tone_shape = 1 / (1 + (f / (2600 if STYLE == 'summer_acoustic' else 5000)) ** 2) * (1 - 1 / (1 + (f / 35) ** 4))
 wet = np.zeros_like(out)
 for ch in range(2):                          # circular reverb (FFT length = loop length)
     n = int(2.6 * SR); t = np.arange(n) / SR

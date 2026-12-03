@@ -38,6 +38,9 @@ def epiano(f, dur, vel):
 def bass(f, dur):
     n = int(dur * SR); t = np.arange(n) / SR
     return (np.sin(2*np.pi*f*t) + 0.15*np.sin(2*np.pi*2*f*t)) * np.minimum(1, t/0.02) * np.exp(-t/1.6) * np.minimum(1, (dur - t)/0.2)
+def bass_soft(f, dur):            # bass tròn, ấm: sóng sin + họa âm bậc 2 để loa nhỏ vẫn nghe được
+    n = int(dur * SR); t = np.arange(n) / SR
+    return (np.sin(2*np.pi*f*t) + 0.38*np.sin(2*np.pi*2*f*t) + 0.08*np.sin(2*np.pi*3*f*t)) * np.minimum(1, t/0.03) * np.exp(-t/1.1) * np.minimum(1, (dur - t)/0.25)
 def pad(notes, dur):
     n = int(dur * SR); t = np.arange(n) / SR
     s = sum(np.sin(2*np.pi*hz(m+12)*t + k) for k, m in enumerate(notes)) / len(notes)
@@ -64,6 +67,10 @@ if STYLE == "wafu_piano":
     for b in range(BARS):
         notes, root = (PA, PB)[(b // 16) % 2][b % 4]; t0 = b * bar
         add(bass(hz(root), beat * 3.0), t0, gain=0.34)
+        if CFG.get("bass_extra"):                 # thỉnh thoảng thêm bass nhẹ (khoảng 4 ô nhịp một lần)
+            g_ = CFG.get("bass_extra_gain", 0.30)
+            if b % 4 == 2: add(bass_soft(hz(root + 12), beat * 1.6), t0 + 2 * beat, gain=g_)
+            if b % 8 == 7: add(bass_soft(hz(root + 7 + 12), beat * 1.2), t0 + 3.5 * beat, gain=g_ * 0.8)
         add(pad(notes, bar + 1.2), t0 - 0.6, gain=0.22)
         for k, ix in enumerate(ARP):
             if b % 8 == 7 and k >= 4: continue       # breathe at the end of each 8 bars

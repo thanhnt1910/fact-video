@@ -48,5 +48,6 @@
  "countdown_sfx": "kalimba",
  "start_pon": false,
  "music_gain_db": -2.5,
- "renderer": "kw"
+ "renderer": "kw",
+ "bass_extra": true
 }

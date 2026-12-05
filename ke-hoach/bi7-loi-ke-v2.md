@@ -2,13 +2,13 @@
 
 Lý do viết lại: chủ kênh xem bản v1 (8 phút 10 giây) và nói video nhanh, khó theo dõi vì kịch bản liệt kê quá nhiều. Bản v2 không đổi mạch đã duyệt (mở bằng đêm 1423, hỏi cung, kết luận ba bậc, "kênh sẽ đổi ý nếu", phép thử chưa làm), chỉ bỏ phần liệt kê, mỗi đoạn một ý chính.
 
-Bản v3 = v2 (gọn hơn, chủ kênh nói v1 quá dày) cộng đoạn mở "ngôi làng" (chủ kênh yêu cầu 5/12/2026, đề xuất ở `ke-hoach/khung-lang-mo-dau.md`). Đoạn 0 là phần thêm mới, chờ chủ kênh duyệt riêng. Nếu không duyệt đoạn 0, bỏ nó và đưa lại "Hồ sơ số bảy." vào đầu đoạn 1.
+Bản v3 = v2 (gọn hơn, chủ kênh nói v1 quá dày) cộng đoạn mở ở các làng (chủ kênh yêu cầu 5/12/2026). Chủ kênh góp ý cảnh người gác sử mở rương không tự nhiên; v3 thay bằng cảnh có thật trong sử, nối thẳng vào đêm 1423. Dữ kiện đoạn 0 từ Minh sử truyện Hồ Oanh (đã có trong mạch, mục 1.5) và CBDB (遣濙徧巡天下). CẦN đối chiếu nguyên văn cụm "châu, làng" (một bài trích dẫn Minh sử viết 遍行天下州郡乡邑); nếu không đối chiếu được, đổi "đi vào các làng quê" thành "đi khắp thiên hạ".
 
 ## Toàn văn
 
-**0 (mở ngôi làng, mới).** Trong ngôi làng ấy, đêm nào cũng có một ngọn đèn sáng muộn. Người gác sử mở rương, rút ra hồ sơ số bảy, buộc chỉ đỏ. Bìa chỉ có một câu hỏi, mực đã nhạt. Một hoàng đế biến mất giữa đám cháy năm một nghìn bốn trăm linh hai. Hai mươi mốt năm sau, người lên ngôi thay ông vẫn còn sai người đi dò tìm. Hồ sơ này bắt đầu từ một đêm năm một nghìn bốn trăm hai mươi ba.
+**0 (mở từ các làng trên đường Hồ Oanh đi, mới).** Năm một nghìn bốn trăm linh bảy, một viên quan của hoàng đế Chu Đệ rời kinh đô, đi vào các làng quê. Ông hỏi thăm một đạo sĩ tên Trương Lạp Thác, người mà nhà vua muốn tìm. Ông đi hết châu này đến làng khác, nhiều năm liền. Nhưng Minh sử chép rằng tìm đạo sĩ chỉ là cái cớ. Việc ông thật sự làm là lặng lẽ dò xem một người khác đang ở đâu. Người ấy là hoàng đế đời trước, đã biến mất giữa đám cháy năm một nghìn bốn trăm linh hai. Viên quan ấy tên là Hồ Oanh. Mười sáu năm sau, ông trở về.
 
-**1.** Đêm năm một nghìn bốn trăm hai mươi ba, ở Tuyên Phủ, hoàng đế Chu Đệ đã đi ngủ. Nghe tin viên quan Hồ Oanh vừa về tới, ông vội dậy, gọi vào. Hai người nói chuyện đến canh tư mới xong. Minh sử không ghi họ nói gì. Nó chỉ thêm một câu, rằng đến lúc ấy, mối nghi của nhà vua mới được giải.
+**1.** Đêm năm một nghìn bốn trăm hai mươi ba, ở Tuyên Phủ, hoàng đế Chu Đệ đã đi ngủ. Nghe tin Hồ Oanh vừa về tới, ông vội dậy, gọi vào. Hai người nói chuyện đến canh tư mới xong. Minh sử không ghi họ nói gì. Nó chỉ thêm một câu, rằng đến lúc ấy, mối nghi của nhà vua mới được giải.
 
 **2.** Mối nghi gì mà kéo dài đến thế? Hai mươi mốt năm trước, năm một nghìn bốn trăm linh hai, cháu của ông là hoàng đế Kiến Văn được cho là đã chết trong đám cháy cung Nam Kinh. Nhưng nếu đã chết, sao người thắng cuộc còn cho người đi tìm suốt nhiều năm? Hồ sơ này hỏi hai câu. Kiến Văn có chết trong lửa không? Và nếu không, ông đã đi đâu?
 

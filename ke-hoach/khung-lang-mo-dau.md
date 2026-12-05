@@ -1,3 +1,5 @@
+> CẬP NHẬT 5/12/2026 20:54: chủ kênh bỏ ý "người gác sử mở rương" (không tự nhiên). Hướng mới: mỗi tập mở bằng một cảnh có thật trong sử liệu ở một ngôi làng hoặc một nơi, nối thẳng vào câu hỏi chính. Mẫu tập 7 nằm ở đoạn 0 của `bi7-loi-ke-v2.md`. Các mục dưới đây là bản đề xuất cũ, không áp dụng.
+
 # Đề xuất khung mở đầu "ngôi làng" cho series Hồ sơ bí ẩn thế giới (chờ chủ kênh duyệt, 5/12/2026)
 
 Chủ kênh yêu cầu (5/12/2026): mọi tập của series đều mở ở một ngôi làng (hoặc một nơi), rồi dẫn sang video hiện tại; không bắt buộc nhân vật khối hộp; không dán nhãn hư cấu, nhưng sử vẫn đúng và kể theo cách sáng tạo.

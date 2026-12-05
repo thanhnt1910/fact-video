@@ -2,7 +2,7 @@
 
 Mạch truyện đã duyệt cổng B (chủ kênh 5/12/2026): Kitô hữu chỉ nhắc một câu rồi bỏ; mở bằng đêm cháy; đáp án mạnh nhất "Nero không chủ mưu" ghi rõ là phân tích của kênh, nêu Champlin làm phản biện chính. Hình ảnh chỉ dùng tư liệu công cộng, không vẽ cảnh minh họa người; giọng Hải Đăng, tốc độ như tập 5.
 
-Độ dài: khoảng 1.450 chữ, khoảng 5,5 đến 6 phút khi đọc. 21 đoạn.
+Độ dài: khoảng 1.700 chữ, khoảng 7 phút khi đọc. 21 đoạn.
 
 ## Toàn văn
 

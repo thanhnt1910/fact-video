@@ -1,5 +1,5 @@
 # Bìa dọc 1080x1920 cho series Hồ sơ bí ẩn thế giới (cùng bố cục bìa tập 1: số hồ sơ, ảnh nghiêng, tiêu đề).
-# python assets/bia/tao_bia_bi_doc.py bi3|bi4|bi5|bi6  ->  assets/bia/BI3/bia_bi3.jpg ...
+# python assets/bia/tao_bia_bi_doc.py bi3|bi4|bi5|bi6|bi7  ->  assets/bia/BI3/bia_bi3.jpg ...
 import sys,os,glob
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageOps,ImageFilter
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))+'/'
@@ -12,7 +12,9 @@ CFG=dict(
  bi5=dict(so='HỒ SƠ SỐ 05',src='assets/tu_lieu/bi5/ung_vien/tablet_crop.jpg',cen=(.5,.45),
           lines=[('ALEXANDER ĐẠI ĐẾ',0),('CHẾT VÌ',0),('BỆNH HAY ĐỘC?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 5'),
  bi6=dict(so='HỒ SƠ SỐ 06',src='assets/tu_lieu/bi6/ung_vien/Hubert_Robert_-_The_Fire_of_Rome*',cen=(.45,.55),
-          lines=[('NERO CÓ ĐỐT',0),('ROME NĂM 64',0),('HAY KHÔNG?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 6'))
+          lines=[('NERO CÓ ĐỐT',0),('ROME NĂM 64',0),('HAY KHÔNG?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 6'),
+ bi7=dict(so='HỒ SƠ SỐ 07',src='assets/tu_lieu/bi7/ung_vien/Bustling_Nanjing*',cen=(.5,.5),
+          lines=[('KIẾN VĂN ĐẾ',0),('ĐI ĐÂU SAU',0),('NĂM 1402?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 7'))
 k=sys.argv[1];c=CFG[k]
 F=lambda s,v:(lambda f:(f.set_variation_by_axes([v]),f)[1])(ImageFont.truetype(R+'assets/bia/fonts/Oswald.ttf',s,))
 bg=Image.new('RGB',(W,H),(16,17,17));d=ImageDraw.Draw(bg)

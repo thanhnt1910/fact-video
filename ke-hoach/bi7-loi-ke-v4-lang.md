@@ -60,5 +60,5 @@ Cách làm của v4:
 | Nhân vật dựng | Không có | Thầy đồ, bà cụ, người trẻ, vị sư của làng | Chỉ làm cầu nối; không nói thay nhân vật lịch sử |
 | Kết | Kết luận có bậc, rồi đổi ý, phép thử | Giữ nguyên, thêm đoạn 20 trả lời "vị sư của làng" | Trả lại câu hỏi mở đầu |
 
-Độ dài: khoảng 1.700 chữ (v3 khoảng 1.490), dự kiến khoảng 6 phút 30 giây. Nếu muốn ngắn hơn: gộp đoạn 12 vào 11, bỏ đoạn 14, bớt đoạn 9.
+Độ dài: khoảng 1.540 chữ (v3 khoảng 1.490), dự kiến khoảng 6 phút. Nếu muốn ngắn hơn: gộp đoạn 12 vào 11, bỏ đoạn 14, bớt đoạn 9.
 Còn CẦN đối chiếu: cụm "đi khắp thiên hạ" ở đoạn 10 dựa Minh sử truyện Hồ Oanh (có trong mạch) và CBDB (遣濙徧巡天下).

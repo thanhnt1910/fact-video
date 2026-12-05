@@ -34,3 +34,10 @@ Theo bốn cổng trong CLAUDE.md. Hồ sơ cổng B có thêm bảng "giả thu
 - **"Kênh sẽ đổi ý nếu":** sau kết luận, nêu bằng chứng cụ thể nào xuất hiện thì kênh đổi ý. Giữ đúng bậc kết luận.
 - **Phép thử chưa làm:** nêu một phép thử khoa học hoặc khảo cổ có thể giải quyết hoặc thu hẹp câu hỏi mà đến nay chưa làm. Chỉ nêu khi có thật, không bịa phép thử.
 - Mỗi tập nên có thêm một cách đọc riêng của chuyện đó (tập 2: vòng tròn của bằng chứng; tập 3: hiện trường như một bức thư), không lặp khuôn của tập trước.
+
+## 7. Kể trong một ngôi làng và hình khối hộp (chủ kênh chốt 5/12/2026, bắt đầu từ tập 7)
+- **Khung kể:** tập có thể được kể ngay trong một ngôi làng (sân chùa, thầy đồ, dân làng hỏi), thay vì kể tuần tự theo năm. Làng là làng đại diện, không nêu tên, dựa trên một căn cứ có thật trong sử liệu của chính chuyện đó. Dân làng chỉ làm cầu nối câu hỏi; không nói thay nhân vật lịch sử, không bịa dữ kiện. Không dán nhãn hư cấu cho khung này.
+- **Người nghe vẫn hiểu:** mỗi chuyển đoạn là một câu hỏi tự nhiên của dân làng; năm chỉ nêu ở chỗ bắt buộc.
+- **Hình khối hộp:** cho phép nhân vật khối hộp (kiểu Roblox) dựng bằng three.js, cho cả dân làng và nhân vật lịch sử. Không vẽ người thật theo lối tả thực. Camera cố định, cảnh rộng, ống kính dài (fov khoảng 34 đến 40), cắt cảnh trực tiếp, không zoom hay đẩy vào cận mặt. Nhãn chương góc trên trái, phụ đề lời kể ở dưới, thẻ tư liệu và dấu đóng chồng lên khi nhắc nguồn.
+- Cảnh chuyện xưa là cảnh khối hộp ngắn (10 đến 20 giây) xen vào. Ảnh tư liệu công cộng vẫn dùng cho thẻ nguồn.
+- Quy tắc cũ "không vẽ người, chỉ ảnh tư liệu" không áp dụng cho dạng khối hộp từ tập 7.

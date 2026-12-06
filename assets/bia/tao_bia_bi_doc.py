@@ -16,7 +16,9 @@ CFG=dict(
  bi7=dict(so='HỒ SƠ SỐ 07',src='assets/tu_lieu/bi7/ung_vien/Bustling_Nanjing*',cen=(.5,.5),
           lines=[('KIẾN VĂN ĐẾ',0),('ĐI ĐÂU SAU',0),('NĂM 1402?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 7'),
  bi8=dict(so='HỒ SƠ SỐ 08',src='assets/tu_lieu/bi8/ung_vien/khung_thuymac_bia.jpg',cen=(.5,.5),
-          lines=[('50.000 LÍNH',0),('BIẾN MẤT',0),('GIỮA SA MẠC?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 8'))
+          lines=[('50.000 LÍNH',0),('BIẾN MẤT',0),('GIỮA SA MẠC?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 8'),
+ bi9=dict(so='HỒ SƠ SỐ 09',src='assets/tu_lieu/bi9/ung_vien/khung_thuymac_bia.jpg',cen=(.5,.5),
+          lines=[('MỘ THÀNH CÁT',0),('TƯ HÃN',0),('Ở ĐÂU?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 9'))
 k=sys.argv[1];c=CFG[k]
 F=lambda s,v:(lambda f:(f.set_variation_by_axes([v]),f)[1])(ImageFont.truetype(R+'assets/bia/fonts/Oswald.ttf',s,))
 bg=Image.new('RGB',(W,H),(16,17,17));d=ImageDraw.Draw(bg)

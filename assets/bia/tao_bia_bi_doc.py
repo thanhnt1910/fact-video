@@ -14,7 +14,9 @@ CFG=dict(
  bi6=dict(so='HỒ SƠ SỐ 06',src='assets/tu_lieu/bi6/ung_vien/Hubert_Robert_-_The_Fire_of_Rome*',cen=(.45,.55),
           lines=[('NERO CÓ ĐỐT',0),('ROME NĂM 64',0),('HAY KHÔNG?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 6'),
  bi7=dict(so='HỒ SƠ SỐ 07',src='assets/tu_lieu/bi7/ung_vien/Bustling_Nanjing*',cen=(.5,.5),
-          lines=[('KIẾN VĂN ĐẾ',0),('ĐI ĐÂU SAU',0),('NĂM 1402?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 7'))
+          lines=[('KIẾN VĂN ĐẾ',0),('ĐI ĐÂU SAU',0),('NĂM 1402?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 7'),
+ bi8=dict(so='HỒ SƠ SỐ 08',src='assets/tu_lieu/bi8/ung_vien/khung_thuymac_bia.jpg',cen=(.5,.5),
+          lines=[('50.000 LÍNH',0),('BIẾN MẤT',0),('GIỮA SA MẠC?',1)],tap='HỒ SƠ BÍ ẨN THẾ GIỚI · TẬP 8'))
 k=sys.argv[1];c=CFG[k]
 F=lambda s,v:(lambda f:(f.set_variation_by_axes([v]),f)[1])(ImageFont.truetype(R+'assets/bia/fonts/Oswald.ttf',s,))
 bg=Image.new('RGB',(W,H),(16,17,17));d=ImageDraw.Draw(bg)

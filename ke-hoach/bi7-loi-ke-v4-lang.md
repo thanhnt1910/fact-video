@@ -18,7 +18,7 @@ Cách làm của v4:
 
 **4.** Thầy kể rằng Kiến Văn lên ngôi khi ông nội là Hồng Vũ đế qua đời. Ông bắt đầu thu bớt quyền của các vương, tức các chú của mình. Mạnh nhất là Chu Đệ, vương Yên ở phía bắc. Chu Đệ khởi binh, và hai chú cháu đánh nhau suốt ba năm.
 
-**5.** Đến ngày mười ba tháng bảy năm một nghìn bốn trăm linh hai, theo cách quy đổi thường dùng, hai người giữ thành mở cổng Kim Xuyên cho quân Yên vào. Nam Kinh thất thủ. Trong cung, lửa nổi lên. Bốn ngày sau, Chu Đệ lên ngôi. Còn Kiến Văn, từ lúc ấy không ai chắc ông ở đâu.
+**5.** Đến ngày mười ba tháng bảy năm một nghìn bốn trăm linh hai, theo cách quy đổi thường dùng, hai người giữ thành mở cổng Kim Xuyên cho quân Yên vào. Nam Kinh thất thủ. Trong cung, lửa nổi lên. Bốn ngày sau, Chu Đệ lên ngôi. Riêng Kiến Văn, từ lúc ấy không ai chắc ông ở đâu.
 
 **6.** Bà cụ già nhất làng hỏi một câu mà ai cũng muốn hỏi. Sử chép thế nào? Thầy đồ đáp rằng có hai bộ sử, và hai bộ không giống nhau.
 

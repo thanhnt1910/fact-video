@@ -79,4 +79,4 @@ Làng là ốc đảo Siwa, vì Herodotus ghi người Ammon là nguồn của c
 - Herodotus 3.25–26 (bản dịch Godley, Perseus).
 - Wikipedia: Lost Army of Cambyses; Petubastis III.
 - Đại học Leiden (thông cáo 6/2014); ISAW/NYU (Amheida); Kaper 2015, SBL Press.
-- Archaeology (AIA), Cambridge Univ (không liên quan), NatGeo (không dùng).
+- Archaeology (AIA) về Kaper; Oneindia/ANI (9/12/2009) về phản bác của các nhà khảo cổ Iran.

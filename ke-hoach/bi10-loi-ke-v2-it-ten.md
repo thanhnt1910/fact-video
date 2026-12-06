@@ -50,7 +50,7 @@ Tên nước ngoài còn lại trong lời đọc: Uglich, Volga, Dmitry, Ivan, 
 | Sử gia | Karamzin, Solovyov, Klyuchevsky, Pogodin, Platonov, Skrynnikov, Krylov, Kharitonov, Stolyarova, Belousov | "Nhiều sử gia thế kỷ mười chín", "nhiều nhà sử học đáng kính", "một bác sĩ nhi", "một nhà sử học và một bác sĩ tâm thần ở Nga" | Tên và nguồn đầy đủ dời xuống bình luận ghim |
 | Nhà ngoại | Nagoi | "nhà ngoại" | Một tên nữa |
 | Hậu quả | Một đoạn ngắn | Thêm một câu (hai kẻ mạo danh nữa, hỗn loạn nhiều năm) vào đoạn 13 | Cho thấy vì sao vụ này đáng kể |
-| Số đoạn | 18 | 17 | Gộp mốc 1584 vào đoạn 3 |
+| Số đoạn | 18 | 18 | Gộp mốc 1584 vào đoạn 3 và tách đoạn kết luận; tổng số đoạn không đổi |
 | Wikipedia | "theo Wikipedia" | "theo các nguồn tổng hợp" | Tự nhiên hơn, vẫn ghi đúng nguồn ở bình luận ghim |
 
 ## Ghi chú độ chắc

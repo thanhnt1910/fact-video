@@ -16,10 +16,10 @@
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c550001 (25 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c600001 (25 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
 [báo cáo giọng] 0/25 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   25 đoạn không có nhật ký (tạo trước khi có nhật ký): 550001…590005
+   25 đoạn không có nhật ký (tạo trước khi có nhật ký): 600001…640005

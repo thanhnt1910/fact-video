@@ -1582,5 +1582,13 @@
 "du_phong": false,
 "config": "v3-2026-11-01-C",
 "tone": "story"
+},
+"c470001": {
+"nhom": "470001-470005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-07 16:03:39",
+"du_phong": false
 }
 }

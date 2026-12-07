@@ -52,3 +52,19 @@ SCENES.cnHallB=(u,t,P={})=>{const v=P.v||'empty';g.fillStyle=grad(0,H,[[0,'#2a1c
  if(v==='empty'){const cs=['cn_lord','cn_sunjian','cn_wei','cn_lord'];for(let i=0;i<4;i++)fig(90+i*180,1040,2.3,{cos:cs[i],sit:true,emo:['think','anger','doubt','think'][i],tt:t+i,face:i<2?1:-1})}
  if(v==='cao'){fig(360,1040,3.4,{cos:'cn_caocao',sit:true,emo:'think',tt:t,face:1,talk:0});cnBanner(90,1000,1.5,'#7a1a22',t);cnBanner(630,1000,1.5,'#7a1a22',t)}
  vignette(.55)};
+SCENES.cnRout=(u,t,P={})=>{cnSky('dusk',t);mountains(0,.1,720,110,150,37,'rgba(90,80,90,A)',.6,3);cnGround(820,'dusk');
+ const fl=ease(cl(0,.7,u));for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=lerp(380+c*50,700+c*60,fl)+r*6,yy=900+r*34;fig(x,yy,.85,{cos:'cn_yanliang',walk:true,phase:t*10+c+r,face:1,emo:'fear',tt:t,item:'spear'})}
+ g.save();g.translate(250,980);g.rotate(1.3);g.fillStyle='#d8b040';g.beginPath();g.ellipse(0,0,70,26,0,Math.PI,0);g.fill();g.fillStyle='#4a3420';g.fillRect(-3,0,6,100);g.restore();
+ cnBanner(80,880,1.3,'#8a6a2a',t,true);
+ const gx=lerp(40,260,ease(u));ruHorseRider(gx,1150,2.4,t*9,1,'cn_guanyu','#a4231b');g.strokeStyle='#2a1a10';g.lineWidth=7;g.beginPath();g.moveTo(gx+50,1020);g.lineTo(gx+160,860);g.stroke();cnDust(gx,1170,t,8,2);vignette(.5)};
+SCENES.cnCup=(u,t,P={})=>{cnRoom(t);g.fillStyle='#4a3420';g.fillRect(0,900,W,60);
+ g.fillStyle='#8a2a22';g.beginPath();g.ellipse(360,860,150,50,0,0,Math.PI);g.fill();g.fillStyle='#c9a13a';g.fillRect(205,846,310,16);
+ g.fillStyle='#5a1a14';g.beginPath();g.ellipse(360,848,140,24,0,0,7);g.fill();
+ for(let i=0;i<5;i++){const a=((t*.6+i*.2)%1);g.fillStyle=`rgba(240,240,235,${.35*(1-a)*(1-ease(u))})`;g.beginPath();g.arc(360+Math.sin(t*2+i)*18,820-a*220,16+a*26,0,7);g.fill()}
+ g.save();g.globalAlpha=.55*ease(cl(.2,.8,u));fig(560,1180,3.8,{cos:'cn_guanyu',emo:'neutral',tt:t,face:-1});g.restore();vignette(.6)};
+SCENES.cnCaoSeat=(u,t,P={})=>{g.fillStyle=grad(0,H,[[0,'#2a1c14'],[1,'#120c08']]);g.fillRect(0,0,W,H);glow(360,640,520,'255,170,80',.35);g.fillStyle='#3a2616';g.fillRect(0,1080,W,200);
+ fig(360,1040,3.4,{cos:'cn_caocao',sit:true,emo:'think',tt:t,face:1,talk:0});cnBanner(90,1000,1.5,'#7a1a22',t);cnBanner(630,1000,1.5,'#7a1a22',t);vignette(.55)};
+SCENES.cnSplit=(u,t,P={})=>{g.save();g.beginPath();g.rect(0,0,360,H);g.clip();g.fillStyle=grad(0,H,[[0,'#2a1c14'],[1,'#120c08']]);g.fillRect(0,0,360,H);glow(180,700,380,'255,170,80',.4);
+ g.fillStyle='#8a2a22';g.beginPath();g.ellipse(180,860,110,38,0,0,Math.PI);g.fill();g.fillStyle='#c9a13a';g.fillRect(70,850,220,12);for(let i=0;i<4;i++){const a=((t*.7+i*.25)%1);g.fillStyle=`rgba(240,240,235,${.4*(1-a)})`;g.beginPath();g.arc(180+Math.sin(t*2+i)*12,830-a*160,12+a*18,0,7);g.fill()}g.restore();
+ g.save();g.beginPath();g.rect(360,0,360,H);g.clip();cnSky('dusk',t);cnGround(900,'dusk');const x=lerp(380,640,ease(u));ruHorseRider(x,1120,1.9,t*9,1,'cn_guanyu','#a4231b');cnDust(x,1140,t,7,1.4);g.restore();
+ g.fillStyle='#e9dcb4';g.fillRect(356,0,8,H);vignette(.4)};

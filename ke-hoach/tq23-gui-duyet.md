@@ -19,3 +19,7 @@ Nguồn: Tam quốc chí (Quan Vũ truyện, Vũ đế kỷ, Tôn Kiên truyện
 Hashtag: #TamQuoc #QuanVu #HoaHung #BachMa #LichSuTrungQuoc
 
 Cảnh báo: lời kể chưa qua cổng C theo yêu cầu "làm tiếp"; nguồn mới là thứ cấp.
+
+## Cập nhật 07/12
+- Short 2: lời kể viết lại liền mạch (`tq2b_full.json`, giọng `hai_dang_tq2b`). Nguồn Ngụy lược / Bùi Tùng Chi chuyển sang bình luận ghim.
+- Quy tắc dựng (chủ kênh): mỗi cảnh chỉ xuất hiện MỘT lần trong video, và không dùng lại cảnh của video khác.

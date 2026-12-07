@@ -4,7 +4,7 @@ cd /home/claude/ink
 TAG=$1;BASE=$2;ENDT="$3"
 cp tl_$TAG.json tl13.json
 ENDT="$ENDT" python3 assemble13.py >/dev/null
-python3 audio_tq3.py hai_dang_tq23 $BASE mix_$TAG.wav
+python3 audio_tq3.py hai_dang_tq2b $BASE mix_$TAG.wav
 rm -rf fr13;mkdir fr13
 T=$(python3 -c "import json;print(int(json.load(open('tl13.json'))['total']*24))")
 echo total $T

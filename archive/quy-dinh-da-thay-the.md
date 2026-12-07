@@ -166,3 +166,4 @@ Chủ kênh quyết bỏ. Lý do: mâu thuẫn với `giong-van.md` mục 1 (vi�
 - 18/11/2026 (bổ sung): kịch bản bắt buộc kể kèm phân tích, ghi ở `nguyen-tac-cot-loi.md` mục 10b; cổng C gửi thêm bảng phân tích (`CLAUDE.md` mục 4).
 
 - 2/12/2026: bìa loạt Hồ sơ bí ẩn thế giới chuyển từ ngang 1920×1080 sang dọc 1080×1920 (video dọc 9:16, như bìa tập 1); do Claude ghi nhầm ngang, chủ kênh chỉ ra.
+- 2026-12-07: Tam Quốc short: giọng Puck, được nâng cao độ 1,09 (asetrate 48070, aresample 44100, atempo 0,9174) thay cho 'dùng nguyên bản'. Vì sao: chủ kênh chọn giọng cao hơn; bản rubberband bị vọng nên bỏ. Mỗi cảnh chỉ xuất hiện một lần trong video và không dùng lại ở video khác.

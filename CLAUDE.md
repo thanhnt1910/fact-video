@@ -42,7 +42,7 @@ Dữ kiện cứng (năm, tên, chức, số, địa danh) phải tra xong TRƯ�
 ## 6. Quy định sử dụng công cụ kiểm tra
 - Bộ kiểm (`phim_ban_do/kiem_*.py`, `review.py`) kiểm LỖI THẬT: sai dữ kiện, sai chủ thể, đứt mạch, lặp ý, thiếu kết quả, vượt giới hạn kỹ thuật của giọng đọc (năm và số đọc đúng, không dấu hai chấm trong lời đọc; không còn giới hạn chữ hay câu mỗi đoạn).
 - Bộ kiểm KHÔNG đánh ❌ chỉ vì kịch bản không theo khung nhịp, số câu đếm, hình ảnh xuyên suốt hay câu hỏi xuyên suốt cũ. Điều đó chỉ được là ⚠️ gợi ý. Danh sách đang rà: `ke-hoach/ra-soat-kiem-khung-18-11.md`.
-- Giọng đọc Gemini dùng nguyên bản, không chỉnh âm thanh. Kiểm giọng bằng nhận dạng không gợi ý trước khi dựng.
+- Giọng đọc Gemini dùng nguyên bản, không chỉnh âm thanh, trừ series Tam Quốc short: giọng Puck nâng cao độ 1,09 bằng `asetrate` + `atempo` (không dùng `rubberband`, gây vọng). Kiểm giọng bằng nhận dạng không gợi ý trước khi dựng.
 - Hoàng Sa và Trường Sa phải có trong mọi khung bản đồ có biển phía đông Việt Nam (`quy-tac/kiem-tra-lich-su.md`).
 - **Git và workflow:** commit với `user.email noreply@anthropic.com`, `user.name Claude`; không đẩy `main` khi chưa được yêu cầu; workflow chỉ chạy khi chủ kênh yêu cầu và chỉ đúng video được yêu cầu; push viết lại lịch sử thì commit cuối có `[skip ci]`. Chi tiết: `quy-tac/kiem-tra-ky-thuat.md`.
 

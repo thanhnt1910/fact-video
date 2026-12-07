@@ -1,0 +1,20 @@
+V=lambda **k:k
+PLAN=[
+(0,'cnTent',V(v='wine')),
+(2,'tqFace',V(who='guanyu',seq=[['doubt',0],['think',1.0]],sky='dusk',v=2,mx=170)),
+(3,'scribes',V(col='ming')),
+(4,'cnField',V(v='yangren',sky='day')),
+(5,'cnTent',V(v='council')),
+(6,'cnField',V(v='yangren',sky='dusk')),
+(7,'tqFace',V(who='guanyu',seq=[['neutral',0],['smile',1.2]],sky='dawn',v=4)),
+(8,'cnField',V(v='baima',sky='day')),
+(9,'cnField',V(v='baima',sky='dusk')),
+(10,'tqFace',V(who='guanyu',seq=[['anger',0],['shock',1.4]],sky='dusk',v=7)),
+(11,'cnDesk',V(v='pei')),
+(12,'cnTent',V(v='council')),
+(13,'cnDesk',V(v='luo')),
+(14,'tqFace',V(who='guanyu',seq=[['neutral',0],['sad',1.3]],sky='night',v=9)),
+(15,'tqFace',V(who='caocao',seq=[['think',0],['smirk',1.4]],sky='night',v=3)),
+(16,'tqFace',V(who='guanyu',seq=[['smile',0,1]],sky='dawn',v=10)),
+(17,'cnTent',V(v='wine')),
+]

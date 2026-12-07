@@ -33,3 +33,6 @@ SCENES.tqFace=(u,t,P={})=>{const ch=FXC[P.who];const sk=P.sky||'night';
   const hx=300+Math.sin(t*2.2)*90,hy=1095-Math.abs(Math.sin(t*6.6))*10;g.fillStyle=ch.skin;g.beginPath();g.ellipse(hx,hy,34,22,-.15,0,7);g.fill();for(let k=0;k<4;k++){g.beginPath();g.ellipse(hx+30+k*9,hy-3+k*2,12,5,0,0,7);g.fill()}g.restore()}
  if(P.fan){g.save();g.translate(560,1000);g.rotate(-.35+.18*Math.sin(t*1.3));g.fillStyle='#4a3420';g.fillRect(-6,-10,12,150);for(let i=-5;i<=5;i++){g.fillStyle=i%2?'#f4f0e4':'#e4dfd0';g.beginPath();g.ellipse(i*14,-110,18,100,i*.07,0,7);g.fill()}g.restore()}
  g.restore();vignette(.55)};
+
+FXC.sunquan={skin:'#d9b088',hair:'#14100c',hat:'guan',hatC:'#1a1a2a',robe:'#2a4a6a',trim:'#d8b040',beard:'short',must:1,brow:1,eye:'#2a1c10',age:.3,bg:'#1a2a3a'};
+FXC.guanyu.beard='long';

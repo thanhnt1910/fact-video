@@ -3,9 +3,11 @@ from scipy.io import wavfile
 from scipy.signal import lfilter
 SR=44100;import sys;TL=json.load(open('tl13.json'));OUT=sys.argv[3];DUR=TL['total'];N=int(SR*DUR);P=TL['paras'];rng=np.random.default_rng(10)
 voice=np.zeros(N)
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',__import__('sys').argv[1],'-af','rubberband=pitch=1.09:formant=shifted','-ac','1','-ar',str(SR),'t.wav'],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',__import__('sys').argv[1],'-af','asetrate=48070,aresample=44100,atempo=0.9174','-ac','1','-ar',str(SR),'t.wav'],check=True)
 _,x=wavfile.read('t.wav');x=x.astype(float)/32768
-a0=int(TL['lead']*SR);voice[a0:a0+len(x)]+=x[:N-a0]
+a0=int(TL['lead']*SR)
+if a0<0:x=x[-a0:];a0=0
+voice[a0:a0+len(x)]+=x[:N-a0]
 def lp(x,a):return lfilter([a],[1,-(1-a)],x)
 t=np.arange(N)/SR;amb=np.zeros(N)
 w=lp(rng.standard_normal(N),.015);w/=np.abs(w).max();amb+=.06*w*(.6+.4*np.sin(t*.25))

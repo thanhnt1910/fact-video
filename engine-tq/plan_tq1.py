@@ -1,0 +1,20 @@
+V=lambda **k:k
+PLAN=[
+(0,0,'tqFace',V(who='zhuge',seq=[['neutral',0],['smile',1.4]],qin=1,sky='night',v=1)),
+(1,1,'gates',V(k=1)),
+(2,2,'tqFace',V(who='simayi',seq=[['doubt',0],['think',1.0]],sky='dusk',v=2,mx=170,lx=560)),
+(3,3,'reject',V(v='off')),
+(4,4,'tqFace',V(who='zhanghe',seq=[['neutral',0],['smirk',2.6]],sky='dawn',v=3,mx=180)),
+(5,5,'mapfief',V()),
+(6,6,'gates',V(k=3)),
+(7,7,'tqFace',V(who='guochong',seq=[['neutral',0],['smirk',2.4]],sky='night',v=4)),
+(8,8,'scribes',V(col='ming')),
+(9,9,'tqFace',V(who='peisongzhi',seq=[['think',0],['doubt',1.8],['anger',3.6]],sky='dusk',v=5)),
+(10,10,'desk',V()),
+(11,11,'gates',V(k=2)),
+(12,12,'tqFace',V(who='zhaoyun',seq=[['neutral',0],['smirk',2.6]],sky='dawn',v=6,mx=170)),
+(13,13,'tqFace',V(who='zhuge',seq=[['smile',0],['think',1.2]],fan=1,sky='dusk',v=7,mx=180)),
+(14,14,'tqFace',V(who='guochong',seq=[['doubt',0],['think',1.2]],sky='dawn',v=8,mx=170,lx=560)),
+(15,15,'tqFace',V(who='simayi',seq=[['think',0],['smirk',1.4]],sky='night',v=9)),
+(16,16,'tqFace',V(who='zhuge',seq=[['smile',0,1]],qin=1,sky='night',v=10,s=1.1,dy=-20)),
+]

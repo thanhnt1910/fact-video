@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: runp.sh <tl.json> <audio.mp3> <endtitle> <out.mp4>
-cd /home/claude/ink
+cd /home/claude/ink; set -e
 cp $1 tl13.json
 ENDT="$3" python3 assemble13.py >/dev/null
 python3 audio_puck.py $2 x mix_run.wav

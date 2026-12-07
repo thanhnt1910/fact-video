@@ -20,11 +20,11 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 13 | tap-13-trieu-van-cuu-a-dau | 53,8 giây |
 | 14 | tap-14-quan-vu-cao-xuong | 51,3 giây |
 | 15 | tap-15-mang-chet-vuong-lang | 44,8 giây |
-| 16 | tap-16-tao-xung-can-voi | 50,1 giây |
-| 17 | tap-17-quan-vu-tha-tao-thao | 42,6 giây |
-| 18 | tap-18-lien-hoan-ke | 59,0 giây |
-| 19 | tap-19-tu-ma-y-gia-benh | 54,7 giây |
-| 20 | tap-20-luc-ton-dot-lien-doanh | 49,3 giây |
+| 16 | tap-16-tao-xung-can-voi | 51,2 giây |
+| 17 | tap-17-quan-vu-tha-tao-thao | 44,2 giây |
+| 18 | tap-18-lien-hoan-ke | 54,1 giây |
+| 19 | tap-19-tu-ma-y-gia-benh | 53,6 giây |
+| 20 | tap-20-luc-ton-dot-lien-doanh | 59,8 giây |
 
 Trạng thái: chờ chủ kênh duyệt cổng D. Nguồn mới là thứ cấp, chưa đối chiếu nguyên văn Tam quốc chí và chú Bùi Tùng Chi.
 Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.

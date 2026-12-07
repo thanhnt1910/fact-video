@@ -1,0 +1,20 @@
+V=lambda **k:k
+PLAN=[
+(0,0,'cnWall',V(v='qin',sky='dusk')),
+(1,1,'cnWall',V(v='army',sky='day')),
+(2,2,'tqFace',V(who='simayi',seq=[['doubt',0],['think',1.0]],sky='dusk',v=2,mx=170,lx=560)),
+(3,3,'reject',V(v='off')),
+(4,4,'cnHill',V(sky='dawn')),
+(5,5,'cnFar',V(sky='day')),
+(6,6,'cnWall',V(v='qin',sky='dawn')),
+(7,7,'cnDesk',V(v='guo')),
+(8,8,'scribes',V(col='ming')),
+(9,9,'cnDesk',V(v='pei')),
+(10,10,'cnDesk',V(v='luo')),
+(11,11,'cnCamp',V(sky='day')),
+(12,12,'cnCamp',V(sky='dawn')),
+(13,13,'tqFace',V(who='zhuge',seq=[['smile',0],['think',1.2]],fan=1,sky='dusk',v=7,mx=180)),
+(14,14,'cnDesk',V(v='guo',emo='doubt')),
+(15,15,'tqFace',V(who='simayi',seq=[['think',0],['smirk',1.4]],sky='night',v=9)),
+(16,16,'tqFace',V(who='zhuge',seq=[['smile',0,1]],qin=1,sky='night',v=10,s=1.1,dy=-20)),
+]

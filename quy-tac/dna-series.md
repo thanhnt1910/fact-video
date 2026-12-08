@@ -10,6 +10,7 @@ Mỗi series có: tên, định dạng, giọng, nguồn chính, điều đặc 
 | Chuyện cai trị ngàn năm | Tạm dừng sau tập 3 | Dọc 9:16, bản đồ phủ kín | `quy-tac/series/chuyen-cai-tri-ngan-nam.md` |
 | Tên tỉnh thành | Thử nghiệm, theo dõi số liệu | Dọc 9:16 | `quy-tac/series/ten-tinh-thanh.md` |
 | Hồ sơ bí ẩn thế giới | Mới (1/12/2026), chờ duyệt tập đầu | Chưa chốt, giọng trinh thám | `quy-tac/series/bi-an-the-gioi.md` |
+| Hán Sở (truyện hay sử?) | Đang làm thử tập 1 (09/12/2026), dự kiến 40 tập | Dọc 9:16, bố cục riêng | `quy-tac/series/han-so.md` |
 | Tam Quốc theo chính sử | Dừng (đã chuyển hướng) | Dài, ảnh 2D + Veo | `archive/tam-quoc.md` |
 | Hán Sở tranh hùng | Dừng 23/10/2026 | Dài, bản đồ | kịch bản và nội dung ở `ke-hoach/`, `phim_ban_do/hs1_content.py` |
 | Video bản đồ 16:9 (kiểu dựng) | Đã bỏ | 16:9 | `archive/video-ban-do-16-9.md` |

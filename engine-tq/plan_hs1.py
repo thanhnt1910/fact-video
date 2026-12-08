@@ -23,44 +23,19 @@ LEAD=0.9
 sent=[[round(st[i]+LEAD,2),round(en[i]+LEAD+.05,2),S[i]] for i in range(N)]
 for i in range(N-1):  # không chồng nhau
     if sent[i][1]>sent[i+1][0]-.03:sent[i][1]=round(sent[i+1][0]-.03,2)
-T=sent[-1][1]+3.0
-bounds=[(0,'hsOpera',3),(3,'hsAsk',4),(4,'hsCamp',6),(6,'hsPair',8),(8,'hsGloss',10),(10,'hsStage1',12),(12,'hsDeath',13),(13,'hsClose',14),(14,'hsScale',None)]
+T=67.2
+L=[(0,'hsSiege'),(2.9,'hsDance'),(5.8,'hsFall'),(8.7,'hsFilm'),(11.3,'hsAsk'),(13.2,'hsScroll1'),(16.0,'hsSongs'),(18.7,'hsDrink'),(21.0,'hsSing'),(22.7,'hsEcho'),(25.5,'hsTear'),(26.9,'hsBlank'),(29.85,'hsTang'),(32.6,'hsTomb'),(35.5,'hsNote'),(38.3,'hsSima'),(41.2,'hsTheater'),(44.0,'hsYear'),(46.9,'hsActors'),(49.8,'hsDance2'),(52.7,'hsDeath'),(55.6,'hsClose'),(58.5,'hsScale'),(61.3,'hsFork'),(64.2,'hsComment')]
 scenes=[]
-for k,(i0,nm,i1) in enumerate(bounds):
-    a=0 if k==0 else sent[i0][0]-.25
-    b=T if i1 is None else sent[i1][0]-.25
-    scenes.append({'a':round(a,2),'b':round(b,2),'scene':nm,'p':{'nt':1},'label':'','dark':0})
-# mốc: dấu ✗ một lần ngay sau câu hỏi
+for k,(a0,nm) in enumerate(L):
+    b0=L[k+1][0] if k+1<len(L) else T
+    assert b0-a0<=3.01,(nm,b0-a0)
+    scenes.append({'a':a0,'b':b0,'scene':nm,'p':{'nt':1},'label':'','dark':0,'cam':{'k':'wide','z0':1.0,'z1':1.06}})
 t0=sent[4][0]
 abs_sfx=[(t0,'buzz')]
 for sc in scenes:
     if sc['scene']=='hsAsk':abs_sfx.append((sc['a']+.1,'scratch'))
     if sc['scene']=='hsDeath':abs_sfx.append((sc['a']+.55*(sc['b']-sc['a'])+.1,'bonk'))
     if sc['scene']=='hsClose':abs_sfx.append((sc['a']+.1,'whoosh'))
-# cắt nhỏ theo câu, đổi góc máy
-starts=[x[0]-.25 for x in sent]
-out=[];ci=0;CAMS=[('wide',1.0,1.05),('L',1.0,1.3),('R',1.0,1.3),('wide',1.08,1.0),('M',1.0,1.28)]
-for sc in scenes:
-    a0,b0=sc['a'],sc['b'];cuts=[a0]
-    for st_ in starts:
-        if a0+2.0<st_<b0-2.0 and st_-cuts[-1]>=2.6:cuts.append(st_)
-    cuts.append(b0)
-    j=0
-    while j<len(cuts)-1:
-        if cuts[j+1]-cuts[j]>4.6:
-            n_=int((cuts[j+1]-cuts[j])/3.6+.5)
-            if n_>=2:
-                step=(cuts[j+1]-cuts[j])/n_;cuts[j+1:j+1]=[cuts[j]+step*q for q in range(1,n_)]
-        j+=1
-    for k in range(len(cuts)-1):
-        n=dict(sc,a=round(cuts[k],2),b=round(cuts[k+1],2),p=dict(sc['p']))
-        n['u0']=round((cuts[k]-a0)/(b0-a0),4);n['u1']=round((cuts[k+1]-a0)/(b0-a0),4)
-        kk,z0,z1=CAMS[ci%len(CAMS)];ci+=1
-        if sc['scene'] in('hsAsk','hsClose'):kk,z0,z1='wide',1.0,1.05
-        if sc['scene'] in('hsScale','hsGloss') and kk in('L','R','M'):kk,z0,z1='M',1.0,1.2
-        n['cam']={'k':kk,'z0':z0,'z1':z1}
-        out.append(n)
-scenes=out
 for sc in scenes:
     if sc['a']<t0+2.8 and sc['b']>t0:sc['p']['mkw']=[round(t0,2),0];sc['cam']={'k':'wide','z0':1.0,'z1':1.0}
     for tt,nm in abs_sfx:

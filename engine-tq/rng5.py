@@ -3,6 +3,7 @@ n=int(sys.argv[1])
 subprocess.run(['python3','mkmk.py',str(n)],stdout=subprocess.DEVNULL,check=True)
 d=json.load(open('tl_mk.json'));T=int(d['total']*24)
 names={f'cnAsk{n}',f'cnBook{n}',f'cnVerdict{n}',f'cnAsk{n}b'}
+if n==100:names|={'cnHook100','cnThree100','cnUnify100'}
 r=[(int(s['a']*24),min(T,int(s['b']*24)+1)) for s in d['scenes'] if s['scene'] in names]
 r.sort();m=[]
 for a,b in r:

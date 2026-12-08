@@ -19,6 +19,9 @@ S[mi]['p']['sfx']=[x for x in (S[mi]['p'].get('sfx') or []) if isinstance(x,list
 vi=[i for i,s in enumerate(S) if s['scene']==f'cnVerdict{n}']
 rng=[(int(t0*24),int((t0+2.8)*24)+1)]
 if vi:
-    v=S[vi[0]];v.setdefault('p',{});v['p']['vm']=ok;v['p']['sfx']=sf;rng.append((int(v['a']*24),int(v['b']*24)+1))
+    v=S[vi[0]];v.setdefault('p',{});v['p']['sfx']=[x for x in (v['p'].get('sfx') or []) if isinstance(x,list) and x[0] not in ('ding','sparkle','buzz')];rng.append((int(v['a']*24),int(v['b']*24)+1))
+for s in S:
+    if s['scene'] in ('cnHook100','cnThree100','cnUnify100'):s['cam']={'k':'wide','z0':1.0,'z1':1.04}
+for s in S:s.setdefault('p',{})['nt']=1
 json.dump(d,open('tl_mk.json','w'))
 print(*[x for r in rng for x in r])

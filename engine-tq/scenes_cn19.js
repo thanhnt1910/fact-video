@@ -74,14 +74,18 @@ D19('cnGlare80','roomL',[['cn_lubu',190,4,'shout',1,{talk:1,arm:1}],['cn_liubei'
 D19('cnEnd80','dusk',[['cn_chen',200,3.7,'sad',1,{arm:.4}],['cn_caocao',540,3.8,'sad',-1,{arm:.5}]],(u,t)=>{cnHeart12(540,700,.7,'rgba(220,70,90,.85)')},'Trần Cung không ngoảnh lại');
 D19('cnNovel80','roomC',[['cn_zhangliao',190,3.6,'shout',1,{talk:1,arm:.9}],['cn_guanyu',540,3.7,'neutral',-1,{arm:.4}]],null,'Tiểu thuyết kể dài hơn');
 
-// ===== Dấu đúng/sai ở cảnh kết luận (từ tập 76) =====
+// ===== Dấu đúng/sai (từ tập 76): hiện ngay sau câu "Nhưng có thật không?" và ở cảnh kết luận =====
 const VM19={76:1,77:1,78:1,79:1,80:1,81:0,82:1,83:0,84:1,85:1,86:0,87:0,88:1,89:1,90:1,91:1,92:1,93:0,94:1,95:1,96:0,97:1,98:1,99:0,100:0};
+function cnMark19(ok,t0,fade){const t=t0-(window.SA||0);const p=Math.min(1,t/.3),pop=p<1?.3+1.1*Math.sin(p*Math.PI/2)+.25*Math.sin(p*Math.PI):1;
+ g.save();if(fade!==undefined)g.globalAlpha=fade;
+ if(ok){glow(360,470,270,'90,200,110',.24+.08*Math.sin(t*4));g.save();g.translate(360,470);g.scale(pop,pop);g.strokeStyle='rgba(60,160,80,.92)';g.lineWidth=16;g.beginPath();g.arc(0,0,150,0,7);g.stroke();g.restore();cnTick11(360,470,3.4*pop,true,Math.min(1,p*2));
+  for(let i=0;i<10;i++){const a=i*.628+t*.6,r=190+30*Math.sin(t*3+i);g.fillStyle=`rgba(255,235,150,${.55*Math.min(1,p)})`;g.beginPath();g.arc(360+Math.cos(a)*r,470+Math.sin(a)*r,5+2*Math.sin(t*5+i),0,7);g.fill()}}
+ else{const tt=Math.max(0,t-.25),dec=Math.exp(-tt*.55),sx=t>.25?Math.sin(tt*48)*34*dec+Math.sin(tt*31)*12*dec:0,sy=t>.25?Math.sin(tt*57)*9*dec:0,rot=t>.25?Math.sin(tt*44)*.12*dec:0;
+  glow(360,470,270,'220,60,60',.28);g.save();g.translate(360+sx,470+sy);g.rotate(rot);g.scale(pop,pop);cnTick11(0,0,3.8,false,Math.min(1,p*2));g.restore();
+  g.fillStyle=`rgba(200,30,30,${.2*Math.exp(-t*1.2)})`;g.fillRect(0,0,W,H)}
+ g.restore()}
 function cnVerd18(cos,bg,u,t,cos2,ep){bg(u,t);fig(cos2?210:360,1190,3.7,{cos:cos,emo:'smile',tt:t,face:1,arm:.5});if(cos2)fig(520,1190,3.5,{cos:cos2,emo:'neutral',tt:t,face:-1,arm:.4});
  const m=ep!==undefined?VM19[ep]:undefined;
  if(m===undefined){cnTick11(150,430,1.5,true,Math.min(1,u*4));cnTick11(570,430,1.5,false,Math.min(1,Math.max(0,u*4-1)))}
- else{const p=Math.min(1,t/.35),pop=p<1?1+.5*Math.sin(p*Math.PI)*(1-p)*2.2-(1-p)*.9:1;
-  if(m){glow(360,470,260,'90,200,110',.22+.08*Math.sin(t*4));g.save();g.translate(360,470);g.scale(pop,pop);g.strokeStyle='rgba(60,160,80,.9)';g.lineWidth=16;g.beginPath();g.arc(0,0,150,0,7);g.stroke();g.restore();cnTick11(360,470,3.4*pop,true,Math.min(1,p*2));
-   for(let i=0;i<10;i++){const a=i*.628+t*.6,r=190+30*Math.sin(t*3+i);g.fillStyle=`rgba(255,235,150,${.55*Math.min(1,p)})`;g.beginPath();g.arc(360+Math.cos(a)*r,470+Math.sin(a)*r,5+2*Math.sin(t*5+i),0,7);g.fill()}}
-  else{const dec=Math.exp(-Math.max(0,t-.3)*1.1),sh=p>=1?Math.sin(t*55)*22*dec+Math.sin(t*37)*8*dec:0;glow(360,470,260,'220,60,60',.25*(.5+.5*dec));g.save();g.translate(360+sh,470+Math.sin(t*61)*6*dec);g.scale(pop,pop);cnTick11(0,0,3.6,false,Math.min(1,p*2));g.restore();
-   g.fillStyle=`rgba(200,30,30,${.18*dec})`;g.fillRect(0,0,W,H)}}
+ else cnMark19(!!m,t);
  vignette(.4)}

@@ -1,0 +1,97 @@
+# Đánh số lại Tam Quốc short (8/12/2026)
+
+Chủ kênh quyết bỏ 11 tập trùng chủ đề, số tập còn 89. Tập bỏ chuyển nguyên văn sang `archive/tam-quoc-tap-trung/`.
+
+| Số mới | Số cũ | Thư mục |
+|---|---|---|
+| 1 | 1 | tap-01-khong-thanh-ke |
+| 2 | 2 | tap-02-thuyen-co-muon-ten |
+| 3 | 3 | tap-03-on-tuu-tram-hoa-hung |
+| 4 | 4 | tap-04-dieu-thuyen |
+| 5 | 5 | tap-05-chu-du-bi-choc-tuc |
+| 6 | 6 | tap-06-tam-co-thao-lu |
+| 7 | 7 | tap-07-ket-nghia-vuon-dao |
+| 8 | 8 | tap-08-truong-phi-cau-truong-ban |
+| 9 | 9 | tap-09-ta-phu-nguoi-lu-ba-xa |
+| 10 | 10 | tap-10-quan-vu-qua-nam-ai |
+| 11 | 11 | tap-11-muon-gio-dong |
+| 12 | 12 | tap-12-that-cam-manh-hoach |
+| 13 | 13 | tap-13-trieu-van-cuu-a-dau |
+| 14 | 14 | tap-14-quan-vu-cao-xuong |
+| 15 | 15 | tap-15-mang-chet-vuong-lang |
+| 16 | 16 | tap-16-tao-xung-can-voi |
+| 17 | 17 | tap-17-quan-vu-tha-tao-thao |
+| 18 | 18 | tap-18-lien-hoan-ke |
+| 19 | 19 | tap-19-tu-ma-y-gia-benh |
+| 20 | 20 | tap-20-luc-ton-dot-lien-doanh |
+| 21 | 22 | tap-21-khoc-chem-ma-toc |
+| 22 | 23 | tap-22-bach-y-do-giang |
+| 23 | 24 | tap-23-dang-ngai-vuot-am-binh |
+| 24 | 25 | tap-24-ha-hau-don-an-mat |
+| 25 | 26 | tap-25-vong-mai-chi-khat |
+| 26 | 27 | tap-26-luan-anh-hung |
+| 27 | 28 | tap-27-vien-mon-xa-kich |
+| 28 | 29 | tap-28-tu-gia-cat-tau-trong-dat |
+| 29 | 30 | tap-29-truong-phi-bi-giet |
+| 30 | 31 | tap-30-hoa-da-bi-giet |
+| 31 | 32 | tap-31-lac-bat-tu-thuc |
+| 32 | 33 | tap-32-that-buoc-thi |
+| 33 | 34 | tap-33-moc-nguu-luu-ma |
+| 34 | 35 | tap-34-that-tinh-dang |
+| 35 | 36 | tap-35-cam-ninh-tram-ky-cuop-trai |
+| 36 | 37 | tap-36-hua-chu-dau-ma-sieu |
+| 37 | 38 | tap-37-bang-thong-lac-phuong-pha |
+| 38 | 39 | tap-38-sinh-con-nhu-ton-trong-muu |
+| 39 | 40 | tap-39-cat-toc-thay-dau |
+| 40 | 41 | tap-40-don-dao-pho-hoi |
+| 41 | 42 | tap-41-truong-lieu-hop-phi |
+| 42 | 43 | tap-42-tu-thu-vao-tao-doanh |
+| 43 | 44 | tap-43-nhi-kieu-dong-tuoc-dai |
+| 44 | 45 | tap-44-tuan-uc-hop-rong |
+| 45 | 46 | tap-45-trieu-van-mo-cong-doanh |
+| 46 | 47 | tap-46-hoang-trung-chem-ha-hau-uyen |
+| 47 | 49 | tap-47-duong-tu-lenh-gan-ga |
+| 48 | 50 | tap-48-ton-sach-soi-guong-vu-cat |
+| 49 | 51 | tap-49-hua-du-hien-ke-o-sao |
+| 50 | 52 | tap-50-khong-minh-cuoi-vo-xau |
+| 51 | 53 | tap-51-tao-thao-muon-dau-kho-quan |
+| 52 | 54 | tap-52-dich-lu-nhay-suoi-dan-khe |
+| 53 | 55 | tap-53-khong-minh-tang-khan-ao-phu-nu |
+| 54 | 56 | tap-54-luu-bi-thac-co-bach-de |
+| 55 | 57 | tap-55-tao-thao-cat-rau-bo-ao |
+| 56 | 58 | tap-56-nghiem-nhan-tuong-chat-dau |
+| 57 | 59 | tap-57-ton-phu-nhan-tram-thi-ty |
+| 58 | 60 | tap-58-hoang-cai-kho-nhuc-ke |
+| 59 | 61 | tap-59-quan-vu-thuy-yen-that-quan |
+| 60 | 62 | tap-60-lu-mong-si-biet-tam-nhat |
+| 61 | 63 | tap-61-khong-dung-nhuong-le |
+| 62 | 64 | tap-62-vien-thuat-nuoc-mat |
+| 63 | 65 | tap-63-ne-hanh-danh-trong |
+| 64 | 66 | tap-64-truong-phi-say-ruou-mat-ha-bi |
+| 65 | 68 | tap-65-ton-quyen-chem-goc-ban |
+| 66 | 69 | tap-66-dien-vi-chan-cua-doanh |
+| 67 | 72 | tap-67-chu-thai-muoi-hai-vet-thuong |
+| 68 | 74 | tap-68-tao-thao-72-nghi-trung |
+| 69 | 76 | tap-69-ha-tien-goi-dong-trac |
+| 70 | 77 | tap-70-dong-trac-den-ron |
+| 71 | 78 | tap-71-bach-ma-nghia-tong |
+| 72 | 79 | tap-72-quach-gia-phung-hieu |
+| 73 | 80 | tap-73-lu-bo-bach-mon-lau |
+| 74 | 81 | tap-74-y-doi-chieu-dong-thua |
+| 75 | 84 | tap-75-tao-phi-nhuong-ngoi |
+| 76 | 86 | tap-76-bang-duc-khieng-quan-tai |
+| 77 | 87 | tap-77-dau-quan-vu-tao-thao |
+| 78 | 88 | tap-78-luu-phong-bi-ep-chet |
+| 79 | 89 | tap-79-nguy-dien-tu-ngo-coc |
+| 80 | 90 | tap-80-truong-hop-moc-mon |
+| 81 | 91 | tap-81-tao-thao-roi-but |
+| 82 | 92 | tap-82-tao-thao-mo-ba-ngua |
+| 83 | 93 | tap-83-hoa-thieu-bac-vong |
+| 84 | 94 | tap-84-tao-mao-long-tu-ma-chieu |
+| 85 | 95 | tap-85-khuong-duy-chung-hoi |
+| 86 | 96 | tap-86-chu-du-tuong-can |
+| 87 | 97 | tap-87-vuong-tuan-xich-sat |
+| 88 | 98 | tap-88-ton-hao-hang-quan-tai |
+| 89 | 100 | tap-89-hop-lau-at-phan |
+
+Tập bỏ (trùng): 21 (trùng 6), 48 (trùng 5), 67 (trùng 6), 70 (trùng 25), 71 (trùng 43), 73 (trùng 33), 75 (trùng 32), 82 (trùng 50), 83 (trùng 41), 85 (trùng 23), 99 (trùng 35)

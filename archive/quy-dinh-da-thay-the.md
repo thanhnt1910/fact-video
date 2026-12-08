@@ -167,3 +167,4 @@ Chủ kênh quyết bỏ. Lý do: mâu thuẫn với `giong-van.md` mục 1 (vi�
 
 - 2/12/2026: bìa loạt Hồ sơ bí ẩn thế giới chuyển từ ngang 1920×1080 sang dọc 1080×1920 (video dọc 9:16, như bìa tập 1); do Claude ghi nhầm ngang, chủ kênh chỉ ra.
 - 2026-12-07: Tam Quốc short: giọng Puck, được nâng cao độ 1,09 (asetrate 48070, aresample 44100, atempo 0,9174) thay cho 'dùng nguyên bản'. Vì sao: chủ kênh chọn giọng cao hơn; bản rubberband bị vọng nên bỏ. Mỗi cảnh chỉ xuất hiện một lần trong video và không dùng lại ở video khác.
+- 2026-12-08: Tam Quốc short bỏ 11 tập trùng chủ đề (cũ 21, 48, 67, 70, 71, 73, 75, 82, 83, 85, 99), số tập còn 89, đánh số lại; bảng đối chiếu ở `ke-hoach/tam-quoc-danh-so-lai.md`. Vì sao: chủ kênh chọn bỏ thay vì làm chủ đề mới. Tập cuối đổi lời kết, không còn nói một trăm tập.

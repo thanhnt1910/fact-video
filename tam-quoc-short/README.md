@@ -25,8 +25,13 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 18 | tap-18-lien-hoan-ke | 54,1 giây |
 | 19 | tap-19-tu-ma-y-gia-benh | 53,6 giây |
 | 20 | tap-20-luc-ton-dot-lien-doanh | 59,8 giây |
+| 21 | tap-21-tam-co-mao-lu | 58,4 giây |
+| 22 | tap-22-khoc-chem-ma-toc | 52,9 giây |
+| 23 | tap-23-bach-y-do-giang | 50,0 giây |
+| 24 | tap-24-dang-ngai-vuot-am-binh | 52,9 giây |
+| 25 | tap-25-ha-hau-don-an-mat | 48,7 giây |
 
-Trạng thái: chờ chủ kênh duyệt cổng D. Nguồn mới là thứ cấp, chưa đối chiếu nguyên văn Tam quốc chí và chú Bùi Tùng Chi.
-Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
+Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 25 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
+Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
 
 Phụ đề căn theo mốc từ nhận dạng giọng (`assets/asr_tq/`, `engine-tq/retime.py`, `split_asr.py`), kiểm bằng `cmp_asr.py`.

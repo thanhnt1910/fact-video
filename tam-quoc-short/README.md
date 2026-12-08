@@ -50,8 +50,18 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 43 | tap-43-tu-thu-vao-tao-doanh | 65,2 giây |
 | 44 | tap-44-nhi-kieu-dong-tuoc-dai | 68,3 giây |
 | 45 | tap-45-tuan-uc-hop-rong | 68,2 giây |
+| 46 | tap-46-trieu-van-mo-cong-doanh | 79,6 giây |
+| 47 | tap-47-hoang-trung-chem-ha-hau-uyen | 79,1 giây |
+| 48 | tap-48-chu-du-sinh-du-sao-con-sinh-luong | 66,9 giây |
+| 49 | tap-49-duong-tu-lenh-gan-ga | 76,8 giây |
+| 50 | tap-50-ton-sach-soi-guong-vu-cat | 72,8 giây |
+| 51 | tap-51-hua-du-hien-ke-o-sao | 77,0 giây |
+| 52 | tap-52-khong-minh-cuoi-vo-xau | 70,6 giây |
+| 53 | tap-53-tao-thao-muon-dau-kho-quan | 70,5 giây |
+| 54 | tap-54-dich-lu-nhay-suoi-dan-khe | 69,3 giây |
+| 55 | tap-55-khong-minh-tang-khan-ao-phu-nu | 74,1 giây |
 
-Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 45 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
-Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
+Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 55 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
+Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json`, `tq46_50_full.json`, `tq51_55_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
 
 Phụ đề căn theo mốc từ nhận dạng giọng (`assets/asr_tq/`, `engine-tq/retime.py`, `split_asr.py`), kiểm bằng `cmp_asr.py`.

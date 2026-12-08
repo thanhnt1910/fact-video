@@ -80,8 +80,33 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 73 | tap-73-tao-thuc-that-buoc-thi | 63,2 giây |
 | 74 | tap-74-tao-thao-72-nghi-trung | 72,5 giây |
 | 75 | tap-75-luu-thien-vui-quen-thuc-an-lac | 79,3 giây |
+| 76 | tap-76-ha-tien-goi-dong-trac | 74,9 giây |
+| 77 | tap-77-dong-trac-den-ron | 75,4 giây |
+| 78 | tap-78-bach-ma-nghia-tong | 66,4 giây |
+| 79 | tap-79-quach-gia-phung-hieu | 64,4 giây |
+| 80 | tap-80-lu-bo-bach-mon-lau | 85,6 giây |
+| 81 | tap-81-y-doi-chieu-dong-thua | 69,2 giây |
+| 82 | tap-82-ton-sach-vu-cat-guong | 69,6 giây |
+| 83 | tap-83-quan-vu-don-dao-pho-hoi | 73,0 giây |
+| 84 | tap-84-tao-phi-nhuong-ngoi | 65,8 giây |
+| 85 | tap-85-lu-mong-bach-y-do-giang | 72,1 giây |
+| 86 | tap-86-bang-duc-khieng-quan-tai | 74,2 giây |
+| 87 | tap-87-dau-quan-vu-tao-thao | 63,7 giây |
+| 88 | tap-88-luu-phong-bi-ep-chet | 70,6 giây |
+| 89 | tap-89-nguy-dien-tu-ngo-coc | 71,4 giây |
+| 90 | tap-90-truong-hop-moc-mon | 58,8 giây |
+| 91 | tap-91-tao-thao-roi-but | 56,8 giây |
+| 92 | tap-92-tao-thao-mo-ba-ngua | 64,8 giây |
+| 93 | tap-93-hoa-thieu-bac-vong | 65,0 giây |
+| 94 | tap-94-tao-mao-long-tu-ma-chieu | 63,4 giây |
+| 95 | tap-95-khuong-duy-chung-hoi | 71,4 giây |
+| 96 | tap-96-chu-du-tuong-can | 70,8 giây |
+| 97 | tap-97-vuong-tuan-xich-sat | 66,4 giây |
+| 98 | tap-98-ton-hao-hang-quan-tai | 67,5 giây |
+| 99 | tap-99-khong-minh-den-keo-dai-mang | 67,4 giây |
+| 100 | tap-100-hop-lau-at-phan | 70,9 giây |
 
-Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 75 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
+Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 100 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
 Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json`, `tq46_50_full.json`, `tq51_55_full.json`, `tq56_60_full.json`, `tq61_65_full.json` (giọng cuối của tập 56, 61 đến 65 lấy từ `tq56r_61_65_full.json` và `tq63r_full.json` vì Gemini bỏ câu hook lượt đầu) (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
 
 Phụ đề căn theo mốc từ nhận dạng giọng (`assets/asr_tq/`, `engine-tq/retime.py`, `split_asr.py`), kiểm bằng `cmp_asr.py`.

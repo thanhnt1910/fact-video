@@ -15,12 +15,22 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
-   [giọng] model đã khóa cho video: gemini-3.8-flash-tts (interactions), chọn lúc 2026-12-08 17:06:15
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2300101 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-[báo cáo giọng] 0/5 đoạn có nhật ký tạo giọng
+OK chương c2400201 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+   [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h12m4s or upgrade your tier at https://ai.dev/rate-limit.","code":"too_many_requests"}}
+OK chương c2400301 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400401 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400501 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400601 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400701 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400801 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2400901 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2401001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2401101 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/50 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   5 đoạn không có nhật ký (tạo trước khi có nhật ký): 2300101…2300105
+   50 đoạn không có nhật ký (tạo trước khi có nhật ký): 2400201…2401105

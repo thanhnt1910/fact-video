@@ -15,16 +15,11 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
-Traceback (most recent call last):
-  File "/home/runner/work/fact-video/fact-video/thu_giong_hai_cum.py", line 204, in <module>
-    main()
-  File "/home/runner/work/fact-video/fact-video/thu_giong_hai_cum.py", line 67, in main
-    beats = json.loads(Path(src).read_text(encoding="utf-8"))
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'tq56r_61_65_full.json'
+   [gemini] dùng gemini-3.8-flash-tts (interactions)
+OK chương c1200001 (30 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/30 đoạn có nhật ký tạo giọng
+   model: 
+   cach_goi: 
+   voice: 
+   style_id: 
+   30 đoạn không có nhật ký (tạo trước khi có nhật ký): 1200001…1200030

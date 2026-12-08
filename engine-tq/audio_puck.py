@@ -17,6 +17,16 @@ cr=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*6*t)>.3)*(.5+.5*np.sin(2*np.pi*.12*t))
 for _ in range(int(DUR*3)):
     tt=rng.uniform(1,DUR-3);n=int(SR*.03);k=int(tt*SR);x=rng.standard_normal(n)*np.exp(-np.arange(n)/SR/.01)*rng.uniform(.01,.03);amb[k:k+n]+=x[:max(0,min(n,N-k))]
 amb*=np.minimum(1,np.minimum(t/1,(DUR-t)/3))
-mix=voice*1.0+amb
+import sfxlib
+sf=np.zeros(N)
+for sc in TL['scenes']:
+    q=sc.get('p',{}).get('sfx')
+    if not q:continue
+    if isinstance(q,str):q=[[q,.15]]
+    for nm,off in q:
+        y=sfxlib.get(nm)*.32;k=int((sc['a']+off+TL['lead'])*SR) if False else int((sc['a']+off)*SR)
+        if k<0 or k>=N:continue
+        sf[k:k+len(y)]+=y[:N-k]
+mix=voice*1.0+amb+sf
 mix/=max(1,np.abs(mix).max()/.9)
 wavfile.write(OUT,SR,(mix*32767).astype(np.int16));print('ok',DUR)

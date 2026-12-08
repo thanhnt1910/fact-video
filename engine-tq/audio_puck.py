@@ -24,7 +24,7 @@ for sc in TL['scenes']:
     if not q:continue
     if isinstance(q,str):q=[[q,.15]]
     for nm,off in q:
-        y=sfxlib.get(nm)*.32;k=int((sc['a']+off+TL['lead'])*SR) if False else int((sc['a']+off)*SR)
+        y=sfxlib.get(nm);y=y*min(.022/max(np.sqrt((y**2).mean()),1e-6),.14);k=int((sc['a']+off+TL['lead'])*SR) if False else int((sc['a']+off)*SR)
         if k<0 or k>=N:continue
         sf[k:k+len(y)]+=y[:N-k]
 mix=voice*1.0+amb+sf

@@ -32,13 +32,39 @@ for k,(i0,nm,i1) in enumerate(bounds):
     scenes.append({'a':round(a,2),'b':round(b,2),'scene':nm,'p':{'nt':1},'label':'','dark':0})
 # mốc: dấu ✗ một lần ngay sau câu hỏi
 t0=sent[4][0]
+abs_sfx=[(t0,'buzz')]
 for sc in scenes:
-    if sc['a']<t0+2.8 and sc['b']>t0:sc['p']['mkw']=[round(t0,2),0]
-    if sc['a']<=t0<sc['b']:sc['p']['sfx']=[['buzz',round(t0-sc['a'],2)]]
-def addsfx(nm,off,sf):
-    for sc in scenes:
-        if sc['scene']==nm:sc['p'].setdefault('sfx',[]).append([sf,off])
-addsfx('hsAsk',0.1,'scratch');addsfx('hsDeath',round(.55*(scenes[6]['b']-scenes[6]['a'])+.1,2),'bonk');addsfx('hsClose',.1,'whoosh')
+    if sc['scene']=='hsAsk':abs_sfx.append((sc['a']+.1,'scratch'))
+    if sc['scene']=='hsDeath':abs_sfx.append((sc['a']+.55*(sc['b']-sc['a'])+.1,'bonk'))
+    if sc['scene']=='hsClose':abs_sfx.append((sc['a']+.1,'whoosh'))
+# cắt nhỏ theo câu, đổi góc máy
+starts=[x[0]-.25 for x in sent]
+out=[];ci=0;CAMS=[('wide',1.0,1.05),('L',1.0,1.3),('R',1.0,1.3),('wide',1.08,1.0),('M',1.0,1.28)]
+for sc in scenes:
+    a0,b0=sc['a'],sc['b'];cuts=[a0]
+    for st_ in starts:
+        if a0+2.0<st_<b0-2.0 and st_-cuts[-1]>=2.6:cuts.append(st_)
+    cuts.append(b0)
+    j=0
+    while j<len(cuts)-1:
+        if cuts[j+1]-cuts[j]>4.6:
+            n_=int((cuts[j+1]-cuts[j])/3.6+.5)
+            if n_>=2:
+                step=(cuts[j+1]-cuts[j])/n_;cuts[j+1:j+1]=[cuts[j]+step*q for q in range(1,n_)]
+        j+=1
+    for k in range(len(cuts)-1):
+        n=dict(sc,a=round(cuts[k],2),b=round(cuts[k+1],2),p=dict(sc['p']))
+        n['u0']=round((cuts[k]-a0)/(b0-a0),4);n['u1']=round((cuts[k+1]-a0)/(b0-a0),4)
+        kk,z0,z1=CAMS[ci%len(CAMS)];ci+=1
+        if sc['scene'] in('hsAsk','hsClose'):kk,z0,z1='wide',1.0,1.05
+        if sc['scene'] in('hsScale','hsGloss') and kk in('L','R','M'):kk,z0,z1='M',1.0,1.2
+        n['cam']={'k':kk,'z0':z0,'z1':z1}
+        out.append(n)
+scenes=out
+for sc in scenes:
+    if sc['a']<t0+2.8 and sc['b']>t0:sc['p']['mkw']=[round(t0,2),0];sc['cam']={'k':'wide','z0':1.0,'z1':1.0}
+    for tt,nm in abs_sfx:
+        if sc['a']<=tt<sc['b']:sc['p'].setdefault('sfx',[]).append([nm,round(tt-sc['a'],2)])
 paras=[{'s':sent[0][0],'e':sent[3][1]},{'s':sent[4][0],'e':sent[7][1]},{'s':sent[8][0],'e':sent[9][1]},{'s':sent[10][0],'e':sent[12][1]},{'s':sent[13][0],'e':sent[15][1]}]
 json.dump({'scenes':scenes,'sent':sent,'total':round(T,2),'paras':paras,'lead':LEAD},open('tl_hs1.json','w'),ensure_ascii=False)
 print(round(T,2),[(s['scene'],s['a'],s['b']) for s in scenes],t0)

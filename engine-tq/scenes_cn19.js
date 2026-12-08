@@ -20,7 +20,7 @@ Object.assign(COS,{
 const BGF={room:(u,t)=>{cnRoom(t);cnPillars()},roomC:(u,t)=>{cnRoom(t);cnCandle(110,860,t);cnCandle(610,860,t)},roomL:(u,t)=>{cnRoom(t);cnLantern(360,380,1.2,t)},day:(u,t)=>{cnSky('day',t);cnGround(1060,'day')},dayM:(u,t)=>{cnSky('day',t);cnMtn6(720,'#7a8a7a',90,3,t);cnGround(1070,'day')},dusk:(u,t)=>{cnSky('dusk',t);cnGround(1060,'dusk')},duskM:(u,t)=>{cnSky('dusk',t);cnMtn6(700,'#5a5a6a',100,5,t);cnGround(1060,'dusk')},night:(u,t)=>{cnNight11(t,60)}};
 function capt19(s,y=520,sz=32){g.fillStyle='rgba(255,255,255,.88)';g.font='bold '+sz+'px sans-serif';g.textAlign='center';g.fillText(s,360,y);g.textAlign='left'}
 function D19(name,bg,figs,ex,cap,post){SCENES[name]=(u,t,P={})=>{BGF[bg](u,t);if(ex)ex(u,t,u);for(const f of figs){const [cos,x,s,emo,face,o]=f;fig(x,(o&&o.y)||1190,s,Object.assign({cos,emo,tt:t,face},o||{}))}if(post)post(u,t);if(cap)capt19(cap);vignette(.45)}}
-function STD19(ep,A,B,bg,col){SCENES['cnAsk'+ep]=qScene11(A,'room',B,'doubt');SCENES['cnBook'+ep]=bookScene11(A,col||'#e9dcb4');SCENES['cnVerdict'+ep]=(u,t)=>cnVerd18(A,BGF[bg],u,t,B);SCENES['cnAsk'+ep+'b']=(u,t)=>cnAskB18(A,BGF[bg],u,t,B)}
+function STD19(ep,A,B,bg,col){SCENES['cnAsk'+ep]=qScene11(A,'room',B,'doubt');SCENES['cnBook'+ep]=bookScene11(A,col||'#e9dcb4');SCENES['cnVerdict'+ep]=(u,t)=>cnVerd18(A,BGF[bg],u,t,B,ep);SCENES['cnAsk'+ep+'b']=(u,t)=>cnAskB18(A,BGF[bg],u,t,B)}
 const T19=(x,y,s,ok,u)=>cnTick11(x,y,s,ok,Math.min(1,u*3));
 const Bang19=(x,y,s,u)=>cnBang11(x,y,s,Math.min(1,u*3));
 
@@ -73,3 +73,15 @@ D19('cnPlead80','roomC',[['cn_lubu',190,3.8,'think',1,{talk:1,arm:.8}],['cn_caoc
 D19('cnGlare80','roomL',[['cn_lubu',190,4,'shout',1,{talk:1,arm:1}],['cn_liubei',540,3.5,'neutral',-1,{arm:.4}]],null,null,(u,t)=>Bang19(190,700,1.5,u));
 D19('cnEnd80','dusk',[['cn_chen',200,3.7,'sad',1,{arm:.4}],['cn_caocao',540,3.8,'sad',-1,{arm:.5}]],(u,t)=>{cnHeart12(540,700,.7,'rgba(220,70,90,.85)')},'Trần Cung không ngoảnh lại');
 D19('cnNovel80','roomC',[['cn_zhangliao',190,3.6,'shout',1,{talk:1,arm:.9}],['cn_guanyu',540,3.7,'neutral',-1,{arm:.4}]],null,'Tiểu thuyết kể dài hơn');
+
+// ===== Dấu đúng/sai ở cảnh kết luận (từ tập 76) =====
+const VM19={76:1,77:1,78:1,79:1,80:1,81:0,82:1,83:0,84:1,85:1,86:0,87:0,88:1,89:1,90:1,91:1,92:1,93:0,94:1,95:1,96:0,97:1,98:1,99:0,100:0};
+function cnVerd18(cos,bg,u,t,cos2,ep){bg(u,t);fig(cos2?210:360,1190,3.7,{cos:cos,emo:'smile',tt:t,face:1,arm:.5});if(cos2)fig(520,1190,3.5,{cos:cos2,emo:'neutral',tt:t,face:-1,arm:.4});
+ const m=ep!==undefined?VM19[ep]:undefined;
+ if(m===undefined){cnTick11(150,430,1.5,true,Math.min(1,u*4));cnTick11(570,430,1.5,false,Math.min(1,Math.max(0,u*4-1)))}
+ else{const p=Math.min(1,t/.35),pop=p<1?1+.5*Math.sin(p*Math.PI)*(1-p)*2.2-(1-p)*.9:1;
+  if(m){glow(360,470,260,'90,200,110',.22+.08*Math.sin(t*4));g.save();g.translate(360,470);g.scale(pop,pop);g.strokeStyle='rgba(60,160,80,.9)';g.lineWidth=16;g.beginPath();g.arc(0,0,150,0,7);g.stroke();g.restore();cnTick11(360,470,3.4*pop,true,Math.min(1,p*2));
+   for(let i=0;i<10;i++){const a=i*.628+t*.6,r=190+30*Math.sin(t*3+i);g.fillStyle=`rgba(255,235,150,${.55*Math.min(1,p)})`;g.beginPath();g.arc(360+Math.cos(a)*r,470+Math.sin(a)*r,5+2*Math.sin(t*5+i),0,7);g.fill()}}
+  else{const dec=Math.exp(-Math.max(0,t-.3)*1.1),sh=p>=1?Math.sin(t*55)*22*dec+Math.sin(t*37)*8*dec:0;glow(360,470,260,'220,60,60',.25*(.5+.5*dec));g.save();g.translate(360+sh,470+Math.sin(t*61)*6*dec);g.scale(pop,pop);cnTick11(0,0,3.6,false,Math.min(1,p*2));g.restore();
+   g.fillStyle=`rgba(200,30,30,${.18*dec})`;g.fillRect(0,0,W,H)}}
+ vignette(.4)}

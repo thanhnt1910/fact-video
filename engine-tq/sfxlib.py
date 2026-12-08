@@ -64,7 +64,13 @@ def sparkle():
     for k,f in enumerate([1568,1976,2349,2637,3136]):
         t=_t(.25);x=np.sin(2*np.pi*f*t)*np.exp(-t*14);i=int(k*.07*SR);out[i:i+len(x)]+=x*.6
     return out
-LIB=dict(pop=pop,boing=boing,whoosh=whoosh,ding=ding,bonk=bonk,drumroll=drumroll,up=whistle_up,down=whistle_down,tada=tada,wah=wahwah,squeak=squeak,scratch=scratch,gulp=gulp,quack=quack,cricket=cricket,clop=clop,sparkle=sparkle)
+def buzz():
+    out=np.zeros(int(SR*.9))
+    for k in range(2):
+        t=_t(.3);ph=(t*118)%1;x=(np.sign(np.sin(2*np.pi*118*t))*.6+(2*ph-1)*.4+.25*np.sin(2*np.pi*236*t))*np.minimum(1,t*80)*np.minimum(1,(.3-t)*60)
+        i=int(k*.38*SR);out[i:i+len(x)]+=x
+    return out
+LIB=dict(buzz=buzz,pop=pop,boing=boing,whoosh=whoosh,ding=ding,bonk=bonk,drumroll=drumroll,up=whistle_up,down=whistle_down,tada=tada,wah=wahwah,squeak=squeak,scratch=scratch,gulp=gulp,quack=quack,cricket=cricket,clop=clop,sparkle=sparkle)
 def get(name):
     x=LIB[name]();return x/max(1e-6,np.abs(x).max())
 if __name__=='__main__':

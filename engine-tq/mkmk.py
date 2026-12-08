@@ -9,7 +9,7 @@ m=re.search(r'const VM19=\{(.*?)\};',src_js).group(1)
 VM={int(k):int(v) for k,v in (x.split(':') for x in m.split(','))}
 d=json.load(open(src));S=d['scenes'];ok=VM[n]
 sf=[['ding',0.35],['sparkle',0.4]] if ok else [['buzz',0.35]]
-SE=d['sent'];qi=[k for k,s in enumerate(SE) if s[2].strip().startswith('Nhưng có thật không')]
+SE=d['sent'];qi=[k for k,s in enumerate(SE) if ('có thật không' in s[2])]
 t0=SE[(qi[0] if qi else 1)+1][0]
 for s in S:
     s.setdefault('p',{})

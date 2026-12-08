@@ -12,7 +12,7 @@ Không có. Sử ký chỉ chép rằng đêm ấy Hạng Vũ nghe quân Hán h�
 Chú giải Sử ký đời Đường của Trương Thủ Tiết có chép thêm bài họa và mộ của Ngu Cơ. Nhưng đó là lời người đời sau chú thêm, không phải lời Tư Mã Thiên.
 
 **Đoạn 4 (lớp tuồng)**
-Cảnh tự vẫn là của sân khấu. Năm một nghìn chín trăm hai mươi hai, Mai Lan Phương và Dương Tiểu Lâu diễn vở Bá Vương biệt Cơ. Ở đó Ngu Cơ múa kiếm rồi tự vẫn, để Hạng Vũ dứt lưu luyến mà phá vây.
+Cảnh tự vẫn là của sân khấu. Năm một nghìn chín trăm hai mươi hai, Mai Lan Phương và Dương Tiểu Lâu diễn vở Bá Vương biệt Cơ. Ở đó Ngu Cơ múa kiếm rồi tự vẫn, để Hạng Vũ không còn vương vấn mà phá vây.
 
 **Đoạn 5 (kết)**
 Vậy cảnh tự vẫn không nằm trong sử. Bạn thấy thêm cảnh ấy làm chuyện hay hơn, hay xa sự thật hơn? Bình luận cho mình biết nhé.

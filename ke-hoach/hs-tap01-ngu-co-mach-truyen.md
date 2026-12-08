@@ -24,4 +24,12 @@ Kết luận dự kiến: ✗ (cảnh tự vẫn trước mặt Hạng Vũ khôn
 
 ## Cần chủ kênh quyết
 1. Duyệt mạch này không.
-2. Bố cục khác Tam Quốc (ví dụ khung cuộn tre + tuồng). Muốn phong cách thủy mặc hay bản đồ?
+2. Bố cục (đã chọn, chờ duyệt cùng mạch): xem mục dưới.
+
+## Bố cục Hán Sở (khác Tam Quốc: không dùng 4 cảnh chung ask/sách/kết luận/câu hỏi cuối)
+Ý tưởng: "bóc từng lớp màn". Mỗi tập là một sân khấu có nhiều lớp màn; mỗi lớp là một thời kỳ kể chuyện, kéo màn thì lộ lớp gần sử hơn.
+- Mở: cảnh tuồng đầy đủ (sân khấu, đèn lồng, Ngu Cơ múa kiếm), chữ "ĐÂY LÀ BẢN QUEN THUỘC". Không có cảnh khung câu hỏi riêng, câu hỏi hiện ngay trên màn.
+- Giữa: kéo từng lớp màn: lớp 3 TUỒNG (1918, 1922) → lớp 2 CHÚ GIẢI (đời Đường) → lớp 1 CHÍNH VĂN (Sử ký). Mỗi lớp là cảnh riêng, không có cảnh sách chung.
+- Dấu ✓/✗ dạng con dấu đóng lên đúng lớp màn bị đánh giá, một lần duy nhất, ngay sau câu hỏi.
+- Kết: màn khép lại, chỉ còn một dòng chính văn còn nguyên; câu hỏi bình luận hiện trên màn, không dùng khung kết luận chung.
+- Mỗi tập sau đổi "sân khấu" theo chủ đề (ví dụ Hồng Môn yến: bức bình phong, Cai Hạ: bản đồ cuộn), không lặp bố cục tập trước.

@@ -7,4 +7,9 @@ i12=rep(b,mark,r('costume.js')+'\n'+r('costume_ru.js')+'\nEPC=EPC10;\n'+cam+r('s
 i12=rep(i12,"g.fillRect(110,590+i*34,cl(0,.2+i*.1,u)*120,6)}palm(70,1040,1.3,t);","g.fillRect(110,590+i*34,cl(0,.2+i*.1,u)*120,6)}")
 i12=i12.replace('SCENES[sc.scene](u,tm,sc.p||{})','(window.TM=tm,window.EMO=(sc.p||{}).emo,window.VE=(sc.p||{}).nt,window.CAMW(sc,u,(uu)=>{window.VE=(sc.p||{}).nt;const r=SCENES[sc.scene](uu,tm,sc.p||{});window.VE=undefined;window.MK&&window.MK(sc,tm);return r}))').replace('SCENES[sc.scene](u,t,sc.p||{})','(window.TM=t,window.EMO=(sc.p||{}).emo,window.VE=(sc.p||{}).nt,window.CAMW(sc,u,(uu)=>{window.VE=(sc.p||{}).nt;const r=SCENES[sc.scene](uu,t,sc.p||{});window.VE=undefined;window.MK&&window.MK(sc,t);return r}))')
 i12=i12.replace('Tập 10 · Hoàng tử Dmitry chết ở Uglich',__import__('os').environ.get('ENDT','HÁN SỞ')).replace('HỒ SƠ BÍ ẨN THẾ GIỚI','HÁN SỞ')
+
+old="g.clearRect(0,0,W,H);(window.TM=t,"
+new="""window.XFO=window.XFO||document.createElement('canvas');window.XFO.width=W;window.XFO.height=H;const _ix=TL.scenes.indexOf(sc),_xf=.45;let _pv=null;if(_ix>0&&t-sc.a<_xf)_pv=TL.scenes[_ix-1];const _draw=(S,tt)=>{const U=Math.min(1,Math.max(0,(tt-S.a)/(S.b-S.a)));g.clearRect(0,0,W,H);window.TM=tt;window.EMO=(S.p||{}).emo;window.VE=(S.p||{}).nt;window.CAMW(S,U,(uu)=>{window.VE=(S.p||{}).nt;const r=SCENES[S.scene](uu,tt,S.p||{});window.VE=undefined;window.MK&&window.MK(S,tt);return r})};if(_pv){_draw(_pv,t);window.XFO.getContext('2d').drawImage(g.canvas,0,0)}_draw(sc,t);if(_pv){const _c=g.globalAlpha;g.globalAlpha=1-(t-sc.a)/_xf;g.drawImage(window.XFO,0,0);g.globalAlpha=_c}if(0)(window.TM=t,"""
+assert old in i12
+i12=i12.replace(old,new,1)
 open('index13.html','w').write(i12);print(len(i12))

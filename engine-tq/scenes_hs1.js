@@ -1,6 +1,6 @@
 // ===== HÁN SỞ tập 1: Ngu Cơ — bố cục "bóc lớp màn" =====
 const hk=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-function hsChips(act){const L=[['TUỒNG',0],['CHÚ GIẢI',1],['SỬ KÝ',2]];g.save();g.textAlign='left';
+function hsChips(act){return;const L=[['TUỒNG',0],['CHÚ GIẢI',1],['SỬ KÝ',2]];g.save();g.textAlign='left';
  for(let i=0;i<3;i++){const y=70+i*62,on=i===act;g.fillStyle=on?'rgba(201,162,74,.95)':'rgba(30,20,14,.55)';g.fillRect(24,y,172,48);
   g.strokeStyle=on?'#fff2c0':'rgba(201,162,74,.45)';g.lineWidth=on?4:2;g.strokeRect(24,y,172,48);
   g.fillStyle=on?'#2a1408':'rgba(240,225,190,.55)';g.font='bold 26px sans-serif';g.fillText(L[i][0],40,y+34)}

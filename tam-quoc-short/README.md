@@ -77,7 +77,7 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 70 | tap-70-dong-trac-den-ron | 75,4 giây |
 | 71 | tap-71-bach-ma-nghia-tong | 66,4 giây |
 | 72 | tap-72-quach-gia-phung-hieu | 64,4 giây |
-| 73 | tap-73-lu-bo-bach-mon-lau | 79,0 giây |
+| 73 | tap-73-lu-bo-bach-mon-lau | 78,9 giây |
 | 74 | tap-74-y-doi-chieu-dong-thua | 69,2 giây |
 | 75 | tap-75-tao-phi-nhuong-ngoi | 65,8 giây |
 | 76 | tap-76-bang-duc-khieng-quan-tai | 74,2 giây |
@@ -85,12 +85,12 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 78 | tap-78-luu-phong-bi-ep-chet | 70,6 giây |
 | 79 | tap-79-nguy-dien-tu-ngo-coc | 71,4 giây |
 | 80 | tap-80-truong-hop-moc-mon | 58,8 giây |
-| 81 | tap-81-tao-thao-roi-but | 56,8 giây |
+| 81 | tap-81-tao-thao-roi-but | 56,7 giây |
 | 82 | tap-82-tao-thao-mo-ba-ngua | 64,8 giây |
 | 83 | tap-83-hoa-thieu-bac-vong | 65,0 giây |
 | 84 | tap-84-tao-mao-long-tu-ma-chieu | 63,4 giây |
 | 85 | tap-85-khuong-duy-chung-hoi | 71,4 giây |
-| 86 | tap-86-chu-du-tuong-can | 70,8 giây |
+| 86 | tap-86-chu-du-tuong-can | 70,7 giây |
 | 87 | tap-87-vuong-tuan-xich-sat | 66,4 giây |
 | 88 | tap-88-ton-hao-hang-quan-tai | 67,5 giây |
 | 89 | tap-89-hop-lau-at-phan | 72,5 giây |

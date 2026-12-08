@@ -115,7 +115,7 @@ function person(x,y,s,o={}){const c=Object.assign({},COS.plain,COS[o.cos]||{},o.
  if(c.head==='hood'){}
  g.fillStyle=sk;g.beginPath();g.arc(0,hy,11*s,0,7);g.fill();
  if(c.hairS!=='bald'&&c.head!=='bald'){g.fillStyle=c.hair;if(c.hairS==='long'){g.beginPath();g.arc(0,hy-2*s,11.6*s,Math.PI,0);g.fill();g.fillRect(-11.6*s,hy-2*s,4*s,22*s);g.fillRect(7.6*s,hy-2*s,4*s,22*s)}else if(c.hairS==='bob'){g.beginPath();g.arc(0,hy-2*s,11.6*s,Math.PI,0);g.fill();g.fillRect(-11.6*s,hy-2*s,4.5*s,13*s)}else{g.beginPath();g.arc(0,hy-3*s,11.2*s,Math.PI*1.02,Math.PI*1.98);g.fill()}}
- _eyes(hy,s,o);g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.moveTo(10.5*s,hy);g.lineTo(13.6*s,hy+3*s);g.lineTo(10*s,hy+4*s);g.fill();
+ _eyes(hy,s,o);if(c.patch){g.fillStyle='#111';g.beginPath();g.ellipse(7.4*s,hy-1*s,2.7*s,2.5*s,0,0,7);g.fill();g.strokeStyle='#111';g.lineWidth=.9*s;g.beginPath();g.moveTo(4.8*s,hy-1.6*s);g.lineTo(-8*s,hy-3.4*s);g.stroke()}g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.moveTo(10.5*s,hy);g.lineTo(13.6*s,hy+3*s);g.lineTo(10*s,hy+4*s);g.fill();
  _beard(c.beard,c,hy,s,o);_mouth(hy,s,o,!!c.beard,sk);_gear(c.head,c,hy,s);
  g.restore()}
 const _fig0=fig;fig=function(x,y,s,o={}){return o.cos?person(x,y,s,o):_fig0(x,y,s,o)};

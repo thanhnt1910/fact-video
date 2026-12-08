@@ -70,8 +70,18 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 63 | tap-63-khong-dung-nhuong-le | 68,0 giây |
 | 64 | tap-64-vien-thuat-nuoc-mat | 70,0 giây |
 | 65 | tap-65-ne-hanh-danh-trong | 72,6 giây |
+| 66 | tap-66-truong-phi-say-ruou-mat-ha-bi | 68,5 giây |
+| 67 | tap-67-tam-co-thao-lu-ba-chuyen | 75,4 giây |
+| 68 | tap-68-ton-quyen-chem-goc-ban | 69,5 giây |
+| 69 | tap-69-dien-vi-chan-cua-doanh | 63,5 giây |
+| 70 | tap-70-ha-hau-don-mu-mat-nem-guong | 61,4 giây |
+| 71 | tap-71-tu-thu-im-lang-thu-gia | 63,5 giây |
+| 72 | tap-72-chu-thai-muoi-hai-vet-thuong | 66,9 giây |
+| 73 | tap-73-tao-thuc-that-buoc-thi | 63,2 giây |
+| 74 | tap-74-tao-thao-72-nghi-trung | 72,5 giây |
+| 75 | tap-75-luu-thien-vui-quen-thuc-an-lac | 79,3 giây |
 
-Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 65 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
+Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 75 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
 Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json`, `tq46_50_full.json`, `tq51_55_full.json`, `tq56_60_full.json`, `tq61_65_full.json` (giọng cuối của tập 56, 61 đến 65 lấy từ `tq56r_61_65_full.json` và `tq63r_full.json` vì Gemini bỏ câu hook lượt đầu) (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
 
 Phụ đề căn theo mốc từ nhận dạng giọng (`assets/asr_tq/`, `engine-tq/retime.py`, `split_asr.py`), kiểm bằng `cmp_asr.py`.

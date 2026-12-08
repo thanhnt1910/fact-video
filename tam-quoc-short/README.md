@@ -1,4 +1,4 @@
-# Tam Quốc short (9:16): chuyện hay hay sử?
+# Tam Quốc (series, 9:16): truyện hay sử?
 
 Mỗi tập một thư mục: `video.mp4`, `bia.jpg`, `tieu-de.md`, `binh-luan-ghim.md`.
 Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video, không dùng lại giữa các video.

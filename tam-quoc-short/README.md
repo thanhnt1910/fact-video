@@ -60,8 +60,18 @@ Giọng: Gemini Puck, nâng cao độ 1,09. Mỗi cảnh một lần trong video
 | 53 | tap-53-tao-thao-muon-dau-kho-quan | 70,5 giây |
 | 54 | tap-54-dich-lu-nhay-suoi-dan-khe | 69,3 giây |
 | 55 | tap-55-khong-minh-tang-khan-ao-phu-nu | 74,1 giây |
+| 56 | tap-56-luu-bi-thac-co-bach-de | 61,9 giây |
+| 57 | tap-57-tao-thao-cat-rau-bo-ao | 61,6 giây |
+| 58 | tap-58-nghiem-nhan-tuong-chat-dau | 73,2 giây |
+| 59 | tap-59-ton-phu-nhan-tram-thi-ty | 64,2 giây |
+| 60 | tap-60-hoang-cai-kho-nhuc-ke | 64,7 giây |
+| 61 | tap-61-quan-vu-thuy-yen-that-quan | 73,5 giây |
+| 62 | tap-62-lu-mong-si-biet-tam-nhat | 68,6 giây |
+| 63 | tap-63-khong-dung-nhuong-le | 68,0 giây |
+| 64 | tap-64-vien-thuat-nuoc-mat | 70,0 giây |
+| 65 | tap-65-ne-hanh-danh-trong | 72,6 giây |
 
-Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 55 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
-Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json`, `tq46_50_full.json`, `tq51_55_full.json` (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
+Trạng thái: chờ chủ kênh duyệt cổng D. Tập 16 đến 65 đã đối chiếu nguyên văn Tam quốc chí qua trích dẫn trên Wikisource và các trang chép nguyên văn.
+Lời kể: `ke-hoach/thu-giong-hai/tq1s_full.json`, `tq2b_full.json`, `tq3p_full.json`, `tq4_full.json`, `tq5_full.json`, `tq6_full.json` đến `tq10_full.json`, `tq11_15_full.json`, `tq16_20_full.json`, `tq21_25_full.json`, `tq26_30_full.json`, `tq31_35_full.json`, `tq36_40_full.json`, `tq41_45_full.json`, `tq46_50_full.json`, `tq51_55_full.json`, `tq56_60_full.json`, `tq61_65_full.json` (giọng cuối của tập 56, 61 đến 65 lấy từ `tq56r_61_65_full.json` và `tq63r_full.json` vì Gemini bỏ câu hook lượt đầu) (tập 6 đến 10 đọc chung một lượt `tq6_10_full.json`, cắt bằng mốc im lặng, file cắt `assets/thu_giong_hai/puck/t6.mp3` đến `t10.mp3`). Mã dựng: `engine-tq/`.
 
 Phụ đề căn theo mốc từ nhận dạng giọng (`assets/asr_tq/`, `engine-tq/retime.py`, `split_asr.py`), kiểm bằng `cmp_asr.py`.

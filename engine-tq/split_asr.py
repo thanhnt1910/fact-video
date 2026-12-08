@@ -25,6 +25,7 @@ for i in range(N):
         st[i]=a+(b-a)*.05;en[i]=b-.05
 print('matched',len(first),'/',N)
 LEAD=0.9
+TAGS=[int(x) for x in sys.argv[5].split(',')] if len(sys.argv)>5 else None
 nv=max(sv)+1
 cuts=[0]
 for v in range(1,nv):
@@ -34,7 +35,7 @@ cuts.append(dur)
 print('cuts',[round(c,2) for c in cuts])
 for v in range(nv):
     idx=[i for i in range(N) if sv[i]==v];c0=cuts[v];c1=cuts[v+1]
-    tag=first_n+v;out=f'/home/claude/fact-video/assets/thu_giong_hai/puck/t{tag}.mp3'
+    tag=TAGS[v] if TAGS else first_n+v;out=f'/home/claude/fact-video/assets/thu_giong_hai/puck/t{tag}.mp3'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(c0),'-to',str(c1),'-i',f'/home/claude/fact-video/assets/thu_giong_hai/puck/c{D[0]["n"]}.mp3','-c:a','libmp3lame','-q:a','3',out],check=True)
     ss=[];
     for k,i in enumerate(idx):

@@ -50,7 +50,7 @@ SCENES.hsCamp=(u,t)=>{hsCampBG(t);glow(360,900,300,'255,190,110',.18);hsNotes(t,
  fig(250,1200,3.8,{cos:'cn_lubu',emo:'think',tt:t,face:1,arm:.5});fig(520,1200,3.5,{cos:'cn_lady',emo:'neutral',tt:t,face:-1,arm:.3});hsChips(2);vignette(.5)};
 SCENES.hsPair=(u,t)=>{hsCampBG(t);glow(360,900,320,'255,190,110',.2);hsNotes(t,u*.4);
  fig(290,1200,4.2,{cos:'cn_lubu',emo:'sad',tt:t,face:1,talk:1,arm:.6});fig(520,1200,3.8,{cos:'cn_lady',emo:'sad',tt:t,face:-1,talk:1,arm:.4});
- if(u>.45){const k=hk(.45,1,u),yy=700+k*190;g.fillStyle='rgba(140,200,255,.9)';g.beginPath();g.ellipse(330,yy,6,10,0,0,7);g.fill()}
+ if(u>.3){for(let j=0;j<2;j++){const ph=((u-.3)*2.2+j*.5)%1,ex=322,ey=832;g.fillStyle='rgba(150,205,255,.95)';g.beginPath();g.ellipse(ex+ph*4,ey+ph*95,5,8+ph*3,0,0,7);g.fill();g.strokeStyle='rgba(150,205,255,.5)';g.lineWidth=3;g.beginPath();g.moveTo(ex,ey);g.lineTo(ex+ph*4,ey+ph*80);g.stroke()}}
  hsChips(2);vignette(.5)};
 // --- 4. Lớp chú giải: sách cuộn, người chú, mộ ---
 function hsColumns(x0,y0,w,h,seed,col,n){g.fillStyle=col;for(let c=0;c<n;c++){const x=x0+w-24-c*28;let y=y0+16;const L=6+((seed*7+c*5)%9);for(let r=0;r<L&&y<y0+h-18;r++){const hh=8+((c*3+r*7+seed)%11);g.fillRect(x,y,14,hh);y+=hh+9}}}

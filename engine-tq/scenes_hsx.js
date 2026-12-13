@@ -78,5 +78,5 @@ function hsRun(sp,u,t){
   else fig(X,y,s,o)}
  for(const o of (sp.post||[]))HOP[o[0]]&&HOP[o[0]](o.slice(1),t,u);
  vignette(sp.vg!=null?sp.vg:.45)}
-function hsRunU(sp,u,t){if(sp.use)return SCENES[sp.use](u,t);return hsRun(sp,u,t)}
+function hsRunU(sp,u,t){if(sp.pt)return ptRun(sp,u,t);if(sp.use)return SCENES[sp.use](u,t);return hsRun(sp,u,t)}
 window.HSX_SET=function(list){list.forEach((sp,i)=>{SCENES[sp.id||('hsx'+i)]=(u,t)=>hsRunU(sp,u,t)})};

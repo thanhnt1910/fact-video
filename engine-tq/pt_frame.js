@@ -1,0 +1,39 @@
+(function(){
+const WY=438;
+function ptDeco(TL,t){
+ g.fillStyle='#4a1814';g.fillRect(0,0,W,H);
+ let gr=g.createLinearGradient(0,0,0,WY);gr.addColorStop(0,'#6a2018');gr.addColorStop(1,'#4a1814');g.fillStyle=gr;g.fillRect(0,0,W,WY);
+ gr=g.createLinearGradient(0,WY+405,0,H);gr.addColorStop(0,'#4a1814');gr.addColorStop(1,'#33100d');g.fillStyle=gr;g.fillRect(0,WY+405,W,H-WY-405);
+ g.fillStyle='#e8b84a';g.fillRect(0,WY-5,W,5);g.fillRect(0,WY+405,W,5);
+ g.fillStyle='rgba(232,184,74,.18)';for(let i=0;i<9;i++){g.beginPath();g.arc(40+i*80,24+(i%2)*14,16,0,7);g.fill()}
+ g.textAlign='center';g.fillStyle='#e8b84a';g.font='bold 34px "Noto Serif",serif';g.fillText('PHONG TỤC VIỆT',W/2,92);
+ g.fillStyle='rgba(232,184,74,.6)';g.fillRect(W/2-80,112,160,3);
+ g.font='bold 46px "Noto Serif",serif';const L=wrap((TL.title||'').toUpperCase().replace('?',''),W-100);g.textBaseline='middle';
+ const y0=262-(L.length-1)*33;g.lineJoin='round';L.forEach((l,i)=>{g.lineWidth=8;g.strokeStyle='rgba(30,8,6,.9)';g.strokeText(l,W/2,y0+i*66);g.fillStyle='#fff3d6';g.fillText(l,W/2,y0+i*66)});
+ g.fillStyle='#ffd060';g.font='bold 60px "Noto Serif",serif';g.fillText('?',W/2,y0+L.length*66-20+30);g.textBaseline='alphabetic';
+}
+window.frame=function(t){
+ const TL=window.TL;ptDeco(TL,t);
+ // nhãn đoạn
+ let pi=-1;for(let i=0;i<TL.paras.length;i++){if(t>=TL.paras[i].s-.3&&t<TL.paras[i].e+.3){pi=i;break}}
+ if(pi>=0&&TL.labs&&TL.labs[pi]){const lb=TL.labs[pi];g.font='bold 30px "Noto Sans",sans-serif';const w=g.measureText(lb).width+60;g.fillStyle='#e8b84a';g.beginPath();g.roundRect?g.roundRect(W/2-w/2,WY+405+30,w,52,26):g.rect(W/2-w/2,WY+405+30,w,52);g.fill();g.fillStyle='#4a1814';g.textAlign='center';g.textBaseline='middle';g.fillText(lb,W/2,WY+405+57);g.textBaseline='alphabetic'}
+ // khung ngang giữa
+ let sc=TL.scenes.find(s=>t>=s.a&&t<s.b)||TL.scenes[TL.scenes.length-1];
+ const ix=TL.scenes.indexOf(sc);let pv=null;if(ix>0&&t-sc.a<.35)pv=TL.scenes[ix-1];
+ window.XFO=window.XFO||document.createElement('canvas');window.XFO.width=720;window.XFO.height=405;
+ const drawS=(S,tt)=>{const U=Math.min(1,Math.max(0,(tt-S.a)/(S.b-S.a)));g.save();g.translate(0,WY);g.beginPath();g.rect(0,0,720,405);g.clip();const z=1+.035*U;g.translate(360,202);g.scale(z,z);g.translate(-360,-202);window.TM=tt;SCENES[S.scene](U,tt,S.p||{});g.restore()};
+ if(pv){drawS(pv,t);window.XFO.getContext('2d').drawImage(cv,0,WY,720,405,0,0,720,405)}
+ drawS(sc,t);
+ if(pv){const a=1-(t-sc.a)/.35;g.save();g.globalAlpha=Math.max(0,a);g.drawImage(window.XFO,0,WY);g.restore()}
+ // phụ đề
+ for(let i=0;i<TL.sent.length;i++){const[a,b,tx]=TL.sent[i];if(t<a||t>=b)continue;const ws=tx.split(' ');const nC=Math.max(1,Math.ceil(tx.length/42));const tg=tx.length/nC;const ch=[];let cur='';for(const w of ws){if(cur&&(cur+' '+w).length>tg*1.15&&ch.length<nC-1){ch.push(cur);cur=w}else cur=(cur+' '+w).trim()}if(cur)ch.push(cur);
+  const tot=ch.reduce((x,c)=>x+c.length,0);let c0=a,txt=ch[ch.length-1];for(const c of ch){const e=c0+(b-a)*c.length/tot;if(t<e){txt=c;break}c0=e}
+  g.save();g.font='bold 50px "Noto Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const L=wrap(txt,W-80);const y0=WY+405+190-(L.length-1)*34;
+  L.forEach((l,k)=>{g.lineWidth=11;g.strokeStyle='rgba(20,6,4,.9)';g.strokeText(l,W/2,y0+k*68);g.fillStyle='#fff8e6';g.fillText(l,W/2,y0+k*68)});g.restore()}
+ // nguồn
+ if(TL.src){g.fillStyle='rgba(255,240,210,.75)';g.font='22px "Noto Sans",sans-serif';g.textAlign='center';const L=wrap(TL.src,W-60);L.forEach((l,k)=>g.fillText(l,W/2,H-70+k*28))}
+ // kết
+ {const pe=TL.paras[TL.paras.length-1].e;if(t>pe+.3){const a=Math.min(1,(t-pe-.3)/.8);g.fillStyle=`rgba(40,10,8,${.85*a})`;g.fillRect(0,0,W,H);g.globalAlpha=a;g.textAlign='center';g.fillStyle='#e8b84a';g.font='bold 54px "Noto Serif",serif';g.fillText('NGƯỜI GÁC SỬ',W/2,H/2-30);g.font='36px "Noto Serif",serif';g.fillStyle='#f4e8d0';g.fillText('Phong tục Việt · '+(TL.title||''),W/2,H/2+40);g.globalAlpha=1}}
+ const f=Math.max(1-t/.5,1-(TL.total-t)/.7,0);if(f>0){g.fillStyle=`rgba(0,0,0,${f})`;g.fillRect(0,0,W,H)}
+ return cv.toDataURL('image/jpeg',.9)};
+})();

@@ -72,5 +72,13 @@ EPS=[
  ["Vậy thập diện mai phục là tên của nhạc, không phải của Sử ký.","Bạn nghĩ một bản nhạc có thể đổi cách ta nhớ lịch sử không?","Bình luận cho mình biết nhé."]]},
 ]
 
+EPS.append({'k':101,'slug':'tet-kieng-quet-nha','ok':1,'nomark':1,'title':'Vì sao Tết kiêng quét nhà?','tags':'#NguoiGacSu #PhongTucViet #Tet #KiengQuetNha #VanHoaDanGian','card':'Phong tục 1 · Vì sao Tết kiêng quét nhà?','labs':['HIỆN TƯỢNG','DÂN GIAN TIN','HAI CHUYỆN KỂ','GÓC NHÌN KHÁC','CÂU HỎI CHO BẠN'],'src':'Nguồn: Sưu thần ký (chuyện kể) · Sự tích cái chổi (truyện dân gian) · nhà nghiên cứu Phạm Đình Hải',
+ 'paras':[
+ ["Nhà bạn có kiêng quét nhà ngày Tết không?","Nhiều nhà không quét, không đổ rác suốt ba ngày Tết.","Vì sao lại như vậy?"],
+ ["Lý do phổ biến nhất là quan niệm dân gian.","Người ta tin rằng quét nhà là quét đi tài lộc.","Nên nhà cửa được dọn sạch trước giao thừa, để năm mới giữ trọn vận may."],
+ ["Ngoài ra còn có hai chuyện kể.","Một chuyện chép trong Sưu thần ký của Trung Quốc, kể về nàng hầu Như Nguyệt và nhà người lái buôn sa sút.","Chuyện kia là Sự tích cái chổi của người Việt, kể rằng Ngọc Hoàng cho phạm nhân nghỉ ba ngày Tết, nên ai cũng ngừng quét dọn."],
+ ["Một nhà nghiên cứu văn hóa lại cho rằng tục này gắn với việc thờ thổ thần trong nhà, những vị thần nhỏ thích yên tĩnh.","Cách hiểu khác là người xưa coi trọng một khởi đầu trọn vẹn.","Còn thực tế, nhiều nhà chỉ quét dồn vào một góc, đến mùng ba mới đem đổ."],
+ ["Vậy kiêng quét nhà có nhiều lớp giải thích, và mỗi nhà giữ theo cách riêng.","Còn nhà bạn, bạn kiêng hay vẫn quét như bình thường?","Bình luận cho mình biết nhé."]]})
+
 CARDS={2: 'Tập 2 · Hồng Môn yến', 3: 'Tập 3 · Phá phủ trầm chu', 4: 'Tập 4 · Hai mươi vạn hàng binh', 5: 'Tập 5 · Cung A Phòng', 6: 'Tập 6 · Hàn Tín chui háng', 7: 'Tập 7 · Tiêu Hà đuổi Hàn Tín', 8: 'Tập 8 · Đẩy con xuống xe', 9: 'Tập 9 · Chén canh của Thái công', 10: 'Tập 10 · Tiếng tiêu Cai Hạ', 11: 'Tập 11 · Thập diện mai phục'}
-for e in EPS:e['card']=CARDS[e['k']]
+for e in EPS:e['card']=CARDS.get(e['k'],e.get('card',''))

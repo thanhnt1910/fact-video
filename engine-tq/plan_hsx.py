@@ -6,7 +6,7 @@ S=[s for p in E['paras'] for s in p]
 pend=[];c=0
 for p in E['paras']:c+=len(p);pend.append(c)
 norm=lambda w:re.sub(r'[^\w]','',w.lower())
-A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/mhs{k}.json'))
+A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+('mpt1' if k==101 else f'mhs{k}')+'.json'))
 aw=[(norm(w),s,e) for s,e,w in A if norm(w)]
 sw=[];sid=[]
 for i,s in enumerate(S):
@@ -46,14 +46,13 @@ for i in range(N):
         a=reg[i]+j*d;b=reg[i]+(j+1)*d;assert b-a<=3.0,(i,b-a)
         sp=dict(sp);sp['id']=f'e{k}s{len(flat)}';flat.append(sp)
         scenes.append({'a':round(a,3),'b':round(b,3),'scene':sp['id'],'p':{'nt':1},'label':'','dark':0,'cam':{'k':'wide','z0':1.0,'z1':1.06}})
-qi=[i for i,p in enumerate(pend) if i==0][0]
 vi=pend[0]   # chỉ số câu đầu của đoạn 2 = câu "Có."/"Không có."
 t0=sent[vi][0]
-for sc in scenes:
+for sc in ([] if E.get('nomark') else scenes):
     if sc['a']<t0+2.8 and sc['b']>t0:sc['p']['mkw']=[round(t0,2),1 if E['ok'] else 0];sc['cam']={'k':'wide','z0':1.0,'z1':1.0}
     if sc['a']<=t0<sc['b']:sc['p'].setdefault('sfx',[]).append(['buzz' if not E['ok'] else 'ding',round(t0-sc['a'],2)])
 paras=[];s0=0
 for q in pend:paras.append({'s':sent[s0][0],'e':sent[q-1][1]});s0=q
-json.dump({'scenes':scenes,'sent':sent,'total':T,'paras':paras,'lead':LEAD},open(f'tl_hsx{k}.json','w'),ensure_ascii=False)
+json.dump({'title':E['title'],'labs':E.get('labs',[]),'src':E.get('src',''),'scenes':scenes,'sent':sent,'total':T,'paras':paras,'lead':LEAD},open(f'tl_hsx{k}.json','w'),ensure_ascii=False)
 open('hsx_data.js','w').write('HSX_SET('+json.dumps(flat,ensure_ascii=False)+');\n')
 print('ok',k,T,len(scenes),'mark',t0,'ok' if E['ok'] else 'sai')

@@ -8,9 +8,9 @@ function ptDeco(TL,t){
  g.fillStyle='rgba(232,184,74,.18)';for(let i=0;i<9;i++){g.beginPath();g.arc(40+i*80,24+(i%2)*14,16,0,7);g.fill()}
  g.textAlign='center';g.fillStyle='#e8b84a';g.font='bold 34px "Noto Serif",serif';g.fillText('PHONG TỤC VIỆT',W/2,92);
  g.fillStyle='rgba(232,184,74,.6)';g.fillRect(W/2-80,112,160,3);
- g.font='bold 46px "Noto Serif",serif';const L=wrap((TL.title||'').toUpperCase().replace('?',''),W-100);g.textBaseline='middle';
+ g.font='bold 40px "Noto Serif",serif';const L=wrap((TL.title||'').toUpperCase(),W-40);g.textBaseline='middle';
  const y0=262-(L.length-1)*33;g.lineJoin='round';L.forEach((l,i)=>{g.lineWidth=8;g.strokeStyle='rgba(30,8,6,.9)';g.strokeText(l,W/2,y0+i*66);g.fillStyle='#fff3d6';g.fillText(l,W/2,y0+i*66)});
- g.fillStyle='#ffd060';g.font='bold 60px "Noto Serif",serif';g.fillText('?',W/2,y0+L.length*66-20+30);g.textBaseline='alphabetic';
+ g.textBaseline='alphabetic';
 }
 window.frame=function(t){
  const TL=window.TL;ptDeco(TL,t);

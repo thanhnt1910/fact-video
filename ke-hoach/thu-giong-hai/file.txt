@@ -1,1 +1,1 @@
-ke-hoach/thu-giong-hai/hs2x_full.json
+ke-hoach/thu-giong-hai/pt1_full.json

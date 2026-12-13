@@ -1,7 +1,7 @@
 name: Nhận dạng giọng Tam Quốc short (mốc từ)
 on:
   push:
-    branches: [claude/cach-ho-cai-tri-tap-1]
+    branches: [claude/cach-ho-cai-tri-tap-1, claude/phong-tuc-viet]
     paths: ['ke-hoach/thu-giong-hai/asr_tq.txt']
   workflow_dispatch:
 permissions:

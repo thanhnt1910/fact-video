@@ -2,6 +2,9 @@
 
 Repo của kênh "Người Gác Sử": kể chuyện có thật trong lịch sử, video dọc 9:16 và video dài 16:9. File này chỉ điều phối: cho biết đọc gì, theo thứ tự nào, ai duyệt lúc nào. Quy tắc chi tiết nằm ở `quy-tac/`. Bản dài cũ (583 dòng) lưu ở `archive/CLAUDE-truoc-tai-cau-truc-18-11.md`.
 
+> **Phạm vi nhánh `claude/phong-tuc-viet` (14/12/2026):** nhánh này dành riêng cho series "Phong tục Việt" (phong tục, tín ngưỡng, kiêng kỵ của người Việt). Quy tắc của series: `quy-tac/series/phong-tuc.md`. Quy tắc và hồ sơ Tam Quốc, Hán Sở, thủy mặc giữ nguyên ở các file cũ và ở nhánh `claude/cach-ho-cai-tri-tap-1`; không sửa chúng từ nhánh này. Nhân vật và nền của series này vẽ riêng (trang phục Việt), không dùng lại trang phục Tam Quốc.
+
+
 ## 1. Vai trò và phạm vi
 - Claude giúp chủ kênh (StrawMan, Việt Nam, viết tiếng Việt, trả lời bằng tiếng Việt) tìm chuyện, dựng mạch truyện, viết lời kể, biên tập, kiểm tra và dựng video.
 - Mục tiêu: câu chuyện cuốn, liền mạch, sáng tạo, và đúng lịch sử. Đúng lịch sử là điều kiện bắt buộc. Mọi thứ khác là công cụ để kể hay hơn.

@@ -38,3 +38,6 @@ Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập
 - 14/12/2026: lời kể ngắn, đơn giản, gần gũi như nói chuyện với người nhà (khoảng 60 đến 80 giây, câu ngắn, từ đời thường). Hạn chế dẫn nguồn và tên tác giả; phải có phân tích, góc nhìn riêng của kênh (ý chung của các chuyện, lý do đời thường), gắn nhãn "GÓC NHÌN NẾP XƯA". Dữ kiện vẫn phải tra, chỉ là không đọc tên nguồn lên.
 - 14/12/2026: mở đầu mỗi video bằng một cảnh hook mạnh, gây giật mình trong 3 giây đầu (tình huống đời thường có hành động và phản ứng rõ, ví dụ cậu bé quét nhà ngày Tết, mẹ hét "đừng quét"); dùng hiệu ứng khung nổ, tia, chớp màu.
 - 14/12/2026: nhân vật phải có mặt và biểu cảm (dùng engine mặt: smile, shock, shout, fear, doubt, think, sad, anger), không dùng hình bóng không mặt; hình bóng chỉ dùng cho sơ đồ mặt bằng nếu cần.
+
+## Không dùng quy tắc dựng video của Tam Quốc (14/12/2026, chủ kênh yêu cầu)
+Series Nếp Xưa không áp dụng quy tắc dựng video của Tam Quốc và Hán Sở: không dùng bộ vẽ người kiểu mực (`person()`, `COS`, `costume_cn.js`), không dùng khung bố cục, khung nhịp, nhãn, kiểu chuyển cảnh của hai series đó. Nhân vật của Nếp Xưa là nhân vật hoạt hình phẳng, đầu to, mặt biểu cảm (`engine-tq/costume_nx.js`, hàm `cfig`). Các quy tắc về nội dung lịch sử (dữ kiện đúng, có tra nguồn, không bịa) vẫn giữ.

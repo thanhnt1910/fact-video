@@ -34,4 +34,4 @@ Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, vid
 - 14/12/2026: chủ kênh bỏ dòng nguồn cuối khung video và bỏ dòng "có nguồn, không phán vận hạn" khỏi ảnh bìa. Lời kể vẫn nêu tên nguồn bằng lời.
 
 ## Bộ giao mỗi video (14/12/2026, chủ kênh yêu cầu)
-Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (chữ tiêu đề lớn, hình hình bóng phẳng, dòng "NẾP XƯA · PHONG TỤC VIỆT"), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.
+Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (cảnh nhiều lớp có hoa văn và nền gỗ, nhãn giấy có dấu hỏi đỏ gắn vào đồ vật, vòng tròn đỏ khoanh điểm chính, chip "PHONG TỤC · số", bảng đỏ viền vàng ghi tiêu đề với cụm chính màu vàng, logo NX góc dưới), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.

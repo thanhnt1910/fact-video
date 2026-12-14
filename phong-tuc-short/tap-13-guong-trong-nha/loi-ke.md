@@ -12,13 +12,13 @@
 
 [GIẢI PHÁP] Vậy gương đặt ở đâu thì vừa tiện, vừa hợp phong thủy? Gương không có lỗi, quan trọng là nó chiếu cái gì. Quan niệm xưa có một ý đơn giản, gương nhân đôi thứ nào thì nên chiếu thứ đáng nhân đôi. Chỗ thứ nhất, cạnh bàn ăn. Gương chiếu mâm cơm được coi là nhân đôi đồ ăn, nghĩa là no đủ. Còn đời thường thì phòng ăn sáng hơn, trông rộng hơn. Có chuyên gia cho rằng chuyện nhân đôi tài lộc này không có cơ sở thực tế, nên xem nó như lời chúc, không phải lời hứa. Chỗ thứ hai, nơi gương chiếu được cây xanh, khu vườn hay bầu trời. Người xưa tin cảnh đẹp được đưa vào nhà thì đón được khí tươi, còn thực tế là phòng sáng thêm và mắt dễ chịu hơn.
 
-[GIẢI PHÁP] Chỗ thứ ba, bức tường bên cạnh lối vào. Đây chính là chỗ hợp với nhà Tèo, soi lại quần áo trước khi ra cửa rất tiện, mà không đối thẳng cửa nên không phạm thế phản tài. Chỗ thứ tư, trong phòng ngủ, gương nhỏ ở bàn phấn hoặc gương gắn cánh tủ quần áo, đặt lệch khỏi giường. Ban ngày soi mặc đồ tiện, ban đêm đóng cánh tủ thì không còn bóng lạ. Chỗ thứ năm, trong bếp, tấm kính hoặc gạch men bóng ở chỗ nhìn được cửa bếp. Người nấu thấy ai bước vào mà không phải quay lại, còn ngọn lửa không bị chiếu thẳng. Nhìn lại thì chỗ hợp phong thủy thường cũng là chỗ tiện nhất, soi được, sáng thêm, rộng mắt. Nhà nhỏ như nhà Tèo không phải bỏ gương, chỉ cần chọn chỗ để gương chiếu thứ đáng nhân đôi.
+[GIẢI PHÁP] Chỗ thứ ba, bức tường bên cạnh lối vào. Đây chính là chỗ hợp với nhà Tèo, soi lại quần áo trước khi ra cửa rất tiện, mà không đối thẳng cửa nên không phạm thế phản tài. Chỗ thứ tư, trong phòng ngủ, gương nhỏ ở bàn phấn hoặc gương gắn cánh tủ quần áo, đặt lệch khỏi giường. Ban ngày soi mặc đồ tiện, ban đêm đóng cánh tủ thì không còn bóng lạ. Nhìn lại thì chỗ hợp phong thủy thường cũng là chỗ tiện nhất, soi được, sáng thêm, rộng mắt. Nhà nhỏ như nhà Tèo không phải bỏ gương, chỉ cần chọn chỗ để gương chiếu thứ đáng nhân đôi.
 
 [KẾT QUẢ] Còn Tèo, hôm sau mẹ dời chiếc gương sang bức tường bên cạnh, và đêm đó Tèo ngủ một mạch đến sáng. Chỉnh xong, nhà bạn cũng sẽ thấy khác. Bước vào nhà không còn bị chính mình làm giật mình. Đêm ngủ không còn bóng lạ chợt hiện. Bếp gọn mắt hơn, đỡ chói. Bàn thờ trang nghiêm hơn. Nhà vẫn rộng nhờ gương, mà lòng yên hơn vì đã giữ nếp xưa, không tốn đồng nào.
 
 [CÂU HỎI CHO BẠN] Còn nhà bạn, gương đang chiếu vào đâu? Bình luận số chỗ nhà bạn trúng nhé.
 
-Số chữ: ~800
+Số chữ: ~770
 
 ## Bảng phân tích (cổng C)
 | Đoạn | Loại nội dung |
@@ -29,6 +29,6 @@ Số chữ: ~800
 | Giải thích 2 | Quan niệm có nguồn: ánh sáng yếu ban đêm (Long Châu), nhẹ vía (Báo Đầu tư), bàn thờ (CafeLand), Hỏa Thủy (VietnamNet) |
 | Góc nhìn Nếp Xưa | Phân tích riêng của kênh; câu "quan niệm, không phải kết luận khoa học" (Việt Báo); hai nhóm ý kiến (Batdongsan wiki) |
 | Giải pháp 1 | Phân tích chỗ đặt tốt: cạnh bàn ăn nhân đôi mâm cơm (CafeLand, VietnamNet; Việt Báo: chuyên gia nói không có cơ sở thực tế); gương chiếu cây xanh, vườn, bầu trời (Báo Pháp luật/VietnamNet, CafeLand) |
-| Giải pháp 2 | Tường bên cạnh lối vào, không đối cửa (Việt Báo; "tiện soi quần áo" là diễn giải của kênh); gương bàn phấn, tủ gương cánh, lệch khỏi giường (Tin nhanh chứng khoán, Việt Báo, Batdongsan wiki); bếp dùng kính/gạch men bóng nhìn cửa bếp, không chiếu lửa (CafeLand) |
+| Giải pháp 2 | Tường bên cạnh lối vào, không đối cửa (Việt Báo; "tiện soi quần áo" là diễn giải của kênh); gương bàn phấn, tủ gương cánh, lệch khỏi giường (Tin nhanh chứng khoán, Việt Báo, Batdongsan wiki) |
 | Kết quả | Thay đổi thấy được, diễn giải của kênh; không hứa tài lộc hay sức khỏe |
 | Câu hỏi | Bình luận cho người xem |

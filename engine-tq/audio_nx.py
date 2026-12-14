@@ -21,11 +21,8 @@ def pluck(f,d=1.4):
         o[i]=buf[i%L];buf[i%L]=.5*(buf[i%L]+buf[(i+1)%L])*.996
     return o*np.exp(-np.arange(n)/SR*2.2)
 notes=[293.7,329.6,392.0,440.0,493.9,587.3]
-tt=1.0
-while tt<DUR-3:
-    f=notes[rng.integers(0,len(notes))]*(1 if rng.random()<.8 else .5);put(bed,pluck(f)*.5,tt,.55)
-    tt+=rng.choice([.7,.7,1.4,.35,.7])
-for _ in range(int(DUR/9)):   # pháo xa
+import os
+for _ in range(int(DUR/9) if os.environ.get('PHAO','1')=='1' else 0):   # pháo xa
     tt=rng.uniform(2,DUR-3);n=int(SR*.5);e=np.exp(-np.arange(n)/SR/.04)*rng.standard_normal(n);e=lp(e,.25)
     for j in range(int(rng.integers(2,5))):put(bed,e*.7,tt+j*rng.uniform(.05,.12),.12)
 bed*=np.minimum(1,np.minimum(t/1.5,(DUR-t)/3))
@@ -55,6 +52,7 @@ for i,sc in enumerate(TL['scenes']):
     if 'broom' in names and 'pile' in names and 'dust' not in names:pass
     if any(p[0]=='shout' for p in s.get('post',[])):
         put(sf,sfxlib.get('bonk'),a+.1,.3);put(sf,sfxlib.get('whoosh'),a+.02,.12)
+    if 'lightsw' in names:put(sf,sfxlib.get('pop'),a+.1,.16)
     if 'flash' in names:put(sf,sfxlib.get('pop'),a+.05,.18)
     if 'excl' in names:put(sf,sfxlib.get('pop'),a+.3,.12)
     if 'coin' in names or 'coins' in names:

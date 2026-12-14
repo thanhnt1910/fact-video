@@ -4,7 +4,8 @@ k=${1:-102}
 python3 plan_hsx.py $k go >/dev/null
 cp tl_hsx$k.json tl13.json
 python3 assemble_pt.py
-python3 audio_nx.py /home/claude/fact-video/assets/thu_giong_hai/puck/c2510001.mp3 mix_pt.wav >/dev/null
+case $k in 103) AU=c2513101; PH=0;; *) AU=c2510001; PH=1;; esac
+PHAO=$PH python3 audio_nx.py /home/claude/fact-video/assets/thu_giong_hai/puck/$AU.mp3 mix_pt.wav specs/e$k.json >/dev/null
 rm -rf fr13;mkdir fr13
 T=$(python3 -c "import json;print(int(json.load(open('tl13.json'))['total']*24))")
 python3 render13.py 8461 full 0 $((T/2)) >r1.log 2>&1 &

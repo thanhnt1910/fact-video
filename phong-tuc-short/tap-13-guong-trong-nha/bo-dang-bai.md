@@ -4,7 +4,7 @@
 Gương trong nhà: 6 chỗ ông bà dặn đừng đặt sai
 
 ## Mô tả
-Nửa đêm Tèo thấy "người lạ" trong phòng, hóa ra là bóng mình trong gương. Vì sao người xưa kiêng gương đối diện cửa chính, cầu thang, giường ngủ, bàn thờ, bếp lửa, và hai gương đối nhau? Video kể nguyên nhân, giải thích quan niệm, cách chỉnh không tốn tiền và kết quả bạn nhận được. Đây là quan niệm phong thủy dân gian, không phải kết luận khoa học.
+Nửa đêm Tèo thấy "người lạ" trong phòng, hóa ra là bóng mình trong gương. Vì sao người xưa kiêng gương đối diện cửa chính, cầu thang, giường ngủ, bàn thờ, bếp lửa, và hai gương đối nhau? Video kể nguyên nhân, giải thích quan niệm, rồi chỉ ra bốn chỗ đặt gương vừa tiện vừa hợp phong thủy. Đây là quan niệm phong thủy dân gian, không phải kết luận khoa học.
 Nhà bạn đang trúng mấy chỗ? Bình luận số chỗ cho Nếp Xưa biết nhé.
 #NepXua #PhongThuy #Guong #PhongThuyNhaO #VanHoaDanGian
 
@@ -14,7 +14,7 @@ Nhà bạn đang trúng mấy chỗ? Bình luận số chỗ cho Nếp Xưa bi�
 ## Ba câu bình luận ví von
 1. Gương đối diện cửa chính giống như người gác cổng tận tụy: tiền vừa bước vào đã được tiễn ra tận cửa.
 2. Treo gương đối giường ngủ là tự tay thuê thêm một người ở chung chẳng nói chẳng rằng, đêm nào cũng nhìn mình chằm chằm.
-3. Gương chiếu bếp lửa thì nấu một nồi mà trông như hai nồi, chỉ có tiền ga vẫn trả một lần.
+3. Gương cạnh bàn ăn chiếu mâm cơm trông như hai mâm, nhưng bụng vẫn chỉ ăn được một mâm.
 
 ## Nguồn đã đối chiếu (14/12/2026)
 - CafeLand, "Bí quyết đặt gương phòng khách hợp phong thủy": gương phản chiếu, khuếch tán năng lượng; gương nên phản ánh hình ảnh đẹp.
@@ -28,4 +28,5 @@ Nhà bạn đang trúng mấy chỗ? Bình luận số chỗ cho Nếp Xưa bi�
 - Tin nhanh chứng khoán, "Gương trong phong thủy": gương nhỏ ở bàn phấn; không chiếu thẳng vào bếp.
 - CafeLand, "Bí quyết treo gương nhân đôi tài lộc": kính hoặc gạch men trong bếp, miễn không chiếu ngọn lửa.
 - Batdongsan wiki, "Dùng gương thế nào mới là đúng phong thủy?": hai nhóm ý kiến trái ngược về gương.
-Diễn giải riêng của kênh, không có nguồn trực tiếp: cảnh hook (Tèo, mẹ, bà) là tình huống minh họa; ý "gương nhân đôi cái nó chiếu"; các cách dời gương sang tường bên, đổi hướng; phần kết quả.
+- Chỗ đặt tốt: CafeLand, "Bí quyết treo gương nhân đôi tài lộc" (cạnh bàn ăn, cây xanh); Báo Pháp luật/VietnamNet (cảnh đẹp); Việt Báo (chuyên gia nói ý nhân đôi tài lộc không có cơ sở thực tế); Batdongsan wiki (gương bên đầu giường kiêm bàn trang điểm).
+Diễn giải riêng của kênh, không có nguồn trực tiếp: ý "soi quần áo trước khi ra cửa"; cảnh hook (Tèo, mẹ, bà) là tình huống minh họa; ý "gương nhân đôi cái nó chiếu"; các cách dời gương sang tường bên, đổi hướng; phần kết quả.

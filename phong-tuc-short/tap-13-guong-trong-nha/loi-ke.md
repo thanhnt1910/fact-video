@@ -14,7 +14,7 @@
 
 [GIẢI PHÁP] Chỗ thứ ba, bức tường bên cạnh lối vào. Đây chính là chỗ hợp với nhà Tèo, soi lại quần áo trước khi ra cửa rất tiện, mà không đối thẳng cửa nên không phạm thế phản tài. Chỗ thứ tư, trong phòng ngủ, gương nhỏ ở bàn phấn hoặc gương gắn cánh tủ quần áo, đặt lệch khỏi giường. Ban ngày soi mặc đồ tiện, ban đêm đóng cánh tủ thì không còn bóng lạ. Nhìn lại thì chỗ hợp phong thủy thường cũng là chỗ tiện nhất, soi được, sáng thêm, rộng mắt. Nhà nhỏ như nhà Tèo không phải bỏ gương, chỉ cần chọn chỗ để gương chiếu thứ đáng nhân đôi.
 
-[KẾT QUẢ] Còn Tèo, hôm sau mẹ dời chiếc gương sang bức tường bên cạnh, và đêm đó Tèo ngủ một mạch đến sáng. Chỉnh xong, nhà bạn cũng sẽ thấy khác. Bước vào nhà không còn bị chính mình làm giật mình. Đêm ngủ không còn bóng lạ chợt hiện. Bếp gọn mắt hơn, đỡ chói. Bàn thờ trang nghiêm hơn. Nhà vẫn rộng nhờ gương, mà lòng yên hơn vì đã giữ nếp xưa, không tốn đồng nào.
+[KẾT QUẢ] Còn Tèo, hôm sau mẹ chuyển chiếc gương ra bức tường bên cạnh lối vào, và đêm đó Tèo ngủ một mạch đến sáng. Đặt gương đúng chỗ, nhà bạn cũng sẽ thấy khác. Đêm ngủ không còn bóng lạ chợt hiện. Phòng ăn, phòng khách sáng thêm, trông rộng hơn. Ra cửa có chỗ soi quần áo mà không đối thẳng cửa. Nhà vẫn rộng nhờ gương, mà lòng yên hơn vì đã giữ nếp xưa, không tốn đồng nào.
 
 [CÂU HỎI CHO BẠN] Còn nhà bạn, gương đang chiếu vào đâu? Bình luận số chỗ nhà bạn trúng nhé.
 

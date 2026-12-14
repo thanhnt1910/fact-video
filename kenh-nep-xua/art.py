@@ -32,9 +32,8 @@ cv=f'''<html><body style="margin:0"><div style="width:1640px;height:624px;{BG}po
 {lantern(520,70,1.1)}{lantern(1120,70,1.1)}
 {person(560,612,.75,"#2f3a5a",True,'khan')}{person(630,612,.65,"#c23a2c",True)}{person(1010,612,.7,"#d8a030",True)}{person(1075,612,.55,"#5a7a9a",False,'toc')}
 </svg>
-<div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:900 190px 'Noto Serif',serif;color:#fff3d6;letter-spacing:10px;text-shadow:0 8px 0 #2a0c08">NẾP XƯA</div>
-<div style="position:absolute;left:0;right:0;top:320px;text-align:center;font:600 40px 'Noto Serif',serif;color:#f2b84a;letter-spacing:3px">Phong tục · Tín ngưỡng · Phong thủy · Tuổi mệnh</div>
-<div style="position:absolute;left:0;right:0;top:385px;text-align:center;font:500 30px 'Noto Sans',sans-serif;color:#f0dcc0">Kể nguồn gốc nếp xưa của người Việt, có nguồn, không phán vận hạn</div>
+<div style="position:absolute;left:0;right:0;top:110px;text-align:center;font:900 190px 'Noto Serif',serif;color:#fff3d6;letter-spacing:10px;text-shadow:0 8px 0 #2a0c08">NẾP XƯA</div>
+<div style="position:absolute;left:0;right:0;top:350px;text-align:center;font:600 40px 'Noto Serif',serif;color:#f2b84a;letter-spacing:3px">Phong tục · Tín ngưỡng · Phong thủy · Tuổi mệnh</div>
 </div></body></html>'''
 open('cover.html','w').write(cv)
 with sync_playwright() as p:

@@ -11,6 +11,7 @@ Chủ kênh quyết định thử hướng B: kể nguồn gốc phong tục, t�
 - Hai nguồn lệch nhau thì nêu cả hai. Chưa kiểm được nguyên văn thì ghi "cần đối chiếu" trong hồ sơ duyệt và không đưa chi tiết cụ thể vào lời kể.
 
 ## 2. Điều không làm
+- Không viết câu kiểu "chưa có tài liệu nào chép", "không có nguồn" trong lời kể. Phong tục, tín ngưỡng mỗi nơi có cách hiểu riêng, nên lời kể phải đưa luận điểm của kênh (người ta tin vì sao, nó hợp lý ở chỗ nào), không phản biện bằng việc thiếu tài liệu (chủ kênh quyết 14/12/2026). Việc thiếu nguồn chỉ ghi trong hồ sơ gửi duyệt.
 - Lời kể không dẫn lời hay quan điểm của một người cụ thể (nhà nghiên cứu, giáo sư, tổ chức). Chỉ dùng điều hiển nhiên, dữ kiện có ghi ở sách báo (nêu "người xưa", "dân gian", không gán tên người), và phân tích riêng của kênh. Hồ sơ gửi duyệt vẫn ghi nguồn để kiểm (chủ kênh quyết 14/12/2026). Điều này thay cho loại "Lý giải khác, ghi rõ ai nói" ở mục 1.
 - Không so sánh với phong tục nước ngoài (Scotland, Trung Quốc...) trong lời kể; chủ đề chỉ xoay quanh phong tục Việt (chủ kênh quyết 14/12/2026).
 - Không phán vận hạn cho tuổi, mệnh hay cá nhân ("tuổi X năm nay sẽ gặp hạn").

@@ -4,7 +4,7 @@
 
 [XÔNG ĐẤT LÀ GÌ] Người ấy gọi là người xông đất. Theo tục xưa, người đầu tiên bước vào nhà sau giao thừa sẽ mang theo may rủi cho cả năm. Miền Bắc gọi là xông đất, miền Trung gọi là đạp đất, còn gọi chung là xông nhà. Người Việt tin rằng ngày đầu năm suôn sẻ thì cả năm sẽ thuận, như câu đầu xuôi đuôi lọt.
 
-[VÌ SAO TIN] Nói cho thật, mình chưa tìm được tài liệu nào chép tục này bắt đầu từ năm nào. Nhưng thử nghĩ xem, ngày đầu năm, ai bước qua cửa nhà mình trước tiên là chuyện không ai định trước được. Người xưa sống nhờ mùa vụ, cái gì mở đầu cũng được coi trọng, vì mở đầu tốt thì hy vọng cả vụ tốt. Vậy nên người đến đầu tiên dễ được coi như điềm báo cho cả năm.
+[VÌ SAO TIN] Mỗi nhà, mỗi vùng hiểu xông đất một kiểu, nhưng ý gốc thì giống nhau. Ngày đầu năm, ai bước qua cửa nhà mình trước tiên là chuyện không ai định trước được. Người xưa sống nhờ mùa vụ, cái gì mở đầu cũng được coi trọng, vì mở đầu tốt thì hy vọng cả vụ tốt. Vậy nên người đến đầu tiên dễ được coi như điềm báo cho cả năm.
 
 [TỪ ĐIỀM THÀNH LỰA CHỌN] Nhưng đã coi là điềm, thì người ta muốn chọn trước. Có lẽ vì vậy mà tục xông đất thành việc chủ động. Người xưa hay để người trong nhà tự đi xông. Nhà không ai đi được thì nhờ một người được cho là vía tốt, nhanh nhẹn, dễ tính. Ngày nay, người ta thường mời người vui vẻ, đạo đức tốt, làm ăn ổn định. Nhiều nhà còn thêm chuyện tuổi hợp, theo cách tính của dân gian.
 
@@ -23,7 +23,7 @@ Số chữ: ~440
 |---|---|
 | Hook | Tình huống minh họa của kênh (nhân vật Tèo, mẹ, bà), không phải sử liệu; cả nhà biết lệ nên chờ sẵn |
 | Xông đất là gì | Điều hiển nhiên và có ghi: ba tên gọi (VnExpress), "đầu xuôi đuôi lọt" (Znews) |
-| Vì sao tin | Phân tích của kênh (người xưa sống nhờ mùa vụ nên coi trọng mở đầu); câu "chưa tìm được tài liệu chép năm bắt đầu" là kết quả tra nguồn của kênh |
+| Vì sao tin | Phân tích của kênh (người xưa sống nhờ mùa vụ nên coi trọng mở đầu); luận điểm "mỗi nơi hiểu một kiểu nhưng ý gốc giống nhau" là của kênh |
 | Từ điềm thành lựa chọn | Câu nối "đã coi là điềm thì muốn chọn trước" là suy luận của kênh; chuyện người nhà tự xông, nhờ người vía tốt, người vui vẻ, tuổi hợp theo cách tính dân gian: các bài báo viết về phong tục (VnExpress, Znews, Tuổi Trẻ, VnReview), không gán cho một người |
 | Thực tế bây giờ | Điều phổ biến, có ghi ở VnExpress (đi lễ, hái lộc, khách sau không ảnh hưởng) và Tuổi Trẻ (bước ra rồi vào) |
 | Góc nhìn Nếp Xưa | Phân tích riêng của kênh (tuổi hợp giúp yên tâm; không đổ hết cho người xông đất; xông đất biến điều không điều khiển được thành điều chọn được) |

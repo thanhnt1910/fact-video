@@ -29,7 +29,7 @@ Nhóm Tết và lễ hội. Hướng B: kể người ta tin gì, từ đâu ra,
 | Góc nhìn Phật giáo | Tạp chí Nghiên cứu Phật học, "Góc nhìn Phật giáo về tục xông đất" |
 
 ## Điểm lệch giữa nguồn
-- Không nguồn nào cho năm hay sách cổ cụ thể ghi lần đầu tục này; các báo chỉ nói "xuất phát từ mong muốn năm mới may mắn". Lời kể sẽ nói rõ "không có tài liệu nào chép lần đầu".
+- Không nguồn nào cho năm hay sách cổ cụ thể ghi lần đầu tục này; các báo chỉ nói "xuất phát từ mong muốn năm mới may mắn". Lời kể không nêu chuyện "thiếu tài liệu" (xem quy tắc); thay bằng luận điểm của kênh: mỗi nơi hiểu một kiểu, ý gốc giống nhau.
 - Tục chọn tuổi hợp: sách báo phong thủy coi là yếu tố quan trọng; PGS Phan Anh Tú coi chủ yếu để yên tâm. Nêu cả hai.
 - Có bài khuyên "nên chọn nam giới"; nguồn khác không đặt điều kiện giới. Bỏ ý này khỏi lời kể (dễ thành phán đoán, và các nguồn lệch).
 - Điều kiện của người xông đất (phụ nữ, người có tang): các nguồn nói khác nhau; bỏ khỏi lời kể.

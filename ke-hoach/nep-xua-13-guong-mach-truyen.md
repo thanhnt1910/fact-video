@@ -1,4 +1,4 @@
-# Tập 13: Gương trong nhà, ba chỗ nên cẩn thận (mạch truyện bản 2, chờ duyệt cổng B)
+# Tập 13: Gương trong nhà, sáu chỗ nên cẩn thận (mạch truyện bản 3)
 
 Dạng: video phong thủy gần gũi, bố cục bốn phần: Nguyên nhân, Giải thích, Giải pháp, Kết quả. Độ dài theo nội dung. Không phán vận hạn từng người; nói rõ đây là quan niệm, không phải kết luận khoa học.
 
@@ -48,3 +48,10 @@ Cách chia: bốn phần chạy lần lượt cho cả nhóm ba chỗ (cửa ch�
 ## Cần chủ kênh quyết
 1. Bốn phần chạy cho cả nhóm ba chỗ (như trên) hay mỗi chỗ đi đủ bốn phần.
 2. Giữ ba chỗ hay thêm chỗ thứ tư (đối bàn thờ, hai gương đối nhau) vì không còn giới hạn thời lượng.
+
+## Bản 3 (14/12/2026): chủ kênh duyệt hai quyết định
+1. Bốn phần chạy lần lượt cho cả nhóm.
+2. Thêm chỗ cho đủ chi tiết gần gũi: phòng khách, phòng ngủ, phòng thờ, bếp. Nhóm hiện là sáu chỗ: phòng khách (đối cửa chính, đối cầu thang, hai gương đối nhau), phòng ngủ (đối giường), phòng thờ (đối bàn thờ), bếp (chiếu vào bếp lửa).
+- Nguồn thêm: hai gương đối nhau và gương đối cầu thang (VTC News, "Những cấm kỵ đặt gương trong nhà"; CafeLand, "Đừng bao giờ đặt gương đối diện với cầu thang"); gương đối bàn thờ (CafeLand, "5 vị trí đặt gương cần né"; Báo Đầu tư, "Gương trong phong thủy").
+- Đã bỏ: gương đối cửa nhà vệ sinh, vì nguồn lệch nhau (VTC News coi là kỵ, CafeLand nói gương ngoài phòng tắm lại được khuyến khích). Để dành tập khác.
+- Phần giải pháp là diễn giải của kênh dựa trên nguồn: dời sang tường bên, đổi hướng; chỉ phần gương nhỏ ở bàn phấn, tủ gương có cánh, bếp dùng kính hoặc gạch men không chiếu lửa, không đặt gương sát bàn thờ là có nguồn trực tiếp.

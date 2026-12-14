@@ -1,46 +1,59 @@
 import json
-def S(bg,o=None,f=None,post=None,c=None):
+def S(bg,o=None,f=None,post=None,hl=None,cam=None):
     d={"pt":1,"bg":bg}
     if o:d["o"]=o
     if f:d["f"]=f
     if post:d["post"]=post
-    if c:d["c"]=c
+    if hl:d["hl"]=hl
+    if cam:d["cam"]=cam
     return d
-def T(s,x=360,y=48,sz=32,col="#fff2c8"):return ["txt",s,x,y,sz,col]
-N='nhaviet';L=lambda x,y=388,s=2.2,e='neutral',**k:[x,y,s,e,k]
 def F(c,x,y,s,e,**k):return [c,x,y,s,e,k]
+N='nhaviet'
 sp=[
-[S(N,[["mai",90,388,1.1],["lantern",620,90,1],["dust",330,360,14],["broom",385,335,1.3,-.5,.4]],[F("vn_kid",300,388,2.6,"smile")],[T("MÙNG MỘT TẾT",360,48,34)]),
- dict(S(N,[["altar",570,388,.9],["dust",230,360,16],["broom",260,330,1.5,-.55,.45]],[F("vn_kid",330,388,3.0,"smile")],[]),cam=[1.18,330,250,0])],
-[S(N,[["altar",90,388,.8],["excl",470,170,1.0],["broom",335,335,1.3,-.5,.4]],[F("vn_kid",240,388,2.7,"smile"),F("vn_mom",660,388,2.6,"shock",face=-1,mx=520)],[]),
- dict(S(N,[["flash","#ff3a2a"],["rays",360,210,190],["broom",150,335,1.3,-.8,.2]],[F("vn_kid",190,388,2.9,"fear",jump=1),F("vn_mom",500,388,3.1,"shout",face=-1)],[["shout",350,92,80,"ĐỪNG QUÉT!"]]),cam=[1.12,360,220,0])],
-[S(N,[["broom",600,360,1.1,.4,0],["mai",110,388,1.1]],[F("vn_grandma",330,388,2.7,"smile",talk=1)],[T("BA NGÀY TẾT: CẤT CHỔI",360,48,28)]),
- S('sanvuon',[["pile",560,386,1.3],["xacphao",430,370,200,24]],[F("vn_farmer",240,388,2.6,"think")],[["cross",560,250,1.1]])],
-[S(N,[["altar",560,388,1.0]],[F("vn_grandpa",230,388,2.7,"doubt",talk=1)],[T("ÔNG BÀ DẶN VẬY",360,48,32)]),
- S('paper',[],[],[["q",360,215,260],T("VÌ SAO LẠI THẾ?",360,60,40,"#6a2a1c")])],
-[dict(S(N,[["broom",300,340,1,-.7,.5],["coins",430,300,640,360,6,15]],[F("vn_mom",170,388,2.7,"sad")],[T("QUÉT NHÀ = QUÉT MAY MẮN",360,48,28,"#ffd8a0")]),cam=[1.1,200,250,0]),
- S(N,[["door",620,390,1.1,0],["coins",330,330,600,360,7,14]],[F("vn_dad",170,388,2.7,"sad")],[["arrow",360,300,560,350,"#d8302a"]])],
-[S(N,[["mai",110,388,1.1],["sparkle",360,300,12],["lantern",630,90,1]],[F("vn_dadAo",330,388,2.7,"smile")],[T("LỘC MỚI VÀO NHÀ",360,48,32)]),
- S(N,[["pile",580,386,1.3],["glow",580,330,90,"255,220,120",.45]],[F("vn_grandma",220,388,2.7,"think")],[T("RÁC CŨNG LÀ CỦA QUÝ",360,48,30,"#ffe8a0")])],
-[S('dem',[["lantern",90,90,1],["lantern",630,90,1],["broom",250,330,1.2,-.3,.45],["dust",300,350,12]],[F("vn_mom",330,388,2.6,"smile",talk=1)],[T("DỌN SẠCH TRƯỚC GIAO THỪA",360,48,26,"#ffe8a0")]),
- S('dem',[["sparkle",360,300,14],["mai",110,388,1.1]],[F("vn_dad",280,388,2.6,"smile"),F("vn_kid",470,388,2.2,"smile",face=-1)],[T("NHÀ SẠCH ĐÓN TẾT",360,48,30,"#ffe8a0")])],
-[S('paper',[["broom",360,300,2,0,0]],[],[T("SỰ TÍCH CÁI CHỔI",360,60,38,"#6a2a1c")])],
-[S('heaven',[["glow",360,200,150,"255,240,200",.35],["pot",550,388,1.1]],[F("vn_cook",250,388,2.7,"fear")],[T("BÀ ĐẦU BẾP TRÊN TRỜI",360,50,30,"#fff2c8")]),
- dict(S('heaven',[["glow",360,150,160,"255,230,150",.4]],[F("vn_jade",360,388,2.7,"anger"),F("vn_cook",600,388,2.4,"sad",face=-1)],[T("BỊ ĐÀY XUỐNG TRẦN QUÉT NHÀ",360,50,26,"#fff2c8")]),cam=[1.1,360,230,0])],
-[S('heaven',[["glow",360,150,160,"255,230,150",.4]],[F("vn_jade",360,388,2.7,"smile")],[T("NGỌC HOÀNG THƯƠNG TÌNH",360,50,30,"#fff2c8")]),
- S(N,[["calendar",250,150,1.0,"MÙNG 1 – 2 – 3"],["broom",160,350,1,.15,0],["zzz",230,300,1]],[F("vn_grandma",420,388,2.6,"smile",face=-1)],[T("CHỔI ĐƯỢC NGHỈ",360,48,30)])],
-[dict(S(N,[["altar",90,388,.8]],[F("vn_grandpa",300,388,2.9,"think")],[["bubble",460,110,240,70,"Cổ tích thôi...",22]]),cam=[1.12,300,220,0]),
- S(N,[["mai",600,388,1.0],["excl",360,150,.8]],[F("vn_grandpa",300,388,2.7,"smile",talk=1)],[T("NHƯNG CÓ Ý ĐỜI THƯỜNG",360,48,28)])],
-[dict(S(N,[["dust",330,350,16],["broom",345,335,1.3,-.5,.5]],[F("vn_mom",250,388,2.7,"sad")],[T("QUANH NĂM QUÉT DỌN",360,48,30)]),cam=[1.12,250,230,0]),
- S(N,[["calendar",420,150,1.0,"365 NGÀY"],["dust",230,350,10]],[F("vn_mom",200,388,2.7,"sad")],[])],
-[S(N,[["zzz",560,300,1],["mai",110,388,1.1]],[F("vn_mom",330,388,2.6,"smile")],[T("BA NGÀY ĐƯỢC NGHỈ",360,48,30)]),
- S('sanvuon',[["table",560,388,260],["sparkle",360,270,10]],[F("vn_dad",200,388,2.5,"smile"),F("vn_grandma",360,388,2.4,"smile"),F("vn_kid",470,388,2.0,"smile",face=-1)],[T("KỲ NGHỈ CHO CẢ NHÀ",360,48,28,"#6a2a1c")])],
-[S(N,[["pile",620,386,.9],["arrow",260,330,540,360,"#d8302a"],["broom",300,340,1,-.5,.4]],[F("vn_mom",180,388,2.7,"smile")],[T("GOM RÁC VÀO MỘT GÓC",360,48,30)]),
- S('day',[["calendar",360,170,1.2,"MÙNG BA MỚI ĐỔ"]],[F("vn_dad",600,388,2.5,"smile",face=-1)],[T("BÂY GIỜ",360,50,36,"#6a2a1c")])],
-[S(N,[["sparkle",360,260,12],["mai",600,388,1.0],["altar",90,388,.8]],[F("vn_dad",240,388,2.4,"smile"),F("vn_mom",360,388,2.5,"smile"),F("vn_kid",470,388,2.0,"smile",face=-1)],[T("VỪA GIỮ NẾP, VỪA SẠCH NHÀ",360,48,26)])],
-[S(N,[["mai",600,388,1.0],["broom",150,340,1,.2,0]],[F("vn_dad",350,388,2.8,"doubt",talk=1)],[T("KIÊNG HAY VẪN QUÉT?",360,48,32)])],
-[S(N,[["hand",360,230,1.4],["sparkle",360,300,8]],[F("vn_mom",180,388,2.7,"smile",talk=1)],[T("BÌNH LUẬN CHO MÌNH BIẾT",360,48,30)])],
+[S(N,[["mai",90,388,1.1],["lantern",620,90,1],["dust",330,360,14],["broom",385,335,1.3,-.5,.4]],[F("vn_kid",300,388,2.6,"smile")],hl="MÙNG MỘT TẾT"),
+ S('cong',[["dust",250,360,16],["broom",330,330,1.4,-.5,.45]],[F("vn_kid",260,388,2.9,"smile")],cam=[1.15,260,250,0])],
+[S(N,[["altar",90,388,.8],["excl",470,170,1.0],["broom",335,335,1.3,-.5,.4]],[F("vn_kid",240,388,2.7,"smile"),F("vn_mom",660,388,2.6,"shock",face=-1,mx=520)]),
+ S('khach',[["flash","#ff3a2a"],["rays",360,210,190],["broom",150,335,1.3,-.8,.2]],[F("vn_kid",190,388,2.9,"fear",jump=1),F("vn_mom",500,388,3.1,"shout",face=-1)],[["shout",350,92,80,"ĐỪNG QUÉT!"]],cam=[1.1,360,220,0])],
+[S('pho',[["broom",600,360,1.1,.4,0],["mai",110,388,1.1]],[F("vn_grandma",330,388,2.6,"smile",talk=1)],hl="BA NGÀY TẾT: CẤT CHỔI"),
+ S('sanvuon',[["pile",560,386,1.3],["xacphao",430,370,200,24],["cross",560,250,1.1]],[F("vn_farmer",240,388,2.6,"think")],hl="KHÔNG ĐỔ RÁC")],
+[S(N,[["altar",560,388,1.0]],[F("vn_grandpa",230,388,2.7,"doubt",talk=1)],hl="ÔNG BÀ DẶN VẬY"),
+ S('paper',[["q",360,225,260]],[],hl="VÌ SAO LẠI THẾ?")],
+[S('khach',[["broom",300,340,1,-.7,.5],["coins",430,300,640,360,6,15],["sofa",600,388,1.0]],[F("vn_mom",170,388,2.6,"sad")],hl="QUÉT NHÀ = QUÉT MAY MẮN",cam=[1.1,200,250,0]),
+ S('sanvuon',[["door",620,390,1.1,0],["coins",330,330,600,360,7,14],["arrow",360,300,560,350,"#d8302a"]],[F("vn_dad",170,388,2.6,"sad")])],
+[S('pho',[["lixi",580,250,1.2],["sparkle",360,300,12],["mai",110,388,1.1]],[F("vn_dadAo",330,388,2.6,"smile")],hl="LỘC MỚI VÀO NHÀ"),
+ S('bep',[["pile",560,386,1.3],["glow",560,330,90,"255,220,120",.45]],[F("vn_grandma",300,388,2.6,"think")],hl="RÁC TẾT = CỦA QUÝ")],
+[S('paper',[["broom",360,300,2,0,0]],[],hl="SỰ TÍCH CÁI CHỔI")],
+[S('heaven',[["glow",360,200,150,"255,240,200",.35],["pot",550,388,1.1]],[F("vn_cook",250,388,2.6,"fear")],hl="BÀ ĐẦU BẾP TRÊN TRỜI"),
+ S('heaven',[["fall",420,40,330,.3],["rain",0,0,0]],[F("vn_cook",250,388,2.4,"sad")],hl="BỊ ĐÀY XUỐNG TRẦN LÀM CHỔI")],
+[S('triều',[["glow",360,150,160,"255,230,150",.4]],[F("vn_jade",360,388,2.6,"smile")],hl="NGỌC HOÀNG THƯƠNG TÌNH",cam=[1.1,360,230,0]),
+ S('sang',[["calendar",250,150,1.0,"MÙNG 1 – 2 – 3"],["broom",160,350,1,.15,0],["zzz",230,300,1]],[F("vn_grandma",440,388,2.6,"smile",face=-1)],hl="BA NGÀY CHỔI ĐƯỢC NGHỈ")],
+[S('khach',[["teatable",420,388,1.1]],[F("vn_grandpa",260,388,2.8,"think")],[["bubble",460,110,240,70,"Cổ tích thôi...",22]],hl="NGHE NHƯ CỔ TÍCH",cam=[1.12,260,230,0]),
+ S(N,[["mai",600,388,1.0],["excl",360,150,.8]],[F("vn_grandpa",300,388,2.7,"smile",talk=1)],hl="NHƯNG CÓ Ý ĐỜI THƯỜNG")],
+[S('bep',[["dust",230,350,10],["broom",330,335,1.3,-.5,.5]],[F("vn_mom",230,388,2.6,"sad")],hl="QUANH NĂM QUÉT DỌN",cam=[1.1,230,240,0]),
+ S('sanvuon',[["dust",330,350,14],["broom",420,335,1.3,-.5,.5]],[F("vn_nam",320,388,2.7,"sad")])],
+[S('khach',[["sofa",430,388,1.0],["teatable",230,388,1.0],["zzz",600,300,1]],[F("vn_dad",330,388,2.5,"smile"),F("vn_grandma",500,388,2.4,"smile",face=-1)],hl="KỲ NGHỈ BA NGÀY"),
+ S('cong',[["lixi",300,260,1.0],["mai",600,388,1.1],["sparkle",360,280,10]],[F("vn_mom",230,388,2.6,"smile"),F("vn_girl",430,388,2.2,"smile",face=-1)],hl="CẢ NHÀ ĐƯỢC NGHỈ")],
+[S('paper',[["sparkle",360,260,14]],[],[["excl",360,250,1.6]],hl="ĐIỂM THÚ VỊ")],
+[S(N,[["altar",90,388,.8]],[F("vn_scholar",350,388,2.7,"think",talk=1)],[["bubble",470,110,260,70,"Không cấm dọn nhà",22]],hl="KHÔNG CẤM DỌN NHÀ"),
+ S('sanvuon',[["door",600,390,1.1,0],["pile",300,386,1.1],["arrow",300,330,520,350,"#d8302a"],["cross",420,250,1.0]],[F("vn_dad",180,388,2.6,"doubt")],hl="KIÊNG ĐEM RÁC RA KHỎI NHÀ")],
+[S('dem',[["lantern",90,90,1],["lantern",630,90,1],["broom",250,330,1.2,-.3,.45],["dust",300,350,12]],[F("vn_momLong",330,388,2.6,"smile",talk=1)],hl="DỌN SẠCH TRƯỚC GIAO THỪA"),
+ S('khach',[["pile",600,388,1.0],["calendar",250,150,.9,"ĐẾN MÙNG BA"]],[F("vn_grandma",420,388,2.5,"smile",face=-1)],hl="GIỮ RÁC ĐẾN MÙNG BA")],
+[S(N,[["door",620,390,1.1,0],["coins",300,300,300,300,5,15],["sparkle",360,280,12]],[F("vn_dadAo",250,388,2.6,"smile")],hl="KIÊNG TIỄN LỘC ĐI"),
+ S('sang',[["sparkle",360,260,14],["mai",600,388,1.0]],[F("vn_dad",230,388,2.4,"smile"),F("vn_mom",360,388,2.5,"smile"),F("vn_kid",470,388,2.0,"smile",face=-1)],hl="KHÔNG KIÊNG SẠCH SẼ")],
+[S('khach',[["sofa",300,388,1.0]],[F("vn_grandma",330,388,2.5,"smile",talk=1),F("vn_girl",470,388,2.1,"smile",face=-1),F("vn_kid",190,388,2.0,"smile")],hl="CHUYỆN KỂ GIÚP DỄ NHỚ"),
+ S('bep',[["pot",560,388,1.0]],[F("vn_cook",300,388,2.6,"smile",talk=1)],hl="CÂU CHUYỆN BÀ ĐẦU BẾP")],
+[S('paper',[["q",460,230,170]],[F("vn_scholar",230,388,2.7,"doubt")],hl="LỜI DẶN KHÔ KHAN = DỄ QUÊN"),
+ S('bep',[["broom",160,345,1.2,.2,0],["sparkle",360,280,10]],[F("vn_grandma",300,388,2.5,"smile",talk=1),F("vn_girl",470,388,2.1,"shock",face=-1)],hl="CÒN CHUYỆN KỂ THÌ NHỚ"),
+ S('cong',[["sparkle",360,260,12],["mai",600,388,1.1]],[F("vn_kid",330,388,2.9,"smile")],hl="TRẺ CON CŨNG NHỚ")],
+[S('pho',[["lantern",90,90,1],["sparkle",360,260,10]],[F("vn_grandpa",200,388,2.4,"smile"),F("vn_dad",350,388,2.3,"smile"),F("vn_kid",490,388,1.9,"smile",face=-1)],hl="TRUYỀN TỪ ĐỜI NÀY SANG ĐỜI KHÁC"),
+ S('dem',[["lantern",90,90,1],["lantern",630,90,1],["broom",360,335,1.3,0,.1],["sparkle",360,250,10]],[F("vn_grandma",220,388,2.5,"smile"),F("vn_girl",500,388,2.1,"smile",face=-1)],hl="CHIẾC CHỔI TRAO TAY")],
+[S(N,[["pile",620,386,.9],["arrow",260,330,540,360,"#d8302a"],["broom",300,340,1,-.5,.4]],[F("vn_mom",180,388,2.6,"smile")],hl="GOM RÁC VÀO MỘT GÓC"),
+ S('day',[["calendar",360,170,1.2,"MÙNG BA MỚI ĐỔ"]],[F("vn_dad",600,388,2.5,"smile",face=-1)],hl="MÙNG BA MỚI ĐỔ")],
+[S('khach',[["sparkle",360,260,12],["teatable",570,388,1.0]],[F("vn_dad",240,388,2.4,"smile"),F("vn_mom",360,388,2.5,"smile")],hl="GIỮ NẾP XƯA"),
+ S('pho',[["mai",600,388,1.1]],[F("vn_mom",250,388,2.4,"smile"),F("vn_girl",400,388,2.0,"smile")],hl="GIỮ NHÀ SẠCH")],
+[S(N,[["mai",600,388,1.0],["broom",150,340,1,.2,0]],[F("vn_dad",350,388,2.8,"doubt",talk=1)],hl="KIÊNG HAY VẪN QUÉT?"),
+ S('cong',[["q",360,160,120]],[F("vn_grandma",230,388,2.5,"think"),F("vn_girl",470,388,2.1,"doubt",face=-1)],hl="NHÀ BẠN THÌ SAO?")],
+[S(N,[["bubble",470,120,250,70,"Bình luận nhé!",24],["sparkle",360,300,8]],[F("vn_mom",230,388,2.7,"smile",talk=1)],hl="BÌNH LUẬN CHO MÌNH BIẾT")],
 ]
-import json
 json.dump(sp,open('specs/e102.json','w'),ensure_ascii=False)
-print(len(sp),sum(len(x) for x in sp))
+print(len(sp),sum(len(x) for x in sp),[len(x) for x in sp])

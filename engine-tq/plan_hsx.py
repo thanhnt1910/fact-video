@@ -6,7 +6,7 @@ S=[s for p in E['paras'] for s in p]
 pend=[];c=0
 for p in E['paras']:c+=len(p);pend.append(c)
 norm=lambda w:re.sub(r'[^\w]','',w.lower())
-A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt6'}.get(k) or f'mhs{k}')+'.json'))
+A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt7'}.get(k) or f'mhs{k}')+'.json'))
 aw=[(norm(w),s,e) for s,e,w in A if norm(w)]
 sw=[];sid=[]
 for i,s in enumerate(S):
@@ -54,5 +54,5 @@ for sc in ([] if E.get('nomark') else scenes):
 paras=[];s0=0
 for q in pend:paras.append({'s':sent[s0][0],'e':sent[q-1][1]});s0=q
 json.dump({'title':E['title'],'labs':E.get('labs',[]),'src':E.get('src',''),'scenes':scenes,'sent':sent,'total':T,'paras':paras,'lead':LEAD},open(f'tl_hsx{k}.json','w'),ensure_ascii=False)
-open('hsx_data.js','w').write('HSX_SET('+json.dumps(flat,ensure_ascii=False)+');\n')
+open('hsx_data.js','w').write('HSX_SET('+json.dumps(flat,ensure_ascii=False)+');\nwindow.PT_HL='+json.dumps({f['id']:f.get('hl') for f in flat if f.get('hl')},ensure_ascii=False)+';\n')
 print('ok',k,T,len(scenes),'mark',t0,'ok' if E['ok'] else 'sai')

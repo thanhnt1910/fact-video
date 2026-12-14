@@ -1,9 +1,12 @@
 (function(){
 const WY=438;
-window.ptChunks=function(tx){const MAX=40;const parts=tx.split(/(?<=[,.!?])\s+/).filter(Boolean);const out=[];
- for(const pt of parts){if(pt.length<=MAX){out.push(pt);continue}const ws=pt.split(' ');const n=Math.ceil(pt.length/MAX);const tg=pt.length/n;let cur='';const seg=[];for(const w of ws){if(cur&&(cur+' '+w).length>tg*1.1&&seg.length<n-1){seg.push(cur);cur=w}else cur=(cur+' '+w).trim()}if(cur)seg.push(cur);
-  if(seg.length>1&&seg[seg.length-1].split(' ').length<3){const l=seg.pop();seg[seg.length-1]+=' '+l}out.push(...seg)}
- // gộp mảnh quá ngắn (<3 chữ) vào mảnh liền kề nếu còn vừa
+window.ptChunks=function(tx){const MAX=38;
+ const BRK=new Set(['là','thì','nên','bị','khỏi','ra','và','cho','để','còn','nhưng','vì','với','khi','rồi','chứ','mà','sang','từ','trong','ở']);
+ const sp=(pt)=>{if(pt.length<=MAX)return[pt];const ws=pt.split(' ');let best=-1,bs=1e9;let acc=0;
+  for(let k=1;k<ws.length;k++){const L=ws.slice(0,k).join(' ').length,R=pt.length-L-1;if(k<2||ws.length-k<2)continue;
+   let sc=Math.abs(L-R);if(BRK.has(ws[k]))sc-=9;if(BRK.has(ws[k-1]))sc+=12;if(sc<bs){bs=sc;best=k}}
+  if(best<0)best=Math.ceil(ws.length/2);return[...sp(ws.slice(0,best).join(' ')),...sp(ws.slice(best).join(' '))]};
+ const parts=tx.split(/(?<=[,.!?])\s+/).filter(Boolean);const out=[];for(const p of parts)out.push(...sp(p));
  const m=[];for(const c of out){if(m.length&&(c.split(' ').length<3||m[m.length-1].split(' ').length<3)&&(m[m.length-1]+' '+c).length<=MAX+10)m[m.length-1]+=' '+c;else m.push(c)}return m};
 function ptDeco(TL,t){
  g.fillStyle='#4a1814';g.fillRect(0,0,W,H);

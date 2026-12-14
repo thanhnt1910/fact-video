@@ -41,3 +41,21 @@ Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập
 
 ## Không dùng quy tắc dựng video của Tam Quốc (14/12/2026, chủ kênh yêu cầu)
 Series Nếp Xưa không áp dụng quy tắc dựng video của Tam Quốc và Hán Sở: không dùng bộ vẽ người kiểu mực (`person()`, `COS`, `costume_cn.js`), không dùng khung bố cục, khung nhịp, nhãn, kiểu chuyển cảnh của hai series đó. Nhân vật của Nếp Xưa là nhân vật hoạt hình phẳng, đầu to, mặt biểu cảm (`engine-tq/costume_nx.js`, hàm `cfig`). Các quy tắc về nội dung lịch sử (dữ kiện đúng, có tra nguồn, không bịa) vẫn giữ.
+
+## Quy tắc dựng video Nếp Xưa (rút từ lỗi tập 1, 14/12/2026)
+Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở tập 1.
+
+1. **Liền mạch bối cảnh.** Các cảnh thuộc cùng một câu hoặc cùng một sự việc phải ở cùng một nơi, cùng người, cùng đồ vật. Muốn đổi góc thì đổi `cam` (cận cảnh, zoom), không đổi nền. Chỉ đổi nơi khi lời kể đổi nơi. Trước: câu "cậu bé cầm chổi quét nhà" là cảnh trong nhà, cảnh kế tiếp lại ra cổng làng. Sau: cảnh hai vẫn trong nhà, cận cảnh.
+2. **Mở đầu phải đủ ngữ cảnh.** Trong 10 giây đầu người xem biết được: ai, khi nào, việc gì xảy ra, vì sao đáng ngạc nhiên, và đây là phong tục của người Việt. Hook mạnh vẫn đứng trước, câu nêu phong tục đứng ngay sau hook, trước câu "vì sao".
+3. **Thẻ điểm nhấn.**
+   - Mỗi thẻ chỉ ghi ý có trong lời kể ở đúng cảnh đó, ngắn, không thêm ý mới.
+   - Mỗi cảnh phải có thẻ đúng với lời đang đọc. Không để thẻ cũ nằm qua cảnh mới (trước: thẻ "SÁNG MÙNG MỘT TẾT" nằm qua cảnh mẹ hét).
+   - Không dùng thẻ trang trí không có trong lời kể (trước: "CHIẾC CHỔI TRAO TAY").
+4. **Mỗi cảnh một bố cục riêng.** Hai cảnh liền nhau phải khác ít nhất hai trong bốn thứ: nền, số người, góc `cam`, đồ vật chính. Cùng một nền không dùng quá 3 cảnh cả video. Không để cảnh chỉ có đồ vật (dấu ?, cây chổi, dấu !) quá hai lần.
+5. **Nhân vật giữ vai.** Một vai (mẹ, ông, cậu bé) giữ nguyên trang phục và nhân vật trong cả video. Đổi người giữa chừng câu mà lời kể không đổi người là lỗi. Mặt phải có biểu cảm đúng ý câu; không để miệng há khi đang quét.
+6. **Không để nhân vật tự đổ.** Không dùng `lean` cho nhân vật đứng yên (nhân vật bị nằm ngang như ngã).
+7. **Chữ trong cảnh.** Không viết chữ lên cảnh nếu có thể đưa vào thẻ điểm nhấn; chữ trong cảnh (bubble, lịch, shout) không được đè lên đầu hoặc đồ vật. Chữ trên lịch, nhãn phải đúng dữ kiện (lịch ngày Tết ghi đúng Mùng 1, 2, 3).
+8. **Phụ đề.** Mỗi chunk tối đa 38 ký tự, ngắt trước từ nối (là, thì, nên, bị, và, để, nhưng…), không ngắt sau từ nối, không để chunk chỉ còn 1 đến 2 chữ, không để màn hình trống giữa hai câu (giữ phụ đề câu trước đến khi câu sau bắt đầu).
+9. **Số cảnh khớp giọng.** Mỗi lần đọc giọng lại, chạy `plan_hsx.py` và đối chiếu số cảnh từng câu với `specs/e102.json` (hoặc spec của tập) trước khi dựng. Lệch thì sửa spec, không để dựng bằng spec cũ.
+10. **Cách duyệt trước khi gửi.** Dựng xong phải xem đủ mọi cảnh (lấy khung hình mỗi 2 đến 3 giây, ghép thành bảng) và kiểm từng mục 1 đến 8. Phải xem ít nhất một cảnh ở kích thước lớn khi sửa nhân vật hoặc chữ. Báo cho chủ kênh phần nào đã xem, phần nào chưa.
+11. **Mỗi lần chủ kênh chê, ghi thêm một mục có ví dụ trước/sau vào đây, không ghi vào CLAUDE.md.**

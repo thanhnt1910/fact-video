@@ -1,6 +1,6 @@
-# Lời kể (bản đơn giản, khoảng 77 giây)
+# Lời kể (mở đầu bằng cảnh cậu bé quét nhà, mẹ hét, khoảng 80 giây)
 
-Nhà bạn có kiêng quét nhà ngày Tết không? Nhiều nhà cất chổi đi, ba ngày Tết không quét, không đổ rác. Ông bà dặn vậy thì mình làm theo. Nhưng vì sao lại thế?
+Mùng một Tết, cậu bé cầm chổi quét nhà. Mẹ bước vào, giật mình hét lên, đừng quét! Nhiều nhà cũng cất chổi đi như vậy, ba ngày Tết không quét, không đổ rác. Ông bà dặn vậy thì mình làm theo. Nhưng vì sao lại thế?
 
 Nói đơn giản, người xưa tin quét nhà là quét luôn may mắn ra khỏi cửa. Tết là lúc lộc mới vào nhà, nên rác cũng được coi như của quý, đừng vội đổ đi.
 
@@ -13,5 +13,3 @@ Hai chuyện khác nhau nhưng cùng một ý. Đừng coi thường những th�
 Bây giờ nhiều nhà vẫn quét nhẹ, gom rác vào một góc, mùng ba mới đổ. Vừa giữ nếp xưa, vừa giữ nhà sạch.
 
 Còn nhà bạn, kiêng hay vẫn quét? Bình luận cho mình biết nhé.
-
-Cần đối chiếu: nguyên văn Sưu thần ký (hiện kể theo các bài trích); bản Sự tích cái chổi có ý nghỉ ba ngày Tết.

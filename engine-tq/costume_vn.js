@@ -30,7 +30,7 @@ _gear=function(k,c,hy,s){const hat=c.hat||'#222';
 function flatFig(x,y,s,o){const c=COS[o.cos]||COS.vn_mom,t=o.tt||0,w=(c.w||1)*s,f=o.face||1;
  const long=c.body==='robe',H=long?118:106,sk=c.skin||'#e0b48a',main=c.main||'#888',tr=c.trim||main;
  const bob=o.talk?Math.sin(t*9)*1.6:Math.sin(t*2.2)*1.2;
- g.save();g.translate(x,y);g.scale(f,1);
+ g.save();g.translate(x,y-(o.jump?34*Math.max(0,Math.sin(Math.min(t*3,1)*Math.PI)):0));g.scale(f,1);if(o.lean)g.rotate(o.lean);
  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,0,26*w,5*w,0,0,7);g.fill();
  g.translate(0,bob);
  // chân / vạt áo

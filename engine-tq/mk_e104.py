@@ -36,7 +36,7 @@ sp.append([P('sang',[MAI(560),["sparkle",360,260,12]],[F(NB,220,388,2.5,"smile",
  P('khach',[["calendar",360,200,1.2],["sparkle",360,330,10]],[],cam=[1.1,360,220,0])])
 # 9 (2)
 sp.append([P('red',[TX("MIỀN BẮC",360,150,44,W),TX("XÔNG ĐẤT",360,260,84)],[],hl="MIỀN BẮC GỌI LÀ XÔNG ĐẤT"),
- P('teal',[TX("MIỀN TRUNG",360,110,44,W),TX("ĐẠP ĐẤT",360,200,84),TX("GỌI CHUNG: XÔNG NHÀ",360,320,40,W)],[],hl="MIỀN TRUNG GỌI LÀ ĐẠP ĐẤT")])
+ P('teal',[TX("MIỀN TRUNG",360,110,44,W),TX("ĐẠP ĐẤT",360,200,84)],[],hl="MIỀN TRUNG GỌI LÀ ĐẠP ĐẤT")])
 # 10 (3)
 sp.append([P('sang',[MAI(300),["sparkle",360,270,12],["tick",520,150,1.2]],[],hl="NGÀY ĐẦU NĂM SUÔN SẺ, CẢ NĂM THUẬN"),
  P('paper',[TX("ĐẦU XUÔI",360,230,84)],[],hl="ĐẦU XUÔI ĐUÔI LỌT"),
@@ -130,11 +130,14 @@ sp.append([P('khach2',[D(580,0),["q",440,150,100]],[F(T,300,388,2.8,"doubt")],hl
 sp.append([P('khach2',[D(580,0),["sparkle",360,300,8]],[F(ME,230,388,2.7,"smile")],post=[["bubble",430,100,260,60,"Bình luận nhé!",24]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
 
 
-sp[4].append(P('cong',[["cross",360,200,1.2]],[],cam=[1.1,360,230,0]))
-sp[5]=sp[5][:1]
-sp[8]=sp[8][:2]
-sp[17]=sp[17][:1]
-sp[21]=sp[21][:1]
+EX={5:[P('cong',[["sparkle",360,260,10]],[],cam=[1.1,360,230,0])],
+ 8:[P('khach',[["calendar",360,200,1.2],["sparkle",360,330,10]],[],cam=[1.1,360,220,0])],
+ 9:[P('paper',[TX("GỌI CHUNG",360,150,44,W),TX("XÔNG NHÀ",360,260,84)],[])],
+ 22:[P('cong',[["lixi",360,230,1.2],["sparkle",300,300,10]],[])]}
+T0=[int(x) for x in open('t104_counts.txt').read().split()]
+for i,t in enumerate(T0):
+    pool=sp[i]+EX.get(i,[])
+    sp[i]=pool[:t]
 TARGET=[int(x) for x in open('t104_counts.txt').read().split()]
 bad=[(i,len(sp[i]),n) for i,n in enumerate(TARGET) if len(sp[i])!=n]
 assert not bad,('lệch số cảnh (câu,có,cần)',bad)

@@ -11,7 +11,7 @@ def F(c,x,y,s,e,**k):return [c,x,y,s,e,k]
 N='nhaviet'
 sp=[
 [S(N,[["mai",90,388,1.1],["lantern",620,90,1],["dust",330,360,14],["broom",385,335,1.3,-.5,.4]],[F("vn_kid",300,388,2.6,"smile")],hl="SÁNG MÙNG MỘT TẾT"),
- S('cong',[["dust",250,360,16],["broom",330,330,1.4,-.5,.45]],[F("vn_kid",260,388,2.9,"smile")],cam=[1.15,260,250,0])],
+ S(N,[["dust",300,360,22],["broom",400,335,1.5,-.5,.5],["altar",100,388,.8]],[F("vn_kid",290,388,3.1,"smile")],cam=[1.25,300,260,0])],
 [S(N,[["altar",90,388,.8],["excl",470,170,1.0],["broom",335,335,1.3,-.5,.4]],[F("vn_kid",240,388,2.7,"smile"),F("vn_mom",660,388,2.6,"shock",face=-1,mx=520)]),
  S('khach',[["flash","#ff3a2a"],["rays",360,210,190],["broom",150,335,1.3,-.8,.2]],[F("vn_kid",190,388,2.9,"fear",jump=1),F("vn_mom",500,388,3.1,"shout",face=-1)],[["shout",350,92,80,"ĐỪNG QUÉT!"]],cam=[1.1,360,220,0])],
 [S('pho',[["broom",600,360,1.1,.4,0],["mai",110,388,1.1]],[F("vn_grandma",330,388,2.6,"smile",talk=1)],hl="TỤC VIỆT: BA NGÀY KIÊNG QUÉT NHÀ"),

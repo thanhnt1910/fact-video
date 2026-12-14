@@ -25,3 +25,32 @@ _gear=function(k,c,hy,s){const hat=c.hat||'#222';
  if(k==='chom'){g.save();g.fillStyle=c.hair||'#14100c';g.beginPath();g.arc(0,hy-13*s,3.6*s,0,7);g.fill();g.fillRect(-1*s,hy-12*s,2*s,4*s);g.restore();return}
  if(k==='khanrang'){g.save();g.fillStyle=hat;g.beginPath();g.ellipse(0,hy-5*s,12*s,6*s,0,Math.PI,0);g.fill();g.fillRect(-12*s,hy-5.4*s,24*s,3.4*s);g.restore();return}
  _gear_vn(k,c,hy,s)};
+
+// ---------- HÌNH BÓNG PHẲNG KHÔNG MẶT (series Nếp Xưa) ----------
+function flatFig(x,y,s,o){const c=COS[o.cos]||COS.vn_mom,t=o.tt||0,w=(c.w||1)*s,f=o.face||1;
+ const long=c.body==='robe',H=long?118:106,sk=c.skin||'#e0b48a',main=c.main||'#888',tr=c.trim||main;
+ const bob=o.talk?Math.sin(t*9)*1.6:Math.sin(t*2.2)*1.2;
+ g.save();g.translate(x,y);g.scale(f,1);
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,0,26*w,5*w,0,0,7);g.fill();
+ g.translate(0,bob);
+ // chân / vạt áo
+ if(long){g.fillStyle=main;g.beginPath();g.moveTo(-16*w,-70*w);g.lineTo(-24*w,-3*w);g.lineTo(24*w,-3*w);g.lineTo(16*w,-70*w);g.closePath();g.fill();g.fillStyle=c.trim||main;g.fillRect(-24*w,-8*w,48*w,5*w);g.fillStyle='#e8e0d0';g.fillRect(-9*w,-3*w,7*w,3*w);g.fillRect(2*w,-3*w,7*w,3*w)}
+ else{g.fillStyle=c.legs||'#3a3a4a';g.fillRect(-11*w,-44*w,9*w,42*w);g.fillRect(2*w,-44*w,9*w,42*w);g.fillStyle='#222';g.fillRect(-12*w,-4*w,11*w,4*w);g.fillRect(1*w,-4*w,11*w,4*w)}
+ // thân
+ g.fillStyle=main;g.beginPath();g.moveTo(-17*w,-H*w*.62);g.lineTo(17*w,-H*w*.62);g.lineTo(14*w,-(long?66:46)*w);g.lineTo(-14*w,-(long?66:46)*w);g.closePath();g.fill();
+ g.fillStyle=tr;g.fillRect(-14*w,-(long?70:50)*w,28*w,4*w);
+ // tay
+ const sw=o.talk?Math.sin(t*8)*.35:Math.sin(t*2)*.08;
+ g.strokeStyle=main;g.lineWidth=7*w;g.lineCap='round';
+ g.beginPath();g.moveTo(-16*w,-H*w*.6);g.lineTo(-24*w,(-H*w*.6)+26*w);g.stroke();
+ g.beginPath();g.moveTo(16*w,-H*w*.6);g.lineTo((24+14*sw*3)*w,(-H*w*.6)+(26-10*Math.abs(sw)*3)*w);g.stroke();
+ g.fillStyle=sk;g.beginPath();g.arc(-24*w,-H*w*.6+27*w,4*w,0,7);g.fill();g.beginPath();g.arc((24+14*sw*3)*w,-H*w*.6+(26-10*Math.abs(sw)*3)*w,4*w,0,7);g.fill();
+ // cổ + đầu (không mặt)
+ const hy=-H*w*.62-14*w;g.fillStyle=sk;g.fillRect(-4*w,hy+8*w,8*w,8*w);g.beginPath();g.arc(0,hy,13*w,0,7);g.fill();
+ const hr=c.hair||'#14100c';g.fillStyle=hr;
+ if(c.hairS==='long'){g.beginPath();g.arc(0,hy-2*w,14*w,Math.PI,0);g.fill();g.fillRect(-14*w,hy-3*w,6*w,34*w);g.fillRect(8*w,hy-3*w,6*w,34*w)}
+ else if(c.hairS!=='bald'&&!c.head||c.head==='none'||c.head==='chom'){g.beginPath();g.arc(0,hy-2*w,14*w,Math.PI,0);g.fill()}
+ if(c.head==='chom'){g.beginPath();g.arc(0,hy-18*w,4*w,0,7);g.fill()}
+ if(c.beard){g.fillStyle=c.beardCol||'#ddd';g.beginPath();g.moveTo(-8*w,hy+7*w);g.lineTo(8*w,hy+7*w);g.lineTo(0,hy+(c.beard==='long'?30:17)*w);g.closePath();g.fill()}
+ if(c.head){_gear(c.head,c,hy,w/1.0)}
+ g.restore()}

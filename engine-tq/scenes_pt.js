@@ -41,7 +41,7 @@ const PO={
 function ptRun(sp,u,t){
  (PBG[sp.bg]||PBG.room)(t,sp.c);
  for(const o of (sp.o||[]))PO[o[0]]&&PO[o[0]](o.slice(1),t,u);
- for(const f of (sp.f||[])){const [c,x,y,s,emo,op]=f;const o=Object.assign({cos:HC[c]||c,emo:emo||'neutral',tt:t,face:1},op||{});let X=x;if(o.mx!=null)X=lerp(x,o.mx,ease(u));delete o.mx;fig(X,y,s,o)}
+ for(const f of (sp.f||[])){const [c,x,y,s,emo,op]=f;const o=Object.assign({cos:HC[c]||c,emo:emo||'neutral',tt:t,face:1},op||{});let X=x;if(o.mx!=null)X=lerp(x,o.mx,ease(u));delete o.mx;(typeof o.cos==='string'&&o.cos.startsWith('vn_'))?flatFig(X,y,s,o):fig(X,y,s,o)}
  for(const o of (sp.post||[]))PO[o[0]]&&PO[o[0]](o.slice(1),t,u)}
 
 // ===== bổ sung: nền và đồ vật Việt chi tiết hơn =====

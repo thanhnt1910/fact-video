@@ -33,7 +33,7 @@ window.frame=function(t){
  // nguồn
  if(TL.src){g.fillStyle='rgba(255,240,210,.75)';g.font='22px "Noto Sans",sans-serif';g.textAlign='center';const L=wrap(TL.src,W-60);L.forEach((l,k)=>g.fillText(l,W/2,H-70+k*28))}
  // kết
- {const pe=TL.paras[TL.paras.length-1].e;if(t>pe+.3){const a=Math.min(1,(t-pe-.3)/.8);g.fillStyle=`rgba(40,10,8,${.85*a})`;g.fillRect(0,0,W,H);g.globalAlpha=a;g.textAlign='center';g.fillStyle='#e8b84a';g.font='bold 54px "Noto Serif",serif';g.fillText('NGƯỜI GÁC SỬ',W/2,H/2-30);g.font='36px "Noto Serif",serif';g.fillStyle='#f4e8d0';g.fillText('Phong tục Việt · '+(TL.title||''),W/2,H/2+40);g.globalAlpha=1}}
+ {const pe=TL.paras[TL.paras.length-1].e;if(t>pe+.3){const a=Math.min(1,(t-pe-.3)/.8);g.fillStyle=`rgba(40,10,8,${.85*a})`;g.fillRect(0,0,W,H);g.globalAlpha=a;g.textAlign='center';g.fillStyle='#e8b84a';g.font='bold 54px "Noto Serif",serif';g.fillText('NẾP XƯA',W/2,H/2-30);g.font='36px "Noto Serif",serif';g.fillStyle='#f4e8d0';g.fillText('Phong tục Việt · '+(TL.title||''),W/2,H/2+40);g.globalAlpha=1}}
  const f=Math.max(1-t/.5,1-(TL.total-t)/.7,0);if(f>0){g.fillStyle=`rgba(0,0,0,${f})`;g.fillRect(0,0,W,H)}
  return cv.toDataURL('image/jpeg',.9)};
 })();

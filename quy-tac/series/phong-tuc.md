@@ -27,3 +27,7 @@ Dựng theo quy tắc Hán Sở: mỗi cảnh không quá 3 giây, không lặp 
 
 ## 4. Quy trình
 Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, video; chủ kênh duyệt ở bốn cổng.
+
+## Tên kênh và kiểu nhân vật (14/12/2026)
+- Chủ kênh quyết đổi tên kênh thành **Nếp Xưa** (thay "Người Gác Sử") cho hướng phong tục, tín ngưỡng, phong thủy, tuổi mệnh. Hướng B vẫn giữ: kể nguồn gốc quan niệm, không phán vận hạn từng người.
+- Nhân vật dùng hình bóng phẳng không mặt (`flatFig` trong `engine-tq/costume_vn.js`), trang phục `vn_*`. Không dùng lại trang phục Tam Quốc.

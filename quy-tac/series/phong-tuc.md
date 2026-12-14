@@ -11,6 +11,7 @@ Chủ kênh quyết định thử hướng B: kể nguồn gốc phong tục, t�
 - Hai nguồn lệch nhau thì nêu cả hai. Chưa kiểm được nguyên văn thì ghi "cần đối chiếu" trong hồ sơ duyệt và không đưa chi tiết cụ thể vào lời kể.
 
 ## 2. Điều không làm
+- Không so sánh với phong tục nước ngoài (Scotland, Trung Quốc...) trong lời kể; chủ đề chỉ xoay quanh phong tục Việt (chủ kênh quyết 14/12/2026).
 - Không phán vận hạn cho tuổi, mệnh hay cá nhân ("tuổi X năm nay sẽ gặp hạn").
 - Không dọa người xem, không hứa hóa giải, không kêu gọi mua vật phẩm, dịch vụ, khóa học.
 - Không nói tục lệ bắt buộc phải giữ. Câu kết cho người xem tự chọn.

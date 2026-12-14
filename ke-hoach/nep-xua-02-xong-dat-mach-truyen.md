@@ -36,10 +36,10 @@ Nhóm Tết và lễ hội. Hướng B: kể người ta tin gì, từ đâu ra,
 
 ## Chi tiết đã bỏ
 - Danh sách tuổi hợp theo con giáp (không nói cặp tuổi nào tốt xấu, theo `nep-xua-30-video.md`).
-- "First footing" ở Scotland (chỉ có một nguồn, Znews; cần đối chiếu nếu muốn dùng làm chi tiết so sánh).
+- "First footing" ở Scotland: chủ kênh quyết 14/12/2026 bỏ, video chỉ nói phong tục Việt.
 - Màu sắc, giờ xông đất cụ thể, đồ mang theo cụ thể (nguồn phong thủy thương mại lệch nhau).
 
 ## Cần chủ kênh quyết
 1. Chủ đề và góc kể (từ điềm ngẫu nhiên thành lựa chọn có chủ ý) có được không.
 2. Hook: Tèo định mở cổng, mẹ giật lại "Khoan! Chưa ai được vào nhà!" có được không.
-3. Có thêm chi tiết Scotland "first footing" để so sánh không (cần tra thêm một nguồn nữa).
+3. (Đã quyết 14/12/2026) Không dùng Scotland; chủ đề chỉ phong tục Việt.

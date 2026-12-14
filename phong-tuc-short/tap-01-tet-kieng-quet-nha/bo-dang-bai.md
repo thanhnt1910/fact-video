@@ -4,7 +4,7 @@
 Vì sao Tết kiêng quét nhà? Chuyện thần tài trốn trong đống rác
 
 ## Mô tả
-Nhà bạn có kiêng quét nhà ba ngày Tết không? Video này kể ba lớp giải thích: quan niệm "quét nhà là quét tài lộc", chuyện nàng hầu Như Nguyệt trong Sưu thần ký, và Sự tích cái chổi của người Việt. Cuối video có cách nhiều nhà làm ngày nay.
+Nhà bạn có kiêng quét nhà ba ngày Tết không? Video kể hai câu chuyện xưa về đống rác và cái chổi, cùng một góc nhìn bất ngờ về ba ngày Tết không phải quét dọn.
 Nhà bạn kiêng hay vẫn quét? Bình luận cho Nếp Xưa biết nhé.
 #NepXua #PhongTucViet #Tet #KiengQuetNha #VanHoaDanGian
 

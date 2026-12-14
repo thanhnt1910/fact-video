@@ -1,17 +1,17 @@
-# Lời kể (bản chi tiết, khoảng 97 giây)
+# Lời kể (bản đơn giản, khoảng 77 giây)
 
-Nhà bạn có kiêng quét nhà ngày Tết không? Nhiều gia đình Việt không quét nhà, không đổ rác suốt ba ngày Tết. Họ thường dọn sạch nhà trước giao thừa. Vì sao lại như vậy?
+Nhà bạn có kiêng quét nhà ngày Tết không? Nhiều nhà cất chổi đi, ba ngày Tết không quét, không đổ rác. Ông bà dặn vậy thì mình làm theo. Nhưng vì sao lại thế?
 
-Lý do quen thuộc nhất là quan niệm dân gian. Người ta tin rằng quét nhà là quét đi vận may và tài lộc. Ở Nam Bộ xưa, theo nhà văn Sơn Nam, sân đầy xác pháo vẫn không ai dám quét.
+Nói đơn giản, người xưa tin quét nhà là quét luôn may mắn ra khỏi cửa. Tết là lúc lộc mới vào nhà, nên rác cũng được coi như của quý, đừng vội đổ đi.
 
-Sưu thần ký của Trung Quốc kể về một thương nhân được thủy thần tặng nàng hầu Như Nguyệt, nhờ đó giàu lên. Đến Tết ông đánh nàng, nàng chạy vào đống rác rồi biến mất, việc buôn bán sa sút. Người đời sau coi nàng là thần tài trốn trong rác, nên kiêng quét rác.
+Bên Trung Quốc có chuyện kể thế này. Ngày xưa có ông lái buôn nhờ một cô hầu mà làm ăn phát đạt. Một hôm cô trốn vào đống rác, vợ ông không biết, đem đổ đi. Từ đó nhà ông nghèo dần. Người ta bảo cô hầu ấy chính là thần tài.
 
-Người Việt lại có Sự tích cái chổi. Bà đầu bếp trên trời lén mang thức ăn cho lão chăn ngựa, nên bị Ngọc Hoàng đày xuống trần làm cái chổi, quanh năm không được nghỉ. Sau đó ngài cho nghỉ ba ngày Tết, nên người ta để chổi được nghỉ.
+Người Việt mình thì kể chuyện cái chổi. Chổi vốn là bà đầu bếp trên trời phạm lỗi, bị đày xuống trần quét nhà quanh năm. Ngọc Hoàng thương tình, cho nghỉ ba ngày Tết. Nên Tết là lúc chổi được nghỉ.
 
-Nhà nghiên cứu Phạm Đình Hải gắn tục này với việc thờ thổ thần. Theo ông, các tiểu thần tài ở bốn góc và giữa nhà thích yên tĩnh, quét nhà dễ làm họ kinh động. Cách hiểu giản dị hơn là người xưa coi trọng một khởi đầu trọn vẹn.
+Hai chuyện khác nhau nhưng cùng một ý. Đừng coi thường những thứ nhỏ bé, như đống rác hay cái chổi. Và nói thật, ba ngày Tết không phải quét dọn cũng là một kỳ nghỉ cho cả nhà.
 
-Ngày nay có nhà chỉ kiêng mùng một, có nhà vẫn quét nhưng gom rác vào một góc, một hai ngày sau mới đổ. Miền Nam còn kiêng làm mất chổi ngày Tết, tin rằng cả năm dễ bị trộm. Cũng có ý kiến rác chất đống nhiều ngày không tốt cho vệ sinh.
+Bây giờ nhiều nhà vẫn quét nhẹ, gom rác vào một góc, mùng ba mới đổ. Vừa giữ nếp xưa, vừa giữ nhà sạch.
 
-Vậy kiêng quét nhà có nhiều lớp giải thích, từ tài lộc, thần linh đến chuyện kể và nếp nhà. Mỗi nhà giữ theo cách riêng. Còn nhà bạn, bạn kiêng hay vẫn quét như bình thường? Bình luận cho mình biết nhé.
+Còn nhà bạn, kiêng hay vẫn quét? Bình luận cho mình biết nhé.
 
-Cần đối chiếu: nguyên văn Sưu thần ký; bản Sự tích cái chổi (ân xá ba ngày Tết).
+Cần đối chiếu: nguyên văn Sưu thần ký (hiện kể theo các bài trích); bản Sự tích cái chổi có ý nghỉ ba ngày Tết.

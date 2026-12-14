@@ -35,3 +35,4 @@ Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, vid
 
 ## Bộ giao mỗi video (14/12/2026, chủ kênh yêu cầu)
 Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (cảnh nhiều lớp có hoa văn và nền gỗ, không có người, nhãn giấy có dấu hỏi đỏ gắn vào đồ vật, vòng tròn đỏ khoanh điểm chính, chip "PHONG TỤC · số", bảng đỏ viền vàng ghi tiêu đề với cụm chính màu vàng, logo NX góc dưới), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.
+- 14/12/2026: lời kể ngắn, đơn giản, gần gũi như nói chuyện với người nhà (khoảng 60 đến 80 giây, câu ngắn, từ đời thường). Hạn chế dẫn nguồn và tên tác giả; phải có phân tích, góc nhìn riêng của kênh (ý chung của các chuyện, lý do đời thường), gắn nhãn "GÓC NHÌN NẾP XƯA". Dữ kiện vẫn phải tra, chỉ là không đọc tên nguồn lên.

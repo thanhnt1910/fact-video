@@ -67,3 +67,13 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
 - Khi lập mạch truyện, mỗi ý quan trọng phải có chỗ trong lời kể. Chỉ bỏ ý khi nó lặp, lạc đề hoặc không có nguồn, không bỏ chỉ vì dài.
 - Dài chứ không lê thê: giữ nhịp bằng cảnh mới và thẻ điểm nhấn mới (quy tắc 3, 4 ở trên); không kéo dài bằng câu lặp ý hay đoạn đệm.
 - Không ghi thời lượng mục tiêu vào mạch truyện hay gửi duyệt như một giới hạn; chỉ báo thời lượng thực tế sau khi đọc giọng.
+
+## Bố cục video phong thủy gần gũi (chủ kênh quyết 14/12/2026)
+Video về phong thủy nhà ở, đồ vật quanh nhà theo đúng bốn phần, nhãn đoạn trên hình là tên phần:
+1. **NGUYÊN NHÂN:** tình huống người xem gặp trong nhà và vì sao nó thành điều kiêng (quan niệm người xưa). Mở bằng cảnh hook trong nhà.
+2. **GIẢI THÍCH:** lý lẽ của quan niệm, giải nghĩa bằng lời đời thường, kèm góc nhìn riêng của kênh (nhãn "GÓC NHÌN NẾP XƯA") và câu "đây là quan niệm, không phải kết luận khoa học" khi nói về tác động.
+3. **GIẢI PHÁP:** cách xử lý cụ thể, làm được ngay, rẻ, không cần thầy hay vật phẩm bán sẵn: dời, che, đổi hướng, đóng mở.
+4. **KẾT QUẢ:** điều người xem nhận được sau khi sửa, nói bằng thay đổi thấy được (gọn hơn, đỡ giật mình, an toàn hơn, yên tâm hơn). Không hứa tài lộc, sức khỏe hay may mắn tăng lên. Kết bằng câu hỏi cho người xem.
+- Mỗi phần có độ dài theo nội dung (xem "Thời lượng"). Video nhiều điều kiêng thì mỗi điều đi qua đủ cả bốn phần, hoặc bốn phần chạy lần lượt cho cả nhóm điều; chọn cách nào phải ghi rõ trong mạch truyện.
+- Mạch truyện gửi duyệt cổng B phải đánh dấu rõ ý nào thuộc phần nào.
+- Bố cục này dùng cho nhóm "Phong thủy nhà ở" (nhóm 3 trong `ke-hoach/nep-xua-30-video.md`) và các video phong thủy gần gũi khác; video kể phong tục, tích truyện (như tập 1) vẫn theo mạch của chuyện.

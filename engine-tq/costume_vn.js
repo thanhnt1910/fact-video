@@ -40,7 +40,7 @@ function flatFig(x,y,s,o){const c=COS[o.cos]||COS.vn_mom,t=o.tt||0,w=(c.w||1)*s,
  g.fillStyle=main;g.beginPath();g.moveTo(-17*w,-H*w*.62);g.lineTo(17*w,-H*w*.62);g.lineTo(14*w,-(long?66:46)*w);g.lineTo(-14*w,-(long?66:46)*w);g.closePath();g.fill();
  g.fillStyle=tr;g.fillRect(-14*w,-(long?70:50)*w,28*w,4*w);
  // tay
- const sw=o.talk?Math.sin(t*8)*.35:Math.sin(t*2)*.08;
+ const sw=o.talk?(.5+.5*Math.sin(t*2.2))*.12:0;
  g.strokeStyle=main;g.lineWidth=7*w;g.lineCap='round';
  g.beginPath();g.moveTo(-16*w,-H*w*.6);g.lineTo(-24*w,(-H*w*.6)+26*w);g.stroke();
  g.beginPath();g.moveTo(16*w,-H*w*.6);g.lineTo((24+14*sw*3)*w,(-H*w*.6)+(26-10*Math.abs(sw)*3)*w);g.stroke();

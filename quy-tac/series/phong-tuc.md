@@ -59,3 +59,4 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
 9. **Số cảnh khớp giọng.** Mỗi lần đọc giọng lại, chạy `plan_hsx.py` và đối chiếu số cảnh từng câu với `specs/e102.json` (hoặc spec của tập) trước khi dựng. Lệch thì sửa spec, không để dựng bằng spec cũ.
 10. **Cách duyệt trước khi gửi.** Dựng xong phải xem đủ mọi cảnh (lấy khung hình mỗi 2 đến 3 giây, ghép thành bảng) và kiểm từng mục 1 đến 8. Phải xem ít nhất một cảnh ở kích thước lớn khi sửa nhân vật hoặc chữ. Báo cho chủ kênh phần nào đã xem, phần nào chưa.
 11. **Mỗi lần chủ kênh chê, ghi thêm một mục có ví dụ trước/sau vào đây, không ghi vào CLAUDE.md.**
+12. **Cách gọi nhân vật.** Lời kể gọi nhân vật bằng tên riêng khi đã có tên (ví dụ "Tèo"), không thêm "cậu bé" hay "cô bé" trước tên. Nhân vật đi lại phải có bước chân (`walk=1`), không trượt trên sàn.

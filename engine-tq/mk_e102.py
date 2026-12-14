@@ -60,7 +60,7 @@ def extra(sc,cam):
     c=copy.deepcopy(sc);c['cam']=cam;return c
 K='khach'
 LT=["litter",330,350,520,26]
-n0=[S(K,[["teatable",430,388,1.1],LT,["door",620,390,1.1,0]],[F("vn_nam",560,388,2.0,"smile",face=-1,mx=690),F("vn_girl",470,388,1.7,"smile",face=-1,mx=650)],hl="SÁNG MÙNG MỘT TẾT"),
+n0=[S(K,[["teatable",430,388,1.1],LT,["door",620,390,1.1,0]],[F("vn_nam",520,388,2.0,"smile",face=-1,mx=640,walk=1),F("vn_girl",440,388,1.7,"smile",face=-1,mx=610,walk=1)],hl="SÁNG MÙNG MỘT TẾT"),
  S(K,[["teatable",430,388,1.1],LT,["sofa",150,388,1.0]],[],hl="KHÁCH VỪA RA VỀ"),
  S(K,[LT,["teatable",470,388,1.1]],[],hl="VỎ KẸO, VỎ BÁNH LA LIỆT",cam=[1.5,330,340,0])]
 n1=[S(K,[LT,["teatable",470,388,1.1],["sofa",600,388,1.0]],[F("vn_kid",260,388,2.7,"think")],hl="TÈO THẤY RÁC LA LIỆT"),
@@ -76,6 +76,12 @@ nsp[18]=nsp[18][:2]
 nsp[21]=nsp[21][:1]
 nsp[22]=nsp[22][:1]
 nsp[22]=nsp[22]+[extra(nsp[22][0],[1.3,300,250,0])]
+nsp[1]=[nsp[1][1]]
+nsp[1][0]['hl']='TÈO THẤY RÁC, CẦM CHỔI QUÉT'
+TARGET=[3,1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,3,2,2,2,1,1]
+for i,n in enumerate(TARGET):
+    while len(nsp[i])>n: nsp[i].pop()
+    while len(nsp[i])<n: nsp[i].append(extra(nsp[i][-1],[1.3,300,250,0]))
 sp=nsp
 json.dump(sp,open('specs/e102.json','w'),ensure_ascii=False)
 print(len(sp),sum(len(x) for x in sp),[len(x) for x in sp])

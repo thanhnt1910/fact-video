@@ -77,3 +77,9 @@ Video về phong thủy nhà ở, đồ vật quanh nhà theo đúng bốn phầ
 - Mỗi phần có độ dài theo nội dung (xem "Thời lượng"). Video nhiều điều kiêng thì mỗi điều đi qua đủ cả bốn phần, hoặc bốn phần chạy lần lượt cho cả nhóm điều; chọn cách nào phải ghi rõ trong mạch truyện.
 - Mạch truyện gửi duyệt cổng B phải đánh dấu rõ ý nào thuộc phần nào.
 - Bố cục này dùng cho nhóm "Phong thủy nhà ở" (nhóm 3 trong `ke-hoach/nep-xua-30-video.md`) và các video phong thủy gần gũi khác; video kể phong tục, tích truyện (như tập 1) vẫn theo mạch của chuyện.
+
+## Hook (bài học tập 13, 14/12/2026)
+- Lời nhắc nhở nhẹ ("con dời cái gương đi") không phải hook, không gây cảm xúc. Hook phải là một tình huống có hành động và phản ứng mạnh thấy được và nghe được trong 3 giây đầu (giật mình, hét, rơi vỡ, chạy vào), rồi mới tới câu hỏi "vì sao".
+- Phong thủy gần gũi: hook là tình huống xảy ra thật với người trong nhà (nửa đêm giật mình vì bóng mình trong gương), nhân vật có tên riêng, có người lớn phản ứng.
+- Phần hook phải có trong lời kể thành một đoạn riêng, nhãn [HOOK], đứng trước NGUYÊN NHÂN. Khi gửi duyệt, ghi rõ đoạn nào là hook.
+- Cảnh hook dựng lại phải ghi rõ là tình huống minh họa, không phải sử liệu hay tin về người thật.

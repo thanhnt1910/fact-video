@@ -1,12 +1,12 @@
-# Lời kể tập 13 (bản 1, chờ duyệt cổng C)
+# Lời kể tập 13 (bản 2, chờ duyệt cổng C; sửa hook)
 
-[NGUYÊN NHÂN] Bạn mở cửa bước vào nhà, và việc đầu tiên mắt thấy là chính mình trong chiếc gương lớn. Bà đứng sau lưng nhắc, con dời cái gương đi. Vì sao một chiếc gương lại bị nhắc như vậy? Trong quan niệm phong thủy, gương là vật phản chiếu. Nó chiếu thứ gì thì nhân đôi thứ đó lên. Nên người xưa để ý xem gương đang chiếu vào đâu.
+[HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Mẹ chạy vào, bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương đối diện giường. Bà ngoại thở dài, bảo mẹ đã dặn đừng để gương đối diện giường rồi mà. Vì sao người xưa lại kiêng như vậy?
 
-[NGUYÊN NHÂN] Trong nhà có sáu chỗ hay bị nhắc. Phòng khách có ba chỗ, gương đối diện cửa chính, gương đối diện cầu thang, và hai chiếc gương đối nhau. Phòng ngủ có gương chiếu thẳng vào giường. Phòng thờ có gương đối diện bàn thờ. Và nhà bếp có gương chiếu vào bếp lửa. Nhà bạn đang trúng mấy chỗ?
+[NGUYÊN NHÂN] Trong quan niệm phong thủy, gương là vật phản chiếu. Nó chiếu thứ gì thì nhân đôi thứ đó lên. Nên người xưa để ý xem gương đang chiếu vào đâu. Và gương đối diện giường mới chỉ là một chỗ. Trong nhà có sáu chỗ hay bị nhắc. Phòng khách có ba chỗ, gương đối diện cửa chính, gương đối diện cầu thang, và hai chiếc gương đối nhau. Phòng ngủ có gương chiếu thẳng vào giường. Phòng thờ có gương đối diện bàn thờ. Và nhà bếp có gương chiếu vào bếp lửa. Nhà bạn đang trúng mấy chỗ?
 
 [GIẢI THÍCH] Chỗ thứ nhất, gương đối diện cửa chính. Người xưa gọi đó là thế phản tài, ý là tài lộc vừa vào nhà đã bị gương phản chiếu ra ngoài. Chỗ thứ hai, gương chiếu cả cửa và cầu thang. Dân gian xem cửa như cái miệng, cầu thang như cái lưỡi, gương nhân đôi cảnh đó nên người ta tin nhà dễ có lời qua tiếng lại. Chỗ thứ ba, hai gương đối nhau. Ánh sáng phản chiếu qua lại mãi, người xưa cho là khó giữ cho khí trong nhà yên ổn.
 
-[GIẢI THÍCH] Chỗ thứ tư, gương đối diện giường. Lý do này gần đời thường hơn. Ban đêm ánh sáng yếu, đang nửa tỉnh nửa mê, thấy bóng mình trong gương rất dễ giật mình. Người nhẹ vía càng dễ bị. Chỗ thứ năm, gương đối diện bàn thờ. Bàn thờ là nơi trang nghiêm, đặt gương đối diện bị coi là thiếu tôn trọng, nên là điều tối kỵ. Chỗ thứ sáu, gương trong bếp. Bếp thuộc hành Hỏa, gương thuộc hành Thủy. Gương chiếu ngọn lửa như nhân đôi lửa, người xưa sợ hỏa vượng, dễ nóng nảy cãi vã.
+[GIẢI THÍCH] Chỗ thứ tư, gương đối diện giường, chính là chuyện của Tèo đêm đó. Lý do này gần đời thường hơn. Ban đêm ánh sáng yếu, đang nửa tỉnh nửa mê, thấy bóng mình trong gương rất dễ giật mình. Người nhẹ vía càng dễ bị. Chỗ thứ năm, gương đối diện bàn thờ. Bàn thờ là nơi trang nghiêm, đặt gương đối diện bị coi là thiếu tôn trọng, nên là điều tối kỵ. Chỗ thứ sáu, gương trong bếp. Bếp thuộc hành Hỏa, gương thuộc hành Thủy. Gương chiếu ngọn lửa như nhân đôi lửa, người xưa sợ hỏa vượng, dễ nóng nảy cãi vã.
 
 [GÓC NHÌN NẾP XƯA] Nhìn lại thì cả sáu chỗ có chung một ý, gương nhân đôi cái nó chiếu. Chiếu cửa thì nhân đôi lối ra, chiếu giường thì nhân đôi bóng người lúc nửa tỉnh, chiếu bếp thì nhân đôi lửa, chiếu bàn thờ thì nhân đôi cả nơi trang nghiêm. Cũng xin nói rõ, đây là quan niệm phong thủy, không phải kết luận khoa học. Còn có ý kiến cho rằng gương đặt đúng chỗ lại tốt, nên mỗi nhà tự cân nhắc.
 
@@ -18,13 +18,13 @@
 
 [CÂU HỎI CHO BẠN] Còn nhà bạn, gương đang chiếu vào đâu? Bình luận số chỗ nhà bạn trúng nhé.
 
-Số chữ: 620
+Số chữ: 666
 
 ## Bảng phân tích (cổng C)
 | Đoạn | Loại nội dung |
 |---|---|
-| Nguyên nhân 1 | Hook đời thường; nguyên lý "gương nhân đôi cái nó chiếu" (có nguồn CafeLand) |
-| Nguyên nhân 2 | Liệt kê sáu chỗ, câu hỏi cho người xem |
+| Hook | Cảnh dựng lại tình huống, không phải sử liệu: nửa đêm Tèo thấy bóng mình trong gương, hét lên. Có cơ sở ở ý "ánh sáng yếu ban đêm dễ giật mình" (Long Châu, Báo Đầu tư) |
+| Nguyên nhân | Nguyên lý "gương nhân đôi cái nó chiếu" (CafeLand); liệt kê sáu chỗ; câu hỏi cho người xem |
 | Giải thích 1 | Quan niệm có nguồn: phản tài (Việt Báo), cửa miệng cầu thang lưỡi (CafeLand), hai gương đối nhau (VTC News) |
 | Giải thích 2 | Quan niệm có nguồn: ánh sáng yếu ban đêm (Long Châu), nhẹ vía (Báo Đầu tư), bàn thờ (CafeLand), Hỏa Thủy (VietnamNet) |
 | Góc nhìn Nếp Xưa | Phân tích riêng của kênh; câu "quan niệm, không phải kết luận khoa học" (Việt Báo); hai nhóm ý kiến (Batdongsan wiki) |

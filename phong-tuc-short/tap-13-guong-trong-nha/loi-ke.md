@@ -1,6 +1,6 @@
 # Lời kể tập 13 (bản 4, chờ duyệt cổng C; giải pháp = phân tích chỗ đặt gương vừa tiện vừa hợp phong thủy)
 
-[HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Bà ở quê mới lên chơi hôm qua, hốt hoảng chạy sang bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương mẹ mới treo đối diện giường. Bà tái mặt, hỏi dồn, ai treo cái gương này ở đây? Mẹ ngơ ngác, con treo cho phòng rộng thôi mà. Bà ôm chặt Tèo, giọng run run, trẻ nhẹ vía mà ngủ đối diện gương là dễ giật mình lắm! Vì sao người xưa lại sợ một chiếc gương đến vậy?
+[HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Bà ở quê mới lên chơi hôm qua, hốt hoảng chạy sang bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương mẹ mới treo đối diện giường. Bà tái mặt, hỏi dồn, ai treo cái gương này ở đây? Mẹ ngơ ngác, con treo ở đấy vì nó tiện thôi mà. Bà ôm chặt Tèo, giọng run run, trẻ nhẹ vía mà ngủ đối diện gương là dễ giật mình lắm! Vì sao người xưa lại sợ một chiếc gương đến vậy?
 
 [NGUYÊN NHÂN] Trong quan niệm phong thủy, gương là vật phản chiếu. Nó chiếu thứ gì thì nhân đôi thứ đó lên. Nên người xưa để ý xem gương đang chiếu vào đâu. Và gương đối diện giường mới chỉ là một chỗ. Trong nhà có sáu chỗ hay bị nhắc. Phòng khách có ba chỗ, gương đối diện cửa chính, gương đối diện cầu thang, và hai chiếc gương đối nhau. Phòng ngủ có gương chiếu thẳng vào giường. Phòng thờ có gương đối diện bàn thờ. Và nhà bếp có gương chiếu vào bếp lửa. Nhà bạn đang trúng mấy chỗ?
 
@@ -23,7 +23,7 @@ Số chữ: ~770
 ## Bảng phân tích (cổng C)
 | Đoạn | Loại nội dung |
 |---|---|
-| Hook | Cảnh dựng lại tình huống, không phải sử liệu: mẹ mới treo gương cho phòng rộng (không biết điều kiêng), bà ở quê lên chơi thì biết, nửa đêm Tèo thấy bóng mình trong gương, hét lên. Có cơ sở ở ý "ánh sáng yếu ban đêm dễ giật mình" (Long Châu, Báo Đầu tư) |
+| Hook | Cảnh dựng lại tình huống, không phải sử liệu: mẹ mới treo gương ở đó vì tiện (không biết điều kiêng), bà ở quê lên chơi thì biết, nửa đêm Tèo thấy bóng mình trong gương, hét lên. Có cơ sở ở ý "ánh sáng yếu ban đêm dễ giật mình" (Long Châu, Báo Đầu tư) |
 | Nguyên nhân | Nguyên lý "gương nhân đôi cái nó chiếu" (CafeLand); liệt kê sáu chỗ; câu hỏi cho người xem |
 | Giải thích 1 | Quan niệm có nguồn: phản tài (Việt Báo), cửa miệng cầu thang lưỡi (CafeLand), hai gương đối nhau (VTC News) |
 | Giải thích 2 | Quan niệm có nguồn: ánh sáng yếu ban đêm (Long Châu), nhẹ vía (Báo Đầu tư), bàn thờ (CafeLand), Hỏa Thủy (VietnamNet) |

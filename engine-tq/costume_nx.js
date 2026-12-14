@@ -17,7 +17,7 @@ const NXC={
  vn_scholar:{kind:'short',main:'#6a8aaa',trim:'#efe6d0',pants:'#3a3a4e',skin:'#e8bd94',hair:'#8a8a8a',hat:'short'}
 };
 function cfig(x,y,s,o){const c=NXC[o.cos]||NXC.vn_mom,t=o.tt||0,f=o.face||1,e=o.emo||'neutral';
- const k=(c.small?.78:1)*s*.92,talk=!!o.talk||e==='shout';
+ const k=(c.small?.8:1)*s*.6,talk=!!o.talk||e==='shout';
  const bob=Math.sin(t*2.4)*1.6*k+(talk?Math.abs(Math.sin(t*9))*1.2*k:0);
  let dy=0;if(o.jump)dy=-34*Math.max(0,Math.sin(Math.min(t*3,1)*Math.PI));
  const shake=(e==='fear')?Math.sin(t*45)*.9:0;

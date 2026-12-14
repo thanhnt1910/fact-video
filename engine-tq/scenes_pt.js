@@ -39,6 +39,9 @@ const PO={
  cross:(a)=>{const [x,y,s,c]=a;g.strokeStyle=c||'#d8302a';g.lineWidth=14*(s||1);g.lineCap='round';g.beginPath();g.moveTo(x-28*(s||1),y-28*(s||1));g.lineTo(x+28*(s||1),y+28*(s||1));g.moveTo(x+28*(s||1),y-28*(s||1));g.lineTo(x-28*(s||1),y+28*(s||1));g.stroke()},
 };
 function ptRun(sp,u,t){
+ if(sp.cam){const z=1+(sp.cam[0]-1)*ease(u);g.save();g.translate(sp.cam[1],sp.cam[2]);g.scale(z,z);g.translate(-sp.cam[1]-(sp.cam[3]||0)*ease(u),-sp.cam[2])}
+ ptRun0(sp,u,t);if(sp.cam)g.restore()}
+function ptRun0(sp,u,t){
  (PBG[sp.bg]||PBG.room)(t,sp.c);
  for(const o of (sp.o||[]))PO[o[0]]&&PO[o[0]](o.slice(1),t,u);
  for(const f of (sp.f||[])){const [c,x,y,s,emo,op]=f;const o=Object.assign({cos:HC[c]||c,emo:emo||'neutral',tt:t,face:1},op||{});let X=x;if(o.mx!=null)X=lerp(x,o.mx,ease(u));delete o.mx;(typeof o.cos==='string'&&o.cos.startsWith('vn_'))?cfig(X,y,s,o):fig(X,y,s,o)}

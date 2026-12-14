@@ -1,10 +1,10 @@
 # Bộ đăng bài tập 1
 
 ## Tiêu đề
-Vì sao Tết kiêng quét nhà? Chuyện thần tài trốn trong đống rác
+Vì sao Tết kiêng quét nhà? Chuyện cái chổi được nghỉ ba ngày
 
 ## Mô tả
-Nhà bạn có kiêng quét nhà ba ngày Tết không? Video kể hai câu chuyện xưa về đống rác và cái chổi, cùng một góc nhìn bất ngờ về ba ngày Tết không phải quét dọn.
+Nhà bạn có kiêng quét nhà ba ngày Tết không? Video kể vì sao ba ngày Tết người ta cất chổi: quan niệm giữ may mắn, Sự tích cái chổi và một góc nhìn đời thường về kỳ nghỉ ba ngày.
 Nhà bạn kiêng hay vẫn quét? Bình luận cho Nếp Xưa biết nhé.
 #NepXua #PhongTucViet #Tet #KiengQuetNha #VanHoaDanGian
 

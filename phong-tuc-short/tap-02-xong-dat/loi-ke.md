@@ -8,7 +8,7 @@
 
 [TỪ ĐIỀM THÀNH LỰA CHỌN] Nhưng đã coi là điềm, thì người ta muốn chọn trước. Có lẽ vì vậy mà tục xông đất thành việc chủ động. Người xưa hay để người trong nhà tự đi xông. Nhà không ai đi được thì nhờ một người được cho là vía tốt, nhanh nhẹn, dễ tính. Ngày nay, người ta thường mời người vui vẻ, đạo đức tốt, làm ăn ổn định. Nhiều nhà còn thêm chuyện tuổi hợp, theo cách tính của dân gian. Nhưng chọn được người ưng ý đâu phải dễ.
 
-[THỰC TẾ BÂY GIỜ] Người hợp tuổi thì chưa chắc rảnh, mà đúng giờ giao thừa nhà nào cũng bận đón Tết ở nhà mình. Nên nhiều nhà lại quay về cách xưa, tự xông đất cho đỡ phiền. Có nhà đi lễ chùa, hái lộc rồi về. Có nhà chỉ bước ra khỏi cửa sau giao thừa, rồi bước vào. Và khi đã có người xông đất, khách đến sau dù ai cũng không ảnh hưởng gì nữa.
+[THỰC TẾ BÂY GIỜ] Người hợp tuổi thì chưa chắc rảnh, mà đúng giờ giao thừa nhà nào cũng bận đón Tết ở nhà mình. Nên nhiều nhà lại quay về cách xưa, tự xông đất cho đỡ phiền. Có nhà đi lễ chùa, hái lộc rồi về. Có nhà chỉ bước ra cửa sau giao thừa, rồi bước vào. Và khi đã có người xông đất, khách đến sau dù ai cũng không ảnh hưởng gì nữa.
 
 [GÓC NHÌN NẾP XƯA] Còn một điều đáng nghĩ. Chuyện chọn tuổi hợp, có lẽ chủ yếu giúp gia chủ thấy yên tâm. Điều quan trọng hơn là người đến mang theo tâm thế vui vẻ. Và cũng đừng đổ hết cho người xông đất, năm khó hay năm thuận phần lớn nhờ công sức của mình. Nhìn lại, tục xông đất làm một việc rất khéo. Ai đến trước là chuyện ta không điều khiển được, nên người xưa biến nó thành việc có thể chọn, hoặc tự làm. Người chờ có hy vọng, người đến mang lời chúc, cả nhà cùng vui. Có lẽ thứ người ta tìm không phải may mắn, mà là một khởi đầu an tâm.
 

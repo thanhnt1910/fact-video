@@ -2,7 +2,7 @@
 const NXC={
  vn_mom:{kind:'long',main:'#e0584a',trim:'#f6d27a',skin:'#f3c9a0',hair:'#2a1a14',hat:'bun'},
  vn_momLong:{kind:'long',main:'#f0b848',trim:'#d8602a',skin:'#f3c9a0',hair:'#2a1a14',hat:'long'},
- vn_grandma:{kind:'long',main:'#8a6a58',trim:'#e8c87a',skin:'#e8bd94',hair:'#e6e6e6',hat:'khanvan'},
+ vn_grandma:{kind:'long',main:'#8a5a86',trim:'#f0d28a',skin:'#ecc49c',hair:'#e8e8ec',hat:'bun'},
  vn_grandpa:{kind:'long',main:'#3c5a8a',trim:'#e8c87a',skin:'#e8bd94',hair:'#e6e6e6',hat:'khandong',beard:'#eee'},
  vn_dad:{kind:'short',main:'#f4eee0',trim:'#c9b890',pants:'#4a4a5e',skin:'#efc298',hair:'#2a1a14',hat:'short'},
  vn_dadAo:{kind:'long',main:'#2a6aa8',trim:'#f0c860',skin:'#efc298',hair:'#2a1a14',hat:'khandong'},

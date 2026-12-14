@@ -1990,5 +1990,13 @@
 "style_var": "C_chuong",
 "thoi_diem": "2026-12-14 13:47:46",
 "du_phong": false
+},
+"c2513201": {
+"nhom": "2513201-2513209",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-14 14:27:19",
+"du_phong": false
 }
 }

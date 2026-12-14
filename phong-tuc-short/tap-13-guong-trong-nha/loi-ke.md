@@ -1,4 +1,4 @@
-# Lời kể tập 13 (bản 3, chờ duyệt cổng C; hook: mẹ mới treo gương, bà ở quê lên mới biết)
+# Lời kể tập 13 (bản 4, chờ duyệt cổng C; giải pháp = phân tích chỗ đặt gương vừa tiện vừa hợp phong thủy)
 
 [HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Bà ở quê mới lên chơi hôm qua, hốt hoảng chạy sang bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương mẹ mới treo đối diện giường. Bà tái mặt, hỏi dồn, ai treo cái gương này ở đây? Mẹ ngơ ngác, con treo cho phòng rộng thôi mà. Bà ôm chặt Tèo, giọng run run, trẻ nhẹ vía mà ngủ đối diện gương là dễ giật mình lắm! Vì sao người xưa lại sợ một chiếc gương đến vậy?
 
@@ -10,15 +10,15 @@
 
 [GÓC NHÌN NẾP XƯA] Nhìn lại thì cả sáu chỗ có chung một ý, gương nhân đôi cái nó chiếu. Chiếu cửa thì nhân đôi lối ra, chiếu giường thì nhân đôi bóng người lúc nửa tỉnh, chiếu bếp thì nhân đôi lửa, chiếu bàn thờ thì nhân đôi cả nơi trang nghiêm. Cũng xin nói rõ, đây là quan niệm phong thủy, không phải kết luận khoa học. Còn có ý kiến cho rằng gương đặt đúng chỗ lại tốt, nên mỗi nhà tự cân nhắc.
 
-[GIẢI PHÁP] Cách chỉnh không khó và không tốn tiền. Gương đối cửa chính, hãy dời sang bức tường bên cạnh, hoặc treo ở chỗ chiếu cây xanh, bức tranh đẹp. Gương chiếu cửa và cầu thang, đổi hướng hoặc dời sang chỗ khác. Hai gương đối nhau, chuyển một chiếc sang bức tường khác.
+[GIẢI PHÁP] Vậy gương đặt ở đâu thì vừa tiện, vừa hợp phong thủy? Gương không có lỗi, quan trọng là nó chiếu cái gì. Quan niệm xưa có một ý đơn giản, gương nhân đôi thứ nào thì nên chiếu thứ đáng nhân đôi. Chỗ thứ nhất, cạnh bàn ăn. Gương chiếu mâm cơm được coi là nhân đôi đồ ăn, nghĩa là no đủ. Còn đời thường thì phòng ăn sáng hơn, trông rộng hơn. Có chuyên gia cho rằng chuyện nhân đôi tài lộc này không có cơ sở thực tế, nên xem nó như lời chúc, không phải lời hứa. Chỗ thứ hai, nơi gương chiếu được cây xanh, khu vườn hay bầu trời. Người xưa tin cảnh đẹp được đưa vào nhà thì đón được khí tươi, còn thực tế là phòng sáng thêm và mắt dễ chịu hơn.
 
-[GIẢI PHÁP] Gương đối diện giường, đổi thành gương nhỏ ở bàn phấn, hoặc dùng tủ gương có cánh đóng mở, tối đến thì đóng lại. Gương gần bàn thờ, để ra xa khu thờ, không đặt đối diện, cũng không đặt sát bên hông. Gương trong bếp, đừng để gương trang trí chiếu thẳng vào bếp lửa. Nếu cần nhìn cửa bếp lúc nấu, dùng kính hoặc gạch men, miễn là không chiếu ngọn lửa. Còn nhà nhỏ cần gương cho rộng, bạn không phải bỏ gương, chỉ cần đổi góc.
+[GIẢI PHÁP] Chỗ thứ ba, bức tường bên cạnh lối vào. Đây chính là chỗ hợp với nhà Tèo, soi lại quần áo trước khi ra cửa rất tiện, mà không đối thẳng cửa nên không phạm thế phản tài. Chỗ thứ tư, trong phòng ngủ, gương nhỏ ở bàn phấn hoặc gương gắn cánh tủ quần áo, đặt lệch khỏi giường. Ban ngày soi mặc đồ tiện, ban đêm đóng cánh tủ thì không còn bóng lạ. Chỗ thứ năm, trong bếp, tấm kính hoặc gạch men bóng ở chỗ nhìn được cửa bếp. Người nấu thấy ai bước vào mà không phải quay lại, còn ngọn lửa không bị chiếu thẳng. Nhìn lại thì chỗ hợp phong thủy thường cũng là chỗ tiện nhất, soi được, sáng thêm, rộng mắt. Nhà nhỏ như nhà Tèo không phải bỏ gương, chỉ cần chọn chỗ để gương chiếu thứ đáng nhân đôi.
 
 [KẾT QUẢ] Còn Tèo, hôm sau mẹ dời chiếc gương sang bức tường bên cạnh, và đêm đó Tèo ngủ một mạch đến sáng. Chỉnh xong, nhà bạn cũng sẽ thấy khác. Bước vào nhà không còn bị chính mình làm giật mình. Đêm ngủ không còn bóng lạ chợt hiện. Bếp gọn mắt hơn, đỡ chói. Bàn thờ trang nghiêm hơn. Nhà vẫn rộng nhờ gương, mà lòng yên hơn vì đã giữ nếp xưa, không tốn đồng nào.
 
 [CÂU HỎI CHO BẠN] Còn nhà bạn, gương đang chiếu vào đâu? Bình luận số chỗ nhà bạn trúng nhé.
 
-Số chữ: 740
+Số chữ: ~800
 
 ## Bảng phân tích (cổng C)
 | Đoạn | Loại nội dung |
@@ -28,7 +28,7 @@ Số chữ: 740
 | Giải thích 1 | Quan niệm có nguồn: phản tài (Việt Báo), cửa miệng cầu thang lưỡi (CafeLand), hai gương đối nhau (VTC News) |
 | Giải thích 2 | Quan niệm có nguồn: ánh sáng yếu ban đêm (Long Châu), nhẹ vía (Báo Đầu tư), bàn thờ (CafeLand), Hỏa Thủy (VietnamNet) |
 | Góc nhìn Nếp Xưa | Phân tích riêng của kênh; câu "quan niệm, không phải kết luận khoa học" (Việt Báo); hai nhóm ý kiến (Batdongsan wiki) |
-| Giải pháp 1 | Cây xanh, tranh đẹp (CafeLand); dời tường bên, đổi hướng, chuyển gương là diễn giải của kênh |
-| Giải pháp 2 | Gương nhỏ bàn phấn (Tin nhanh chứng khoán), tủ gương cánh (Việt Báo), bếp kính gạch men (CafeLand), xa bàn thờ (Báo Đầu tư) |
+| Giải pháp 1 | Phân tích chỗ đặt tốt: cạnh bàn ăn nhân đôi mâm cơm (CafeLand, VietnamNet; Việt Báo: chuyên gia nói không có cơ sở thực tế); gương chiếu cây xanh, vườn, bầu trời (Báo Pháp luật/VietnamNet, CafeLand) |
+| Giải pháp 2 | Tường bên cạnh lối vào, không đối cửa (Việt Báo; "tiện soi quần áo" là diễn giải của kênh); gương bàn phấn, tủ gương cánh, lệch khỏi giường (Tin nhanh chứng khoán, Việt Báo, Batdongsan wiki); bếp dùng kính/gạch men bóng nhìn cửa bếp, không chiếu lửa (CafeLand) |
 | Kết quả | Thay đổi thấy được, diễn giải của kênh; không hứa tài lộc hay sức khỏe |
 | Câu hỏi | Bình luận cho người xem |

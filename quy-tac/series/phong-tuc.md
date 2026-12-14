@@ -51,7 +51,7 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
    - Mỗi thẻ chỉ ghi ý có trong lời kể ở đúng cảnh đó, ngắn, không thêm ý mới.
    - Mỗi cảnh phải có thẻ đúng với lời đang đọc. Không để thẻ cũ nằm qua cảnh mới (trước: thẻ "SÁNG MÙNG MỘT TẾT" nằm qua cảnh mẹ hét).
    - Không dùng thẻ trang trí không có trong lời kể (trước: "CHIẾC CHỔI TRAO TAY").
-4. **Mỗi cảnh một bố cục riêng.** Hai cảnh liền nhau phải khác ít nhất hai trong bốn thứ: nền, số người, góc `cam`, đồ vật chính. Cùng một nền không dùng quá 3 cảnh cả video. Không để cảnh chỉ có đồ vật (dấu ?, cây chổi, dấu !) quá hai lần.
+4. **Mỗi cảnh một bố cục riêng.** Hai cảnh liền nhau phải khác ít nhất hai trong bốn thứ: nền, số người, góc `cam`, đồ vật chính. Cùng một nền không dùng quá 3 cảnh cả video, trừ video diễn ra trong một ngôi nhà (phong thủy nhà ở): mỗi phòng dùng đúng cho chỗ của nó, nhưng hai cảnh liền nhau cùng phòng phải khác nhau về góc `cam`, đồ vật chính hoặc số người. Không để cảnh chỉ có đồ vật (dấu ?, cây chổi, dấu !) quá hai lần.
 5. **Nhân vật giữ vai.** Một vai (mẹ, ông, cậu bé) giữ nguyên trang phục và nhân vật trong cả video. Đổi người giữa chừng câu mà lời kể không đổi người là lỗi. Mặt phải có biểu cảm đúng ý câu; không để miệng há khi đang quét.
 6. **Không để nhân vật tự đổ.** Không dùng `lean` cho nhân vật đứng yên (nhân vật bị nằm ngang như ngã).
 7. **Chữ trong cảnh.** Không viết chữ lên cảnh nếu có thể đưa vào thẻ điểm nhấn; chữ trong cảnh (bubble, lịch, shout) không được đè lên đầu hoặc đồ vật. Chữ trên lịch, nhãn phải đúng dữ kiện (lịch ngày Tết ghi đúng Mùng 1, 2, 3).
@@ -60,7 +60,7 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
 10. **Cách duyệt trước khi gửi.** Dựng xong phải xem đủ mọi cảnh (lấy khung hình mỗi 2 đến 3 giây, ghép thành bảng) và kiểm từng mục 1 đến 8. Phải xem ít nhất một cảnh ở kích thước lớn khi sửa nhân vật hoặc chữ. Báo cho chủ kênh phần nào đã xem, phần nào chưa.
 11. **Mỗi lần chủ kênh chê, ghi thêm một mục có ví dụ trước/sau vào đây, không ghi vào CLAUDE.md.**
 12. **Cách gọi nhân vật.** Lời kể gọi nhân vật bằng tên riêng khi đã có tên (ví dụ "Tèo"), không thêm "cậu bé" hay "cô bé" trước tên. Nhân vật đi lại phải có bước chân (`walk=1`), không trượt trên sàn.
-13. **Âm thanh riêng của Nếp Xưa.** Dùng `audio_nx.py`, không dùng `audio_hs.py` (gió, nền trầm, tiếng côn trùng, lửa trại của Hán Sở không hợp phong tục Việt). Nền: tiếng phòng nhẹ, đàn gảy ngũ cung thưa, pháo xa; nền tự nhỏ đi khi giọng đọc. Hiệu ứng theo cảnh: chổi quét, tiếng bước chân khi nhân vật đi, tiếng giật mình khi hét, tiếng ting nhẹ khi thẻ điểm nhấn đổi, tiếng đồng xu, tiếng mưa. Giọng đọc luôn là lớp to nhất; nền và hiệu ứng nhỏ hơn rõ rệt.
+13. **Âm thanh riêng của Nếp Xưa.** Dùng `audio_nx.py`, không dùng `audio_hs.py` (gió, nền trầm, tiếng côn trùng, lửa trại của Hán Sở không hợp phong tục Việt). Không dùng tiếng gảy đàn (chủ kênh bỏ 14/12/2026). Nền: tiếng phòng nhẹ; pháo xa chỉ cho video có chủ đề Tết (`PHAO=1`); nền tự nhỏ đi khi giọng đọc. Hiệu ứng theo cảnh: chổi quét, tiếng bước chân khi nhân vật đi, tiếng giật mình khi hét, tiếng ting nhẹ khi thẻ điểm nhấn đổi, tiếng đồng xu, tiếng mưa. Giọng đọc luôn là lớp to nhất; nền và hiệu ứng nhỏ hơn rõ rệt.
 
 ## Thời lượng (chủ kênh quyết 14/12/2026)
 - Không cố định thời lượng. Video phải đủ chi tiết để người xem hiểu trọn chuyện: đủ ngữ cảnh mở đầu, từng điều kiêng, lý do, góc nhìn riêng, cách làm ngày nay và câu hỏi cuối. Độ dài do nội dung quyết định, không cắt ý cho vừa khung 60, 75 hay 90 giây.
@@ -83,3 +83,4 @@ Video về phong thủy nhà ở, đồ vật quanh nhà theo đúng bốn phầ
 - Phong thủy gần gũi: hook là tình huống xảy ra thật với người trong nhà (nửa đêm giật mình vì bóng mình trong gương), nhân vật có tên riêng, có người lớn phản ứng.
 - Phần hook phải có trong lời kể thành một đoạn riêng, nhãn [HOOK], đứng trước NGUYÊN NHÂN. Khi gửi duyệt, ghi rõ đoạn nào là hook.
 - Cảnh hook dựng lại phải ghi rõ là tình huống minh họa, không phải sử liệu hay tin về người thật.
+14. **Cú pháp đồ vật dễ sai (đã gặp ở tập 13).** `txt` viết `["txt","CHỮ",x,y,cỡ,màu]`, không phải `["txt",x,y,"CHỮ",cỡ]` (sai thì chữ không hiện). Sau khi dựng bản xem trước phải kiểm từng cảnh có chữ hoặc đồ vật mới để chắc nó hiện ra.

@@ -1,6 +1,6 @@
 # Lời kể tập 2 (bản 3, chờ duyệt cổng C; không dẫn lời một người nào, chỉ điều hiển nhiên và phân tích của kênh)
 
-[HOOK] Giao thừa vừa qua, cả nhà Tèo ngồi chờ trong phòng khách. Bỗng có tiếng bước chân ngoài ngõ. Tèo mừng rỡ, chạy ra mở cổng. Mẹ giật tay cậu lại, khoan! Chưa ai được ra, chưa ai được vào nhà! Bà thì thầm, phải chờ người đến trước tiên. Tèo ngơ ngác, sao cả nhà phải chờ đúng một người?
+[HOOK] Đêm giao thừa vừa qua, cả nhà Tèo ngồi chờ trong phòng khách. Bỗng có tiếng bước chân ngoài ngõ. Tèo mừng rỡ, chạy ra mở cổng. Mẹ giật tay cậu lại, khoan! Chưa ai được ra, chưa ai được vào nhà! Bà thì thầm, phải chờ người đến trước tiên. Tèo ngơ ngác, sao cả nhà phải chờ đúng một người?
 
 [XÔNG ĐẤT LÀ GÌ] Người ấy gọi là người xông đất. Theo tục xưa, người đầu tiên bước vào nhà sau giao thừa sẽ mang theo may rủi cho cả năm. Miền Bắc gọi là xông đất, miền Trung gọi là đạp đất, còn gọi chung là xông nhà. Người Việt tin rằng ngày đầu năm suôn sẻ thì cả năm sẽ thuận, như câu đầu xuôi đuôi lọt.
 

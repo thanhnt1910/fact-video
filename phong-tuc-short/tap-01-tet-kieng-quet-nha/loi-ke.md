@@ -1,6 +1,6 @@
 # Lời kể (bản 6, khoảng 62 giây, bỏ đoạn Trung Quốc)
 
-Mùng một Tết, cậu bé cầm chổi quét nhà. Mẹ bước vào, giật mình hét lên, đừng quét! Nhiều nhà cũng cất chổi đi như vậy, ba ngày Tết không quét, không đổ rác. Ông bà dặn vậy thì mình làm theo. Nhưng vì sao lại thế?
+Sáng mùng một Tết, cậu bé thấy nhà còn bụi nên cầm chổi quét. Mẹ bước vào, giật mình hét lên, đừng quét! Với người Việt, ba ngày đầu năm là lúc kiêng quét nhà, kiêng đổ rác. Ông bà dặn vậy thì mình làm theo. Nhưng vì sao lại thế?
 
 Nói đơn giản, người xưa tin quét nhà là quét luôn may mắn ra khỏi cửa. Tết là lúc lộc mới vào nhà, nên rác cũng được coi như của quý, đừng vội đổ đi. Vì vậy nhà nào cũng dọn thật sạch trước giao thừa.
 

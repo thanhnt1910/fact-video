@@ -10,11 +10,11 @@ def S(bg,o=None,f=None,post=None,hl=None,cam=None):
 def F(c,x,y,s,e,**k):return [c,x,y,s,e,k]
 N='nhaviet'
 sp=[
-[S(N,[["mai",90,388,1.1],["lantern",620,90,1],["dust",330,360,14],["broom",385,335,1.3,-.5,.4]],[F("vn_kid",300,388,2.6,"smile")],hl="MÙNG MỘT TẾT"),
+[S(N,[["mai",90,388,1.1],["lantern",620,90,1],["dust",330,360,14],["broom",385,335,1.3,-.5,.4]],[F("vn_kid",300,388,2.6,"smile")],hl="SÁNG MÙNG MỘT TẾT"),
  S('cong',[["dust",250,360,16],["broom",330,330,1.4,-.5,.45]],[F("vn_kid",260,388,2.9,"smile")],cam=[1.15,260,250,0])],
 [S(N,[["altar",90,388,.8],["excl",470,170,1.0],["broom",335,335,1.3,-.5,.4]],[F("vn_kid",240,388,2.7,"smile"),F("vn_mom",660,388,2.6,"shock",face=-1,mx=520)]),
  S('khach',[["flash","#ff3a2a"],["rays",360,210,190],["broom",150,335,1.3,-.8,.2]],[F("vn_kid",190,388,2.9,"fear",jump=1),F("vn_mom",500,388,3.1,"shout",face=-1)],[["shout",350,92,80,"ĐỪNG QUÉT!"]],cam=[1.1,360,220,0])],
-[S('pho',[["broom",600,360,1.1,.4,0],["mai",110,388,1.1]],[F("vn_grandma",330,388,2.6,"smile",talk=1)],hl="BA NGÀY TẾT: CẤT CHỔI"),
+[S('pho',[["broom",600,360,1.1,.4,0],["mai",110,388,1.1]],[F("vn_grandma",330,388,2.6,"smile",talk=1)],hl="TỤC VIỆT: BA NGÀY KIÊNG QUÉT NHÀ"),
  S('sanvuon',[["pile",560,386,1.3],["xacphao",430,370,200,24],["cross",560,250,1.1]],[F("vn_farmer",240,388,2.6,"think")],hl="KHÔNG ĐỔ RÁC")],
 [S(N,[["altar",560,388,1.0]],[F("vn_grandpa",230,388,2.7,"doubt",talk=1)],hl="ÔNG BÀ DẶN VẬY"),
  S('paper',[["q",360,225,260]],[],hl="VÌ SAO LẠI THẾ?")],
@@ -49,11 +49,12 @@ sp=[
  S('dem',[["lantern",90,90,1],["lantern",630,90,1],["broom",360,335,1.3,0,.1],["sparkle",360,250,10]],[F("vn_grandma",220,388,2.5,"smile"),F("vn_girl",500,388,2.1,"smile",face=-1)],hl="CHIẾC CHỔI TRAO TAY")],
 [S(N,[["pile",620,386,.9],["arrow",260,330,540,360,"#d8302a"],["broom",300,340,1,-.5,.4]],[F("vn_mom",180,388,2.6,"smile")],hl="GOM RÁC VÀO MỘT GÓC"),
  S('day',[["calendar",360,170,1.2,"MÙNG BA MỚI ĐỔ"]],[F("vn_dad",600,388,2.5,"smile",face=-1)],hl="MÙNG BA MỚI ĐỔ")],
-[S('khach',[["sparkle",360,260,12],["teatable",570,388,1.0]],[F("vn_dad",240,388,2.4,"smile"),F("vn_mom",360,388,2.5,"smile")],hl="GIỮ NẾP XƯA"),
+[S('khach',[["sparkle",360,260,12],["teatable",570,388,1.0]],[F("vn_dad",240,388,2.4,"smile"),F("vn_mom",360,388,2.5,"smile")],hl="GIỮ NẾP XƯA, GIỮ NHÀ SẠCH"),
  S('pho',[["mai",600,388,1.1]],[F("vn_mom",250,388,2.4,"smile"),F("vn_girl",400,388,2.0,"smile")],hl="GIỮ NHÀ SẠCH")],
 [S(N,[["mai",600,388,1.0],["broom",150,340,1,.2,0]],[F("vn_dad",350,388,2.8,"doubt",talk=1)],hl="KIÊNG HAY VẪN QUÉT?"),
  S('cong',[["q",360,160,120]],[F("vn_grandma",230,388,2.5,"think"),F("vn_girl",470,388,2.1,"doubt",face=-1)],hl="NHÀ BẠN THÌ SAO?")],
 [S(N,[["bubble",470,120,250,70,"Bình luận nhé!",24],["sparkle",360,300,8]],[F("vn_mom",230,388,2.7,"smile",talk=1)],hl="BÌNH LUẬN CHO MÌNH BIẾT")],
 ]
+sp[20]=sp[20][:1];sp[21]=sp[21][:1]
 json.dump(sp,open('specs/e102.json','w'),ensure_ascii=False)
 print(len(sp),sum(len(x) for x in sp),[len(x) for x in sp])

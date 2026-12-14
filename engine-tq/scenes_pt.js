@@ -229,3 +229,16 @@ PO.mirror=(a,t)=>{const [x,y,w,h,kind,opt]=a;const o=opt||{};g.save();g.translat
  const sh=((t||0)*.12)%1;g.fillStyle='rgba(255,255,255,.22)';for(const [o1,wd] of [[.0,.16],[.26,.07]]){const bx=-w/2+(o1+sh*.15)*w*1.2;g.beginPath();g.moveTo(bx,-h);g.lineTo(bx+wd*w,-h);g.lineTo(bx+wd*w-w*.35,0);g.lineTo(bx-w*.35,0);g.fill()}
  g.restore();if(o.crack){g.strokeStyle='rgba(60,60,80,.8)';g.lineWidth=2;g.beginPath();g.moveTo(0,-h);g.lineTo(-10,-h*.6);g.lineTo(14,-h*.4);g.lineTo(-6,0);g.stroke()}
  if(o.leg!==false){g.fillStyle='#5a3818';g.fillRect(-w*.35,8,10,14);g.fillRect(w*.35-10,8,10,14)}g.restore()};
+// gương nhìn nghiêng (đối nhau): dir 1 = mặt kính quay sang phải
+PO.mside=(a,t)=>{const [x,y,h,dir]=a;g.save();g.translate(x,y);
+ g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(dir*10,3,34,7,0,0,7);g.fill();
+ g.fillStyle='#6a4220';g.beginPath();g.roundRect(-9,-h-8,18,h+16,5);g.fill();
+ g.strokeStyle='#e0b050';g.lineWidth=2;g.beginPath();g.moveTo(dir*9,-h-4);g.lineTo(dir*9,4);g.stroke();
+ let gr=g.createLinearGradient(0,-h,0,0);gr.addColorStop(0,'#f2fbff');gr.addColorStop(1,'#a8c8dc');g.fillStyle=gr;g.fillRect(dir>0?9:-14,-h,5,h);
+ g.fillStyle='#5a3818';g.fillRect(-12,8,24,10);g.restore()};
+PO.bounce=(a,t)=>{const [x1,x2,yt,yb]=a;const n=7;const pts=[];for(let i=0;i<=n;i++)pts.push([i%2?x2:x1,yt+(yb-yt)*i/n]);
+ g.save();g.lineJoin='round';g.strokeStyle='rgba(255,224,120,.28)';g.lineWidth=12;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ g.strokeStyle='#ffe58a';g.lineWidth=3.5;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ const u=((t||0)*.5)%1*n,i=Math.min(n-1,Math.floor(u)),f=u-i;const px=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,py=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;
+ g.fillStyle='#fff';g.beginPath();g.arc(px,py,7,0,7);g.fill();g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.arc(px,py,14,0,7);g.fill();
+ for(const p of pts.slice(1,-1)){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}g.restore()};

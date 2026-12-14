@@ -21,10 +21,10 @@ sp.append([S('ngudem',[["bed",470,330,1.1,{"dark":1}],["door",70,390,1.0,1]],[F(
  S('ngu',[["bed",470,330,1.1],["lightsw",0,0,1]],[F(BA,260,388,2.6,"fear"),F(T,470,370,1.9,"shock")],hl="BẬT ĐÈN")])
 sp.append([S('ngu',[["bed",190,330,1.2],M(560,'me',0)],[F(T,200,372,2.0,"shock")],hl="BÓNG CỦA CHÍNH TÈO",cam=[1.1,400,240,0]),
  S('ngu',[M(430,'me',0,150,220),["arrow",300,200,370,230,"#d8302a"]],[],cam=[1.35,430,200,0])])
-sp.append([S('ngu',[M(580,'door',0)],[F(BA,260,388,3.0,"fear",talk=1)],hl="BÀ TÁI MẶT, HỎI DỒN",cam=[1.2,260,230,0]),
- S('ngu',[M(520,'plant',0),["excl",360,150,1.0]],[F(BA,200,388,2.6,"anger",talk=1),F(ME,330,388,2.2,"doubt",face=-1)],[["bubble",360,60,300,60,"Ai treo cái gương này?",24]])])
+sp.append([S('ngu',[M(580,'me',0)],[F(BA,260,388,3.0,"fear",talk=1)],hl="BÀ TÁI MẶT, HỎI DỒN",cam=[1.2,260,230,0]),
+ S('ngu',[M(520,'me',0),["excl",360,150,1.0]],[F(BA,200,388,2.6,"anger",talk=1),F(ME,330,388,2.2,"doubt",face=-1)],[["bubble",360,60,300,60,"Ai treo cái gương này?",24]])])
 sp.append([S('ngu',[M(580,'me',0)],[F(ME,300,388,3.0,"doubt")],hl="MẸ KHÔNG BIẾT ĐIỀU KIÊNG",cam=[1.2,300,230,0]),
- S('ngu',[["wardrobe",120,388,.9,0],M(580,'plant',0)],[F(ME,300,388,2.6,"smile",talk=1),F(BA,440,388,2.4,"fear",face=-1)],[["bubble",330,60,330,60,"Cho phòng rộng thôi mà",24]])])
+ S('ngu',[["wardrobe",120,388,.9,0],M(580,'me',0)],[F(ME,300,388,2.6,"smile",talk=1),F(BA,440,388,2.4,"fear",face=-1)],[["bubble",330,60,330,60,"Treo ở đó cho tiện mà",24]])])
 sp.append([S('ngu',[["bed",190,330,1.2]],[F(BA,330,388,2.8,"fear"),F(T,410,388,2.0,"fear",face=-1)],hl="ÔM CHẶT TÈO"),
  S('ngu',[["rays",360,150,120]],[F(BA,360,388,3.1,"fear",talk=1)],cam=[1.2,360,230,0]),
  S('ngudem',[["bed",250,330,1.2,{"dark":1}],["zzz",300,240],["lantern",600,90,1]],[F(T,240,372,1.9,"sad")],hl="NHẸ VÍA DỄ GIẬT MÌNH")])
@@ -38,7 +38,7 @@ sp.append([S('nhaviet',[M(590,'door',0,130,190)],[F(BN,280,388,2.7,"think",talk=
 sp.append([S('ngu',[["bed",250,330,1.3],M(570,'me',0)],[],hl="MỚI CHỈ LÀ MỘT CHỖ",cam=[1.1,400,240,0],)])
 sp.append([S('paper',[["house",360,330,1.3],["cross",250,200,.8],["cross",470,200,.8],["cross",360,150,.8],["cross",200,300,.8],["cross",520,300,.8],["cross",360,260,.8]],[],hl="SÁU CHỖ HAY BỊ NHẮC")])
 sp.append([S('cauthang',[["door",630,390,1.0,0],M(330,'door',0,120,170)],[],hl="PHÒNG KHÁCH: BA CHỖ"),
- S('khach',[M(90,'mirror',0,110,170),M(630,'mirror',0,110,170),["arrow",180,230,540,230,"#d8302a"]],[],cam=[1.0,360,230,0])])
+ S('khach',[["mside",90,300,170,1],["mside",630,300,170,-1],["bounce",106,614,150,290],["arrow",180,230,540,230,"#d8302a"]],[],cam=[1.0,360,230,0])])
 sp.append([S('ngu',[["bed",230,330,1.3],M(580,'me',0)],[],hl="PHÒNG NGỦ")])
 sp.append([S('tho',[["altar",200,388,1.1],M(580,'altar',0,150,200),["incense",330,388,1]],[],hl="PHÒNG THỜ")])
 sp.append([S('bep',[M(560,'flame',0,140,190)],[F('vn_cook',360,388,2.4,"smile")],hl="NHÀ BẾP")])
@@ -52,11 +52,11 @@ sp.append([S('cauthang',[["door",630,390,1.0,0],M(330,'stairs',0,120,170)],[],hl
 sp.append([S('khach',[["door",420,390,1.3,0.3],["bubble",420,60,300,56,"Cửa là cái miệng",24]],[F(BN,200,388,2.5,"think")],hl="CỬA NHƯ CÁI MIỆNG"),
  S('cauthang',[["bubble",250,60,300,56,"Cầu thang là cái lưỡi",24]],[F(BA,500,388,2.5,"think",face=-1)],hl="CẦU THANG NHƯ CÁI LƯỠI"),
  S('khach',[["sofa",360,388,1.0]],[F(OG,200,388,2.6,"anger",talk=1),F(ME,540,388,2.6,"anger",face=-1,talk=1)],[["bubble",200,50,220,50,"Anh nói gì!",22],["bubble",540,50,220,50,"Em nói gì!",22]],hl="LỜI QUA TIẾNG LẠI")])
-sp.append([S('khach',[M(110,'mirror',0,110,170),M(610,'mirror',0,110,170),["arrow",200,230,520,230,"#d8302a"],["arrow",520,260,200,260,"#d8302a"]],[],hl="CHỖ 3: HAI GƯƠNG ĐỐI NHAU")])
-sp.append([S('khach',[M(110,'mirror',0,110,170),M(610,'mirror',0,110,170),["glow",360,220,200,"255,240,200",.4]],[],hl="ÁNH SÁNG PHẢN CHIẾU MÃI"),
+sp.append([S('khach',[["mside",110,300,170,1],["mside",610,300,170,-1],["bounce",126,594,150,290],["arrow",200,230,520,230,"#d8302a"],["arrow",520,260,200,260,"#d8302a"]],[],hl="CHỖ 3: HAI GƯƠNG ĐỐI NHAU")])
+sp.append([S('khach',[["mside",110,300,170,1],["mside",610,300,170,-1],["bounce",126,594,150,290],["glow",360,220,200,"255,240,200",.4]],[],hl="ÁNH SÁNG PHẢN CHIẾU MÃI"),
  S('khach',[["sofa",360,388,1.0]],[F(BN,360,388,2.7,"doubt",talk=1)],hl="KHÓ GIỮ KHÍ YÊN ỔN")])
 sp.append([S('ngudem',[["bed",230,330,1.3,{"dark":1}],M(560,'me',1)],[F(T,215,372,2.0,"fear")],hl="CHỖ 4: GƯƠNG ĐỐI GIƯỜNG"),
- S('ngu',[["bed",190,330,1.2],["painting",600,200,1.0]],[F(ME,420,388,2.6,"smile"),],[["bubble",420,60,260,50,"Treo gương cho rộng",22]],hl="MẸ TREO VÌ KHÔNG BIẾT KIÊNG",cam=[1.1,420,230,0]),
+ S('ngu',[["bed",190,330,1.2],["painting",600,200,1.0]],[F(ME,420,388,2.6,"smile"),],[["bubble",420,60,260,50,"Treo cho tiện thôi mà",22]],hl="MẸ TREO VÌ KHÔNG BIẾT KIÊNG",cam=[1.1,420,230,0]),
  S('ngu',[["q",470,180,130]],[F(ME,260,388,2.8,"doubt")],hl="KHÔNG BIẾT ĐIỀU KIÊNG NÀY")])
 sp.append([S('ngu',[["dressing",160,388,1.3],["plantpot",600,388,1.2]],[F(ME,380,388,2.6,"smile",talk=1)],hl="LÝ DO ĐỜI THƯỜNG")])
 sp.append([S('ngudem',[["bed",230,330,1.3,{"dark":1}],["zzz",250,240],["lantern",600,100,1]],[F(T,215,372,1.9,"sad")],hl="BAN ĐÊM ÁNH SÁNG YẾU"),

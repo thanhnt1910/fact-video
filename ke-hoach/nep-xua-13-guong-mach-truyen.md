@@ -1,6 +1,6 @@
 # Tập 13: Vì sao kiêng đặt gương đối diện cửa? (mạch truyện, chờ duyệt cổng B)
 
-Dạng: "kiểm tra nhà bạn", 3 điều kiêng về gương, 75 đến 90 giây. Không phán vận hạn từng người: mỗi điều kể quan niệm, lý do người xưa đưa ra, rồi góc nhìn riêng của kênh.
+Dạng: "kiểm tra nhà bạn", 3 điều kiêng về gương, thời lượng theo nội dung (không giới hạn 75 đến 90 giây). Không phán vận hạn từng người: mỗi điều kể quan niệm, lý do người xưa đưa ra, rồi góc nhìn riêng của kênh.
 
 ## Mạch (sự việc → vì sao → dẫn tới gì)
 1. Hook: Bước vào nhà, việc đầu tiên mắt thấy là chính mình trong gương lớn đối diện cửa. Nhiều nhà xưa lẫn nay tránh điều này. → Vì sao? (cảnh: người vào cửa, gặp ngay gương; mẹ/bà nhắc "dời cái gương đi")

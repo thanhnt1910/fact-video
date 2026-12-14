@@ -17,7 +17,7 @@ Chủ kênh quyết định thử hướng B: kể nguồn gốc phong tục, t�
 - Không bịa lời thoại, không gán nguồn khi chưa thấy.
 - Không dùng ảnh thật của người, không khẳng định y tế hay tài chính.
 
-## 3. Khuôn video (60 đến 90 giây, dọc 9:16)
+## 3. Khuôn video (dọc 9:16, thời lượng theo nội dung, xem mục "Thời lượng" cuối file)
 1. Câu hỏi về người xem ở 2 giây đầu ("Nhà bạn có kiêng quét nhà mùng một không?"), ô "?" trên hình.
 2. Câu "Vì sao?" rồi một đến ba lý do, mỗi lý do gắn nhãn loại 1, 2 hoặc 3.
 3. Điều người ta làm trong thực tế (ví dụ gom rác vào góc).
@@ -35,7 +35,7 @@ Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, vid
 
 ## Bộ giao mỗi video (14/12/2026, chủ kênh yêu cầu)
 Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (cảnh nhiều lớp có hoa văn và nền gỗ, không có người, nhãn giấy có dấu hỏi đỏ gắn vào đồ vật, vòng tròn đỏ khoanh điểm chính, chip "PHONG TỤC · số", bảng đỏ viền vàng ghi tiêu đề với cụm chính màu vàng, logo NX góc dưới), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.
-- 14/12/2026: lời kể ngắn, đơn giản, gần gũi như nói chuyện với người nhà (khoảng 60 đến 80 giây, câu ngắn, từ đời thường). Hạn chế dẫn nguồn và tên tác giả; phải có phân tích, góc nhìn riêng của kênh (ý chung của các chuyện, lý do đời thường), gắn nhãn "GÓC NHÌN NẾP XƯA". Dữ kiện vẫn phải tra, chỉ là không đọc tên nguồn lên.
+- 14/12/2026: lời kể ngắn, đơn giản, gần gũi như nói chuyện với người nhà (câu ngắn, từ đời thường; độ dài theo quy tắc Thời lượng ở cuối file). Hạn chế dẫn nguồn và tên tác giả; phải có phân tích, góc nhìn riêng của kênh (ý chung của các chuyện, lý do đời thường), gắn nhãn "GÓC NHÌN NẾP XƯA". Dữ kiện vẫn phải tra, chỉ là không đọc tên nguồn lên.
 - 14/12/2026: mở đầu mỗi video bằng một cảnh hook mạnh, gây giật mình trong 3 giây đầu (tình huống đời thường có hành động và phản ứng rõ, ví dụ cậu bé quét nhà ngày Tết, mẹ hét "đừng quét"); dùng hiệu ứng khung nổ, tia, chớp màu.
 - 14/12/2026: nhân vật phải có mặt và biểu cảm (dùng engine mặt: smile, shock, shout, fear, doubt, think, sad, anger), không dùng hình bóng không mặt; hình bóng chỉ dùng cho sơ đồ mặt bằng nếu cần.
 
@@ -61,3 +61,9 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
 11. **Mỗi lần chủ kênh chê, ghi thêm một mục có ví dụ trước/sau vào đây, không ghi vào CLAUDE.md.**
 12. **Cách gọi nhân vật.** Lời kể gọi nhân vật bằng tên riêng khi đã có tên (ví dụ "Tèo"), không thêm "cậu bé" hay "cô bé" trước tên. Nhân vật đi lại phải có bước chân (`walk=1`), không trượt trên sàn.
 13. **Âm thanh riêng của Nếp Xưa.** Dùng `audio_nx.py`, không dùng `audio_hs.py` (gió, nền trầm, tiếng côn trùng, lửa trại của Hán Sở không hợp phong tục Việt). Nền: tiếng phòng nhẹ, đàn gảy ngũ cung thưa, pháo xa; nền tự nhỏ đi khi giọng đọc. Hiệu ứng theo cảnh: chổi quét, tiếng bước chân khi nhân vật đi, tiếng giật mình khi hét, tiếng ting nhẹ khi thẻ điểm nhấn đổi, tiếng đồng xu, tiếng mưa. Giọng đọc luôn là lớp to nhất; nền và hiệu ứng nhỏ hơn rõ rệt.
+
+## Thời lượng (chủ kênh quyết 14/12/2026)
+- Không cố định thời lượng. Video phải đủ chi tiết để người xem hiểu trọn chuyện: đủ ngữ cảnh mở đầu, từng điều kiêng, lý do, góc nhìn riêng, cách làm ngày nay và câu hỏi cuối. Độ dài do nội dung quyết định, không cắt ý cho vừa khung 60, 75 hay 90 giây.
+- Khi lập mạch truyện, mỗi ý quan trọng phải có chỗ trong lời kể. Chỉ bỏ ý khi nó lặp, lạc đề hoặc không có nguồn, không bỏ chỉ vì dài.
+- Dài chứ không lê thê: giữ nhịp bằng cảnh mới và thẻ điểm nhấn mới (quy tắc 3, 4 ở trên); không kéo dài bằng câu lặp ý hay đoạn đệm.
+- Không ghi thời lượng mục tiêu vào mạch truyện hay gửi duyệt như một giới hạn; chỉ báo thời lượng thực tế sau khi đọc giọng.

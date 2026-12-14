@@ -1,6 +1,6 @@
 # Lời kể tập 13 (bản 2, chờ duyệt cổng C; sửa hook)
 
-[HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Mẹ chạy vào, bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương đối diện giường. Bà ngoại thở dài, bảo mẹ đã dặn đừng để gương đối diện giường rồi mà. Vì sao người xưa lại kiêng như vậy?
+[HOOK] Hai giờ sáng, Tèo giật mình tỉnh giấc. Trong bóng tối, có một người đang đứng nhìn thẳng vào cậu. Tèo hét toáng lên! Mẹ chạy vào, bật đèn. Hóa ra đó chỉ là bóng của chính Tèo, trong chiếc gương đối diện giường. Bà ngoại tái mặt, ôm chặt Tèo vào lòng, giọng run run. Bà đã dặn bao nhiêu lần, gương đối diện giường là kỵ nhất, đứa nhẹ vía như con càng dễ bị giật mình! Vì sao người xưa lại sợ một chiếc gương đến vậy?
 
 [NGUYÊN NHÂN] Trong quan niệm phong thủy, gương là vật phản chiếu. Nó chiếu thứ gì thì nhân đôi thứ đó lên. Nên người xưa để ý xem gương đang chiếu vào đâu. Và gương đối diện giường mới chỉ là một chỗ. Trong nhà có sáu chỗ hay bị nhắc. Phòng khách có ba chỗ, gương đối diện cửa chính, gương đối diện cầu thang, và hai chiếc gương đối nhau. Phòng ngủ có gương chiếu thẳng vào giường. Phòng thờ có gương đối diện bàn thờ. Và nhà bếp có gương chiếu vào bếp lửa. Nhà bạn đang trúng mấy chỗ?
 

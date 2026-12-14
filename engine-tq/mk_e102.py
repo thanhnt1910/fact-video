@@ -55,6 +55,27 @@ sp=[
  S('cong',[["q",360,160,120]],[F("vn_grandma",230,388,2.5,"think"),F("vn_girl",470,388,2.1,"doubt",face=-1)],hl="NHÀ BẠN THÌ SAO?")],
 [S(N,[["bubble",470,120,250,70,"Bình luận nhé!",24],["sparkle",360,300,8]],[F("vn_mom",230,388,2.7,"smile",talk=1)],hl="BÌNH LUẬN CHO MÌNH BIẾT")],
 ]
-sp[20]=sp[20][:1];sp[21]=sp[21][:1]
+import copy
+def extra(sc,cam):
+    c=copy.deepcopy(sc);c['cam']=cam;return c
+K='khach'
+LT=["litter",330,350,520,26]
+n0=[S(K,[["teatable",430,388,1.1],LT,["door",620,390,1.1,0]],[F("vn_nam",560,388,2.0,"smile",face=-1,mx=690),F("vn_girl",470,388,1.7,"smile",face=-1,mx=650)],hl="SÁNG MÙNG MỘT TẾT"),
+ S(K,[["teatable",430,388,1.1],LT,["sofa",150,388,1.0]],[],hl="KHÁCH VỪA RA VỀ"),
+ S(K,[LT,["teatable",470,388,1.1]],[],hl="VỎ KẸO, VỎ BÁNH LA LIỆT",cam=[1.5,330,340,0])]
+n1=[S(K,[LT,["teatable",470,388,1.1],["sofa",600,388,1.0]],[F("vn_kid",260,388,2.7,"think")],hl="TÈO THẤY RÁC LA LIỆT"),
+ S(K,[LT,["dust",300,360,20],["broom",360,335,1.4,-.5,.5],["teatable",560,388,1.0]],[F("vn_kid",270,388,2.8,"smile")],hl="TÈO NHANH NHẢU CẦM CHỔI",cam=[1.2,290,260,0])]
+mom=[S(K,[LT,["excl",470,170,1.0],["broom",335,335,1.3,-.5,.4],["teatable",120,388,.9]],[F("vn_kid",240,388,2.7,"smile"),F("vn_mom",660,388,2.6,"shock",face=-1,mx=520)],hl="MẸ BƯỚC VÀO, GIẬT MÌNH"),
+ sp[1][1]]
+old=sp
+rest=old[2:]
+nsp=[n0,n1,mom]+rest
+nsp[6]=nsp[6]+[extra(nsp[6][-1],[1.3,300,250,0])]
+nsp[17]=nsp[17][:1]
+nsp[18]=nsp[18][:2]
+nsp[21]=nsp[21][:1]
+nsp[22]=nsp[22][:1]
+nsp[22]=nsp[22]+[extra(nsp[22][0],[1.3,300,250,0])]
+sp=nsp
 json.dump(sp,open('specs/e102.json','w'),ensure_ascii=False)
 print(len(sp),sum(len(x) for x in sp),[len(x) for x in sp])

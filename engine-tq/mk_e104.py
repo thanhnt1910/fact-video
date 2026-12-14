@@ -85,7 +85,7 @@ sp.append([P('cong',[],[F(OG,200,388,2.6,"smile",mx=330,walk=1)],hl="QUAY VỀ C
 sp.append([P('tho',[["incense",360,388,1.0]],[F(BA,250,388,2.6,"smile")],hl="ĐI LỄ CHÙA, HÁI LỘC RỒI VỀ"),
  P('sang',[MAI(520),["sparkle",360,280,10]],[F(BA,200,388,2.6,"smile",mx=360,walk=1)])])
 # 25 (2)
-sp.append([P('cong',[],[F(ME,200,388,2.6,"smile",mx=500,walk=1)],hl="BƯỚC RA KHỎI CỬA RỒI BƯỚC VÀO"),
+sp.append([P('cong',[],[F(ME,200,388,2.6,"smile",mx=500,walk=1)],hl="BƯỚC RA CỬA RỒI BƯỚC VÀO"),
  P('khach2',[D(560,1)],[F(ME,480,388,2.7,"smile",face=-1,mx=300,walk=1)])])
 # 26 (3)
 sp.append([P('sang',[MAI(560),["tick",330,100,1.0]],[F(OG,300,388,2.6,"smile")],hl="ĐÃ CÓ NGƯỜI XÔNG ĐẤT"),
@@ -129,6 +129,12 @@ sp.append([P('khach2',[D(580,0),["q",440,150,100]],[F(T,300,388,2.8,"doubt")],hl
 # 38
 sp.append([P('khach2',[D(580,0),["sparkle",360,300,8]],[F(ME,230,388,2.7,"smile")],post=[["bubble",430,100,260,60,"Bình luận nhé!",24]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
 
+
+sp[4].append(P('cong',[["cross",360,200,1.2]],[],cam=[1.1,360,230,0]))
+sp[5]=sp[5][:1]
+sp[8]=sp[8][:2]
+sp[17]=sp[17][:1]
+sp[21]=sp[21][:1]
 TARGET=[int(x) for x in open('t104_counts.txt').read().split()]
 bad=[(i,len(sp[i]),n) for i,n in enumerate(TARGET) if len(sp[i])!=n]
 assert not bad,('lệch số cảnh (câu,có,cần)',bad)

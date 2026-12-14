@@ -32,3 +32,6 @@ Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, vid
 - Chủ kênh quyết đổi tên kênh thành **Nếp Xưa** (thay "Người Gác Sử") cho hướng phong tục, tín ngưỡng, phong thủy, tuổi mệnh. Hướng B vẫn giữ: kể nguồn gốc quan niệm, không phán vận hạn từng người.
 - Nhân vật dùng hình bóng phẳng không mặt (`flatFig` trong `engine-tq/costume_vn.js`), trang phục `vn_*`. Không dùng lại trang phục Tam Quốc.
 - 14/12/2026: chủ kênh bỏ dòng nguồn cuối khung video và bỏ dòng "có nguồn, không phán vận hạn" khỏi ảnh bìa. Lời kể vẫn nêu tên nguồn bằng lời.
+
+## Bộ giao mỗi video (14/12/2026, chủ kênh yêu cầu)
+Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (chữ tiêu đề lớn, hình hình bóng phẳng, dòng "NẾP XƯA · PHONG TỤC VIỆT"), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.

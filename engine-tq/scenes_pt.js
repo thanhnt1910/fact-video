@@ -242,3 +242,7 @@ PO.bounce=(a,t)=>{const [x1,x2,yt,yb]=a;const n=7;const pts=[];for(let i=0;i<=n;
  const u=((t||0)*.5)%1*n,i=Math.min(n-1,Math.floor(u)),f=u-i;const px=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,py=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;
  g.fillStyle='#fff';g.beginPath();g.arc(px,py,7,0,7);g.fill();g.fillStyle='rgba(255,240,180,.5)';g.beginPath();g.arc(px,py,14,0,7);g.fill();
  for(const p of pts.slice(1,-1)){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}g.restore()};
+PO.quyt=(a,t)=>{const [x,y,s]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);
+ g.strokeStyle='#8a5a30';g.lineWidth=3;g.beginPath();g.moveTo(-14,-34);g.quadraticCurveTo(-4,-62,0,-34);g.moveTo(14,-34);g.quadraticCurveTo(4,-62,0,-34);g.stroke();
+ g.fillStyle='#e8c070';g.beginPath();g.moveTo(-22,-34);g.lineTo(22,-34);g.lineTo(18,0);g.lineTo(-18,0);g.closePath();g.fill();
+ for(const [qx,qy] of [[-10,-20],[10,-20],[0,-8],[-12,-6],[12,-6]]){g.fillStyle='#f08a1c';g.beginPath();g.arc(qx,qy,9,0,7);g.fill();g.fillStyle='#4a9a3a';g.fillRect(qx-1,qy-11,3,4)}g.restore()};

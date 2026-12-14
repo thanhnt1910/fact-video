@@ -6,7 +6,7 @@ S=[s for p in E['paras'] for s in p]
 pend=[];c=0
 for p in E['paras']:c+=len(p);pend.append(c)
 norm=lambda w:re.sub(r'[^\w]','',w.lower())
-A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13c'}.get(k) or f'mhs{k}')+'.json'))
+A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13c',104:'mpt2b'}.get(k) or f'mhs{k}')+'.json'))
 aw=[(norm(w),s,e) for s,e,w in A if norm(w)]
 sw=[];sid=[]
 for i,s in enumerate(S):

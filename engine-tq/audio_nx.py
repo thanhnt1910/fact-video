@@ -23,7 +23,7 @@ def pluck(f,d=1.4):
 notes=[293.7,329.6,392.0,440.0,493.9,587.3]
 tt=1.0
 while tt<DUR-3:
-    f=notes[rng.integers(0,len(notes))]*(1 if rng.random()<.8 else .5);put(bed,pluck(f)*.5,tt,.9)
+    f=notes[rng.integers(0,len(notes))]*(1 if rng.random()<.8 else .5);put(bed,pluck(f)*.5,tt,.55)
     tt+=rng.choice([.7,.7,1.4,.35,.7])
 for _ in range(int(DUR/9)):   # pháo xa
     tt=rng.uniform(2,DUR-3);n=int(SR*.5);e=np.exp(-np.arange(n)/SR/.04)*rng.standard_normal(n);e=lp(e,.25)

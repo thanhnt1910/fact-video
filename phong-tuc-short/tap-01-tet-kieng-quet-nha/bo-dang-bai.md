@@ -16,4 +16,8 @@ Nhà bạn kiêng hay vẫn quét? Bình luận cho Nếp Xưa biết nhé.
 2. Cả năm cái chổi làm việc không nghỉ, Tết mới được xin nghỉ ba ngày. Đến chổi còn có kỳ nghỉ lễ.
 3. Gom rác vào góc chờ mùng ba mới đổ cũng như cất đồ ăn thừa vào tủ lạnh: không bỏ, chỉ hẹn ngày dọn.
 
-Cần đối chiếu trước khi đăng: nguyên văn Sưu thần ký; bản Sự tích cái chổi có ý nghỉ ba ngày Tết.
+## Nguồn đã đối chiếu (14/12/2026)
+- Hoatieu, "Tại sao kiêng quét nhà trong 3 ngày Tết?": quan niệm quét nhà là quét đi vận may; Sự tích cái chổi, Ngọc Hoàng cho nghỉ 3 ngày Tết.
+- Zing/Znews, "Tại sao mùng 1 quét ra, mùng 3 quét vào": mỗi nhát chổi quét luôn vận may; không quét 3 ngày Tết cũng để cả nhà nghỉ ngơi; mùng 3 quét vào.
+- VOH, "Những câu chuyện ngày Tết": bà đầu bếp được giao trông nom thiên trù của Ngọc Hoàng.
+Góc nhìn "chuyện kể giúp điều kiêng dễ nhớ" là diễn giải riêng của kênh, không dẫn nguồn.

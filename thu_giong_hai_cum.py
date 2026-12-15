@@ -16,6 +16,15 @@ STYLE_C = ("Native Vietnamese male narrator, Northern (Hanoi) accent, mature, br
            "Documentary-style history storyteller: steady medium pace, even pitch and even energy from start to end, natural flowing intonation, short natural pauses between sentences. "
            "Stress only names and key actions, with light emotion that never changes the voice. Never whispering, never shouting, never theatrical, never sleepy or too low, not a news anchor. "
            "Keep exactly the same voice, pitch, pace and tone in every line.")
+STYLE_T = ("Native Vietnamese male narrator, Northern (Hanoi) accent, mature, bright and resonant, with clear diction; the same speaker in every line. "
+           "Expressive documentary storyteller for a family-friendly Vietnamese folk-culture video: the pitch, pace and energy MUST change from paragraph to paragraph as directed below, with natural pauses between sentences. "
+           "Never shouting, never theatrical, never sleepy, not a news anchor. Read exactly the given text. ")
+NX_TONE = {"nx_hook": "This paragraph: low, curious and a little conspiratorial, slightly slower pace, a small pause before 'Nhưng có một điều khá lạ.' and then the pitch lifts into a wondering question on the last sentence.",
+           "nx_epic": "This paragraph: the legend, brighter and fuller with growing grandeur; slow down and lift the pitch on the dragon transformation, ending with warm admiration for the meaning.",
+           "nx_wry": "This paragraph: a light, wry joke, quicker and playful, a tiny pause before the punchline, delivered with a smile.",
+           "nx_ask": "This paragraph: a clear, rising, inviting question with brighter pitch, a pause before the answer-seeking part.",
+           "nx_bright": "This paragraph: brisk, bright and clear explanation, medium-high pitch, lively pace, stress on the contrasts between land and water.",
+           "nx_warm": "This paragraph: warm, soft and slow, gentle chest voice, a heartfelt wish for the new year, longer pauses, a lingering last line."}
 CONFIG_VERSION = "v3-2026-11-01-C"   # đổi khi đổi cách tổng hợp; nằm trong mã hash để nhận ra file âm thanh cũ
 import os as _os
 for _n in ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 17)] + ["GEMINI_API_KEYS"]:   # tên secret -> 4 ký tự cuối (không in khóa)
@@ -144,7 +153,9 @@ def main():
         _sv = _os.environ.get("STYLE_VAR", "C")
         _svf = Path("ke-hoach/thu-giong-hai/style_var.txt")        # tệp chọn hồ sơ giọng (A/B/C) thay biến môi trường
         if _svf.exists() and _svf.read_text().strip(): _sv = _svf.read_text().strip()
-        if _sv == "C":
+        if _sv == "T":
+            style = STYLE_T + NX_TONE.get(ch[0]["tone"], "")
+        elif _sv == "C":
             style = STYLE_C
         elif _sv == "A":
             style = STYLE_A

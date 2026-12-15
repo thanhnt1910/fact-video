@@ -1,38 +1,43 @@
-# Tập 20: Ngũ hành là gì, mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? (lời kể, chờ duyệt cổng C, 15/12/2026)
+# Tập 20: Ngũ hành là gì, mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? (lời kể bản 2, chờ duyệt cổng C, 15/12/2026)
 
-[HOOK] Người sinh năm một nghìn chín trăm tám mươi tư và người sinh năm một nghìn chín trăm tám mươi lăm, hai năm liền nhau, đều mệnh Kim. Còn người sinh năm một nghìn chín trăm tám mươi mốt thì can chi đều thuộc Kim, vậy mà mệnh lại là Mộc. Mệnh được tính ra sao?
+[HOOK] Năm Giáp Tý, một nghìn chín trăm tám mươi tư, và năm Ất Sửu liền sau đó, hai năm liền nhau, đều mệnh Kim. Còn năm Tân Dậu, một nghìn chín trăm tám mươi mốt, thì can Tân thuộc Kim, chi Dậu cũng thuộc Kim, vậy mà mệnh lại là Mộc. Mệnh được tính ra sao?
 
-[NGŨ HÀNH LÀ GÌ] Trước hết, ngũ hành là gì? Là năm thứ người xưa thấy hằng ngày, gồm kim loại, cây, nước, lửa và đất, gọi là Kim, Mộc, Thủy, Hỏa, Thổ. Mỗi thứ có một tính riêng. Nước thì chảy xuống, lửa thì bốc lên, cây thì cong thẳng được, kim loại thì đổi hình được, còn đất để gieo trồng. Chữ "hành" nghĩa là vận động, nên năm hành không đứng yên, mà luôn tác động lẫn nhau.
+[NGŨ HÀNH LÀ GÌ] Trước hết, ngũ hành là gì? Là năm thứ người xưa thấy hằng ngày, gồm kim loại, cây, nước, lửa và đất, gọi là Kim, Mộc, Thủy, Hỏa, Thổ. Mỗi thứ có một tính riêng. Nước chảy xuống, lửa bốc lên, cây cong thẳng được, kim loại đổi hình được, đất để gieo trồng. Năm hành nuôi nhau và chế nhau, như nước dập được lửa. Người xưa còn gán hành cho cả mười can và mười hai chi dùng để gọi năm tháng. Tân và Dậu đều được gán Kim.
 
-[SINH KHẮC] Tác động thế nào? Có hai chiều. Chiều nuôi nhau gọi là tương sinh, như củi nuôi lửa, đi theo thứ tự Mộc, Hỏa, Thổ, Kim, Thủy rồi lại về Mộc. Chiều chế nhau gọi là tương khắc, như nước dập lửa, lửa nung chảy kim loại, kim loại chặt cây, rễ cây phá đất, đất đắp lên thì ngăn được nước. Đây là quan hệ giữa các thứ trong tự nhiên, không phải giữa người với người.
+[VÒNG SÁU MƯƠI NĂM] Mười can ghép với mười hai chi thành một vòng sáu mươi năm. Mỗi cặp can chi được gắn một hành, qua cách gọi là nạp âm, kèm tên hình ảnh cho dễ nhớ, như Hải Trung Kim là vàng trong biển. Mỗi tên dùng cho hai năm liền nhau. Giáp Tý và Ất Sửu cùng là vàng trong biển, nên hai năm ấy cùng mệnh Kim. Mệnh tính theo năm âm lịch, nên người sinh trước Tết thì thuộc năm trước. Tết năm tám mươi tư rơi vào đầu tháng hai, người sinh tháng một năm ấy vẫn còn thuộc năm Quý Hợi.
 
-[TỪ NĂM THỨ SANG NĂM SINH] Rồi người xưa mang năm cái tên ấy gắn vào năm tháng. Họ ghép mười can với mười hai chi thành một vòng sáu mươi năm. Mỗi cặp can chi được gắn một hành, qua cách gọi là nạp âm, kèm tên hình ảnh cho dễ nhớ, như Hải Trung Kim là vàng trong biển. Mỗi tên dùng cho hai năm liền nhau. Giáp Tý và Ất Sửu cùng là vàng trong biển, nên năm tám mươi tư và tám mươi lăm cùng mệnh Kim.
+[CÁCH TÍNH NHẨM] Có một cách tính nhẩm cho ra kết quả khớp với bảng ấy. Mỗi can có một số. Giáp Ất là một, Bính Đinh là hai, Mậu Kỷ là ba, Canh Tân là bốn, Nhâm Quý là năm. Mỗi chi cũng có số. Tý Sửu Ngọ Mùi là không, Dần Mão Thân Dậu là một, Thìn Tỵ Tuất Hợi là hai. Cộng hai số lại, quá năm thì trừ năm. Kết quả một là Kim, hai là Thủy, ba là Hỏa, bốn là Thổ, năm là Mộc. Giáp Tý thì một cộng không bằng một, ra Kim, đúng như vàng trong biển.
 
-[CÁCH TÍNH NHẨM] Có một cách tính nhẩm khá hay. Mỗi can có một số. Giáp Ất là một, Bính Đinh là hai, Mậu Kỷ là ba, Canh Tân là bốn, Nhâm Quý là năm. Mỗi chi cũng có số. Tý Sửu Ngọ Mùi là không, Dần Mão Thân Dậu là một, Thìn Tỵ Tuất Hợi là hai. Cộng hai số lại, quá năm thì trừ năm. Kết quả một là Kim, hai là Thủy, ba là Hỏa, bốn là Thổ, năm là Mộc. Giáp Tý thì một cộng không bằng một, ra Kim.
-
-[CÂU ĐỐ] Giờ thử với năm tám mươi mốt, năm Tân Dậu. Tân là bốn, Dậu là một, cộng lại là năm, tức Mộc. Hóa ra mệnh không lấy riêng hành của can hay của chi, mà lấy theo cả cặp. Vì thế một người có can chi đều thuộc Kim vẫn mang mệnh Mộc.
-
-[KHI TRA VÀ ĐỜI SỐNG] Khi tra có một lưu ý. Mệnh tính theo năm âm lịch, nên người sinh trước Tết thì tính theo năm trước. Người Việt cũng dùng ngũ hành ngoài chuyện năm sinh. Mâm ngũ quả có năm loại quả, nhiều nhà chọn năm màu theo ngũ hành, và mỗi miền bày một kiểu.
+[CÂU ĐỐ] Giờ thử với năm Tân Dậu. Tân là bốn, Dậu là một, cộng lại là năm, tức Mộc. Hóa ra mệnh không lấy riêng hành của can hay của chi, mà lấy theo cả cặp. Vì thế can chi đều thuộc Kim vẫn mang mệnh Mộc.
 
 [GÓC NHÌN NẾP XƯA] Theo cách nhìn của Nếp Xưa, ngũ hành giống một bộ tên gọi hơn là một cái thước đo. Người xưa dùng năm cái tên ấy để gọi cả màu, hướng, vị. Khi gắn nó vào năm sinh, mỗi người có một cái nhãn trong bộ tên đó. Nhãn cho biết năm sinh được xếp vào đâu, không nói người ấy là người thế nào.
 
 [CÂU HỎI CHO BẠN] Nhà bạn mệnh gì? Thử cộng số can chi xem có ra đúng không nhé. Bình luận cho mình biết.
 
-## Bảng phân tích (cái gì, loại, nguồn)
-| Đoạn | Ý | Loại | Nguồn kiểm (hồ sơ) |
+## Bảng đổi so với bản 1 (chủ kênh duyệt hướng sửa 15/12/2026)
+| Đoạn | Trước | Sau | Vì sao |
 |---|---|---|---|
-| Hook | 1984/1985 cùng Kim; 1981 can chi Kim, mệnh Mộc | Có chép (bảng nạp âm) | mytour, careerlink, Hoàng Hà Mobile (Tân Dậu: một nguồn, cần đối chiếu) |
-| Ngũ hành là gì | Năm thứ, đặc tính, "hành" là vận động | Có chép | Hồng phạm (tài liệu vnportal), IEP, thechinajourney |
-| Sinh khắc | Thứ tự sinh, ví dụ khắc | Có chép | vnportal, batdongsan, prepedu, careerlink |
-| Sang năm sinh | Vòng 60, nạp âm, hai năm một tên | Có chép | mytour, masterseanchan, Lê Thành Lân |
-| Cách tính nhẩm | Bảng số can chi, trừ 5, tra 1 đến 5 | Có chép + đã tự kiểm 14 cặp khớp | batdongsan |
-| Câu đố | Tân Dậu = 5 = Mộc | Tự tính từ bảng trên | batdongsan, Hoàng Hà Mobile |
-| Khi tra và đời sống | Năm âm lịch; ngũ quả theo ngũ hành | Có chép / dân gian | careerlink, plo.vn, thuonghieucongluan |
-| Góc nhìn | Ngũ hành là bộ tên gọi, mệnh là nhãn | **Phân tích riêng của kênh** | màu, hướng, vị có ở Wikipedia, bảng can, bài Nam Bộ |
-| Câu hỏi | Mời thử tính | Tương tác | |
+| Hook | "Người sinh năm 1984 và 1985 đều mệnh Kim" | "Năm Giáp Tý ... và năm Ất Sửu ... đều mệnh Kim" | Mệnh theo năm âm lịch; Tết 1984 là 2/2/1984, người sinh tháng 1/1984 thuộc năm Quý Hợi nên câu cũ sai với họ |
+| Hook | "can chi đều thuộc Kim" | "can Tân thuộc Kim, chi Dậu cũng thuộc Kim" | Nói rõ can và chi |
+| Ngũ hành | Chưa nói can chi có hành | Thêm: gán hành cho can chi, Tân và Dậu đều Kim | Để câu đố ở hook có nền |
+| Sinh khắc | Cả đoạn tương sinh, tương khắc | Còn một câu "nuôi nhau và chế nhau, như nước dập được lửa" | Không dẫn tới lời giải hook, rẽ ngang |
+| Vòng 60 năm | Lưu ý năm âm lịch ở gần cuối | Lên ngay sau chuyện hai năm một tên, kèm ví dụ Tết 1984 | Sửa lỗi hook, đặt đúng chỗ |
+| Cách tính nhẩm | "Một cách tính nhẩm khá hay" | "cho ra kết quả khớp với bảng ấy" và "đúng như vàng trong biển" | Nối phép cộng với bảng nạp âm |
+| Khi tra và đời sống | Có (mâm ngũ quả, năm âm lịch) | Bỏ | Rẽ ngang, đứng sau cao điểm; lưu ý âm lịch đã chuyển lên |
+
+## Bảng phân tích (loại, nguồn)
+| Đoạn | Ý | Loại | Nguồn kiểm |
+|---|---|---|---|
+| Hook | Giáp Tý, Ất Sửu cùng Kim; Tân Dậu can chi Kim, mệnh Mộc | Có chép | mytour, careerlink, Hoàng Hà Mobile (Tân Dậu: một nguồn, cần đối chiếu) |
+| Ngũ hành | Năm thứ, đặc tính; gán hành cho can chi | Có chép | Hồng phạm (vnportal), IEP, batdongsan, bảng can của Wikipedia |
+| Vòng 60 năm | Nạp âm, hai năm một tên | Có chép | mytour, masterseanchan, Lê Thành Lân |
+| Tết 1984 | Mùng 1 Tết Giáp Tý là 2/2/1984; tháng 1/1984 là năm Quý Hợi | Có chép | baonghean.vn (lịch 1984), ngaydep.com |
+| Cách tính nhẩm | Bảng số, trừ 5, tra 1 đến 5 | Có chép; tự kiểm 14 cặp lấy từ bảng nguồn khớp; khớp cả 60 cặp với danh sách nạp âm mình nhớ (chưa có bảng nguồn đủ 60 để đối chiếu) | batdongsan |
+| Câu đố | Tân Dậu = 4+1 = 5 = Mộc | Tự tính; nạp âm Thạch Lựu Mộc | batdongsan, Hoàng Hà Mobile |
+| Góc nhìn | Ngũ hành là bộ tên gọi; mệnh là nhãn | **Phân tích riêng của kênh** | màu, hướng, vị có trong Wikipedia, bảng can, bài Nam Bộ |
 
 ## Đã bỏ
-Màu, hướng, nghề, tính cách hợp mệnh; mệnh nào hợp hay khắc mệnh nào; tuổi hợp xung; tên 30 nạp âm (chỉ nêu Hải Trung Kim); hai cách tính cổ trong sách cũ; vì sao hai năm chung nạp âm (chưa có nguồn đọc được); năm cụ thể của thiên Hồng phạm và Trâu Diễn (chưa đối chiếu).
+Màu, hướng, nghề, tính cách hợp mệnh; mệnh nào hợp hay khắc mệnh nào; tên 30 nạp âm (chỉ nêu Hải Trung Kim); hai cách tính cổ trong sách cũ; vì sao hai năm chung nạp âm; năm cụ thể của Hồng phạm và Trâu Diễn; mâm ngũ quả; ngày Tết năm Ất Sửu (chưa tra, lời kể không nêu).
 
-## Lưu ý cho giọng đọc (quy tắc 19)
-Không dùng "bản", "tiễn". Từ dễ nghe nhầm cần kiểm khi thu: "Thủy" và "Thổ", "Kim" và "kim", "Mộc" và "mộc", "Hỏa", "Tý" và "Tị". Năm viết thành chữ. Cách tính nhẩm có nhiều số, nên kiểm kỹ khi nhận dạng giọng.
+## Lưu ý cho giọng đọc (quy tắc 19, 20)
+Không dùng "bản", "tiễn". Phụ đề hiện chữ số (1984, 1981), giọng đọc bằng chữ. Từ dễ nghe nhầm: "Thủy" và "Thổ", "Tỵ" và "Tý", "Kim", "Mộc". Kiểm kỹ đoạn cách tính nhẩm khi nhận dạng giọng.

@@ -15,11 +15,12 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
+   [giọng] model đã khóa cho video: gemini-3.8-flash-tts (interactions), chọn lúc 2026-12-15 01:49:57
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2519001 (9 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-[báo cáo giọng] 0/9 đoạn có nhật ký tạo giọng
+OK chương c2519101 (10 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/10 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   9 đoạn không có nhật ký (tạo trước khi có nhật ký): 2519001…2519009
+   10 đoạn không có nhật ký (tạo trước khi có nhật ký): 2519101…2519110

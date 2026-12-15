@@ -2,7 +2,7 @@
 
 Không có nhân vật nói, không có cảnh chỉ khác camera. Nền chữ xoay vòng paper, red, teal.
 
-| Câu | Cảnh | Nền | Đồ vật hoặc chữ | Thẻ điểm nhấn (đúng ý câu) |
+| Câu | Cảnh | Nền | Đồ vật hoặc chữ | Thẻ điểm nhấn |
 |---|---|---|---|---|
 | 1 Cuối năm, nhà nào cũng tiễn ông Táo về trời. | 1 | bep | pot, ÔNG TÁO | CUỐI NĂM |
 | 1 Cuối năm, nhà nào cũng tiễn ông Táo về trời. | 2 | heaven | gate | TIỄN ÔNG TÁO VỀ TRỜI |
@@ -13,11 +13,11 @@ Không có nhân vật nói, không có cảnh chỉ khác camera. Nền chữ x
 | 4 Trước hết, ông Táo là ai? | 1 | bep | pot, q | ÔNG TÁO LÀ AI? |
 | 5 Là vị thần coi việc bếp núc, nhưng người Việt khôn | 1 | nhaviet | altar | THẦN COI VIỆC BẾP NÚC |
 | 5 Là vị thần coi việc bếp núc, nhưng người Việt khôn | 2 | sang | gate, cross | KHÔNG PHẢI THẦN XA LẠ |
-| 6 Chuyện kể rằng ông là hai ông một bà, ba người sốn | 1 | paper | HAI ÔNG, MỘT BÀ | CHUYỆN KỂ |
-| 6 Chuyện kể rằng ông là hai ông một bà, ba người sốn | 2 | red | CÓ TÌNH, CÓ NGHĨA | SỐNG CÓ TÌNH CÓ NGHĨA |
-| 6 Chuyện kể rằng ông là hai ông một bà, ba người sốn | 3 | sanvuon | gate, THẦN BẾP | ĐƯỢC PHONG THẦN BẾP |
-| 7 Có bản kể khác thì ông là ba ông đầu rau, tức ba h | 1 | teal | BA ÔNG, ĐẦU RAU | BẢN KỂ KHÁC |
-| 7 Có bản kể khác thì ông là ba ông đầu rau, tức ba h | 2 | bep | pot, 3 HÒN ĐẤT KÊ NỒI | BA HÒN ĐẤT KÊ NỒI |
+| 6 Chuyện kể rằng có ba người, hai ông và một bà, sốn | 1 | paper | HAI ÔNG, MỘT BÀ | CHUYỆN KỂ |
+| 6 Chuyện kể rằng có ba người, hai ông và một bà, sốn | 2 | red | CÓ TÌNH, CÓ NGHĨA | SỐNG CÓ TÌNH CÓ NGHĨA |
+| 6 Chuyện kể rằng có ba người, hai ông và một bà, sốn | 3 | sanvuon | gate, THẦN BẾP | ĐƯỢC PHONG THẦN BẾP |
+| 7 Có bản kể khác thì họ hóa thành ba ông đầu rau, tứ | 1 | teal | BA ÔNG, ĐẦU RAU | BẢN KỂ KHÁC |
+| 7 Có bản kể khác thì họ hóa thành ba ông đầu rau, tứ | 2 | bep | pot, 3 HÒN ĐẤT KÊ NỒI | BA HÒN ĐẤT KÊ NỒI |
 | 8 Hai bản không giống nhau, nhưng đều là người nhà ở | 1 | paper | HAI BẢN, KHÁC NHAU | KHÔNG GIỐNG NHAU |
 | 8 Hai bản không giống nhau, nhưng đều là người nhà ở | 2 | red | tick, ĐỀU LÀ NGƯỜI NHÀ | NGƯỜI NHÀ TRONG BẾP |
 | 9 Vì thế người ta không chỉ cúng ông, mà còn tiễn ôn | 1 | nhaviet | altar, CÚNG | KHÔNG CHỈ CÚNG ÔNG |
@@ -48,7 +48,6 @@ Không có nhân vật nói, không có cảnh chỉ khác camera. Nền chữ x
 | 22 Tóm lại. | 1 | teal | TÓM LẠI |  |
 | 23 Ông Táo là người nhà trong bếp. | 1 | bep | pot, NGƯỜI NHÀ | NGƯỜI NHÀ TRONG BẾP |
 | 24 Ông đi cuối năm để báo cáo rồi về ăn Tết. | 1 | sang | gate | ĐI CUỐI NĂM ĐỂ BÁO CÁO |
-| 24 Ông đi cuối năm để báo cáo rồi về ăn Tết. | 2 | khach2 | banhchung, mai | RỒI VỀ ĂN TẾT |
 | 25 Còn cá chép, ngựa hay đôi hia, chỉ là cách đi mà m | 1 | paper | head:ca, head:ngua, HIA | CÁ CHÉP, NGỰA, HIA |
 | 25 Còn cá chép, ngựa hay đôi hia, chỉ là cách đi mà m | 2 | red | CÁCH ĐI, MỖI NƠI MỘT KIỂU | CHỈ LÀ CÁCH ĐI |
 | 25 Còn cá chép, ngựa hay đôi hia, chỉ là cách đi mà m | 3 | sang | THEO ĐỜI SỐNG, animal2:ca, horse | CHỌN THEO ĐỜI SỐNG CỦA MÌNH |

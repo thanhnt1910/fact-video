@@ -101,7 +101,7 @@ sp.append([P('cong',[["arrow",150,340,560,340],LA(360,130,1.2)],hl="TIỄN NGƯ�
 sp.append([P('paper',[CP(130,250,.8),["txt","CÁ SỐNG",130,392,30,"#7a1a10"],HO(360,335,.75),["txt","NGỰA GIẤY",360,392,30,"#7a1a10"],CP(590,250,.8,-1),["txt","CÁ GIẤY",590,392,30,"#7a1a10"]],hl="NHÀ BẠN TIỄN BẰNG GÌ?"),
  P('red',[["q",360,200,170],CP(150,350,.5),HO(580,360,.45)],hl="BẠN CHỌN CÁCH NÀO?")])
 # 27 bình luận
-sp.append([P('khach2',[["zwall",200,300,1.2]],post=[["bubble",430,120,300,70,"Bình luận nhé!",30]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
+sp.append([P('khach2',[CP(150,300,.75,1),HO(380,385,.8,1),SU(590,370,.5)],post=[["bubble",430,90,300,70,"Bình luận nhé!",30]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
 
 # ---- tự khớp đồ vật vào khung 720x405 (bài học tập 4: cá chép bị cắt đáy) ----
 def _ext(o):

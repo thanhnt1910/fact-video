@@ -32,7 +32,8 @@ window.frame=function(t){
  const drawS=(S,tt)=>{const U=Math.min(1,Math.max(0,(tt-S.a)/(S.b-S.a)));g.save();g.translate(0,WY);g.beginPath();g.rect(0,0,720,405);g.clip();const z=1+.035*U;g.translate(360,202);g.scale(z,z);g.translate(-360,-202);window.TM=tt;SCENES[S.scene](U,tt,S.p||{});{const vg=g.createRadialGradient(360,202,170,360,202,470);vg.addColorStop(0,'rgba(60,20,10,0)');vg.addColorStop(1,'rgba(60,20,10,.28)');g.fillStyle=vg;g.fillRect(-40,-40,800,485)}g.restore()};
  if(pv){drawS(pv,t);window.XFO.getContext('2d').drawImage(cv,0,WY,720,405,0,0,720,405)}
  drawS(sc,t);
- if(pv){const a=1-(t-sc.a)/.35;g.save();g.globalAlpha=Math.max(0,a);g.drawImage(window.XFO,0,WY);g.restore()}
+ if(pv&&TL.fx&&ix%2==1){window.XFN=window.XFN||document.createElement('canvas');window.XFN.width=720;window.XFN.height=405;window.XFN.getContext('2d').drawImage(cv,0,WY,720,405,0,0,720,405);const k=Math.min(1,(t-sc.a)/.35),e=1-Math.pow(1-k,3);g.save();g.beginPath();g.rect(0,WY,720,405);g.clip();g.fillStyle='#2a0c08';g.fillRect(0,WY,720,405);g.drawImage(window.XFO,-e*720,WY);g.drawImage(window.XFN,720-e*720,WY);g.fillStyle='rgba(232,184,74,.9)';g.fillRect(720-e*720-4,WY,4,405);g.restore()}
+ else if(pv){const a=1-(t-sc.a)/.35;g.save();g.globalAlpha=Math.max(0,a);g.drawImage(window.XFO,0,WY);g.restore()}
 
  // thẻ điểm nhấn (phân tích) ở khung trên
  {let hl=null,hs=sc;for(let q=ix;q>=0;q--){if(window.PT_HL&&window.PT_HL[TL.scenes[q].scene]){hl=window.PT_HL[TL.scenes[q].scene];hs=TL.scenes[q];break}}if(hl){const k=Math.min(1,(t-hs.a)/.3);const ease=1-Math.pow(1-k,3);g.save();g.translate(W/2,310);g.scale(.85+.15*ease,.85+.15*ease);g.globalAlpha=ease;
@@ -43,6 +44,7 @@ window.frame=function(t){
  for(let i=0;i<TL.sent.length;i++){const[a,b0,tx]=TL.sent[i];const nx=TL.sent[i+1];const b=nx?nx[0]:b0+.6;if(t<a||t>=b)continue;const ch=window.ptChunks(tx);
   const tot=ch.reduce((x,c)=>x+c.length,0);let c0=a,txt=ch[ch.length-1];for(const c of ch){const e=c0+(b0-a)*c.length/tot;if(t<e){txt=c;break}c0=e}
   g.save();g.font='bold 50px "Noto Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const L=wrap(txt,W-80);const y0=WY+405+222-(L.length-1)*34;
+  if(TL.fx){let mw=0;L.forEach(l=>{mw=Math.max(mw,g.measureText(l).width)});g.fillStyle='rgba(20,6,4,.55)';const ph=L.length*68+10,pw=mw+56,py=y0-39;g.beginPath();g.roundRect?g.roundRect(W/2-pw/2,py,pw,ph,26):g.rect(W/2-pw/2,py,pw,ph);g.fill()}
   L.forEach((l,k)=>{g.lineWidth=11;g.strokeStyle='rgba(20,6,4,.9)';g.strokeText(l,W/2,y0+k*68);g.fillStyle='#fff8e6';g.fillText(l,W/2,y0+k*68)});g.restore()}
  // nguồn
  if(false&&TL.src){g.fillStyle='rgba(255,240,210,.75)';g.font='22px "Noto Sans",sans-serif';g.textAlign='center';const L=wrap(TL.src,W-60);L.forEach((l,k)=>g.fillText(l,W/2,H-70+k*28))}

@@ -1,12 +1,12 @@
-# Tập 20: Ngũ hành là gì, mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? (lời kể bản 2, chờ duyệt cổng C, 15/12/2026)
+# Tập 20: Ngũ hành là gì, mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? (lời kể bản 2, đã duyệt, 15/12/2026)
 
 [HOOK] Năm Giáp Tý, một nghìn chín trăm tám mươi tư, và năm Ất Sửu liền sau đó, hai năm liền nhau, đều mệnh Kim. Còn năm Tân Dậu, một nghìn chín trăm tám mươi mốt, thì can Tân thuộc Kim, chi Dậu cũng thuộc Kim, vậy mà mệnh lại là Mộc. Mệnh được tính ra sao?
 
-[NGŨ HÀNH LÀ GÌ] Trước hết, ngũ hành là gì? Là năm thứ người xưa thấy hằng ngày, gồm kim loại, cây, nước, lửa và đất, gọi là Kim, Mộc, Thủy, Hỏa, Thổ. Mỗi thứ có một tính riêng. Nước chảy xuống, lửa bốc lên, cây cong thẳng được, kim loại đổi hình được, đất để gieo trồng. Năm hành nuôi nhau và chế nhau, như nước dập được lửa. Người xưa còn gán hành cho cả mười can và mười hai chi dùng để gọi năm tháng. Tân và Dậu đều được gán Kim.
+[NGŨ HÀNH LÀ GÌ] Trước hết, ngũ hành là gì? Là năm thứ người xưa thấy hằng ngày, gồm kim loại, cây, nước, lửa và đất, gọi là Kim, Mộc, Thủy, Hỏa, Thổ. Mỗi thứ có một tính riêng. Nước chảy xuống, lửa bốc lên, cây cong thẳng được, kim loại đổi hình được, đất để gieo trồng. Năm hành nuôi nhau và chế nhau, như nước dập được lửa. Người xưa còn gắn hành cho cả mười can và mười hai chi dùng để gọi năm tháng. Tân và Dậu đều được gắn Kim.
 
-[VÒNG SÁU MƯƠI NĂM] Mười can ghép với mười hai chi thành một vòng sáu mươi năm. Mỗi cặp can chi được gắn một hành, qua cách gọi là nạp âm, kèm tên hình ảnh cho dễ nhớ, như Hải Trung Kim là vàng trong biển. Mỗi tên dùng cho hai năm liền nhau. Giáp Tý và Ất Sửu cùng là vàng trong biển, nên hai năm ấy cùng mệnh Kim. Mệnh tính theo năm âm lịch, nên người sinh trước Tết thì thuộc năm trước. Tết năm tám mươi tư rơi vào đầu tháng hai, người sinh tháng một năm ấy vẫn còn thuộc năm Quý Hợi.
+[VÒNG SÁU MƯƠI NĂM] Mười can đi cặp với mười hai chi, thành một vòng sáu mươi năm. Mỗi cặp can chi được gắn một hành, qua cách gọi là nạp âm, kèm tên hình ảnh cho dễ nhớ, như Hải Trung Kim là vàng trong biển. Mỗi tên dùng cho hai năm liền nhau. Giáp Tý và Ất Sửu cùng là vàng trong biển, nên hai năm ấy cùng mệnh Kim. Mệnh tính theo năm âm lịch, nên người sinh trước Tết thì thuộc năm trước. Tết năm tám mươi tư rơi vào đầu tháng hai, người sinh tháng một năm ấy vẫn còn thuộc năm Quý Hợi.
 
-[CÁCH TÍNH NHẨM] Có một cách tính nhẩm cho ra kết quả khớp với bảng ấy. Mỗi can có một số. Giáp Ất là một, Bính Đinh là hai, Mậu Kỷ là ba, Canh Tân là bốn, Nhâm Quý là năm. Mỗi chi cũng có số. Tý Sửu Ngọ Mùi là không, Dần Mão Thân Dậu là một, Thìn Tỵ Tuất Hợi là hai. Cộng hai số lại, quá năm thì trừ năm. Kết quả một là Kim, hai là Thủy, ba là Hỏa, bốn là Thổ, năm là Mộc. Giáp Tý thì một cộng không bằng một, ra Kim, đúng như vàng trong biển.
+[CÁCH TÍNH NHẨM] Có một cách tính nhẩm cho ra kết quả khớp với bảng ấy. Mỗi can có một số. Giáp Ất là một, Bính Đinh là hai, Mậu Kỷ là ba, Canh Tân là bốn, Nhâm Quý là năm. Mỗi chi cũng có số. Tý Sửu Ngọ Mùi là không, Dần Mão Thân Dậu là một, Thìn Tỵ Tuất Hợi là hai. Cộng hai số lại, quá năm thì trừ năm. Kết quả một là Kim, hai là Thủy, ba là Hỏa, bốn là Thổ, năm là Mộc. Giáp Tý thì một cộng không, được một, ra Kim, đúng như vàng trong biển.
 
 [CÂU ĐỐ] Giờ thử với năm Tân Dậu. Tân là bốn, Dậu là một, cộng lại là năm, tức Mộc. Hóa ra mệnh không lấy riêng hành của can hay của chi, mà lấy theo cả cặp. Vì thế can chi đều thuộc Kim vẫn mang mệnh Mộc.
 
@@ -35,6 +35,13 @@
 | Cách tính nhẩm | Bảng số, trừ 5, tra 1 đến 5 | Có chép; tự kiểm 14 cặp lấy từ bảng nguồn khớp; khớp cả 60 cặp với danh sách nạp âm mình nhớ (chưa có bảng nguồn đủ 60 để đối chiếu) | batdongsan |
 | Câu đố | Tân Dậu = 4+1 = 5 = Mộc | Tự tính; nạp âm Thạch Lựu Mộc | batdongsan, Hoàng Hà Mobile |
 | Góc nhìn | Ngũ hành là bộ tên gọi; mệnh là nhãn | **Phân tích riêng của kênh** | màu, hướng, vị có trong Wikipedia, bảng can, bài Nam Bộ |
+
+## Sửa sau lần thu giọng đầu (15/12/2026, nhận dạng giọng)
+| Câu | Trước | Sau | Vì sao |
+|---|---|---|---|
+| Cách tính Giáp Tý | "một cộng không bằng một" | "một cộng không, được một" | Nhận dạng nghe thành "bằng không"; số kết quả của phép tính phải đúng |
+| Gán hành | "gán" | "gắn" | Nhận dạng nghe thành "gắn" cả hai lần; thống nhất một từ |
+| Mười can | "ghép với" | "đi cặp với" | Nhận dạng nghe thành "kết với" |
 
 ## Đã bỏ
 Màu, hướng, nghề, tính cách hợp mệnh; mệnh nào hợp hay khắc mệnh nào; tên 30 nạp âm (chỉ nêu Hải Trung Kim); hai cách tính cổ trong sách cũ; vì sao hai năm chung nạp âm; năm cụ thể của Hồng phạm và Trâu Diễn; mâm ngũ quả; ngày Tết năm Ất Sửu (chưa tra, lời kể không nêu).

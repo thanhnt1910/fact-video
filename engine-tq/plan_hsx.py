@@ -8,7 +8,7 @@ assert len(SH)==len(S)
 pend=[];c=0
 for p in E['paras']:c+=len(p);pend.append(c)
 norm=lambda w:re.sub(r'[^\w]','',w.lower())
-A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13d',104:'mpt2d',105:'mpt19b',106:'mpt4c',107:'mpt20b'}.get(k) or f'mhs{k}')+'.json'))
+A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13d',104:'mpt2d',105:'mpt19b',106:'mpt4c',107:'mpt20b',108:'mpt4v3'}.get(k) or f'mhs{k}')+'.json'))
 aw=[(norm(w),s,e) for s,e,w in A if norm(w)]
 sw=[];sid=[]
 for i,s in enumerate(S):
@@ -33,7 +33,8 @@ for i in range(N-1):
     if sent[i][1]>sent[i+1][0]-.03:sent[i][1]=round(sent[i+1][0]-.03,2)
 # vùng mỗi câu: [bắt đầu, bắt đầu câu sau)
 reg=[0.0]+[sent[i][0] for i in range(1,N)]+[T]
-cnt=[max(1,math.ceil((reg[i+1]-reg[i])/2.9)) for i in range(N)]
+cnt=[max(1,math.ceil((reg[i+1]-reg[i])/(4.4 if k>=108 else 2.9))) for i in range(N)]
+if k==108: cnt[12]=3
 if len(sys.argv)==2:
     print('T',T,'matched',len(first),N,'tổng cảnh',sum(cnt))
     for i in range(N):print(i,cnt[i],round(reg[i+1]-reg[i],1),S[i])
@@ -45,7 +46,7 @@ for i in range(N):
     assert len(SP[i])==cnt[i],(i,len(SP[i]),cnt[i],S[i])
     d=(reg[i+1]-reg[i])/cnt[i]
     for j,sp in enumerate(SP[i]):
-        a=reg[i]+j*d;b=reg[i]+(j+1)*d;assert b-a<=3.0,(i,b-a)
+        a=reg[i]+j*d;b=reg[i]+(j+1)*d;assert b-a<=(4.6 if k>=108 else 3.0),(i,b-a)
         sp=dict(sp);sp['id']=f'e{k}s{len(flat)}';flat.append(sp)
         scenes.append({'a':round(a,3),'b':round(b,3),'scene':sp['id'],'p':{'nt':1},'label':'','dark':0,'cam':{'k':'wide','z0':1.0,'z1':1.06}})
 vi=pend[0]   # chỉ số câu đầu của đoạn 2 = câu "Có."/"Không có."

@@ -2,7 +2,7 @@
 
 [HOOK] Cuối năm, nhà nào cũng tiễn ông Táo về trời. Nhà thì thả cá chép, nhà thì đốt ngựa giấy, nhà thì dâng mũ áo và đôi hia. Cùng tiễn một ông, sao mỗi nơi một kiểu?
 
-[TIỄN AI] Trước hết, ông Táo là ai? Là vị thần coi việc bếp núc, nhưng người Việt không coi ông là thần xa lạ. Chuyện kể rằng có ba người, hai ông và một bà, sống có tình có nghĩa nên được phong làm thần bếp. Có bản kể khác thì họ hóa thành ba ông đầu rau, tức ba hòn đất kê nồi. Hai bản không giống nhau, nhưng đều là người nhà ở trong bếp. Vì thế người ta không chỉ cúng ông, mà còn tiễn ông.
+[TIỄN AI] Trước hết, ông Táo là ai? Là vị thần coi việc bếp núc, nhưng người Việt không coi ông là thần xa lạ. Chuyện kể rằng có ba người, hai ông và một bà, sống có tình có nghĩa nên được phong làm thần bếp. Có chuyện kể khác thì họ hóa thành ba ông đầu rau, tức ba hòn đất kê nồi. Hai chuyện không giống nhau, nhưng đều là người nhà ở trong bếp. Vì thế người ta không chỉ cúng ông, mà còn tiễn ông.
 
 [ĐI ĐÂU, VÌ SAO CUỐI NĂM] Vậy ông đi đâu? Người xưa tin rằng cuối năm ông lên trời, báo với Ngọc Hoàng chuyện trong nhà một năm qua, rồi đến đêm giao thừa thì trở lại. Nhìn theo đời thường, cuối năm là lúc nhà nào cũng lau bếp, dọn nhà, nhìn lại một năm. Ông đi báo cáo, cả nhà có thêm lý do để dừng lại sửa soạn đón Tết. Và có lẽ ông đi ngày hai mươi ba, để còn kịp về trước giao thừa.
 

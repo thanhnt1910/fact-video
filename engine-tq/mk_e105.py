@@ -1,196 +1,189 @@
-import json,sys
-def S(bg,o=None,f=None,post=None,hl=None,cam=None):
+import json
+def P(bg,o=None,hl=None,cam=None,post=None):
     d={"pt":1,"bg":bg}
     if o:d["o"]=o
-    if f:d["f"]=f
-    if post:d["post"]=post
     if hl:d["hl"]=hl
     if cam:d["cam"]=cam
+    if post:d["post"]=post
     return d
-def F(c,x,y,s,e,**k):return [c,x,y,s,e,k]
-T,BA,BN='vn_kid','vn_grandma','vn_grandpa'
-MAI=lambda x,s=1.0:["mai",x,388,s]
-LAN=lambda x:["lantern",x,80,1.0]
 TX=lambda t,x,y,sz,c="#ffd25a":["txt",t,x,y,sz,c]
 AN=lambda k,x,y,s,f=1:["animal",k,x,y,s,f]
+A2=lambda k,x,y,s,f=1:["animal2",k,x,y,s,f]
+H=lambda k,x,y,s=1.0,lab=None:["head",k,x,y,s,lab] if lab else ["head",k,x,y,s]
 W="#ffffff";DK="#7a1a10"
-def P(bg,o=None,f=None,hl=None,post=None,cam=None):return S(bg,o,f,post,hl,cam)
+ALL=['chuot','trau','ho','meo','rong','ran','ngua','de','khi','ga','cho','lon']
+def grid(x0,y0,dx,dy,s,ks=ALL,cols=4):
+    return [H(k,x0+(i%cols)*dx,y0+(i//cols)*dy,s) for i,k in enumerate(ks)]
 sp=[]
-# 0
-sp.append([P('khach2',[MAI(80),LAN(360),["phone",330,285,.45,"tho"]],[F(T,260,388,2.1,"smile"),F(BA,500,388,2.4,"smile",face=-1)],hl="CHIỀU BA MƯƠI TẾT"),
- P('khach',[["phone",370,275,.5,"tho"]],[F(T,300,388,2.2,"smile"),F(BA,480,388,2.5,"neutral",face=-1)],hl="TÈO KHOE ĐIỆN THOẠI")])
-# 1
-sp.append([P('khach2',[["phone",360,200,1.3,"tho","NĂM MÃO"]],[],hl="NĂM MÃO: CON THỎ",cam=[1.4,360,200,0]),
- P('khach',[["q",520,150,100]],[F(T,300,388,2.4,"smile"),F(BA,460,388,2.5,"doubt",face=-1)])])
-# 2
-sp.append([P('khach2',[["excl",330,140,1.0]],[F(BA,420,388,2.6,"anger"),F(T,250,388,2.2,"shock")],hl="BÀ GIẬT ĐIỆN THOẠI"),
- P('khach',[["phone",290,250,.5,"tho"]],[F(BA,380,388,2.7,"shout",talk=1),F(T,540,388,2.1,"shock",face=-1)],post=[["bubble",360,60,300,56,"Mèo chứ!",30]],hl="MÈO CHỨ!")])
-# 3
-sp.append([P('red',[TX("MÃO",360,150,100),AN('meo',360,388,2.6)],[],hl="MÃO LÀ CON MÈO"),
- P('teal',[TX("MÃO = MÈO",360,150,80),["tick",360,300,1.4]],[])])
-# 4
-sp.append([P('khach2',[["q",450,130,100]],[F(T,360,388,2.7,"doubt")],hl="TÈO NGƠ NGÁC"),
- P('khach',[["q",360,110,100]],[F(T,300,388,2.5,"doubt"),F(BA,470,388,2.4,"neutral",face=-1)])])
-# 5
-sp.append([P('khach',[["phone",130,250,.8,"tho","NĂM MÃO"],["q",360,110,100]],[F(T,300,388,2.2,"doubt"),F(BA,520,388,2.5,"anger",face=-1)],hl="SAO LÀ THỎ, SAO LÀ MÈO"),
- P('paper',[AN('tho',200,330,2.6),AN('meo',520,330,2.6,-1),["q",360,200,160]],[])])
-# 6
-sp.append([P('khach',[["teatable",600,388,1.0]],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.2,"smile",face=-1)],hl="BÀ KỂ CHO TÈO NGHE"),
- P('khach2',[MAI(600),LAN(300)],[F(BA,260,388,2.5,"smile"),F(T,400,388,2.1,"neutral",face=-1)])])
-# 7
-sp.append([P('red',[["wheel",360,215,175,-1,{}]],[],hl="MƯỜI HAI CON GIÁP = MƯỜI HAI CHI"),
- P('paper',[["wheel",360,215,175,3,{"n":4}]],[],hl="TÝ, SỬU, DẦN, MÃO"),
- P('teal',[["wheel",360,215,175,-1,{"n":-1}]],[],hl="CỨ THẾ ĐẾN HỢI"),
- P('paper',[["wheel",360,215,150,11,{"arc":1}]],[],hl="HẾT MỘT VÒNG"),
- P('day',[["wheel",200,230,120,-1,{}],AN('chuot',520,388,2.4,-1)],[])])
-# 8
-sp.append([P('day',[["lich",360,200,1.5,"NĂM TÝ","GỌI NĂM"]],[],hl="GỌI NĂM"),
- P('paper',[TX("NĂM",360,230,120)],[])])
-# 9
-sp.append([P('paper',[TX("NĂM",190,150,70),TX("THÁNG",530,150,70),TX("NGÀY",190,290,70,W),TX("GIỜ",530,290,70,W)],[],hl="NĂM, THÁNG, NGÀY, GIỜ"),
- P('khach',[["lich",190,270,.9,"NĂM TÝ","LỊCH"],["clock",520,210,100,-1,None]],[])])
-# 10
-sp.append([P('paper',[["clock",360,210,150,-1,None]],[],hl="MỖI CHI = HAI TIẾNG"),
- P('red',[["clock",360,210,150,3,5]],[],hl="GIỜ MÃO"),
- P('sang',[["rooster",360,388,2.6],["sparkle",360,250,12]],[],hl="NĂM ĐẾN BẢY GIỜ SÁNG"),
- P('teal',[TX("5 → 7 GIỜ",360,230,100)],[])])
-# 11
-sp.append([P('paper',[["wheel",360,215,170,-1,{"spin":1}]],[],hl="MƯỜI HAI NĂM = MỘT VÒNG"),
- P('teal',[["wheel",200,215,150,0,{}],AN('chuot',540,330,2.6,-1)],[]),
- P('khach',[["lich",250,230,1.0,"NĂM TÝ","LỊCH MỚI"],MAI(600),AN('chuot',470,388,2.4,-1)],[],hl="LẠI TỪ NĂM CON CHUỘT")])
-# 12
-sp.append([P('red',[["scroll",360,215,1.4],TX("RẤT XƯA",360,225,60,DK)],[],hl="RẤT XƯA"),
- P('day',[["scroll",360,230,1.6]],[])])
-# 13
-sp.append([P('paper',[TX("CAN CHI",360,200,100),TX("NHÀ THƯƠNG",360,300,60,DK)],[],hl="CAN CHI TỪ THỜI NHÀ THƯƠNG"),
- P('day',[["relic",360,260,1.6]],[],cam=[1.4,360,220,0]),
- P('paper',[["timeline",360,215,560,[[.15,"CAN CHI"],[.8,"CON VẬT"]]]],[],hl="CON VẬT GẮN VỀ SAU"),
- P('teal',[TX("CAN CHI",200,150,64,W),["arrow",260,190,430,250],TX("CON VẬT",520,310,64)],[]),
- P('red',[TX("THỜI NHÀ THƯƠNG",360,230,64)],[])])
-# 14
-sp.append([P('khach',[["q",330,120,90]],[F(BA,330,388,2.6,"think"),F(T,480,388,2.1,"neutral",face=-1)],hl="LÝ DO GIẢN DỊ"),
- P('khach2',[MAI(80)],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.1,"smile",face=-1)])])
-# 15
-sp.append([P('paper',[TX("TÝ SỬU DẦN MÃO",360,110,56),TX("THÌN TỴ NGỌ MÙI",360,200,56),TX("THÂN DẬU TUẤT HỢI",360,290,56),["q",660,380,100]],[],hl="KHÓ NHỚ, KHÓ GỌI"),
- P('khach',[["sheet",470,280,1.2,"chi","CHI"]],[F(T,300,388,2.7,"doubt")])])
-# 16
-sp.append([P('teal',[AN('chuot',120,320,2.4),TX("TÝ",120,120,64),AN('trau',350,330,1.3),TX("SỬU",350,120,64),AN('meo',560,320,2.0),TX("MÃO",560,120,64)],[],hl="GẮN CON VẬT, DỄ NHỚ"),
- P('nhaviet',[AN('meo',500,388,2.2,-1)],[F(T,280,388,2.6,"smile")]),
- P('sanvuon',[["zwall",520,330,1.3]],[F(BA,300,388,2.6,"smile")],hl="KỂ CẢ NGƯỜI KHÔNG BIẾT CHỮ"),
- P('khach2',[["zwall",150,300,1.2]],[F(BA,360,388,2.5,"smile"),F(T,500,388,2.1,"smile",face=-1)])])
-# 17
-sp.append([P('red',[TX("TÝ → CHUỘT",360,150,70),TX("SỬU → TRÂU",360,250,70,W)],[],hl="MƯỜI HAI KÝ HIỆU = MƯỜI HAI CON VẬT"),
- P('teal',[["tick",360,150,2.0],TX("ĐỂ NHỚ",360,320,80)],[],hl="CON VẬT = CÁCH ĐỂ NHỚ"),
- P('paper',[["wheel",360,215,160,-1,{}]],[])])
-# 18
-sp.append([P('day',[AN('chuot',100,388,2.0),AN('trau',270,388,1.2),AN('meo',440,388,1.9),AN('tho',610,388,1.8)],[],hl="CUỘC THI CÁC LOÀI VẬT"),
- P('paper',[TX("CHUYỆN KỂ",360,230,100,DK)],[],hl="CHUYỆN KỂ")])
-# 19
-sp.append([P('heaven',[["gate",360,390,1.4]],[],hl="CỬA TRỜI"),
- P('day',[AN('chuot',100,388,2.0),AN('meo',300,388,2.0),AN('trau',540,388,1.3),["arrow",100,100,620,100]],[],hl="AI ĐẾN TRƯỚC ĐỨNG TRƯỚC"),
- P('paper',[TX("ĐẾN TRƯỚC",360,150,84),TX("ĐỨNG TRƯỚC",360,260,84,W)],[])])
-# 20
-sp.append([P('sanvuon',[AN('meo',190,388,2.6),AN('chuot',520,388,2.8,-1)],[],hl="MÈO CÙNG CHUỘT ĐI THI"),
- P('lake',[AN('meo',200,388,2.6),AN('chuot',330,388,2.6)],[]),
- P('night',[AN('meo',220,388,2.6,-1),AN('chuot',500,388,2.8),["excl",360,160,1.0]],[],hl="THÀNH KẺ THÙ"),
- P('paper',[AN('meo',180,330,2.8),AN('chuot',540,330,3.0,-1),["cross",360,200,2.0]],[]),
- P('red',[TX("KẺ THÙ",360,230,100)],[])])
-# 21
-sp.append([P('paper',[["book",360,205,1.2,"CỔ|TÍCH"]],[],hl="ĐÂY CHỈ LÀ CHUYỆN KỂ")])
-# 22
-sp.append([P('nhaviet',[AN('meo',380,388,2.8)],[]),
- P('khach',[AN('meo',600,388,1.8,-1)],[F(BA,250,388,2.6,"smile"),F(T,430,388,2.1,"smile",face=-1)],hl="MÈO CÓ CHỖ TRONG CHUYỆN NGƯỜI VIỆT")])
-# 23
-sp.append([P('paper',[TX("MÃO",360,190,120),["q",570,150,130]],[],hl="VÌ SAO MÃO LÀ MÈO"),
- P('khach2',[["sheet",480,280,1.3,None,"MÃO"],["pen",420,300,1.4,-.5]],[F(T,300,388,2.6,"think")])])
-# 24
-sp.append([P('red',[TX("MÃO",360,130,90,W),AN('tho',360,388,2.4)],[],hl="Ở NHIỀU NƠI: MÃO LÀ THỎ"),
- P('paper',[["wheel",360,215,170,3,{}]],[])])
-# 25
-sp.append([P('red',[TX("MÃO",360,130,90),AN('meo',360,388,2.6)],[],hl="Ở TA: MÈO"),
- P('red',[TX("Ở TA: MÈO",360,230,100)],[])])
-# 26
-sp.append([P('teal',[["bubble",130,210,200,80,"CÁCH 1",34],["bubble",360,210,200,80,"CÁCH 2",34],["bubble",590,210,200,80,"CÁCH 3",34]],[],hl="MỖI NƠI MỘT KIỂU"),
- P('teal',[TX("MỖI NƠI",360,150,84),TX("MỘT KIỂU",360,270,84,W)],[])])
-# 27
-sp.append([P('paper',[TX("MÃO",110,215,72),TX("MẸO",360,215,72,W),TX("MÈO",610,215,72),["arrow",190,150,270,150],["arrow",450,150,530,150]],[],hl="NGHE GẦN TIẾNG MÈO"),
- P('khach',[],[F(T,300,388,2.6,"smile"),F(BA,460,388,2.5,"smile",face=-1)]),
- P('khach2',[AN('meo',360,388,2.6),["bubble",470,130,120,50,"meo",30]],[]),
- P('red',[TX("MẸO ≈ MÈO",360,230,84)],[])])
-# 28
-sp.append([P('sanvuon',[["lua",0,720,330,3]],[],hl="XỨ TA TRỒNG LÚA"),
- P('nhaviet',[["bolua",300,388,1.6],AN('chuot',480,388,2.2,-1),["excl",400,120,1.0]],[]),
- P('cong',[["bolua",130,388,1.6],AN('meo',380,388,2.4,-1),AN('chuot',600,388,1.9,-1)],[],hl="MÈO BẮT CHUỘT GIỮ LÚA"),
- P('sanvuon',[["lua",0,720,330,2],AN('tho',600,300,1.2),["q",360,100,100]],[],hl="ÍT AI THẤY THỎ"),
- P('paper',[["bolua",360,360,2.4]],[])])
-# 29
-sp.append([P('paper',[AN('chuot',200,330,3.0),AN('tho',520,330,3.0,-1)],[],hl="CÙNG LOÀI GẶM NHẤM"),
- P('red',[["lich",190,215,.9,"NĂM TÝ","LỊCH"],["lich",530,215,.9,"NĂM MÃO","LỊCH"]],[]),
- P('teal',[AN('tho',240,330,2.6),["cross",240,220,1.6],AN('meo',520,330,2.6,-1)],[],hl="KHÔNG MUỐN HAI NĂM GIỐNG NHAU")])
-# 30
-sp.append([P('sanvuon',[["plow",380,388,1.4]],[],hl="SỬU Ở TA LÀ TRÂU"),
- P('sanvuon',[AN('trau',480,388,1.5)],[F(BN,220,388,2.6,"smile")]),
- P('paper',[AN('trau',260,330,1.9),TX("KÉO CÀY",520,230,70)],[],hl="TRÂU: CON VẬT KÉO CÀY")])
-# 31
-sp.append([P('khach',[["q",470,130,100]],[F(T,330,388,2.7,"smile")],hl="TUỔI CON GÌ?"),
- P('paper',[TX("NĂM SINH",360,150,80),TX("= CON GIÁP",360,260,80,W)],[])])
-# 32
-sp.append([P('day',[["lich",360,200,1.5,"ÂM LỊCH","LỊCH"]],[],hl="TÍNH THEO ÂM LỊCH"),
- P('teal',[["timeline",360,215,560,[[.5,"TẾT"],[.12,"NĂM TRƯỚC"],[.88,"NĂM SAU"]]]],[]),
- P('paper',[["baby",260,330,2.2],["arrow",330,250,430,250],TX("NĂM TRƯỚC",560,230,56)],[],hl="SINH TRƯỚC TẾT: CON GIÁP NĂM TRƯỚC")])
-# 33
-sp.append([P('paper',[["zwall",360,360,2.4],["bubble",130,70,100,50,"...",30],["bubble",590,70,100,50,"...",30]],[],hl="GÁN TÍNH CÁCH"),
- P('khach',[["zwall",600,300,1.0]],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.1,"smile",face=-1)])])
-# 34
-sp.append([P('khach',[],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.1,"smile",face=-1)],hl="NGHE CHO VUI"),
- P('paper',[TX("TÍNH CÁCH",360,200,90),["q",600,120,110]],[]),
- P('teal',[["tick",190,150,1.6],TX("CHO VUI",190,300,50),["cross",530,150,1.6],TX("CHỨNG MINH",530,300,40,W)],[],hl="CHO VUI, KHÔNG PHẢI ĐÃ CHỨNG MINH"),
- P('paper',[["bubble",200,150,260,70,"Tuổi gì?",30],["bubble",520,260,260,70,"Tuổi Mão!",30]],[])])
-# 35
-sp.append([P('paper',[["q",360,250,200]],[],hl="GÓC NHÌN NẾP XƯA")])
-# 36
-sp.append([P('day',[["wheel",450,230,130,-1,{}],["arrow",40,230,290,230]],[],hl="ĐẾN TỪ RẤT XA"),
- P('nhaviet',[["wheel",480,300,90,-1,{}]],[]),
- P('red',[TX("KHÔNG GIỮ NGUYÊN",360,230,64)],[],hl="KHÔNG GIỮ NGUYÊN")])
-# 37
-sp.append([P('paper',[AN('tho',180,330,2.6),["arrow",270,250,440,250],AN('meo',560,330,2.6,-1)],[],hl="THỎ → MÈO"),
- P('teal',[AN('bo',180,330,1.5),["arrow",300,250,440,250],AN('trau',560,330,1.5,-1)],[],hl="BÒ → TRÂU"),
- P('teal',[["wheel",360,215,170,3,{}]],[]),
- P('nhaviet',[AN('meo',250,388,2.6),AN('trau',520,388,1.5,-1)],[],hl="CON VẬT GẶP MỖI NGÀY"),
- P('red',[TX("ĐỔI CON VẬT",360,230,84)],[])])
-# 38
-sp.append([P('khach',[],[F(T,360,388,2.7,"smile")],hl="AI CŨNG NHỚ TUỔI MÌNH"),
- P('khach2',[["zwall",360,330,2.2]],[]),
- P('nhaviet',[AN('meo',360,388,2.8),["sparkle",360,250,10]],[]),
- P('sanvuon',[AN('trau',360,388,1.8),["lua",0,720,330,2]],[]),
- P('teal',[["tick",360,150,1.8],TX("DỄ NHỚ",360,320,80)],[])])
-# 39
-sp.append([P('paper',[TX("TỪ XA ĐẾN",360,230,90)],[]),
- P('nhaviet',[["tick",360,250,1.6],TX("CỦA NHÀ MÌNH",360,110,56)],[],hl="Ở LÂU THÀNH CỦA NHÀ MÌNH"),
- P('red',[TX("Ở LÂU THÀNH NHÀ",360,230,64)],[])])
-# 40
-sp.append([P('khach',[],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.1,"think",face=-1)]),
- P('khach2',[["pen",430,300,1.4,-.5]],[F(T,360,388,2.7,"smile")])])
-# 41
-sp.append([P('khach',[["sheet",360,250,1.7,"meo","MÃO"]],[F(T,170,388,2.6,"smile")],cam=[1.4,360,230,0]),
- P('khach2',[["sheet",580,250,1.2,"meo","MÃO"]],[F(T,300,388,2.6,"smile",mx=430,walk=1)]),
- P('khach2',[["sheet",360,230,2.0,"meo","MÃO"],MAI(600)],[]),
- P('khach',[MAI(80)],[F(T,360,388,2.7,"smile")])])
-# 42
-sp.append([P('khach',[["sheet",580,250,1.0,"meo","MÃO"]],[F(BA,300,388,2.6,"smile"),F(T,450,388,2.2,"smile",face=-1)],hl="BÀ CƯỜI: MÈO THẾ MỚI ĐÚNG"),
- P('khach2',[["sheet",360,200,1.2,"meo","MÃO"],MAI(620)],[F(BA,200,388,2.6,"smile"),F(T,520,388,2.1,"smile",face=-1)])])
-# 43
-sp.append([P('red',[TX("TUỔI MÃO?",360,130,90),AN('meo',360,388,2.5)],[],hl="NHÀ BẠN AI TUỔI MÃO?"),
- P('teal',[TX("TUỔI SỬU?",360,130,90),AN('trau',360,388,1.6)],[])])
-# 44
-sp.append([P('khach2',[MAI(600)],[F(T,300,388,2.8,"smile")],post=[["bubble",430,100,260,60,"Bình luận nhé!",24]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
+# 0 Mười hai con giáp có chuột, trâu, rồng
+sp.append([P('red',grid(150,100,140,125,1.3),hl="MƯỜI HAI CON GIÁP"),
+ P('paper',[H('chuot',130,200,1.9,"CHUỘT"),H('trau',360,200,1.9,"TRÂU"),H('rong',590,200,1.9,"RỒNG")])])
+# 1 không có voi, không có cá
+sp.append([P('day',[A2('voi',300,388,1.6),["cross",360,200,2.6]],hl="KHÔNG CÓ CON VOI"),
+ P('lake',[A2('ca',360,360,2.0),["cross",360,220,2.6]],hl="KHÔNG CÓ CON CÁ")])
+# 2 Vì sao là mười hai con này
+sp.append([P('teal',[["wheel",360,215,170,-1,{}],["q",360,215,150]],hl="VÌ SAO LÀ MƯỜI HAI CON NÀY?"),
+ P('paper',grid(90,90,130,120,1.1)+[H('voi',640,120,1.3),H('ca',640,300,1.3),["q",640,215,100]])])
+# 3 mười hai con vật ứng với mười hai chi
+sp.append([P('paper',[["wheel",360,215,175,-1,{"n":-1}]],hl="MƯỜI HAI CON VẬT = MƯỜI HAI CHI"),
+ P('red',[H('chuot',130,130,1.3,"TÝ"),H('trau',290,130,1.3,"SỬU"),H('ho',450,130,1.3,"DẦN"),H('meo',610,130,1.3,"MÃO"),TX("TÝ, SỬU, DẦN, MÃO",360,320,56)]),
+ P('teal',[TX("... CỨ THẾ ĐẾN HỢI",360,130,64,W),H('lon',360,255,1.7,"HỢI")]),
+ P('paper',[["wheel",360,215,150,11,{"arc":1}]],hl="HẾT MỘT VÒNG")])
+# 4 gọi năm, tháng, ngày, giờ
+sp.append([P('paper',[TX("NĂM",190,150,70),TX("THÁNG",530,150,70),TX("NGÀY",190,290,70,W),TX("GIỜ",530,290,70,W)],hl="NĂM, THÁNG, NGÀY, GIỜ"),
+ P('khach',[["lich",190,270,.9,"NĂM TÝ","LỊCH"],["clock",520,210,100,-1,None]])])
+# 5 ba câu gộp lại
+sp.append([P('red',[TX("BA CÂU",360,150,100),TX("GỘP LẠI",360,290,100,W)],hl="BA CÂU HỎI"),
+ P('teal',[TX("1",160,215,150),TX("2",360,215,150,W),TX("3",560,215,150)])])
+# 6 Vì sao có con vật
+sp.append([P('paper',[TX("1",160,200,160,DK),H('chuot',520,200,2.0),TX("VÌ SAO CÓ CON VẬT?",360,340,48,DK)],hl="CÂU 1")])
+# 7 vì sao chỉ mười hai
+sp.append([P('teal',[TX("2",160,200,160),["wheel",520,215,120,-1,{}],TX("VÌ SAO CHỈ MƯỜI HAI?",360,360,44,W)],hl="CÂU 2")])
+# 8 vì sao đúng những con này
+sp.append([P('red',[TX("3",160,200,160),H('ho',470,160,1.6),H('khi',600,160,1.6),H('ca',470,280,1.6),H('lon',600,280,1.6),TX("VÌ SAO ĐÚNG NHỮNG CON NÀY?",360,360,30,W)],hl="CÂU 3")])
+# 9 hai câu đầu trả lời được
+sp.append([P('paper',[["tick",200,210,2.0],["tick",360,210,2.0],TX("CÂU 1, CÂU 2",360,330,60,DK)],hl="TRẢ LỜI ĐƯỢC")])
+# 10 câu ba một phần
+sp.append([P('teal',[TX("CÂU 3",360,150,100),["q",360,300,120]],hl="CHỈ TRẢ LỜI ĐƯỢC MỘT PHẦN"),
+ P('paper',[TX("MỘT PHẦN",360,215,110,DK)])])
+# 11 tên chi là ký hiệu khó nhớ
+sp.append([P('paper',[TX("TÝ SỬU DẦN MÃO",360,100,52),TX("THÌN TỴ NGỌ MÙI",360,190,52),TX("THÂN DẬU TUẤT HỢI",360,280,52),["q",660,380,100]],hl="KÝ HIỆU KHÓ NHỚ"),
+ P('red',[["sheet",360,215,1.7,"chi","CHI"]])])
+# 12 gắn mỗi chi một con vật ai cũng nhớ
+sp.append([P('teal',[H('chuot',140,200,1.5,"TÝ"),H('trau',360,200,1.5,"SỬU"),H('ho',580,200,1.5,"DẦN")],hl="GẮN CON VẬT VÀO CHI"),
+ P('paper',[H('meo',360,130,2.0),["tick",360,290,1.4],TX("AI CŨNG NHỚ",360,355,40,DK)]),
+ P('nhaviet',[["zwall",360,320,2.2]],hl="KỂ CẢ NGƯỜI KHÔNG BIẾT CHỮ")])
+# 13 cách đếm có trước, con vật gắn sau
+sp.append([P('red',[["timeline",360,215,560,[[.15,"CÁCH ĐẾM"],[.8,"CON VẬT"]]]],hl="CÁCH ĐẾM CÓ TRƯỚC"),
+ P('teal',[TX("CÁCH ĐẾM",200,150,64,W),["arrow",260,190,430,250],TX("CON VẬT",520,310,64)],hl="CON VẬT GẮN VÀO SAU")])
+# 14 cái móc để nhớ
+sp.append([P('paper',[TX("CÁI MÓC",360,170,100),TX("ĐỂ NHỚ",360,300,100,DK)])])
+# 15 mười hai con vì mười hai chi, tháng, canh giờ
+sp.append([P('teal',[["wheel",360,215,170,-1,{}]],hl="MƯỜI HAI CHI"),
+ P('day',[["lich",360,200,1.5,"12 THÁNG","NĂM"]],hl="MƯỜI HAI THÁNG"),
+ P('red',[["clock",360,215,160,-1,None],TX("12 CANH GIỜ",360,40,44)],hl="MƯỜI HAI CANH GIỜ")])
+# 16 thêm một con thì lệch vòng đếm
+sp.append([P('paper',[["wheel",230,215,150,-1,{}],H('voi',580,215,1.8),["arrow",450,215,520,215]],hl="THÊM MỘT CON THÌ LỆCH")])
+# 17 voi không có mặt, không phải vì voi kém
+sp.append([P('sanvuon',[A2('voi',330,388,1.5),["sparkle",360,150,12]],hl="VOI KHÔNG KÉM"),
+ P('red',[TX("KHÔNG PHẢI VÌ",360,150,64),TX("VOI KÉM",360,280,100,W)])])
+# 18 mười hai chỗ đã đủ
+sp.append([P('teal',[["wheel",360,215,170,-1,{}],["tick",360,215,2.4]],hl="MƯỜI HAI CHỖ ĐÃ ĐỦ")])
+# 19 chưa có lời đáp
+sp.append([P('paper',[["q",360,170,200],TX("VÌ SAO ĐÚNG NHỮNG CON NÀY?",360,350,34,DK)]),
+ P('teal',grid(110,110,150,120,1.1,ALL,4)),
+ P('red',[TX("CHƯA CÓ",360,150,100),TX("LỜI ĐÁP",360,290,100,W)],hl="CHƯA CÓ LỜI ĐÁP ĐƯỢC GHI LẠI")])
+# 20 ba cách giải thích
+sp.append([P('paper',[TX("3 CÁCH",360,150,110,DK),TX("GIẢI THÍCH",360,290,100)])])
+# 21 một, gần đời sống
+sp.append([P('sanvuon',[AN('trau',380,388,1.5),["lua",0,720,330,2]],hl="1. GẦN ĐỜI SỐNG")])
+# 22 hai, vật tổ
+sp.append([P('night',[H('ho',360,300,1.4),H('rong',360,190,1.4),H('ran',360,80,1.4),["sparkle",200,300,12],["sparkle",520,300,12]],hl="2. THỜ LÀM VẬT TỔ"),
+ P('red',[TX("VẬT TỔ",360,215,110)])])
+# 23 ba, giờ trong ngày, mẹo nhớ
+sp.append([P('paper',[["clock",360,215,150,0,0],H('chuot',590,120,1.3)],hl="CHUỘT: NỬA ĐÊM"),
+ P('day',[["clock",250,215,130,9,18],H('ga',560,215,1.8)],hl="GÀ: CHIỀU TÀ"),
+ P('teal',[TX("MẸO NHỚ",360,150,100),TX("KHÔNG PHẢI LÝ DO",360,290,56,W)],hl="3. GIỜ TRONG NGÀY")])
+# 24 chỉ cách một thử được bằng mắt
+sp.append([P('red',[["tick",360,150,2.0],TX("CÁCH 1: THỬ ĐƯỢC",360,320,60)],hl="THỬ BẰNG MẮT"),
+ P('paper',[TX("THỬ BẰNG MẮT",360,215,90,DK)])])
+# 25 sáu con vật nuôi, chuột trong kho lúa
+sp.append([P('sanvuon',[H('trau',110,240,1.1,"TRÂU"),H('ngua',220,240,1.1,"NGỰA"),H('de',330,240,1.1,"DÊ"),H('ga',440,240,1.1,"GÀ"),H('cho',550,240,1.1,"CHÓ"),H('lon',650,240,1.1,"LỢN")],hl="SÁU CON VẬT NUÔI"),
+ P('nhaviet',[["bolua",300,388,1.6],AN('chuot',480,388,2.2,-1),["excl",400,120,1.0]],hl="CHUỘT SỐNG TRONG KHO LÚA")])
+# 26 chỉ rồng không có thật
+sp.append([P('heaven',[A2('rong',360,300,1.5)],hl="CHỈ RỒNG KHÔNG CÓ THẬT")])
+# 27 phần lớn là con sống cạnh người
+sp.append([P('teal',[TX("PHẦN LỚN",360,150,100),TX("SỐNG CẠNH NGƯỜI",360,290,64,W)])])
+# 28 chuyện kể cuộc thi
+sp.append([P('day',[AN('chuot',120,388,1.9),AN('trau',300,388,1.2),A2('ho',470,388,1.1),AN('tho',640,388,1.8)],hl="CUỘC THI CÁC LOÀI VẬT"),
+ P('paper',[TX("CHUYỆN KỂ",360,230,100,DK)],hl="CHUYỆN KỂ")])
+# 29 cửa trời
+sp.append([P('heaven',[["gate",360,390,1.4]],hl="CỬA TRỜI"),
+ P('day',[AN('chuot',100,388,1.9),AN('meo',300,388,1.9),AN('trau',540,388,1.2),["arrow",100,100,620,100]],hl="ĐẾN TRƯỚC ĐỨNG TRƯỚC"),
+ P('red',[TX("ĐẠI DIỆN",360,150,100),TX("CHO MỘT NĂM",360,290,70,W)])])
+# 30 chuột trốn trên lưng trâu
+sp.append([P('lake',[AN('trau',330,388,1.5),AN('chuot',350,300,1.0)],hl="CHUỘT TRỐN TRÊN LƯNG TRÂU"),
+ P('day',[["gate",520,390,1.0],AN('chuot',250,330,2.2),["arrow",230,200,330,140]],hl="NHẢY XUỐNG SÁT ĐÍCH"),
+ P('teal',[H('chuot',360,170,2.6),TX("VỀ NHẤT",360,340,80)])])
+# 31 trâu về nhì không hay biết
+sp.append([P('sanvuon',[AN('trau',360,388,1.6),["q",460,140,100]],hl="TRÂU VỀ NHÌ, KHÔNG HAY BIẾT")])
+# 32 rồng dừng lại cứu dân
+sp.append([P('heaven',[A2('rong',360,300,1.4)],hl="RỒNG BIẾT BAY"),
+ P('red',[TX("DỪNG LẠI CỨU DÂN",360,215,64)]),
+ P('teal',[H('rong',250,215,2.0),TX("THỨ NĂM",520,215,70)])])
+# 33 chó mải chơi, lợn ngủ
+sp.append([P('lake',[A2('cho',360,388,1.5),["sparkle",230,330,12],["sparkle",500,320,12]],hl="CHÓ MẢI CHƠI DƯỚI NƯỚC"),
+ P('night',[A2('lon',360,388,1.6),TX("z z z",500,250,60,W)],hl="LỢN NGỦ, VỀ CUỐI")])
+# 34 mèo và chuột
+sp.append([P('day',[AN('meo',200,388,2.4),AN('chuot',520,388,2.4,-1)],hl="MÈO CÙNG CHUỘT ĐI THI"),
+ P('lake',[AN('meo',160,388,1.6),AN('chuot',500,388,2.4)],hl="CHUỘT BỎ MÈO LẠI"),
+ P('night',[AN('meo',250,388,2.4,-1),AN('chuot',520,388,2.4),["excl",360,160,1.0]],hl="THÀNH KẺ THÙ"),
+ P('paper',[AN('meo',180,330,2.6),AN('chuot',540,330,2.8,-1),["cross",360,200,2.0]])])
+# 35 các bản kể không giống nhau
+sp.append([P('paper',[["bubble",130,210,200,80,"BẢN 1",34],["bubble",360,210,200,80,"BẢN 2",34],["bubble",590,210,200,80,"BẢN 3",34]],hl="CÁC BẢN KỂ KHÔNG GIỐNG NHAU"),
+ P('teal',[TX("CHỈ GIẢI THÍCH",360,150,70),TX("THỨ TỰ",360,290,100,W)]),
+ P('red',[TX("KHÔNG NÓI VÌ SAO",360,150,60),TX("CHỌN CON NÀO",360,290,80,W)])])
+# 36 gán tính nết để dễ nhớ
+sp.append([P('paper',[H('chuot',130,200,1.5),["bubble",130,90,170,50,"mưu mẹo",24],H('rong',360,200,1.5),["bubble",360,90,170,50,"cứu dân",24],H('lon',590,200,1.5),["bubble",590,90,170,50,"ham ngủ",24]],hl="MỖI CON MỘT TÍNH NẾT"),
+ P('teal',[TX("TÍNH NẾT",360,150,100),TX("= DỄ NHỚ VỊ TRÍ",360,290,56,W)]),
+ P('red',[["zwall",360,330,2.4]])])
+# 37 người Việt không giữ nguyên
+sp.append([P('red',[TX("NGƯỜI VIỆT",360,150,90),TX("KHÔNG GIỮ NGUYÊN",360,290,54,W)],hl="NGƯỜI VIỆT KHÔNG GIỮ NGUYÊN")])
+# 38 Mão ở nhiều nơi là thỏ, ở ta là mèo
+sp.append([P('paper',[AN('tho',180,330,2.6),["arrow",280,250,440,250],AN('meo',560,330,2.6,-1)],hl="MÃO: THỎ → MÈO"),
+ P('teal',[["wheel",360,215,170,3,{}]])])
+# 39 Mão đọc là Mẹo gần mèo
+sp.append([P('red',[TX("MÃO",110,215,72),TX("MẸO",360,215,72,W),TX("MÈO",610,215,72),["arrow",190,150,270,150],["arrow",450,150,530,150]],hl="NGHE GẦN TIẾNG MÈO"),
+ P('khach2',[AN('meo',360,388,2.6),["bubble",470,130,120,50,"meo",30]])])
+# 40 xứ lúa nhà nào cũng nuôi mèo
+sp.append([P('nhaviet',[["bolua",200,388,1.6],AN('meo',450,388,2.4,-1)],hl="XỨ LÚA NHÀ NÀO CŨNG NUÔI MÈO"),
+ P('day',[["lua",0,720,330,3],AN('meo',360,330,1.8)])])
+# 41 Sửu là trâu kéo cày
+sp.append([P('sanvuon',[["plow",380,388,1.4]],hl="SỬU Ở TA LÀ TRÂU"),
+ P('paper',[AN('bo',180,330,1.5),["arrow",300,250,440,250],AN('trau',560,330,1.5,-1)],hl="BÒ → TRÂU")])
+# 42 truyền miệng, đổi cho gần đời mình
+sp.append([P('teal',[TX("TRUYỀN MIỆNG",360,215,90)],hl="CHỈ LÀ TRUYỀN MIỆNG"),
+ P('red',[TX("ĐỔI CHO GẦN",360,150,80),TX("ĐỜI MÌNH",360,290,100,W)]),
+ P('nhaviet',[AN('meo',250,388,2.6),AN('trau',520,388,1.5,-1)])])
+# 43 từ xa đến, ở lâu thành của nhà mình
+sp.append([P('day',[["wheel",450,230,130,-1,{}],["arrow",40,230,290,230]],hl="TỪ XA ĐẾN"),
+ P('nhaviet',[["wheel",480,300,90,-1,{}],["tick",250,250,1.6]],hl="Ở LÂU THÀNH CỦA NHÀ MÌNH")])
+# 44 tóm lại
+sp.append([P('paper',[TX("TÓM LẠI",360,215,120,DK)])])
+# 45 có con vật để dễ nhớ
+sp.append([P('teal',[H('chuot',200,215,2.0),TX("DỄ NHỚ",500,215,80)])])
+# 46 mười hai con vì mười hai chi
+sp.append([P('red',[["wheel",230,215,140,-1,{}],TX("12 CHI",590,170,60,W),TX("12 CON",590,260,60)],hl="12 CHI = 12 CON"),
+ P('paper',[["tick",360,215,3.0]])])
+# 47 những con người xưa gặp mỗi ngày
+sp.append([P('sanvuon',[AN('trau',300,388,1.5),["lua",0,720,330,2]],hl="NHỮNG CON GẶP MỖI NGÀY"),
+ P('nhaviet',[AN('meo',360,388,2.6)]),
+ P('day',[A2('cho',200,388,1.2),AN('trau',470,388,1.2)])])
+# 48 ảnh chụp đời sống
+sp.append([P('paper',[["zwall",360,360,2.6]],hl="ẢNH CHỤP ĐỜI SỐNG NGƯỜI XƯA"),
+ P('khach',[["zwall",360,300,1.8],["mai",620,388,1.0]])])
+# 49 nhà bạn ai tuổi gì
+sp.append([P('red',[TX("NHÀ BẠN",360,150,100),TX("AI TUỔI GÌ?",360,290,100,W)],hl="NHÀ BẠN AI TUỔI GÌ?")])
+# 50 con nào đáng đứng đầu hơn chuột
+sp.append([P('teal',[H('chuot',200,215,2.0),["q",360,215,120],H('rong',520,215,2.0)],hl="AI ĐÁNG ĐỨNG ĐẦU HƠN CHUỘT?"),
+ P('paper',grid(110,110,150,120,1.1))])
+# 51 bình luận
+sp.append([P('khach2',[["zwall",200,300,1.2]],post=[["bubble",430,120,300,70,"Bình luận nhé!",30]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
+import sys
 T0=[int(x) for x in open('t105_counts.txt').read().split()]
 assert len(T0)==len(sp),(len(T0),len(sp))
-for i,t in enumerate(T0):
-    sp[i]=sp[i][:t]
-bad=[(i,len(sp[i]),n) for i,n in enumerate(T0) if len(sp[i])!=n]
-assert not bad,('lệch số cảnh (câu,có,cần)',bad)
-json.dump(sp,open('specs/e105.json','w'),ensure_ascii=False)
-fl=[s for g in sp for s in g]
-k=lambda s:(s['bg'],len(s.get('f',[])))
-print('cảnh',len(fl),'liền kề cùng nền+số người:',sum(1 for a,b in zip(fl,fl[1:]) if k(a)==k(b)),'talk:',sum(1 for s in fl for f in s.get('f',[]) if f[5].get('talk')))
+out=[]
+for i,(pool,n) in enumerate(zip(sp,T0)):
+    if len(pool)<n:
+        print('thiếu cảnh câu',i,len(pool),'cần',n)
+    out.append(pool[:n])
+bad=[i for i,(p,n) in enumerate(zip(sp,T0)) if len(p)<n]
+assert not bad,bad
+# tránh liền kề cùng nền: đổi nền chữ xoay vòng
+TXT=['paper','red','teal']
+fl=[s for g in out for s in g]
+for a,b in zip(fl,fl[1:]):
+    if a['bg']==b['bg'] and b['bg'] in TXT:
+        b['bg']=[x for x in TXT if x!=a['bg']][0]
+json.dump(out,open('specs/e105.json','w'),ensure_ascii=False)
+print('cảnh',len(fl),'liền kề cùng nền:',sum(1 for a,b in zip(fl,fl[1:]) if a['bg']==b['bg']))

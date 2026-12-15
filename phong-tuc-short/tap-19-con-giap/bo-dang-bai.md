@@ -1,20 +1,20 @@
 # Bộ đăng bài tập 19
 
 ## Tiêu đề
-Vì sao năm Mão của người Việt là con mèo, không phải con thỏ? Tèo cãi bà ngày ba mươi Tết
+Vì sao mười hai con giáp chỉ có mười hai con này? Sao không có voi, không có cá?
 
 ## Mô tả
-Chiều ba mươi Tết, Tèo khoe điện thoại báo năm Mão là con thỏ, bà giật lấy: "Mèo chứ!" Vì sao cùng một chi Mão mà ở ta là mèo? Video kể mười hai con giáp là gì, dùng để gọi năm, tháng, ngày, giờ ra sao, vì sao người xưa gắn con vật vào mười hai chi, và những cách người ta giải thích chuyện thỏ thành mèo. Các cách giải thích đều là truyền miệng, mỗi nơi nói một kiểu, không phải kết luận khoa học.
-Nhà bạn ai tuổi Mão, hay tuổi Sửu? Bình luận cho Nếp Xưa biết nhé.
-#NepXua #PhongTucViet #ConGiap #Tet #VanHoaDanGian
+Mười hai con giáp có chuột, trâu, rồng nhưng không có voi, không có cá. Vì sao có con vật, vì sao chỉ có mười hai con, và vì sao đúng những con này? Video trả lời từng câu, kể chuyện cuộc thi của các loài vật (có nhiều bản kể khác nhau) và cách người Việt đổi thỏ thành mèo, bò thành trâu. Các cách giải thích về việc chọn con vật chỉ là giả thuyết, không phải kết luận khoa học.
+Nhà bạn ai tuổi gì? Theo bạn con nào đáng đứng đầu hơn con chuột? Bình luận cho Nếp Xưa biết nhé.
+#NepXua #PhongTucViet #ConGiap #12ConGiap #Tet #VanHoaDanGian
 
 ## Ảnh bìa
 `bia.jpg` (1080x1920), tạo bằng `kenh-nep-xua/bia-tap19.py`.
 
 ## Ba câu bình luận ví von
-1. Mười hai con giáp giống bảng mật khẩu của người xưa: gắn mỗi ký hiệu với một con vật để ai cũng nhớ, không cần biết chữ.
-2. Chuột mà có mèo canh lúa thì thỏ chen vào vòng giáp cũng như người lạ chen vào nhà: có thể dễ thương, nhưng nhà đã quen mèo rồi.
-3. Nghe "thỏ" hay "mèo" chỉ khác một chữ, mà cãi nhau ngày ba mươi thì còn nhanh hơn chạy đua đến cửa trời.
+1. Mười hai con giáp như bảng số điện thoại của người xưa: đúng mười hai chỗ, ai đến trước thì được ghi tên, voi đến muộn đành chịu.
+2. Chuột trốn trên lưng trâu mà vẫn về nhất, thì chuyện này ai cũng biết nhắc con chuột là thông minh hay là mánh khóe nhỉ?
+3. Gắn con vật vào mười hai ký hiệu khô khan cũng giống đặt biệt danh cho cả lớp: ai cũng nhớ, chỉ không ai nhớ lúc đặt là vì sao.
 
 ## Nguồn đã đối chiếu (15/12/2026)
 - Hoàng Hà Mobile, "12 con giáp: thứ tự, con vật, giờ tương ứng": mười hai chi, gọi năm, tháng, ngày, giờ; giờ Mão là năm đến bảy giờ sáng.

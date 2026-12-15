@@ -35,6 +35,12 @@ def cat(x,y,s):
 <g fill="#b86a18"><rect x="-18" y="-58" width="5" height="17"/><rect x="-4" y="-58" width="5" height="17"/><rect x="10" y="-58" width="5" height="17"/></g>
 <circle cx="35" cy="-62" r="7" fill="#fff"/><circle cx="50" cy="-62" r="7" fill="#fff"/><circle cx="37" cy="-62" r="3.6" fill="#2a1a10"/><circle cx="52" cy="-62" r="3.6" fill="#2a1a10"/>
 <circle cx="60" cy="-54" r="3.4" fill="#e8607a"/><g stroke="#3a2410" stroke-width="2"><line x1="56" y1="-52" x2="80" y2="-57"/><line x1="56" y1="-49" x2="80" y2="-45"/></g></g>'''
+def elephant(x,y,s):
+    return f'''<g transform="translate({x},{y}) scale({s})"><rect x="-50" y="-44" width="22" height="44" fill="#8a8f9a"/><rect x="-22" y="-44" width="22" height="44" fill="#8a8f9a"/><rect x="14" y="-44" width="22" height="44" fill="#8a8f9a"/><rect x="42" y="-44" width="22" height="44" fill="#8a8f9a"/>
+<ellipse cx="0" cy="-84" rx="76" ry="48" fill="#8a8f9a"/><circle cx="82" cy="-96" r="34" fill="#8a8f9a"/><ellipse cx="64" cy="-90" rx="20" ry="34" fill="#9a9fa8"/>
+<path d="M100 -84 Q122 -40 100 -20 L88 -26 Q102 -44 90 -80 Z" fill="#8a8f9a"/><path d="M96 -74 Q126 -70 128 -90" stroke="#f4ecd8" stroke-width="7" fill="none"/><circle cx="88" cy="-104" r="4" fill="#fff"/><circle cx="89" cy="-104" r="2" fill="#2a1a10"/></g>'''
+def fish(x,y,s):
+    return f'''<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="-50" rx="54" ry="32" fill="#4a8ad0"/><path d="M48 -50 L80 -78 L80 -22 Z" fill="#4a8ad0"/><circle cx="-28" cy="-58" r="8" fill="#fff"/><circle cx="-30" cy="-58" r="4" fill="#102040"/><path d="M-40 -44 A10 10 0 0 0 -30 -36" stroke="#2a5a98" stroke-width="4" fill="none"/></g>'''
 def rabbit(x,y,s):
     return f'''<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="-30" rx="32" ry="22" fill="#f6f2ee" stroke="#cfc6bc" stroke-width="3"/><circle cx="-32" cy="-32" r="10" fill="#f6f2ee" stroke="#cfc6bc" stroke-width="3"/><circle cx="30" cy="-50" r="16" fill="#f6f2ee" stroke="#cfc6bc" stroke-width="3"/>
 <ellipse cx="22" cy="-82" rx="6" ry="22" fill="#f6f2ee" stroke="#cfc6bc" stroke-width="3"/><ellipse cx="22" cy="-82" rx="3" ry="15" fill="#f0a8b4"/><ellipse cx="36" cy="-82" rx="6" ry="22" fill="#f6f2ee" stroke="#cfc6bc" stroke-width="3"/><ellipse cx="36" cy="-82" rx="3" ry="15" fill="#f0a8b4"/>
@@ -49,18 +55,18 @@ html=f'''<html><body style="margin:0"><div style="width:1080px;height:1920px;pos
 {lantern(110,200,1.8)}{lantern(970,200,1.8)}
 <rect x="40" y="440" width="1000" height="1140" rx="14" fill="#f6e8c8" stroke="#f2b84a" stroke-width="10"/>
 <rect x="60" y="460" width="960" height="1100" fill="#f2dfae"/>
-{wheel(540,880,400,3)}
+{wheel(540,880,400,-1)}
 <rect x="60" y="1330" width="960" height="230" fill="#cfa56c"/>{planks}
 <rect x="60" y="1326" width="960" height="10" fill="#6a3a22"/>
-{rabbit(190,1450,1.9)}
-{cat(620,1500,4.2)}
+{elephant(600,1500,2.7)}
+{fish(210,1440,2.2)}
 <g fill="#ffe890">{''.join(f'<path d="M{x} {y-14} l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>' for x,y in [(150,560),(930,620),(900,1230),(130,1240),(820,520)])}</g>
 </svg>
 <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
-{tag(175,1215,"thỏ?",True,-4)}{tag(900,1470,"mèo!",False,4)}
+{tag(190,1215,"cá?",True,-4)}{tag(800,1230,"voi?",False,4)}
 <g transform="translate(540,345)"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#f2b84a" stroke="#2a0c08" stroke-width="5"/><text x="0" y="14" text-anchor="middle" font-family="Noto Serif" font-weight="900" font-size="34" fill="#4a120d">PHONG TỤC · 19</text></g>
 </svg>
-<svg width="1080" height="60" style="position:absolute;left:0;top:1872px">{border(0,50)}</svg><div style="position:absolute;left:60px;right:60px;top:1590px;height:206px;border-radius:22px;background:#b82a1e;border:8px solid #f2b84a;box-shadow:0 0 0 6px #4a120d inset;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;font:900 90px/1.08 'Noto Serif',serif;color:#fff3d6;text-shadow:0 5px 0 #2a0c08"><div>Mười hai con giáp</div><div style="color:#ffd84a">VÌ SAO MÈO?</div></div>
+<svg width="1080" height="60" style="position:absolute;left:0;top:1872px">{border(0,50)}</svg><div style="position:absolute;left:60px;right:60px;top:1590px;height:206px;border-radius:22px;background:#b82a1e;border:8px solid #f2b84a;box-shadow:0 0 0 6px #4a120d inset;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;font:900 80px/1.08 'Noto Serif',serif;color:#fff3d6;text-shadow:0 5px 0 #2a0c08"><div>Mười hai con giáp</div><div style="color:#ffd84a">VÌ SAO CHỈ CÓ 12?</div></div>
 <div style="position:absolute;right:70px;top:1768px;width:88px;height:88px;border-radius:50%;background:#f2b84a;border:6px solid #4a120d;display:flex;align-items:center;justify-content:center;font:900 40px 'Noto Serif',serif;color:#4a120d">NX</div>
 <div style="position:absolute;left:70px;top:1818px;font:700 34px 'Noto Serif',serif;color:#f2b84a;letter-spacing:6px">NẾP XƯA</div>
 </div></body></html>'''

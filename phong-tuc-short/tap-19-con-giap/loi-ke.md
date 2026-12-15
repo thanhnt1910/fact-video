@@ -1,22 +1,22 @@
-# Tập 19 (bản 3, góc mười hai con giáp): lời kể, chờ duyệt cổng C
+# Tập 19 (bản 4, góc mười hai con giáp, rút gọn): lời kể, chờ duyệt cổng C
 
-[HOOK] Tối ba mươi Tết, Tèo nhìn tờ tranh mười hai con giáp dán trên tường. Cậu chỉ từng con, rồi quay sang hỏi bà. Sao chỉ có mười hai con thôi hả bà? Sao không có con voi, con cá? Bà cười, bảo cháu hỏi hay đấy.
+[HOOK] Tối ba mươi Tết, Tèo nhìn tờ tranh mười hai con giáp dán trên tường. Cậu hỏi bà. Sao chỉ có mười hai con thôi hả bà? Sao không có con voi, con cá? Bà cười, bảo cháu hỏi hay đấy.
 
-[CON GIÁP LÀ GÌ] Bà ngồi xuống, kể cho cháu nghe. Mười hai con giáp là mười hai con vật, ứng với mười hai chi, Tý, Sửu, Dần, Mão và cứ thế đến Hợi. Người xưa dùng chúng để gọi năm. Tháng, ngày và giờ cũng gọi theo chi, mỗi chi ứng với hai tiếng đồng hồ.
+[CON GIÁP LÀ GÌ] Bà ngồi xuống, kể cho cháu nghe. Mười hai con giáp là mười hai con vật, ứng với mười hai chi, Tý, Sửu, Dần, Mão và cứ thế đến Hợi. Người xưa dùng chúng để gọi năm, tháng, ngày và giờ.
 
-[BA CÂU HỎI] Bà nói, câu hỏi của cháu thật ra là ba câu gộp lại. Một, vì sao phải có con vật. Hai, vì sao chỉ có mười hai con. Ba, vì sao đúng những con này. Hai câu đầu trả lời được. Câu thứ ba thì chỉ trả lời được một phần.
+[BA CÂU HỎI] Bà bảo, câu hỏi của cháu là ba câu gộp lại. Vì sao có con vật? Vì sao chỉ có mười hai con? Vì sao đúng những con này? Hai câu đầu trả lời được. Câu thứ ba thì chỉ trả lời được một phần.
 
-[VÌ SAO CÓ CON VẬT] Câu đầu, vì sao phải có con vật. Mười hai tên chi vốn chỉ là ký hiệu, khó nhớ, khó gọi. Gắn cho mỗi chi một con vật thì ai cũng nhớ được, kể cả người không biết chữ. Cách đếm này rất xưa, còn con vật thì gắn vào về sau, và danh sách thuở đầu có chỗ khác ngày nay. Nói gọn, con vật là cái móc để nhớ mười hai ký hiệu.
+[VÌ SAO CÓ CON VẬT] Tên mười hai chi chỉ là ký hiệu, khó nhớ. Gắn cho mỗi chi một con vật thì ai cũng nhớ, kể cả người không biết chữ. Cách đếm có trước, con vật gắn vào sau. Con vật là cái móc để nhớ.
 
-[VÌ SAO LÀ MƯỜI HAI] Câu hai, vì sao chỉ có mười hai con. Vì cách đếm có đúng mười hai chi, mỗi chi một con vật. Số mười hai này khớp với mười hai tháng trong năm và mười hai canh giờ trong ngày. Thêm một con thì lệch cả vòng đếm. Vậy con voi không có mặt, không phải vì voi kém cỏi. Chỉ vì mười hai chỗ đã đủ.
+[VÌ SAO LÀ MƯỜI HAI] Chỉ có mười hai con vì chỉ có mười hai chi, khớp với mười hai tháng và mười hai canh giờ. Thêm một con thì lệch vòng đếm. Con voi không có mặt, không phải vì voi kém. Chỉ vì mười hai chỗ đã đủ.
 
-[VÌ SAO LÀ NHỮNG CON NÀY] Câu ba, vì sao đúng những con này, thì chưa có lời đáp được ghi lại. Người ta chỉ đưa ra ba cách giải thích. Cách thứ nhất, người xưa chọn những con gần đời sống của mình, nuôi trong nhà, ở ngoài ruộng, hay phá kho lúa. Cách thứ hai, đó là những con vật được thờ làm vật tổ, rồi đưa vào cách đếm. Cách thứ ba gắn mỗi con với một giờ trong ngày, như chuột ứng với nửa đêm, gà ứng với lúc chiều tà. Nhưng cách này được xem là lời giải thích đến sau, giống một mẹo để nhớ hơn là lý do chọn. Còn vật tổ thì khó đối chiếu, vì chẳng còn ai kể lại. Chỉ cách thứ nhất là có thể thử bằng mắt. Nhìn vào bảng, có sáu con vật nuôi, trâu, ngựa, dê, gà, chó, lợn. Thêm con chuột sống ngay trong kho lúa. Chỉ có rồng là không có thật. Phần lớn là con sống cạnh người.
+[VÌ SAO LÀ NHỮNG CON NÀY] Còn vì sao đúng những con này, thì chưa có lời đáp được ghi lại. Chỉ có ba cách giải thích. Một, chọn những con gần đời sống. Hai, đó là những con được thờ làm vật tổ. Ba, mỗi con ứng với một giờ trong ngày, nhưng cách này giống mẹo nhớ đến sau hơn là lý do chọn. Chỉ cách thứ nhất là thử được bằng mắt. Trong bảng có sáu con vật nuôi, thêm chuột sống trong kho lúa. Chỉ có rồng là không có thật. Phần lớn là con sống cạnh người.
 
-[CHUYỆN KỂ] Dân gian còn có chuyện kể về cuộc thi của các loài vật. Ngọc Hoàng mở hội thi, ai đến cửa trời trước thì đứng trước. Ở nước ta, chuyện kể có thêm mèo cùng chuột đi thi, và cũng từ cuộc thi ấy mà mèo với chuột thành kẻ thù. Chuyện này chỉ giải thích vì sao các con xếp theo thứ tự ấy. Nó không nói vì sao chọn con này mà không chọn con kia. Và nó cũng chỉ là chuyện kể.
+[CHUYỆN KỂ] Dân gian còn có chuyện kể về cuộc thi của các loài vật, ai đến cửa trời trước thì đứng trước. Ở nước ta có thêm mèo cùng chuột đi thi, rồi thành kẻ thù. Chuyện này chỉ giải thích thứ tự, không nói vì sao chọn con nào. Và nó chỉ là chuyện kể.
 
-[NGƯỜI VIỆT ĐỔI] Người Việt cũng không giữ nguyên. Chi Mão ở nhiều nơi là con thỏ, còn ở ta là con mèo. Có người bảo vì chữ Mão đọc là Mẹo, nghe gần tiếng mèo. Có người bảo xứ ta trồng lúa, nhà nào cũng nuôi mèo giữ lúa. Chi Sửu ở ta là con trâu, con vật kéo cày của xứ lúa nước. Các cách giải thích ấy cũng chỉ là truyền miệng. Nhưng nó cho thấy người ta đổi con vật cho gần đời mình. Một thứ từ xa đến, ở lâu thì thành của nhà mình.
+[NGƯỜI VIỆT ĐỔI] Người Việt cũng không giữ nguyên. Chi Mão ở nhiều nơi là con thỏ, còn ở ta là con mèo. Có người bảo vì Mão đọc là Mẹo, nghe gần tiếng mèo. Có người bảo xứ lúa nhà nào cũng nuôi mèo. Chi Sửu ở ta là con trâu, con kéo cày. Các cách ấy chỉ là truyền miệng, nhưng cho thấy người ta đổi con vật cho gần đời mình. Một thứ từ xa đến, ở lâu thì thành của nhà mình.
 
-[TÓM LẠI] Vậy nên bà tóm lại cho Tèo. Có con vật là để dễ nhớ. Chỉ có mười hai con vì chỉ có mười hai chi. Còn đúng những con này, có lẽ vì đó là những con người xưa gặp mỗi ngày. Bảng con giáp giống một tấm ảnh chụp đời sống của họ.
+[TÓM LẠI] Bà tóm lại cho Tèo. Có con vật để dễ nhớ. Có mười hai con vì có mười hai chi. Còn đúng những con này, có lẽ vì đó là những con người xưa gặp mỗi ngày. Bảng con giáp giống một tấm ảnh chụp đời sống của họ.
 
 [KẾT] Tèo nghĩ một lúc rồi cầm bút. Cậu vẽ thêm một con voi nhỏ ở góc tờ tranh. Bà bật cười, thế là thành mười ba con rồi!
 

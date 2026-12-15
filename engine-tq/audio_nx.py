@@ -43,9 +43,8 @@ def rain(d):
 prev=None
 for i,sc in enumerate(TL['scenes']):
     if i>=len(SP):break
-    s=SP[i];a,b=sc['a'],sc['b'];names=[o[0] for o in s.get('o',[])]
+    s=SP[i];a,b=sc['a'],sc['b'];names=[(o[1] if o[0]=='tw2' else o[0]) for o in s.get('o',[])]
     hl=s.get('hl')
-    if hl and hl!=prev:put(sf,sfxlib.get('ding')*.5,a+.12,.05)
     prev=hl or prev
     if 'broom' in names and 'dust' in names:
         for j in range(int((b-a)/.8)):put(sf,swish(),a+.2+j*.8,.16)
@@ -57,8 +56,15 @@ for i,sc in enumerate(TL['scenes']):
     if 'excl' in names:put(sf,sfxlib.get('pop'),a+.3,.12)
     if 'coin' in names or 'coins' in names:
         for j in range(3):put(sf,coin(),a+.3+j*.35,.06)
-    if 'sparkle' in names:put(sf,sfxlib.get('sparkle'),a+.2,.05)
+    if 'sparkle' in names:put(sf,sfxlib.get('sparkle'),a+.2,.04)
     if 'rain' in names:put(sf,rain(b-a),a,.025)
+    if 'rfthac' in names:put(sf,rain(b-a),a,.035)
+    if 'flame' in names or 'rfstove' in names:
+        for j in range(int((b-a)*7)):put(sf,thud()*.4*rng.random(),a+j*.14+rng.random()*.05,.05)
+    if 'horseO' in names or 'horseTaoO' in names:
+        for j in range(int((b-a)*3.2)):put(sf,sfxlib.get('clop'),a+.05+j*.31,.07)
+    if any(n in names for n in ('carpO','carpTaoO','rfbasin')):
+        for j in range(int((b-a)/.9)):put(sf,swish(.3)*.6,a+.1+j*.9,.07)
     if any(len(f)>5 and isinstance(f[5],dict) and f[5].get('walk') for f in s.get('f',[])):
         for j in range(int((b-a)*3.5)):put(sf,thud(),a+.1+j*.286,.1)
     if 'door' in names and 'coins' in names:pass

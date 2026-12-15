@@ -38,9 +38,10 @@ sp.append([P('sang',[BD(180,200,'ông','ÔNG',1.2),BD(360,200,'ông','ÔNG',1.2)
  P('sanvuon',[["gate",360,345,1.25],["rays2",360,170,300],BD(360,250,'bà','THẦN BẾP',.55)],hl="ĐƯỢC PHONG THẦN BẾP")])
 # 6 ba ông đầu rau
 sp.append([P('bep',[ST(360,390,1.5)],hl="BA ÔNG ĐẦU RAU"),
- P('night',[ST(360,385,1.4),["sparkle",360,120,12]],hl="BA HÒN ĐẤT KÊ NỒI")])
+ P('night',[ST(360,385,1.4),["sparkle",360,120,12]],hl="BA HÒN ĐẤT KÊ NỒI"),
+ P('sang',[ST(360,390,1.2),["sparkle",360,150,10]],hl="ĐẤT NUNG KÊ NỒI")])
 # 7 hai bản khác nhau, đều là người nhà
-sp.append([P('paper',[BD(60,140,'ông','',.5),BD(130,140,'ông','',.5),BD(200,140,'bà','',.5),["txt","BẢN 1",130,230,34,"#7a1a10"],ST(540,360,.75),["txt","BẢN 2",540,120,36,"#7a1a10"],["txt","≠",360,215,90,"#b82a1e"]],hl="HAI BẢN KHÁC NHAU"),
+sp.append([P('paper',[BD(60,140,'ông','',.5),BD(130,140,'ông','',.5),BD(200,140,'bà','',.5),["txt","CHUYỆN 1",130,230,32,"#7a1a10"],ST(540,360,.75),["txt","CHUYỆN 2",540,120,32,"#7a1a10"],["txt","≠",360,215,90,"#b82a1e"]],hl="HAI CHUYỆN KHÁC NHAU"),
  P('khach2',[["tick",200,200,2.2],ST(480,385,.9)],hl="ĐỀU LÀ NGƯỜI NHÀ TRONG BẾP")])
 # 8 không chỉ cúng mà còn tiễn
 sp.append([P('nhaviet',[["altar",360,392,1.4]],hl="KHÔNG CHỈ CÚNG ÔNG"),
@@ -53,7 +54,8 @@ sp.append([P('heaven',[["gate",360,350,1.3],["sparkle",360,180,12]],hl="LÊN TR�
  P('night',[["altar",360,395,1.3],LA(110,120),LA(610,120),["sparkle",360,150,12]],hl="ĐÊM GIAO THỪA TRỞ LẠI")])
 # 11 lau bếp, dọn nhà, nhìn lại
 sp.append([P('bep',[["broom",300,380,1.2,.3,.35],["dust",260,380,12],["pot",560,385,1.1]],hl="CUỐI NĂM LAU BẾP"),
- P('khach2',[["broom",520,390,1.2,-.2,.3],["dust",480,390,12],["lich",200,200,.9,"HẾT","MỘT NĂM"]],hl="DỌN NHÀ, NHÌN LẠI MỘT NĂM")])
+ P('khach2',[["broom",520,390,1.2,-.2,.3],["dust",480,390,12],["pot",200,395,.9]],hl="DỌN NHÀ"),
+ P('paper',[["lich",360,215,1.5,"HẾT","MỘT NĂM"]],hl="NHÌN LẠI MỘT NĂM")])
 # 12 thêm lý do dừng lại sửa soạn Tết
 sp.append([P('khach',[["mai",300,390,1.2],["banhchung",500,390,1.3],LA(630,120)],hl="THÊM LÝ DO ĐỂ DỪNG LẠI"),
  P('sang',[LA(180,140,1.2),LA(540,140,1.2),["banhchung",360,380,1.5],["sparkle",360,200,12]],hl="SỬA SOẠN ĐÓN TẾT")])
@@ -66,7 +68,8 @@ sp.append([P('cong',[["arrow",120,350,600,350],LA(360,130,1.2),["txt","?",600,28
 sp.append([P('heaven',[["gate",360,200,.8],["arrow",360,395,360,230],CP(360,385,.5,1)],hl="ĐƯỜNG LÊN TRỜI QUÁ XA"),
  P('sang',[["rays2",360,210,300],CP(360,230,1.5)],hl="CON VẬT CÓ PHÉP")])
 # 16 miền Bắc là cá chép
-sp.append([P('lake',[CP(360,320,2.1)],hl="MIỀN BẮC LÀ CÁ CHÉP")])
+sp.append([P('lake',[CP(360,320,2.1)],hl="MIỀN BẮC LÀ CÁ CHÉP"),
+ P('day',[CP(360,350,1.6),["sparkle",360,200,10]],hl="CÁ CHÉP SỐNG")])
 # 17 vượt Vũ Môn hóa rồng
 sp.append([P('night',[["gate",520,160,.7],["splash",230,350],CP(300,300,1.0,1,0)],hl="CÁ CHÉP VƯỢT VŨ MÔN"),
  P('heaven',[A2('rong',360,370,2.0),["sparkle",360,200,12]],hl="HÓA RỒNG THÌ BAY ĐƯỢC")])
@@ -85,7 +88,8 @@ sp.append([P('teal',[["txt","TÓM LẠI",360,215,110,"#ffd25a"]])])
 # 22 ông Táo là người nhà trong bếp
 sp.append([P('bep',[ST(360,390,1.3),LA(120,110,.9)],hl="NGƯỜI NHÀ TRONG BẾP")])
 # 23 đi cuối năm báo cáo rồi về ăn Tết
-sp.append([P('sang',[["gate",250,350,1.1],["arrow",340,300,470,300],["banhchung",560,380,1.3]],hl="ĐI BÁO CÁO RỒI VỀ ĂN TẾT")])
+sp.append([P('sang',[["gate",250,350,1.1],["arrow",340,300,470,300],["banhchung",560,380,1.3]],hl="ĐI BÁO CÁO RỒI VỀ ĂN TẾT"),
+ P('nhaviet',[["mai",300,390,1.2],["banhchung",500,390,1.3],LA(110,120),LA(610,120)],hl="VỀ ĂN TẾT")])
 # 24 cá chép, ngựa, hia chỉ là cách đi mà mỗi nơi chọn theo đời sống
 sp.append([P('paper',[CP(130,230,.85),HO(360,340,.8),SU(590,330,.5)],hl="CÁ CHÉP, NGỰA, HIA"),
  P('night',[CP(120,350,.55),HO(330,360,.5),SU(580,350,.35),["gate",360,170,.7],["arrow",360,280,360,200]],hl="CHỈ LÀ CÁCH ĐI"),

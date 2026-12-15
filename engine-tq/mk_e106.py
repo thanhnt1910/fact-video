@@ -102,6 +102,46 @@ sp.append([P('paper',[CP(130,250,.8),["txt","CÁ SỐNG",130,392,30,"#7a1a10"],H
  P('red',[["q",360,200,170],CP(150,350,.5),HO(580,360,.45)],hl="BẠN CHỌN CÁCH NÀO?")])
 # 27 bình luận
 sp.append([P('khach2',[["zwall",200,300,1.2]],post=[["bubble",430,120,300,70,"Bình luận nhé!",30]],hl="BÌNH LUẬN CHO MÌNH BIẾT")])
+
+# ---- tự khớp đồ vật vào khung 720x405 (bài học tập 4: cá chép bị cắt đáy) ----
+def _ext(o):
+    k=o[0]
+    if k=='carp': x,y,s=o[1],o[2],o[3]; return (x-140*s,x+145*s,y-96*s-4,y+62*s+4),3
+    if k=='paperhorse': x,y,s=o[1],o[2],o[3]; return (x-112*s,x+126*s,y-180*s,y+6*s),3
+    if k=='stove3': x,y,s=o[1],o[2],o[3]; return (x-135*s,x+135*s,y-250*s,y+16*s),3
+    if k=='gate': x,y,s=o[1],o[2],o[3]; return (x-122*s,x+122*s,y-212*s,y+2*s),3
+    if k=='altar': x,y,s=o[1],o[2],o[3]; return (x-112*s,x+112*s,y-235*s,y+2*s),3
+    if k=='badge': x,y,s=o[1],o[2],o[3]; return (x-58*s,x+58*s,y-58*s,y+92*s),3
+    if k=='suit':
+        x,y,S,w=o[1],o[2],o[3],o[4]
+        if w==1: return (x-140*S,x+140*S,y-100*S,y+3),3
+        if w==2: return (x-136*S,x+136*S,y-116*S,y+3),3
+        if w==3: return (x-34*S-36*S,x+60*S+98*S,y-114*S,y+3),3
+        return (x-122*S-70*S,x+140*S+60*S,y-72*S,y+3),3
+    return None,None
+def _fit(o):
+    e,si=_ext(o)
+    if not e: return
+    l,r,t,b=e;x0,x1,y0,y1=8,712,6,399
+    s=o[si]
+    h=b-t;w=r-l
+    f=min(1.0,(y1-y0)/h,(x1-x0)/w)
+    if f<1.0:
+        # thu nhỏ quanh điểm neo (x,y)
+        o[si]=s*f
+        e,_=_ext(o);l,r,t,b=e
+    dy=0
+    if b>y1: dy=y1-b
+    elif t<y0: dy=y0-t
+    o[2]+=dy
+    dx=0
+    if r>x1: dx=x1-r
+    elif l<x0: dx=x0-l
+    o[1]+=dx
+for g in sp:
+    for sc in g:
+        for o in sc.get('o',[]):
+            _fit(o)
 T0=[int(x) for x in open('t106_counts.txt').read().split()]
 assert len(T0)==len(sp),(len(T0),len(sp))
 bad=[(i,len(p),n) for i,(p,n) in enumerate(zip(sp,T0)) if len(p)<n]

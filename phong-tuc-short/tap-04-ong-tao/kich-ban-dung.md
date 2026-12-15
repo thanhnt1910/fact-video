@@ -1,8 +1,8 @@
-# Tập 4: kịch bản dựng (bản dựng thật, theo storyboard đạo diễn)
+# Tập 4: kịch bản dựng (bản dựng thật, kiểu tranh dân gian có chiều sâu)
 
-Storyboard gốc đã duyệt: `ke-hoach/nep-xua-tap04-storyboard-dao-dien.md`. Bản dựng dùng công cụ vẽ của kênh (nhân vật kiểu video mẫu, chuyển động theo khớp, miệng nhép theo giọng). Giọng Gemini Puck, đổi tông từng đoạn (mã giọng c2569001). Tổng thời lượng 97.4 giây, 32 cảnh.
+Theo `ke-hoach/nep-xua-tap04-storyboard-dao-dien-v2.md` (đã duyệt 16/12/2026). Công cụ vẽ của kênh: nhiều lớp xa gần trượt lệch, viền nâu, lớp giấy dó, ông Táo râu bạc dài, nhân vật nhép miệng theo giọng. Giọng Gemini Puck đổi tông từng đoạn (c2569001). Tổng 97.4 giây, 32 cảnh.
 
-Khác storyboard: thay vì cảnh quay thật, mỗi cảnh là hoạt cảnh vẽ; thời lượng cảnh theo mốc nhận dạng giọng; một số cảnh gộp hoặc tách theo độ dài câu. Không có chữ trong hình, chỉ có thẻ điểm nhấn và phụ đề ở hậu kỳ.
+Khác storyboard: cảnh là hoạt cảnh vẽ, độ dài cảnh theo mốc nhận dạng giọng; vài cảnh gộp hoặc tách theo độ dài câu. Không có chữ trong hình, chỉ có thẻ điểm nhấn và phụ đề.
 
 | # | Thời gian | Thẻ điểm nhấn |
 |---|---|---|

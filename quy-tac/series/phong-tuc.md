@@ -39,8 +39,7 @@ Giống `CLAUDE.md` mục 3 và 4: chủ đề, mạch truyện, lời kể, vid
 ## Bộ giao mỗi video (14/12/2026, chủ kênh yêu cầu)
 Mỗi video dựng xong phải kèm file `bo-dang-bai.md` trong thư mục tập, gồm: tiêu đề, mô tả (có hashtag và câu hỏi cho người xem), ảnh bìa `bia.jpg` 1080x1920 (cảnh nhiều lớp có hoa văn và nền gỗ, không có người, nhãn giấy có dấu hỏi đỏ gắn vào đồ vật, vòng tròn đỏ khoanh điểm chính, chip "PHONG TỤC · số", bảng đỏ viền vàng ghi tiêu đề với cụm chính màu vàng, logo NX góc dưới), và 3 câu bình luận ví von (so sánh vui, đời thường, không đùa nỗi đau, không phán vận hạn) để ghim hoặc gài tương tác.
 - 14/12/2026: lời kể ngắn, đơn giản, gần gũi như nói chuyện với người nhà (câu ngắn, từ đời thường; độ dài theo quy tắc Thời lượng ở cuối file). Hạn chế dẫn nguồn và tên tác giả; phải có phân tích, góc nhìn riêng của kênh (ý chung của các chuyện, lý do đời thường), gắn nhãn "GÓC NHÌN NẾP XƯA". Dữ kiện vẫn phải tra, chỉ là không đọc tên nguồn lên.
-- 14/12/2026: mở đầu mỗi video bằng một cảnh hook mạnh, gây giật mình trong 3 giây đầu (tình huống đời thường có hành động và phản ứng rõ, ví dụ cậu bé quét nhà ngày Tết, mẹ hét "đừng quét"); dùng hiệu ứng khung nổ, tia, chớp màu.
-- 14/12/2026: nhân vật phải có mặt và biểu cảm (dùng engine mặt: smile, shock, shout, fear, doubt, think, sad, anger), không dùng hình bóng không mặt; hình bóng chỉ dùng cho sơ đồ mặt bằng nếu cần.
+- 15/12/2026: mở đầu bằng một câu hỏi hoặc một hình gây tò mò trong 3 giây đầu; hook không bắt buộc là cảnh có nhân vật. Chủ đề giải thích (như con giáp) có thể vào thẳng chủ đề, không dùng nhân vật Tèo, bà.
 
 ## Không dùng quy tắc dựng video của Tam Quốc (14/12/2026, chủ kênh yêu cầu)
 Series Nếp Xưa không áp dụng quy tắc dựng video của Tam Quốc và Hán Sở: không dùng bộ vẽ người kiểu mực (`person()`, `COS`, `costume_cn.js`), không dùng khung bố cục, khung nhịp, nhãn, kiểu chuyển cảnh của hai series đó. Nhân vật của Nếp Xưa là nhân vật hoạt hình phẳng, đầu to, mặt biểu cảm (`engine-tq/costume_nx.js`, hàm `cfig`). Các quy tắc về nội dung lịch sử (dữ kiện đúng, có tra nguồn, không bịa) vẫn giữ.
@@ -49,7 +48,7 @@ Series Nếp Xưa không áp dụng quy tắc dựng video của Tam Quốc và 
 Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở tập 1.
 
 1. **Liền mạch bối cảnh.** Các cảnh thuộc cùng một câu hoặc cùng một sự việc phải ở cùng một nơi, cùng người, cùng đồ vật. Muốn đổi góc thì đổi `cam` (cận cảnh, zoom), không đổi nền. Chỉ đổi nơi khi lời kể đổi nơi. Trước: câu "cậu bé cầm chổi quét nhà" là cảnh trong nhà, cảnh kế tiếp lại ra cổng làng. Sau: cảnh hai vẫn trong nhà, cận cảnh.
-2. **Mở đầu phải đủ ngữ cảnh.** Trong 10 giây đầu người xem biết được: ai, khi nào, việc gì xảy ra, vì sao đáng ngạc nhiên, và đây là phong tục của người Việt. Hook mạnh vẫn đứng trước, câu nêu phong tục đứng ngay sau hook, trước câu "vì sao".
+2. **Mở đầu phải đủ ngữ cảnh.** Trong 10 giây đầu người xem biết được: ai, khi nào, việc gì xảy ra, vì sao đáng ngạc nhiên, và đây là phong tục của người Việt. Câu mở (hook) đứng trước, câu nêu phong tục đứng ngay sau, trước câu "vì sao".
 3. **Thẻ điểm nhấn.**
    - Mỗi thẻ chỉ ghi ý có trong lời kể ở đúng cảnh đó, ngắn, không thêm ý mới.
    - Mỗi cảnh phải có thẻ đúng với lời đang đọc. Không để thẻ cũ nằm qua cảnh mới (trước: thẻ "SÁNG MÙNG MỘT TẾT" nằm qua cảnh mẹ hét).

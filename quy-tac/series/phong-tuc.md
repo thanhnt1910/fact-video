@@ -70,6 +70,15 @@ Chỉ áp dụng cho series này. Mỗi mục có lỗi thật đã gặp ở t�
 
 17. **Không độn cảnh, không để nhân vật "nói" khi lời kể là người dẫn (bài học tập 2, 14/12/2026).** (a) Không thêm cảnh cận (`cam`) của cảnh trước để đủ số cảnh mỗi câu; mỗi cảnh phải là một hình mới (nền, người hoặc đồ vật khác). Câu trừu tượng (tuổi hợp, tâm thế, khởi đầu an tâm) dùng cảnh chữ hoặc đồ vật đúng ý, không dùng cảnh người cười đứng yên. (b) Chỉ đặt `talk=1` ở câu thoại của chính nhân vật (hook, kết); phần giải thích thì nhân vật đứng yên hoặc không có nhân vật, vì tay vung và miệng mở làm người xem tưởng nhân vật đang nói. (c) Hình phải đúng nghĩa câu: câu "tuổi hợp" không dùng tờ lịch Mùng 1, 2, 3. (d) Trước khi gửi, đếm tự động: số cặp cảnh liền kề cùng nền và cùng số người (chỉ chấp nhận trong một chuỗi hành động liền mạch như hook), số nhân vật có `talk`, và nói rõ trong báo cáo đã xem ảnh mẫu cỡ nào. Trước: tập 2 bản 1 có 20 cặp liền kề giống nhau, 23 nhân vật `talk`, nền `khach2` dùng 37 lần. Sau: bản 2 còn 3 cặp (đều trong hook), 3 nhân vật `talk`.
 
+## Kịch bản dựng (cổng C2, chủ kênh duyệt thử 15/12/2026)
+Sau khi duyệt lời kể (cổng C) và trước khi đọc giọng, viết `ke-hoach/nep-xua-NN-<tên>-kich-ban-dung.md` gửi duyệt. Chưa duyệt thì không đọc giọng, không dựng.
+- **Bảng từng câu:** mỗi hàng một câu lời kể: nền; nhân vật và hành động (đứng, đi, thoại); đồ vật hoặc chữ trên hình; thẻ điểm nhấn; **lý do cảnh này tồn tại** (hình minh họa đúng ý nào của câu). Câu dài cần nhiều cảnh thì mỗi cảnh một hàng, mỗi cảnh là một hình mới, không phải cảnh cũ zoom lại (quy tắc 17).
+- **Nhân vật nói:** đánh dấu rõ câu nào là thoại của nhân vật (chỉ hook và kết). Các câu còn lại là người dẫn, nhân vật không có điệu bộ nói.
+- **Camera:** chỉ dùng zoom khi có đích (nhấn vào một vật hay một nét mặt), ghi đích đó vào bảng. Không dùng zoom để độn cảnh.
+- **Kiểm tự động trước khi gửi:** chạy `kenh-nep-xua/kiem-kich-ban-dung.py <specs/eNNN.json>`. Báo số cặp cảnh liền kề cùng nền và cùng nhân vật, số nhân vật có `talk`, số cảnh chỉ khác camera. Chỉ chấp nhận cặp giống nhau khi là chuỗi hành động liền mạch (hook) và phải ghi rõ trong bảng.
+- Số cảnh mỗi câu phụ thuộc thời lượng giọng đọc (khoảng 2,9 giây một cảnh), nên bảng ghi số cảnh dự kiến; sau khi thu giọng nếu lệch thì thêm hoặc bớt cảnh có hình mới và báo trong bản giao.
+- Nguồn tham khảo ý này: quy trình "kế hoạch từng cảnh được duyệt trước khi dựng" của các skill dựng video bằng code (Remotion).
+
 ## Thời lượng (chủ kênh quyết 14/12/2026)
 - Không cố định thời lượng. Video phải đủ chi tiết để người xem hiểu trọn chuyện: đủ ngữ cảnh mở đầu, từng điều kiêng, lý do, góc nhìn riêng, cách làm ngày nay và câu hỏi cuối. Độ dài do nội dung quyết định, không cắt ý cho vừa khung 60, 75 hay 90 giây.
 - Khi lập mạch truyện, mỗi ý quan trọng phải có chỗ trong lời kể. Chỉ bỏ ý khi nó lặp, lạc đề hoặc không có nguồn, không bỏ chỉ vì dài.

@@ -2,7 +2,7 @@ name: Đọc từng đoạn VieNeu-TTS
 on:
   workflow_dispatch:
   push:
-    branches: [claude/cach-ho-cai-tri-tap-1]
+    branches: [claude/cach-ho-cai-tri-tap-1, claude/phong-tuc-viet]
     paths: [ke-hoach/thu-giong-hai/vieneu_doan.txt]
 permissions:
   contents: write

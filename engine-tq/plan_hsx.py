@@ -8,7 +8,7 @@ assert len(SH)==len(S)
 pend=[];c=0
 for p in E['paras']:c+=len(p);pend.append(c)
 norm=lambda w:re.sub(r'[^\w]','',w.lower())
-A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13d',104:'mpt2d',105:'mpt19b',106:'mpt4c',107:'mpt20b',108:'mpt4v3'}.get(k) or f'mhs{k}')+'.json'))
+A=json.load(open(f'/home/claude/fact-video/assets/asr_tq/'+({101:'mpt1',102:'mpt10',103:'mpt13d',104:'mpt2d',105:'mpt19b',106:'mpt4c',107:'mpt20b',108:'mpt4v3',109:'mpt20v3'}.get(k) or f'mhs{k}')+'.json'))
 aw=[(norm(w),s,e) for s,e,w in A if norm(w)]
 sw=[];sid=[]
 for i,s in enumerate(S):

@@ -5,7 +5,7 @@ python3 plan_hsx.py $k go >/dev/null
 cp tl_hsx$k.json tl13.json
 python3 -c "import json;d=json.load(open('tl13.json'));d['fx']=1 if $k>=106 else 0;json.dump(d,open('tl13.json','w'),ensure_ascii=False)"
 python3 assemble_pt.py
-case $k in 108) AU=c2569001; PH=0;; 107) AU=c2568001; PH=0;; 106) AU=c2566001; PH=0;; 105) AU=c2519101; PH=0;; 103) AU=c2513301; PH=0;; 104) AU=c2502301; PH=1;; *) AU=c2510001; PH=1;; esac
+case $k in 109) AU=c2570001; PH=0;; 108) AU=c2569001; PH=0;; 107) AU=c2568001; PH=0;; 106) AU=c2566001; PH=0;; 105) AU=c2519101; PH=0;; 103) AU=c2513301; PH=0;; 104) AU=c2502301; PH=1;; *) AU=c2510001; PH=1;; esac
 PHAO=$PH python3 audio_nx.py /home/claude/fact-video/assets/thu_giong_hai/puck/$AU.mp3 mix_pt.wav specs/e$k.json >/dev/null
 rm -rf fr13;mkdir fr13
 T=$(python3 -c "import json;print(int(json.load(open('tl13.json'))['total']*24))")

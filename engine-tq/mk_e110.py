@@ -7,11 +7,12 @@ RM=["dgroom"];V=["dgvillage"];PP=["dgpaper"];SKY=["dgthien"];NI=["dgdem"]
 TB=lambda y=335:["dgtable",y]
 RFQ=lambda x,y,s=1.4:["rfq",x,y,s]
 SP=lambda x,y,n=10:["sparkle",x,y,n]
-BURN=lambda x,y=428,s=1.5:["dgburn",x,y,s,1]
-MONEY=lambda x,y,s=1.6,n=5:["dgmoney",x,y,s,n]
-IT=lambda k,x,y,s=1.8:["dgitem",k,x,y,s]
-TAGT=lambda x,y,s,txt,c='#f0e0b0':["dgtag",x,y,s,c,txt]
-SCR=lambda x,y,s=1.3,w=200,red=0:["dgscroll2",x,y,s,w,red]
+def CL(x,hw,s): return min(s,max(.3,min(x-140,580-x))/hw)
+BURN=lambda x,y=428,s=1.5:["dgburn",x,y,CL(x,48,s),1]
+MONEY=lambda x,y,s=1.6,n=5:["dgmoney",x,y,CL(x,34,s),n]
+IT=lambda k,x,y,s=1.8:["dgitem",k,x,y,CL(x,60,s)]
+TAGT=lambda x,y,s,txt,c='#f0e0b0':["dglabel",x,y,s*.75,c,txt]
+SCR=lambda x,y,s=1.3,w=200,red=0:["dgscroll2",x,y,CL(x,w/2+10,s),w,red]
 sp=[]
 # ---- P0 hook (0-4)
 sp.append([P(RM,[D('dad',230,pose='hold',look=1),TB(),MONEY(470,333,1.9,8)]),P(RM,[D('dad',360,2.3,talk=1),TB(),MONEY(200,333,1.6,9),MONEY(520,333,1.6,9)])])
@@ -22,7 +23,7 @@ sp.append([P(RM,[D('kid',360,2.4,y=450,look=0,talk=1),RFQ(500,40,1.7),BURN(180,4
 # ---- P1 (5-11)
 sp.append([P(RM,[D('grandpa',200,2.0,talk=1),["rfaltar",470,350,1.8],["incense",470,270,1.2] if False else SP(470,160,8)]),P(SKY,[["dgwind",200,560,1.3],MONEY(360,520,1.8,6),D('grandpa',470,1.6,y=520,look=-1,talk=1)]),P(RM,[D('mom',360,2.0,pose='bow'),["rfaltar",360,350,1.6]])])
 sp.append([P(PP,[IT('coin',250,400,3.0),IT('coin',470,400,3.0),SP(360,200,10)]),P(PP,[D('grandpa',190,1.9,look=1,talk=1),IT('coin',470,420,3.2),IT('coin',400,350,2.2)])])
-sp.append([P(PP,[["dgchain",360,300,1.3,['pot','wood']]]),P(PP,[IT('pot',230,410,3.2),IT('wood',360,410,3.2),IT('man',490,410,3.2)]),P(PP,[D('grandpa',200,1.8,pose='point',talk=1),IT('wood',480,420,3.4)])])
+sp.append([P(PP,[["dgchain",360,300,1.3,['pot','wood']]]),P(PP,[IT('pot',230,410,2.4),IT('wood',360,410,2.4),IT('man',490,410,2.4)]),P(PP,[D('grandpa',200,1.8,pose='point',talk=1),IT('wood',480,420,3.4)])])
 sp.append([P(PP,[IT('coin',210,400,2.6),IT('coin',250,380,2.4),IT('coin',290,400,2.6),["dgchain",420,300,.8,['pot']],["dgat",.4,"sparkle",420,330,8]]),P(RM,[D('grandpa',230,1.9,pose='hold',talk=1),TB(),IT('pot',470,333,2.6)])])
 sp.append([P(PP,[["tw2","dgsheet",[[0,560,-60,2.2,1.2],[1,360,320,2.2,-.1]],["#f4d060"],{}],SP(360,320,12)]),P(PP,[["dgsheet",360,300,3.0,0,'#f4d060'],SP(360,300,14)])])
 sp.append([P(PP,[["tw2","dgsheet",[[0,360,360,2.0,.3],[1,360,240,2.0,-.3]],["#f4d060"],{}]]),P(RM,[D('kid',230,2.0,pose='hold',look=1),TB(),MONEY(470,333,1.4,3),TAGT(470,200,1.6,'rẻ')]),P(RM,[D('mom',230,2.0,look=1),BURN(480,430,1.7)])])
@@ -40,7 +41,7 @@ sp.append([P(RM,[D('dad',190,1.8,pose='hold',look=1),MONEY(190,333,1.0,0),TB(),D
 sp.append([P(PP,[D('dad',230,2.0,pose='hold',look=1,talk=1),["dgsheet",470,250,2.0,.2,'#f4d060']]),P(PP,[["dgsheet",250,300,2.2,0,'#f4d060'],BURN(480,430,1.6),["dgat",.5,"sparkle",360,330,10]]),P(RM,[D('grandpa',200,2.0,pose='point',talk=1),["dgsheet",470,240,2.0,.2,'#f4d060'],BURN(470,430,1.3)])])
 sp.append([P(RM,[D('grandpa',200,2.0,talk=1),D('kid',500,1.8,look=-1),SCR(360,200,1.3,170,0)]),P(RM,[D('kid',360,2.4,y=450,talk=1,look=0),SP(480,80,10)])])
 # ---- P4 (22-28)
-sp.append([P(V,[TW("dgp",[[0,100,425,1.8],[1,640,425,1.8]],["mom",{"walk":2.2}]),TW("dgp",[[0,20,425,1.8],[1,560,425,1.8]],["dad",{"walk":2.2}])]),P(V,[["rfhouse",360,360,1.6],MONEY(360,440,1.6,4),D('grandpa',200,1.8,look=1,talk=1)])])
+sp.append([P(V,[TW("dgp",[[0,60,425,1.8],[1,700,425,1.8]],["mom",{"walk":2.2}]),TW("dgp",[[0,-200,425,1.8],[1,440,425,1.8]],["dad",{"walk":2.2}])]),P(V,[["rfhouse",360,360,1.6],MONEY(360,440,1.6,4),D('grandpa',200,1.8,look=1,talk=1)])])
 sp.append([P(RM,[D('grandpa',200,2.0,pose='hold',talk=1),TB(),SCR(480,250,1.6,210,1)]),P(RM,[SCR(360,250,2.0,230,0),D('kid',200,1.5,y=480,look=1)])])
 sp.append([P(V,[D('mom',200,2.0,look=1),BURN(450,430,1.6),["dgat",.2,"dgsheet",450,230,1.2,.3],TAGT(360,60,2.0,'mùng 4')])])
 sp.append([P(RM,[TAGT(210,200,2.0,'mùng 3'),TAGT(360,200,2.0,'mùng 4','#fff2a0'),TAGT(510,200,2.0,'mùng 5')]),P(RM,[TAGT(360,190,2.6,'mùng 7','#fff2a0'),SP(360,120,10),D('kid',360,1.8,y=470,look=0)]),P(V,[D('mom',190,1.9,look=1),BURN(470,430,1.6),["dgat",.3,"dgsheet",470,250,1.2,.2]])])
@@ -49,17 +50,17 @@ sp.append([P(V,[BURN(210,430,1.7),BURN(510,430,1.7),TAGT(210,100,1.8,'1'),TAGT(5
 sp.append([P(V,[BURN(360,430,1.9),MONEY(360,300,1.5,3),TAGT(360,60,2.0,'mã biếu')]),P(V,[BURN(240,430,1.6),IT('ao',480,300,2.2),TAGT(300,60,2.0,'mã dâng','#fff2a0')]),P(V,[BURN(360,430,1.9),IT('nha',360,300,1.8),["dgwind",200,540,1.2]])])
 # ---- P5 (29-32)
 sp.append([P(PP,[MONEY(200,330,2.0,6),["dgat",.3,"dgitem","nha",470,380,2.2]]),P(PP,[MONEY(360,380,3.0,6)])])
-sp.append([P(PP,[IT('chan',200,400,2.6),IT('ao',360,400,2.6),IT('hom',510,400,2.6)]),P(PP,[IT('mam',200,400,2.6),IT('cho',360,400,2.4),IT('meo',520,400,2.4)]),P(PP,[IT('chan',180,260,1.6),IT('ao',360,260,1.6),IT('hom',540,260,1.6),IT('mam',180,460,1.6),IT('cho',360,460,1.6),IT('meo',540,460,1.6)])])
+sp.append([P(PP,[IT('chan',215,400,2.0),IT('ao',360,400,2.0),IT('hom',505,400,2.0)]),P(PP,[IT('mam',215,400,1.8),IT('cho',360,400,1.8),IT('meo',505,400,1.8)]),P(PP,[IT('chan',205,260,1.5),IT('ao',360,260,1.5),IT('hom',515,260,1.5),IT('mam',205,460,1.5),IT('cho',360,460,1.5),IT('meo',515,460,1.5)])])
 sp.append([P(RM,[D('dad',220,2.0,talk=1,look=1),TB(),MONEY(470,333,2.2,9),IT('nha',470,250,1.6)]),P(RM,[D('mom',200,2.0,pose='hold',look=1),TB(),IT('nha',470,333,2.2),MONEY(330,333,1.5,6)])])
-sp.append([P(PP,[IT('nha',360,420,3.2),IT('hom',180,430,2.2),IT('chan',540,430,2.2)]),P(PP,[D('grandpa',190,2.0,pose='point',talk=1),IT('nha',470,420,3.0),IT('hom',420,330,1.6)])])
+sp.append([P(PP,[IT('nha',360,420,2.8),IT('hom',200,440,1.6),IT('chan',520,440,1.6)]),P(PP,[D('grandpa',190,2.0,pose='point',talk=1),IT('nha',450,420,2.0),IT('hom',420,330,1.6)])])
 # ---- P6 (33-40)
-sp.append([P(V,[IT('nha',230,430,3.0),IT('xe',500,430,3.0)]),P(V,[TW("dgitem",[[0,-100,430,2.6],[1,360,430,2.6]],["xe"],{}),IT('nha',520,430,2.4)])])
+sp.append([P(V,[IT('nha',240,430,2.0),IT('xe',480,430,1.9)]),P(V,[TW("dgitem",[[0,-100,430,2.2],[1,340,430,2.2]],["xe"],{}),IT('nha',480,430,1.7)])])
 sp.append([P(RM,[D('mom',230,2.1,pose='bow'),["rfaltar",480,350,1.7],SP(480,160,8)])])
 sp.append([P(V,[D('dad',230,2.1,look=1,talk=1),BURN(480,430,1.7),["dgsteam",480,260,2.0]])])
 sp.append([P(RM,[D('mom',190,1.9,pose='bow'),D('dad',530,1.9,look=-1),BURN(360,430,1.5),["dgsteam",360,270,1.6]])])
-sp.append([P(PP,[["dgchain",360,300,1.2,['coin','man','nha']]]),P(PP,[D('grandpa',200,2.0,talk=1,pose='point'),["dgchain",470,380,.9,['man','nha']]])])
+sp.append([P(PP,[["dgchain",360,300,.95,['coin','man','nha']]]),P(PP,[D('grandpa',200,2.0,talk=1,pose='point'),["dgchain",470,380,.9,['man','nha']]])])
 sp.append([P(PP,[IT('coin',250,400,3.0),["dgat",.3,"dgitem","man",470,400,3.0],SP(360,200,10)]),P(PP,[D('grandpa',200,2.0,pose='hold',talk=1),IT('coin',470,420,3.0)])])
-sp.append([P(V,[MONEY(190,430,1.6,3),["dgat",.3,"dgitem","nha",360,430,2.0],["dgat",.6,"dgitem","xe",520,430,2.0]]),P(V,[D('mom',190,1.8,look=1),["dgitem","nha",360,430,2.4],["dgat",.4,"dgitem","xe",540,430,1.8]])])
+sp.append([P(V,[MONEY(190,430,1.6,3),["dgat",.3,"dgitem","nha",340,430,1.8],["dgat",.6,"dgitem","xe",490,430,1.6]]),P(V,[D('mom',190,1.8,look=1),["dgitem","nha",320,430,2.0],["dgat",.4,"dgitem","xe",500,430,1.5]])])
 sp.append([P(RM,[D('mom',180,1.6,look=1),D('dad',360,1.7,talk=1),D('kid',540,1.5,look=-1),RFQ(360,40,1.5)]),P(RM,[D('mom',180,1.6,look=1),D('dad',360,1.7,look=0),D('kid',540,1.5,look=-1),SP(360,60,10)])])
 # ---- P7 (41-43)
 sp.append([P(V,[D('kid',360,2.4,y=450,talk=1,look=0),BURN(190,430,1.2),RFQ(520,60,1.6)])])

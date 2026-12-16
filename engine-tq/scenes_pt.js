@@ -986,3 +986,29 @@ PO.dgpaper=(a,t,u)=>{g.save();const gr=g.createLinearGradient(0,0,0,PH);gr.addCo
 // ngồi cưỡi dùng người dân gian
 PO.horseTaoO=(a,t,u)=>{const [x,y,s,f]=a;window.OUT=1;PO.horseR([x,y,s,f,{sp:9}],t,u);window.OUT=0;const bob=Math.sin(t*9*2)*5;g.save();g.translate(x,y+bob*s);g.scale((f||1)*(s||1),s||1);PO.dgp([-6,-56,.85,'tao',{sit:1,look:1,talk:0}],t,u);g.restore()};
 PO.carpTaoO=(a,t,u)=>{const [x,y,s,f]=a;window.OUT=1;PO.carpR([x,y,s,f],t,u);window.OUT=0;const b=carpBack(t,{},.36);g.save();g.translate(x,y);g.scale((f||1)*(s||1),s||1);PO.dgp([b[0],b[1]+28,.8,'tao',{sit:1,look:1}],t,u);g.restore()};
+
+// ===== Ngựa kiểu tranh dân gian (thay horseR): thân dài, cổ cong, bờm và đuôi bay, yên có viền =====
+PO.horseR=(a,t,u)=>{const [x,y,s,f,o0]=a,o=o0||{};const sp=o.sp||9,ph=t*sp;g.save();g.translate(x,y);g.scale((f||1)*(s||1),s||1);
+ const paper=!!o.paper;const C=o.gold?['#f6c23a','#e89a20','#fff0a0']:(paper?['#fbf3df','#e0d2b0','#d8403a']:['#c8503a','#8a3022','#f2c860']);
+ if(o.gold){g.shadowColor='rgba(255,170,40,.9)';g.shadowBlur=24}
+ const bob=paper?0:Math.sin(ph*2)*5;g.translate(0,bob-60);
+ const leg=(hx,hy,p,col)=>{const a1=Math.sin(p)*.9,b=-Math.max(0,Math.cos(p))*1.1-.15;nxLimb(hx,hy,a1,34,b,34,12,col)};
+ leg(-44,26,ph+Math.PI,C[1]);leg(46,26,ph+Math.PI*.5,C[1]);
+ g.lineJoin='round';g.lineCap='round';
+ // đuôi bay
+ const tw=Math.sin(ph)*10;g.fillStyle=paper?C[2]:C[1];g.strokeStyle='#2a1810';g.lineWidth=3;g.beginPath();g.moveTo(-70,-12);g.bezierCurveTo(-110,-34+tw,-130,-4+tw,-122,30+tw);g.bezierCurveTo(-112,10,-96,12,-100,-2);g.bezierCurveTo(-94,12,-80,14,-70,4);g.closePath();g.fill();g.stroke();
+ // thân
+ g.fillStyle=C[0];g.beginPath();g.moveTo(-72,-8);g.bezierCurveTo(-76,-40,-30,-50,5,-46);g.bezierCurveTo(40,-48,66,-44,72,-22);g.bezierCurveTo(78,6,56,34,20,36);g.bezierCurveTo(-10,40,-50,36,-68,22);g.bezierCurveTo(-80,12,-78,0,-72,-8);g.closePath();g.fill();g.stroke();
+ // cổ và đầu
+ g.beginPath();g.moveTo(44,-40);g.bezierCurveTo(60,-48,78,-60,86,-98);g.lineTo(108,-104);g.bezierCurveTo(100,-66,100,-30,76,-10);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(84,-104);g.bezierCurveTo(100,-112,124,-104,152,-82);g.bezierCurveTo(158,-76,154,-66,144,-66);g.bezierCurveTo(128,-64,110,-68,98,-80);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(88,-106);g.lineTo(92,-126);g.lineTo(102,-108);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#fff';g.beginPath();g.arc(114,-92,4.5,0,7);g.fill();g.stroke();g.fillStyle='#2a1810';g.beginPath();g.arc(115.5,-92,2.2,0,7);g.fill();
+ g.beginPath();g.arc(148,-74,2,0,7);g.fill();
+ // bờm
+ g.fillStyle=paper?C[2]:C[2];for(let i=0;i<6;i++){const k=i/5,bx=88-k*40,by=-104+k*62,fl=Math.sin(ph+i*.8)*7;g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(bx-26,by-18+fl,bx-34,by+4+fl);g.quadraticCurveTo(bx-18,by+2,bx-2,by+14);g.closePath();g.fill();g.stroke()}
+ // yên: nệm đỏ viền vàng
+ g.fillStyle=paper?C[2]:'#b02a2a';g.beginPath();g.moveTo(-26,-46);g.lineTo(26,-46);g.lineTo(30,-16);g.lineTo(-30,-16);g.closePath();g.fill();g.stroke();g.fillStyle=C[2]===C[0]?'#f2c860':(paper?'#f2c860':C[2]);g.fillRect(-30,-22,60,6);g.beginPath();g.arc(0,-34,7,0,7);g.fill();g.stroke();
+ if(paper){g.fillStyle='#d8403a';for(const [px,py] of [[-50,-8],[-30,12],[10,18],[40,6],[56,-20]]){g.beginPath();g.arc(px,py,5,0,7);g.fill()}}
+ leg(-30,26,ph+Math.PI*1.5,C[0]);leg(32,26,ph,C[0]);
+ g.restore()};

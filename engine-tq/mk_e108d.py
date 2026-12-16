@@ -40,7 +40,7 @@ sp.append([
 # 6
 sp.append([
  P(["dgthien"],[["rfquay",360,350,1.4],D('tao',120,1.5,y=380,pose='hold',look=1),D('grandpa',600,1.5,y=380,f=-1,look=-1)],hl="HẠNG RỒNG"),
- P(["dgthien"],[D('tao',200,1.9,y=392,pose='wave',talk=1),TW("carpToDragon",[[0,520,300,.6,1],[1,520,230,.7,1]],[1])]),
+ P(["dgthien"],[D('tao',200,1.9,y=392,pose='wave',talk=1),TW("carpToDragon",[[0,520,310,.6,0],[.6,520,250,.7,-.12],[1,520,235,.7,0]],[1])]),
  P(["dgthien"],[D('tao',200,1.9,y=392,pose='wave',talk=1),["dragonO",520,230,.5,1],["sparkle",520,200,10]])])
 # 7
 sp.append([
@@ -64,7 +64,7 @@ sp.append([P(V,[["rfdoor",150,350,1.0,0],["rfdoor",360,350,1.0,0],["rfdoor",570,
 # 12
 sp.append([
  P(["dgao"],[D('dad',110,1.6,y=345,pose='hold'),["dgbasin",125,218,.75],TW("carpO",[[0,150,210,.45,.5],[.5,260,250,.45,.5],[1,380,335,.45,.3]],[1]),TAG('MIỀN BẮC')],hl="THẢ CÁ CHÉP SỐNG"),
- P(V,[["horseO",430,372,1.6,1,{"sp":.001}],["flame",430,372,1.2,5],["sparkle",430,170,14],D('mom',200,1.8,pose='bow'),TAG('MIỀN TRUNG')],hl="NGỰA GIẤY"),
+ P(V,[["horseO",430,385,1.05,1,{"sp":.001,"paper":1}],["flame",430,385,.9,5],["sparkle",430,230,14],D('mom',200,1.8,pose='bow'),TAG('MIỀN TRUNG')],hl="NGỰA GIẤY"),
  P(K(640,0),[["rfto",380,340,1.7],D('mom',150,1.8,pose='point',talk=1),["sparkle",400,250,8],TAG('MIỀN NAM')],hl="CÒ BAY NGỰA CHẠY"),
  P(K(640,0),[["rfto",380,340,2.1],["sparkle",400,250,8],TAG('MIỀN NAM')])])
 # 13

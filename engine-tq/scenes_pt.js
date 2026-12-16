@@ -1100,3 +1100,24 @@ PO.dgchain=(a,t,u)=>{const [x,y,s,kinds]=a;g.save();g.translate(x,y);g.scale(s||
 PO.dgwind=(a,t,u)=>{const [x,y,s]=a;g.save();for(let i=0;i<6;i++){const k=((t*.4+i/6)%1);PO.dgsheet([x+k*320-60,y-k*260+Math.sin(i*2+t*3)*30,.7*(s||1),k*5+i,'#f4d060'],t)}g.restore()};
 
 PO.dglabel=(a,t)=>{const [x,y,s,col,txt]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.font='bold 28px Georgia,serif';const w=g.measureText(txt).width+40;g.fillStyle=col||'#f0e0b0';g.strokeStyle=DGO;g.lineWidth=3.5;g.beginPath();g.roundRect?g.roundRect(-w/2,-24,w,48,14):g.rect(-w/2,-24,w,48);g.fill();g.stroke();g.fillStyle=DGO;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,0,2);g.restore()};
+
+// ---- tập 25: bàn thờ, thuyền mộ, thửa ruộng
+PO.dgaltar=(a,t)=>{const [x,y,s,smoke]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=3.5;
+ g.fillStyle='#f4ecd0';g.fillRect(-26,-170,52,64);g.strokeRect(-26,-170,52,64);g.fillStyle='#d9b27a';g.beginPath();g.arc(0,-150,10,0,7);g.fill();g.fillStyle='#6a4a32';g.fillRect(-16,-136,32,28);
+ g.fillStyle='#e8d0a0';g.fillRect(-14,-120,0,0);
+ g.fillStyle='#b8503a';g.fillRect(-80,-60,160,60);g.strokeRect(-80,-60,160,60);g.fillStyle='#d8b050';g.fillRect(-86,-68,172,10);g.strokeRect(-86,-68,172,10);
+ for(const cx of [-58,58]){g.fillStyle='#f4ecd0';g.fillRect(cx-6,-108,12,40);g.strokeRect(cx-6,-108,12,40);g.fillStyle='#ffb030';g.beginPath();g.ellipse(cx,-116,6,10+2*Math.sin((t||0)*9+cx),0,0,7);g.fill()}
+ g.fillStyle='#8a6a3a';g.beginPath();g.moveTo(-22,-68);g.lineTo(22,-68);g.lineTo(16,-92);g.lineTo(-16,-92);g.closePath();g.fill();g.stroke();
+ g.strokeStyle='#8a3a20';g.lineWidth=3;for(const ix of [-8,0,8]){g.beginPath();g.moveTo(ix,-92);g.lineTo(ix,-126);g.stroke()}
+ if(smoke!==0){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=4;for(const ix of [-8,0,8]){g.beginPath();for(let k=0;k<=8;k++){const yy=-126-k*14,xx=ix+Math.sin((t||0)*3+k*.9+ix)*6*(k/4);k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}}
+ g.restore()};
+PO.dgboat=(a,t)=>{const [x,y,s,items]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=4;
+ g.fillStyle='#7a5232';g.beginPath();g.moveTo(-130,-50);g.quadraticCurveTo(-110,10,-60,16);g.lineTo(60,16);g.quadraticCurveTo(110,10,130,-50);g.lineTo(100,-40);g.lineTo(-100,-40);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#a87a4a';g.fillRect(-100,-52,200,14);g.strokeRect(-100,-52,200,14);
+ if(items){const cs=['#c88a30','#c88a30','#9a6a28','#c88a30','#9a6a28'];for(let i=0;i<5;i++){g.fillStyle=cs[i];g.beginPath();g.arc(-72+i*36,-68,12,0,7);g.fill();g.stroke()}}
+ g.restore()};
+PO.dgfield=(a,t)=>{const [x,y,s,sign]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=3;
+ const rows=5;for(let r=0;r<rows;r++){g.fillStyle=r%2?'#b8c860':'#a8b850';const w=300-r*18;g.beginPath();g.moveTo(-w/2,-r*22);g.lineTo(w/2,-r*22);g.lineTo(w/2-9,-r*22-22);g.lineTo(-w/2+9,-r*22-22);g.closePath();g.fill();g.stroke();
+  g.strokeStyle='#6a8a30';g.lineWidth=2;for(let i=0;i<9;i++){const px=-w/2+20+i*(w-40)/8;g.beginPath();g.moveTo(px,-r*22-3);g.lineTo(px+Math.sin((t||0)*2+i+r)*3,-r*22-15);g.stroke()}g.strokeStyle=DGO;g.lineWidth=3}
+ if(sign){g.fillStyle='#8a5a32';g.fillRect(-4,-20,8,70);g.strokeRect(-4,-20,8,70);g.fillStyle='#f4ecd0';g.fillRect(-46,-64,92,48);g.strokeRect(-46,-64,92,48);g.fillStyle=DGO;g.font='bold 20px Georgia,serif';g.textAlign='center';g.fillText('hương',0,-42);g.fillText('hỏa',0,-22)}
+ g.restore()};

@@ -20,7 +20,34 @@ function ptDeco(TL,t){
  L.forEach((l,i)=>{g.lineWidth=7;g.strokeStyle='rgba(30,8,6,.9)';g.strokeText(l,W/2,138+i*44);g.fillStyle='#fff3d6';g.fillText(l,W/2,138+i*44)});
  g.textBaseline='alphabetic';
 }
+function fullFrame(t){
+ const TL=window.TL,S=1.6;const TRD={cut:0,fade:.3,giay:.5,lich:.5,cuon:.5,may:.6};
+ const sc=TL.scenes.find(s=>t>=s.a&&t<s.b)||TL.scenes[TL.scenes.length-1];const ix=TL.scenes.indexOf(sc);
+ const TR=sc.tr||'fade';let pv=null;if(ix>0&&t-sc.a<(TRD[TR]||0))pv=TL.scenes[ix-1];
+ const drawF=(Sc,tt)=>{const U=Math.min(1,Math.max(0,(tt-Sc.a)/(Sc.b-Sc.a)));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,720,1280);g.translate(360,640);g.scale(S,S);g.translate(-360,-202.5);const z=1+.03*U;g.translate(360,202);g.scale(z,z);g.translate(-360,-202);window.TM=tt;window.FULL=1;SCENES[Sc.scene](U,tt,Sc.p||{});window.FULL=0;g.restore()};
+ const cp=(c)=>{c.width=720;c.height=1280;c.getContext('2d').drawImage(cv,0,0)};
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+ if(pv){drawF(pv,t);window.XFO=window.XFO||document.createElement('canvas');cp(window.XFO)}
+ drawF(sc,t);
+ if(pv){window.XFN=window.XFN||document.createElement('canvas');cp(window.XFN);const k=Math.min(1,(t-sc.a)/TRD[TR]),e=1-Math.pow(1-k,3),HH=1280;
+  g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,720,HH);g.clip();
+  const zz=(y,ex)=>ex+Math.sin(y*.9)*12+((y/15)%2?6:-6);
+  if(TR=='fade'){g.drawImage(window.XFO,0,0);g.globalAlpha=k;g.drawImage(window.XFN,0,0)}
+  else if(TR=='giay'){g.drawImage(window.XFO,0,0);const ex=e*780-30;g.save();g.beginPath();g.moveTo(0,0);for(let y=0;y<=HH;y+=15)g.lineTo(zz(y,ex),y);g.lineTo(0,HH);g.closePath();g.clip();g.drawImage(window.XFN,0,0);g.restore();g.strokeStyle='#f1e2bd';g.lineWidth=9;g.beginPath();for(let y=0;y<=HH;y+=15){const x=zz(y,ex);y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  else if(TR=='lich'){g.drawImage(window.XFN,0,0);const sx=1-e;if(sx>.01){g.save();g.scale(sx,1);g.drawImage(window.XFO,0,0);g.restore();g.fillStyle='rgba(42,24,16,'+(.4*e)+')';g.fillRect(0,0,720*sx,HH);g.fillStyle='rgba(42,24,16,'+(.3*(1-e))+')';g.fillRect(720*sx,0,26,HH)}}
+  else if(TR=='cuon'){g.drawImage(window.XFO,0,0);const ey=e*HH;g.save();g.beginPath();g.rect(0,0,720,ey);g.clip();g.drawImage(window.XFN,0,0);g.restore();g.fillStyle='#8a5a32';g.fillRect(0,ey-10,720,20);g.strokeStyle='#2a1810';g.lineWidth=3;g.strokeRect(0,ey-10,720,20);g.fillStyle='#e8c86a';g.fillRect(0,ey-10,22,20);g.fillRect(698,ey-10,22,20)}
+  else if(TR=='may'){const B=[[90,260,130],[260,620,150],[430,300,140],[600,720,130],[360,640,190],[650,200,120],[60,960,130],[520,1000,130],[200,1150,120],[620,1180,120],[360,120,130]];g.drawImage(k<.5?window.XFO:window.XFN,0,0);const a=k<.5?k*2:(1-k)*2;const R=(b)=>b[2]*(.4+.9*Math.min(1,a*1.2));B.forEach((b,i)=>{g.fillStyle='rgba(250,244,230,'+Math.min(1,a*1.4)+')';g.strokeStyle='rgba(42,24,16,'+Math.min(.8,a)+')';g.lineWidth=3;g.beginPath();g.arc(b[0],b[1]+Math.sin(i+k*3)*8,R(b),0,7);g.fill();g.stroke()});B.forEach((b,i)=>{g.fillStyle='rgba(250,244,230,'+Math.min(1,a*1.4)+')';g.beginPath();g.arc(b[0],b[1]+Math.sin(i+k*3)*8,R(b)-2,0,7);g.fill()})}
+  g.restore()}
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+ for(let i=0;i<TL.sent.length;i++){const[a,b0,tx]=TL.sent[i];const nx=TL.sent[i+1];const b=nx?nx[0]:b0+.6;if(t<a||t>=b)continue;const ch=window.ptChunks(tx);
+  const tot=ch.reduce((x,c)=>x+c.length,0);let c0=a,txt=ch[ch.length-1];for(const c of ch){const e=c0+(b0-a)*c.length/tot;if(t<e){txt=c;break}c0=e}
+  g.save();g.font='bold 50px "Noto Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const L=wrap(txt,W-80);const y0=1090-(L.length-1)*34;
+  let mw=0;L.forEach(l=>{mw=Math.max(mw,g.measureText(l).width)});g.fillStyle='rgba(20,6,4,.5)';const ph=L.length*68+10,pw=mw+56,py=y0-39;g.beginPath();g.roundRect?g.roundRect(W/2-pw/2,py,pw,ph,26):g.rect(W/2-pw/2,py,pw,ph);g.fill();
+  L.forEach((l,k)=>{g.lineWidth=11;g.strokeStyle='rgba(20,6,4,.9)';g.strokeText(l,W/2,y0+k*68);g.fillStyle='#fff8e6';g.fillText(l,W/2,y0+k*68)});g.restore()}
+ const f=Math.max(1-t/.25,1-(TL.total-t)/.7,0);if(f>0){g.fillStyle=`rgba(0,0,0,${f})`;g.fillRect(0,0,W,H)}
+ return cv.toDataURL('image/jpeg',.9)}
 window.frame=function(t){
+ if(window.TL&&window.TL.full)return fullFrame(t);
  const TL=window.TL;ptDeco(TL,t);
  // nhãn đoạn
  let pi=-1;for(let i=0;i<TL.paras.length;i++){if(t>=TL.paras[i].s-.3&&t<TL.paras[i].e+.3){pi=i;break}}

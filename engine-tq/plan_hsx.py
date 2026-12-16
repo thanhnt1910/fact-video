@@ -49,6 +49,9 @@ for i in range(N):
         a=reg[i]+j*d;b=reg[i]+(j+1)*d;assert b-a<=(4.6 if k>=108 else 3.0),(i,b-a)
         sp=dict(sp);sp['id']=f'e{k}s{len(flat)}';flat.append(sp)
         scenes.append({'a':round(a,3),'b':round(b,3),'scene':sp['id'],'p':{'nt':1},'label':'','dark':0,'cam':{'k':'wide','z0':1.0,'z1':1.06}})
+        if k>=109:
+            prev=flat[-2] if len(flat)>1 else None
+            scenes[-1]['tr']=sp.get('tr') or ('cut' if prev and prev['o'][0]==sp['o'][0] else 'fade')
 vi=pend[0]   # chỉ số câu đầu của đoạn 2 = câu "Có."/"Không có."
 t0=sent[vi][0]
 for sc in ([] if E.get('nomark') else scenes):

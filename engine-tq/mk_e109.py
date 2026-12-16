@@ -103,6 +103,8 @@ T0=[int(x) for x in open('t109_counts.txt').read().split()]
 assert len(T0)==35
 bad=[(i,len(p),n) for i,(p,n) in enumerate(zip(sp,T0)) if len(p)<n]
 if bad: print('thiếu cảnh',bad);sys.exit(1)
+TRM={1:'lich',2:'may',3:'giay',10:'cuon',11:'may',14:'lich',16:'cuon',22:'lich',28:'may',32:'giay'}
+for i,t in TRM.items(): sp[i][0]['tr']=t
 out=[p[:n] for p,n in zip(sp,T0)]
 json.dump(out,open('specs/e109.json','w'),ensure_ascii=False)
 print('cảnh',sum(len(g) for g in out))

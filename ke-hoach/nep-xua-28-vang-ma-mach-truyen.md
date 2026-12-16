@@ -37,7 +37,7 @@ Cựu Đường thư quyển 130 (zh.wikisource.org, đã đọc nguyên văn: "
 ## Chi tiết đã bỏ
 - Giai thoại Vương Luân giả chết hối lộ Diêm Vương (Tố Liên), vì trùng giai thoại đã dùng ở hook.
 - Chôn thê thiếp, chôn người sống thời cổ (nặng nề, không cần cho mạch).
-- Thống kê tấn vàng mã, tỷ đồng mỗi năm (các báo ghi khác nhau: 50.000 đến 100 tấn nhầm đơn vị, 60.000 tấn); chỉ nói "rất nhiều".
+- Thống kê tấn vàng mã, tỷ đồng mỗi năm (các báo ghi lệch nhau: khoảng 50.000 tấn, 60.000 tấn, và "gần cả trăm tấn"); chỉ nói "rất nhiều".
 - Chuyện đốt đô la âm phủ, xe hơi (chỉ nhắc chung "nhà lầu, xe hơi bằng giấy").
 - Đạo giáo, Phật giáo bàn giáo lý: để tập khác.
 

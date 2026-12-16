@@ -1138,7 +1138,7 @@ PO.dgghost=(a,t,u)=>{const [x,y,s,kind,o]=a;g.save();g.globalAlpha=Math.min(.42,
 PO.dgdig=(a,t,u)=>{const [x,y,s,total,boat]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=4;
  const L=['#8a6a44','#7a5a38','#6a4a2e','#5a3e28'];for(let i=0;i<4;i++){g.fillStyle=L[i];g.fillRect(-190,-120+i*70,380,70);g.strokeRect(-190,-120+i*70,380,70)}
  g.fillStyle='#7ab050';g.fillRect(-190,-136,380,18);g.strokeRect(-190,-136,380,18);
- const v=Math.min(1,u*1.25);
+ const v=boat===2?1:Math.min(1,u*1.25);
  if(boat){const by=130-v*40;g.fillStyle='#a07048';g.beginPath();g.moveTo(-130,by-30);g.quadraticCurveTo(-100,by+30,-50,by+34);g.lineTo(50,by+34);g.quadraticCurveTo(100,by+30,130,by-30);g.closePath();g.fill();g.stroke()}
  const N=Math.min(40,total||0);for(let i=0;i<N;i++){if(i/N>v)break;const px=-160+dgRnd(i+11)*320,py=-80+dgRnd(i+23)*190;g.fillStyle=i%3?'#d8a040':'#b87a30';g.beginPath();g.arc(px,py,9,0,7);g.fill();g.stroke()}
  if(total){g.fillStyle='#fff6dc';g.strokeStyle=DGO;g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(-80,-232,160,70,16):g.rect(-80,-232,160,70);g.fill();g.stroke();g.fillStyle=DGO;g.font='bold 48px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(Math.round(total*v)),0,-196)}

@@ -4,7 +4,7 @@
 Vì sao người Việt thờ tổ tiên? Chữ "hương hỏa" nói lên điều gì
 
 ## Mô tả
-"Hương hỏa" nghĩa gốc là nhang và lửa đèn, nhưng cũng là tên của cả phần ruộng đất để lại cho việc thờ cúng, và luật cũ có ghi. Video kể niềm tin về người đã mất, dấu vết xa xưa dưới lòng đất, hai cách giải thích về nguồn gốc, và nếp thờ cúng đi từ thói quen vào sách lễ rồi vào luật.
+"Hương hỏa" nghĩa gốc là nhang và lửa đèn, nhưng cũng là tên của cả phần ruộng đất để lại cho việc thờ cúng, và luật cũ có ghi. Video kể niềm tin về người đã mất, mộ thuyền Việt Khê, hai cách nói về nguồn gốc, và nếp thờ đi từ lời dặn truyền miệng vào sách lễ rồi vào luật.
 Đây là chuyện nguồn gốc của một nếp quen, không bàn chuyện linh hay không linh.
 Nhà bạn đặt bàn thờ ở đâu, và ai thắp nén nhang đầu tiên? Bình luận cho Nếp Xưa biết nhé.
 #NepXua #PhongTucViet #ThoCungToTien #TinNguong

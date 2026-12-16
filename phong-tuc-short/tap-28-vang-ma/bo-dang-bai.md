@@ -10,6 +10,7 @@ Nhà bạn hóa vàng vào ngày nào, và bao nhiêu là đủ theo bạn? Bìn
 #NepXua #PhongTucViet #VangMa #TinNguong
 
 ## Ảnh bìa
+Bản HyperFrames (17/12/2026): `bia-hf.jpg` (khung lò hóa vàng, chip PHONG TỤC · 28, tiêu đề nửa dưới), đi với `video-hf.mp4`. Mô tả cũ bên dưới là của bản trước.
 `bia.jpg` (1080x1920): lò hóa vàng có lửa, tờ giấy vàng bay lên, nhãn "tiền giấy từ đâu?" gắn dấu hỏi đỏ, chip PHONG TỤC · 28, bảng đỏ "Đốt vàng mã / BẮT ĐẦU TỪ ĐÂU?". Không có người.
 
 ## Ba câu bình luận ghim

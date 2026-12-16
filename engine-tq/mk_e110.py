@@ -74,5 +74,16 @@ assert len(T0)==44
 bad=[(i,len(p),n) for i,(p,n) in enumerate(zip(sp,T0)) if len(p)<n]
 if bad: print('thiếu cảnh',bad);sys.exit(1)
 out=[p[:n] for p,n in zip(sp,T0)]
+
+# QT17/21f: người chỉ minh hoạ; không talk, không chỉ tay/vẫy tay, trừ câu thoại cuối (bình luận)
+def QT17(out):
+    for gi,g in enumerate(out):
+        if gi==len(out)-1: continue
+        for sp in g:
+            for o in sp['o']:
+                if o[0]=='dgp' and isinstance(o[5],dict):
+                    o[5].pop('talk',None)
+                    if o[5].get('pose') in ('point','wave'): o[5].pop('pose')
+QT17(out)
 json.dump(out,open('specs/e110.json','w'),ensure_ascii=False)
 print('cảnh',sum(len(g) for g in out))

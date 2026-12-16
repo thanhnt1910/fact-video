@@ -43,7 +43,7 @@ function ptRun(sp,u,t){
  ptRun0(sp,u,t);if(sp.cam)g.restore()}
 function fullExtend(){const m=g.getTransform();const y0=Math.round(m.f),y1=Math.round(m.f+m.d*PH);g.save();g.setTransform(1,0,0,1,0,0);
  if(y0>2)g.drawImage(cv,0,y0+1,720,4,0,0,720,y0+1);
- if(y1<1278)g.drawImage(cv,0,y1-6,720,4,0,y1-2,720,1282-y1);
+ if(y1<1278)g.drawImage(cv,0,y1-26,720,4,0,y1-2,720,1282-y1);
  g.restore()}
 function ptRun0(sp,u,t){
  (PBG[sp.bg]||PBG.room)(t,sp.c);

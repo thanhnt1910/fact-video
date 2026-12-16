@@ -1157,3 +1157,19 @@ PO.dghouse=(a,t,u)=>{const [x,y,s]=a;g.save();g.translate(x,y);g.scale(s||1,s||1
  const ph=Math.floor(u*3.4)%3;for(let i=0;i<3;i++){const cx=-120+i*120;g.fillStyle=i===ph?'#ffd860':'#c8a070';g.fillRect(cx-24,-60,48,30);g.strokeRect(cx-24,-60,48,30);if(i===ph){g.fillStyle='rgba(255,220,100,.35)';g.fillRect(cx-55,-148,110,146)}}
  g.restore()};
 PO.dgbed=(a,t,u)=>{const [x,y,s]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=4;g.fillStyle='#e8d8b0';g.fillRect(-60,-50,120,44);g.strokeRect(-60,-50,120,44);g.beginPath();g.arc(-40,-62,14,0,7);g.fillStyle='#f2cba0';g.fill();g.stroke();g.restore()};
+
+// bàn tay cầm nhang (vẽ lại 16/12)
+PO.dghand=(a,t,u)=>{const [x,y,s,rot,stick]=a;const N=stick===true?3:(stick||0);g.save();g.translate(x,y);g.rotate(rot||0);g.scale(s||1,s||1);g.lineJoin='round';
+ const L=130,lit=Math.max(0,Math.min(1,(u-.3)*3));
+ // ống tay áo
+ g.fillStyle='#7a6a4a';g.strokeStyle=DGO;g.lineWidth=4;g.beginPath();g.moveTo(-30,70);g.lineTo(30,70);g.lineTo(38,330);g.lineTo(-38,330);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#e8d8b0';g.fillRect(-32,62,64,16);g.strokeRect(-32,62,64,16);
+ // nhang
+ for(let i=0;i<N;i++){const dx=(i-(N-1)/2)*7,tx=dx*2.2;g.strokeStyle='#8a3a20';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(dx,20);g.lineTo(tx,-L);g.stroke();
+  if(lit>0){g.save();g.shadowColor='rgba(255,120,30,.9)';g.shadowBlur=14*lit;g.fillStyle='#ff5a20';g.beginPath();g.arc(tx,-L,3+4*lit,0,7);g.fill();g.restore();_sm(tx,-L-6,70*lit,t,i)}}
+ // nắm tay: lòng bàn tay, bốn ngón quấn, ngón cái
+ g.fillStyle='#f2cba0';g.strokeStyle=DGO;g.lineWidth=4;
+ g.beginPath();g.roundRect?g.roundRect(-26,6,52,60,14):g.rect(-26,6,52,60);g.fill();g.stroke();
+ for(let i=0;i<4;i++){g.beginPath();g.roundRect?g.roundRect(-30,8+i*13,40,12,6):g.rect(-30,8+i*13,40,12);g.fill();g.stroke()}
+ g.beginPath();g.ellipse(18,16,10,18,.35,0,7);g.fill();g.stroke();
+ g.restore()};

@@ -23,7 +23,7 @@ DIG=lambda x,y,s,total,boat=0:["dgdig",x,y,s,total,boat]
 ARW=lambda x1,y1,x2,y2,c='#c8281c',w=12:["dgarrow",x1,y1,x2,y2,c,w]
 def BOATTW(x0,x1,y=300,s=1.3,it=1): return TW("dgboat",[[0,x0,y,s],[1,x1,y,s]],[it],{"bob":[4,3]})
 # 0 hương hỏa là nhang và đèn
-sp.append([P(RM,[["dglamp",230,400,2.0],HAND(330,300,1.2,.3,1),SP(250,300,6)]),P(RM,[BAT(360,400,2.4,3,1)])])
+sp.append([P(RM,[["dglamp",230,400,2.0],HAND(365,351,1.1,-1.2,3),SP(250,300,6)]),P(RM,[BAT(360,400,2.4,3,1)])])
 # 1 tên thửa ruộng
 sp.append([P(V,[CROP(360,420,1.8,1),["dgsteam",360,250,2.2]])])
 # 2 luật cũ bảo để lại một phần
@@ -71,7 +71,7 @@ sp.append([P(RM,[IT('mam',360,400,2.4),BAT(540,380,1.0,3)]),P(RM,[BAT(360,400,2.
 # 23 nhà bạn đặt bàn thờ ở đâu
 sp.append([P(V,[["dghouse",360,420,.95],RFQ(360,40,1.3)])])
 # 24 ai thắp nén nhang đầu tiên
-sp.append([P(RM,[BAT(360,400,2.2,0),TW("dghand",[[0,540,120,1.4,.55],[1,400,200,1.4,.2]],[0,1],{}),RFQ(240,80,1.4)])])
+sp.append([P(RM,[BAT(360,400,2.2,0),TW("dghand",[[0,520,90,1.3,.5],[1,400,150,1.3,.15]],[0,1],{}),RFQ(240,80,1.4)])])
 # 25 bình luận
 sp.append([P(V,[D('kid',250,2.2,pose='wave',talk=1),D('mom',490,1.9,f=-1),["bubble",360,60,300,60,"Bình luận nhé!",28]])])
 assert len(sp)==26,len(sp)

@@ -6,7 +6,7 @@
 
 [DẤU VẾT XA NHẤT] Dấu vết xa nhất của quan niệm ấy có lẽ nằm dưới đất. Ở Việt Khê, người ta tìm thấy một ngôi mộ khoảng hai nghìn năm trăm tuổi, quan tài đẽo hình chiếc thuyền. Trong mộ có một trăm linh bảy món chôn theo, phần nhiều bằng đồng. Các nhà nghiên cứu cho rằng chiếc thuyền ấy để đưa hồn sang thế giới bên kia. Điều chắc chắn chỉ là người xưa đã lo sắm sửa cho người mất. Còn đó đã là thờ cúng như bây giờ hay chưa, thì chưa ai khẳng định được.
 
-[AI ĐẶT RA] Vậy tục thờ tổ tiên bắt đầu từ lúc nào? Các nhà nghiên cứu chưa thống nhất. Có người cho rằng nó hình thành trong thời bị đô hộ, cùng với ảnh hưởng văn hóa từ phương bắc. Có người cho rằng nó đã có sẵn từ trước, và Nho giáo về sau chỉ giúp nó thành nghi lễ bài bản. Điều hai bên cùng thấy là chữ hiếu của Nho giáo đã cho tục này một nền tảng vững. Từ đó việc thờ được chia làm ba tầng, trong gia đình, trong dòng họ và trong cộng đồng.
+[AI ĐẶT RA] Vậy tục thờ tổ tiên bắt đầu từ lúc nào? Các nhà nghiên cứu chưa thống nhất. Có người cho rằng nó hình thành trong thời bị đô hộ, cùng với ảnh hưởng văn hóa từ phương bắc. Có người cho rằng nó đã có sẵn từ trước, và Nho giáo về sau chỉ giúp nó thành nghi lễ đầy đủ. Điều hai bên cùng thấy là chữ hiếu của Nho giáo đã cho tục này một nền tảng vững. Từ đó việc thờ được chia làm ba tầng, trong gia đình, trong dòng họ và trong cộng đồng.
 
 [TỪ THÓI QUEN THÀNH SÁCH] Lúc đầu, đây chỉ là thói quen truyền miệng. Đến thế kỷ mười tám, nghi thức được chép khá kỹ trong một cuốn sách lễ. Cuốn sách này dựa theo sách lễ của các nhà Nho, nhưng không làm y hệt. Sang đầu thế kỷ hai mươi, sách phong tục lại chép thêm, nào bàn thờ, nào ngày giỗ. Tuy vậy, chính các tài liệu cũng ghi rằng mỗi nhà, mỗi vùng làm một khác.
 

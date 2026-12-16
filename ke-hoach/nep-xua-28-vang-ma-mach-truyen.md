@@ -42,8 +42,10 @@ Cựu Đường thư quyển 130 (zh.wikisource.org, đã đọc nguyên văn: "
 - Đạo giáo, Phật giáo bàn giáo lý: để tập khác.
 
 ## Cần bạn quyết
-1. Gốc tục ở phương Bắc, mà quy tắc cấm nêu tên nước khác. Tôi đề xuất nói "người xưa", "sách đời Đường chép", không gọi tên nước. Đời Đường có được nhắc không, hay chỉ nói "sách cổ"?
-2. Hook dùng giai thoại giả chết rồi bác bỏ có ổn không? Giai thoại không gán tên người, chỉ nói "một giai thoại kể".
-3. Có đưa phố Hàng Mã (một nguồn, chưa chắc) vào không, hay bỏ cho an toàn?
-4. Giữ đoạn Giáo hội Phật giáo đề nghị bỏ đốt ở nơi thờ tự không? Đây là việc có thật có ngày, nhưng gần tôn giáo; tôi nêu trung lập một câu, bạn có thể bỏ.
-5. Kết "đồ giấy lúc đầu để bớt của, nay phình hơn đồ thật" có ổn, hay quá gần phán xét?
+1. Gốc tục ở phương Bắc, quy tắc cấm nêu tên nước khác. Đề xuất: lời kể chỉ nói "người xưa", "sách cổ", không gọi tên nước và không nhắc tên triều đại. Nếu bạn muốn nhắc "đời Đường" thì cho tôi biết.
+
+## Tôi đã tự chọn (bạn sửa nếu muốn)
+- Hook dùng giai thoại giả chết rồi bác bỏ, không gán tên người, vì giai thoại phổ biến và dễ gây tò mò.
+- Bỏ phố Hàng Mã, vì chỉ có một nguồn báo.
+- Bỏ đoạn công văn của Giáo hội Phật giáo, vì gần tôn giáo; phần hiện nay chỉ nêu "có người... có người..." không gán tên.
+- Câu kết giữ trung lập: nêu việc đồ giấy lúc đầu để bớt của, nay nhiều nhà bày to hơn, rồi hỏi người xem "bao nhiêu là đủ", không phán đúng sai.

@@ -20,3 +20,8 @@ Công cụ không trả lời được các câu này; Claude và chủ kênh đ
 - Nhịp kể có giữ chân người xem không?
 - Kết thúc có tạo được dư âm không?
 - Có thể rút gọn mà không mất thông tin không?
+
+## Hồ sơ gửi duyệt: chỉ hỏi điều thật sự cần (chủ kênh quyết 16/12/2026)
+- Mục "Cần bạn quyết" chỉ gồm câu chạm vào quy tắc chủ kênh đã đặt (nêu tên nước khác, gán tên người, phán vận hạn) hoặc việc không thể làm lại. Mỗi hồ sơ nên có không quá 2 câu.
+- Mọi lựa chọn còn lại (giữ hay bỏ chi tiết chỉ có một nguồn, cách mở bài, câu kết) Claude tự chọn theo hướng an toàn và ghi trong mục "Tôi đã tự chọn", mỗi chọn một dòng kèm lý do ngắn, để chủ kênh đọc lướt và sửa nếu muốn. Mặc định an toàn: bỏ chi tiết một nguồn, bỏ chi tiết gần tôn giáo hoặc chính sách, giữ giọng trung lập.
+- Trước: hồ sơ tập 28 hỏi 5 câu, 4 câu là lựa chọn biên tập. Sau: 1 câu hỏi, 4 lựa chọn ghi ở "Tôi đã tự chọn".

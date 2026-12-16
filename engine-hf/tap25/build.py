@@ -105,74 +105,175 @@ rnd = random.Random(7)
 PAL = dict(gold='#ffd24a', red='#a0481c', cream='#fff3d6')
 
 DEFS = '''
-<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a86a"/><stop offset=".42" stop-color="#f8e0a8"/><stop offset="1" stop-color="#8fb05a"/></linearGradient>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee9c62"/><stop offset=".3" stop-color="#f6c98a"/><stop offset=".55" stop-color="#fbe6b4"/><stop offset="1" stop-color="#9dba62"/></linearGradient>
 <linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40120b"/><stop offset="1" stop-color="#1a0604"/></linearGradient>
 <linearGradient id="gEarth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5630"/><stop offset="1" stop-color="#2e180c"/></linearGradient>
-<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a48"/><stop offset=".55" stop-color="#37396a"/><stop offset="1" stop-color="#10202e"/></linearGradient>
-<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f5a"/><stop offset=".5" stop-color="#7a5a6a"/><stop offset="1" stop-color="#46583a"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1440"/><stop offset=".55" stop-color="#37396a"/><stop offset="1" stop-color="#10202e"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f5a"/><stop offset=".45" stop-color="#8a5a70"/><stop offset=".7" stop-color="#e0a070"/><stop offset="1" stop-color="#46583a"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".5" stop-color="#ffd24a"/><stop offset="1" stop-color="#e8a820"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6030"/><stop offset="1" stop-color="#6b3a1c"/></linearGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6e1c"/><stop offset=".4" stop-color="#ecc25a"/><stop offset="1" stop-color="#9a6e1c"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
 <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".6"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#fff2c4"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+<pattern id="riceP" width="46" height="30" patternUnits="userSpaceOnUse"><path d="M8 24 q3-12 -3-18 M8 24 q1-10 7-14 M8 24 q-1-8 2-15 M31 14 q3-12 -3-18 M31 14 q1-10 7-14 M31 14 q-1-8 2-15" stroke="#3f6a22" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></pattern>
+<pattern id="carve" width="44" height="60" patternUnits="userSpaceOnUse"><path d="M22 8 L38 30 L22 52 L6 30Z" fill="none" stroke="#d9b070" stroke-width="3"/><circle cx="22" cy="30" r="4" fill="#d9b070"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
 <polygon id="plotP" points="-190,-60 190,-60 235,60 -235,60"/>
-<g id="manW"><ellipse cx="0" cy="2" rx="62" ry="10" fill="rgba(0,0,0,.25)"/>
- <path d="M-50 0 L-36 -200 Q0 -226 36 -200 L50 0Z" fill="#f4efe4" stroke="#b9b09a" stroke-width="3"/>
- <path d="M-36 -190 L-62 -90 L-46 -84 L-26 -150Z" fill="#f4efe4" stroke="#b9b09a" stroke-width="3"/><path d="M36 -190 L62 -90 L46 -84 L26 -150Z" fill="#f4efe4" stroke="#b9b09a" stroke-width="3"/>
- <circle cx="0" cy="-248" r="31" fill="#e8c49a"/><path d="M-33 -250 Q0 -304 33 -250 Q0 -270 -33 -250Z" fill="#1c1410"/><rect x="-33" y="-262" width="66" height="10" rx="4" fill="#fff"/></g>
-<g id="manO"><ellipse cx="0" cy="2" rx="62" ry="10" fill="rgba(0,0,0,.25)"/>
- <path d="M-50 0 L-36 -200 Q0 -226 36 -200 L50 0Z" fill="#8a5a34" stroke="#4a2c16" stroke-width="3"/>
- <path d="M-36 -190 L-62 -90 L-46 -84 L-26 -150Z" fill="#8a5a34" stroke="#4a2c16" stroke-width="3"/><path d="M36 -190 L62 -90 L46 -84 L26 -150Z" fill="#8a5a34" stroke="#4a2c16" stroke-width="3"/>
- <circle cx="0" cy="-248" r="31" fill="#e0b88c"/><path d="M-33 -250 Q0 -304 33 -250 Q0 -272 -33 -250Z" fill="#d8d4cc"/><path d="M-14 -228 Q0 -196 14 -228 Q0 -216 -14 -228Z" fill="#d8d4cc"/></g>
-<g id="ghostF"><path d="M-50 0 L-36 -200 Q0 -226 36 -200 L50 0Z" fill="#ece8ff"/><path d="M-36 -190 L-62 -90 L-46 -84 L-26 -150Z" fill="#ece8ff"/><path d="M36 -190 L62 -90 L46 -84 L26 -150Z" fill="#ece8ff"/><circle cx="0" cy="-248" r="31" fill="#ece8ff"/><path d="M-33 -250 Q0 -304 33 -250 Q0 -272 -33 -250Z" fill="#f8f6ff"/></g>
-<g id="kid"><path d="M-40 0 L-28 -150 Q0 -170 28 -150 L40 0Z" fill="#c0392b" stroke="#6a1a10" stroke-width="3"/><circle cx="0" cy="-196" r="28" fill="#e8c49a"/><path d="M-30 -198 Q0 -246 30 -198 Q0 -214 -30 -198Z" fill="#1c1410"/></g>
-<g id="altarT"><rect x="-380" y="0" width="760" height="36" rx="6" fill="#6b3a1c"/><rect x="-380" y="0" width="760" height="9" fill="#8a5428"/><rect x="-340" y="36" width="26" height="300" fill="#4d2812"/><rect x="314" y="36" width="26" height="300" fill="#4d2812"/></g>
-<g id="bowlG"><path d="M-100 -70 Q0 -50 100 -70 L78 0 L-78 0Z" fill="#b8892f"/><ellipse cx="0" cy="-70" rx="100" ry="18" fill="#d9a840"/><ellipse cx="0" cy="-70" rx="84" ry="11" fill="#3a2a1a"/></g>
-<g id="lampG"><rect x="-36" y="-42" width="72" height="42" rx="9" fill="#b8892f"/></g>
-<g id="boatH"><path d="M-260 -60 Q-200 40 0 50 Q200 40 260 -60 L220 -40 Q0 20 -220 -40Z" fill="#5a3416"/><path d="M-260 -60 Q-200 40 0 50 Q200 40 260 -60 Q0 0 -260 -60Z" fill="#7a4a24" stroke="#3a200c" stroke-width="5"/><path d="M-250 -60 Q0 -8 250 -60" fill="none" stroke="#3a200c" stroke-width="5"/></g>
-<g id="vase"><path d="M-18 0 Q-34 -40 -14 -70 L-12 -92 L12 -92 L14 -70 Q34 -40 18 0Z" fill="#cf9a3a" stroke="#7a5418" stroke-width="3"/></g>
-<g id="ringB"><circle r="24" fill="none" stroke="#cf9a3a" stroke-width="9"/></g>
-<g id="bellB"><path d="M-22 0 Q-24 -40 0 -58 Q24 -40 22 0Z" fill="#cf9a3a" stroke="#7a5418" stroke-width="3"/></g>
-<g id="axeB"><path d="M-6 0 L-6 -70 L-34 -62 Q-40 -40 -6 -26Z" fill="#cf9a3a" stroke="#7a5418" stroke-width="3"/><rect x="-6" y="-72" width="9" height="72" fill="#8a5a34"/></g>
+<g id="manW"><ellipse cx="0" cy="2" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+ <ellipse cx="-24" cy="-5" rx="22" ry="9" fill="#2a1a10"/><ellipse cx="24" cy="-5" rx="22" ry="9" fill="#2a1a10"/>
+ <path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M0 -212 L0 -14" stroke="#d6cdb6" stroke-width="3"/><path d="M-26 -130 Q-34 -70 -32 -14 M26 -130 Q34 -70 32 -14" stroke="#e3dac4" stroke-width="3" fill="none"/>
+ <path d="M-16 -216 L0 -188 L16 -216" fill="#ebe3d0" stroke="#bfb69c" stroke-width="3"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="-55" cy="-66" rx="12" ry="14" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="55" cy="-66" rx="12" ry="14" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-10" y="-238" width="20" height="28" fill="#e8b88a"/>
+ <circle cx="0" cy="-264" r="33" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="4"/>
+ <ellipse cx="-33" cy="-260" rx="5" ry="8" fill="#e8b88a" stroke="#3a1a0c" stroke-width="2"/><ellipse cx="33" cy="-260" rx="5" ry="8" fill="#e8b88a" stroke="#3a1a0c" stroke-width="2"/>
+ <path d="M-35 -268 Q-33 -306 0 -308 Q33 -306 35 -268 Q18 -288 0 -286 Q-18 -288 -35 -268Z" fill="#231510" stroke="#3a1a0c" stroke-width="3"/>
+ <path d="M-36 -272 Q0 -288 36 -272 L36 -258 Q0 -274 -36 -258Z" fill="#fff" stroke="#c9c0a8" stroke-width="3"/>
+ <path d="M30 -266 L56 -250 L42 -242Z" fill="#fff" stroke="#c9c0a8" stroke-width="3"/>
+ <ellipse cx="-12" cy="-246" rx="3.4" ry="4.6" fill="#2a1a10"/><ellipse cx="12" cy="-246" rx="3.4" ry="4.6" fill="#2a1a10"/>
+ <path d="M-20 -254 Q-12 -258 -5 -254 M5 -254 Q12 -258 20 -254" stroke="#2a1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M-8 -232 Q0 -227 8 -232" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="-20" cy="-238" r="6" fill="#f08a7a" opacity=".3"/><circle cx="20" cy="-238" r="6" fill="#f08a7a" opacity=".3"/></g>
+<g id="manO"><ellipse cx="0" cy="2" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+ <ellipse cx="-24" cy="-5" rx="22" ry="9" fill="#2a1a10"/><ellipse cx="24" cy="-5" rx="22" ry="9" fill="#2a1a10"/>
+ <path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M0 -212 L0 -14" stroke="#5a3318" stroke-width="3"/><path d="M-30 -150 Q-38 -70 -34 -14 M30 -150 Q38 -70 34 -14" stroke="#946034" stroke-width="3" fill="none"/>
+ <path d="M-16 -216 L0 -188 L16 -216" fill="#e8dcc0" stroke="#9a8a6a" stroke-width="3"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="-55" cy="-66" rx="12" ry="14" fill="#e0b88c" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="55" cy="-66" rx="12" ry="14" fill="#e0b88c" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-10" y="-238" width="20" height="28" fill="#d8ae80"/>
+ <circle cx="0" cy="-264" r="33" fill="#e0b88c" stroke="#3a1a0c" stroke-width="4"/>
+ <path d="M-36 -274 Q-36 -316 0 -318 Q36 -316 36 -274 Q0 -292 -36 -274Z" fill="#1c1410" stroke="#3a1a0c" stroke-width="3"/><path d="M-30 -296 Q0 -304 30 -296 M-34 -284 Q0 -292 34 -284" stroke="#4a3a2a" stroke-width="3" fill="none"/>
+ <ellipse cx="-12" cy="-258" rx="3.2" ry="3.4" fill="#2a1a10"/><ellipse cx="12" cy="-258" rx="3.2" ry="3.4" fill="#2a1a10"/>
+ <path d="M-21 -266 Q-12 -271 -4 -266 M4 -266 Q12 -271 21 -266" stroke="#e8e4dc" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M-22 -244 Q0 -226 22 -244 Q12 -214 0 -208 Q-12 -214 -22 -244Z" fill="#ece8e0" stroke="#bbb4a6" stroke-width="2"/>
+ <path d="M-7 -246 Q0 -242 7 -246" stroke="#8a4a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g id="ghostF"><path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="4"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="3"/><path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="3"/>
+ <circle cx="0" cy="-264" r="33" fill="#f4f2ff" stroke="#bdb8ff" stroke-width="3"/><path d="M-36 -274 Q-36 -316 0 -318 Q36 -316 36 -274 Q0 -292 -36 -274Z" fill="#cfcaf6"/>
+ <path d="M-18 -250 Q-12 -246 -6 -250 M6 -250 Q12 -246 18 -250" stroke="#8a84c8" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="kid"><ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.28)"/><ellipse cx="-16" cy="-4" rx="15" ry="7" fill="#2a1a10"/><ellipse cx="16" cy="-4" rx="15" ry="7" fill="#2a1a10"/>
+ <path d="M-34 -150 Q-48 -70 -44 -10 L44 -10 Q48 -70 34 -150 Q0 -168 -34 -150Z" fill="#c0392b" stroke="#3a1a0c" stroke-width="4"/><path d="M-30 -60 L30 -60" stroke="#f4c84a" stroke-width="5"/><path d="M0 -150 L0 -12" stroke="#8a2418" stroke-width="3"/>
+ <ellipse cx="-42" cy="-92" rx="9" ry="11" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="42" cy="-92" rx="9" ry="11" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/>
+ <circle cx="0" cy="-196" r="30" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="4"/><circle cx="-26" cy="-222" r="12" fill="#231510" stroke="#3a1a0c" stroke-width="3"/><circle cx="26" cy="-222" r="12" fill="#231510" stroke="#3a1a0c" stroke-width="3"/>
+ <path d="M-30 -204 Q0 -232 30 -204 Q0 -216 -30 -204Z" fill="#231510"/>
+ <ellipse cx="-10" cy="-192" rx="3.4" ry="4.6" fill="#2a1a10"/><ellipse cx="10" cy="-192" rx="3.4" ry="4.6" fill="#2a1a10"/><path d="M-6 -178 Q0 -174 6 -178" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="-19" cy="-184" r="5" fill="#f08a7a" opacity=".35"/><circle cx="19" cy="-184" r="5" fill="#f08a7a" opacity=".35"/></g>
+<g id="altarT"><rect x="-390" y="0" width="780" height="40" rx="8" fill="url(#gWood)" stroke="#3a1a0c" stroke-width="4"/><rect x="-382" y="4" width="764" height="8" rx="4" fill="#c88a4a" opacity=".5"/>
+ <rect x="-350" y="40" width="700" height="62" fill="#6b3a1c" stroke="#3a1a0c" stroke-width="3"/><rect x="-350" y="40" width="700" height="62" fill="url(#carve)"/>
+ <path d="M-344 102 L-322 102 Q-326 250 -356 332 L-312 332 Q-300 250 -300 102Z" fill="#4d2812" stroke="#3a1a0c" stroke-width="3"/><path d="M344 102 L322 102 Q326 250 356 332 L312 332 Q300 250 300 102Z" fill="#4d2812" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-330" y="-5" width="660" height="11" fill="#b82a1e"/>
+ <path d="M-180 40 L180 40 L180 210 Q0 244 -180 210Z" fill="#b82a1e" stroke="#7a1a10" stroke-width="4"/><path d="M-164 52 L164 52 L164 196 Q0 226 -164 196Z" fill="none" stroke="#ffd24a" stroke-width="4"/>
+ <circle cx="0" cy="118" r="40" fill="none" stroke="#ffd24a" stroke-width="6"/><circle cx="0" cy="118" r="26" fill="#ffd24a" opacity=".85"/><path d="M-14 118 L14 118 M0 104 L0 132" stroke="#b82a1e" stroke-width="6"/></g>
+<g id="bowlG"><path d="M-100 -74 Q0 -52 100 -74 L80 -8 Q0 6 -80 -8Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="4"/><path d="M-92 -50 Q0 -30 92 -50" stroke="#8a5e14" stroke-width="5" fill="none"/><path d="M-84 -26 Q0 -8 84 -26" stroke="#8a5e14" stroke-width="3" fill="none"/>
+ <ellipse cx="0" cy="-74" rx="100" ry="18" fill="#e0b040" stroke="#5a3a0c" stroke-width="4"/><ellipse cx="0" cy="-74" rx="84" ry="11" fill="#3a2a1a"/><path d="M-60 -74 Q0 -70 60 -74" stroke="#6a5a4a" stroke-width="2" fill="none"/>
+ <ellipse cx="-62" cy="0" rx="16" ry="8" fill="#8a5e14"/><ellipse cx="62" cy="0" rx="16" ry="8" fill="#8a5e14"/></g>
+<g id="lampG"><path d="M-40 0 L-30 -42 L30 -42 L40 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-42" rx="30" ry="8" fill="#e0b040"/>
+ <path d="M-22 -48 Q-26 -110 0 -124 Q26 -110 22 -48Z" fill="#fff6dc" opacity=".22" stroke="#e8dcc0" stroke-width="2"/></g>
+<g id="vaseF"><path d="M-22 0 Q-40 -34 -18 -70 L-14 -92 L14 -92 L18 -70 Q40 -34 22 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/>
+ <path d="M0 -92 L-26 -190 M0 -92 L4 -210 M0 -92 L30 -184" stroke="#4a7a2a" stroke-width="5" fill="none"/>
+ <circle cx="-26" cy="-196" r="19" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="-26" cy="-196" r="7" fill="#ffd24a"/><circle cx="4" cy="-216" r="19" fill="#ff9a3a" stroke="#8a4a10" stroke-width="3"/><circle cx="4" cy="-216" r="7" fill="#ffd24a"/><circle cx="30" cy="-190" r="19" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="30" cy="-190" r="7" fill="#ffd24a"/></g>
+<g id="fruitF"><ellipse cx="0" cy="0" rx="70" ry="14" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/>
+ <circle cx="-34" cy="-26" r="22" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="2" cy="-30" r="22" fill="#ff9a3a" stroke="#8a4a10" stroke-width="3"/><circle cx="36" cy="-24" r="21" fill="#8ac03a" stroke="#4a7a1a" stroke-width="3"/><circle cx="-14" cy="-58" r="21" fill="#ffd24a" stroke="#9a7a10" stroke-width="3"/><circle cx="20" cy="-58" r="20" fill="#b83a6a" stroke="#6a1a3a" stroke-width="3"/></g>
+<g id="boatH"><path d="M-282 -76 Q-300 -100 -288 -136 Q-236 -70 -196 -44 L196 -44 Q236 -70 288 -136 Q300 -100 282 -76 Q226 44 0 56 Q-226 44 -282 -76Z" fill="#7a4a24" stroke="#3a1a0c" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M-262 -62 Q0 -92 262 -62 Q0 -18 -262 -62Z" fill="#2a1408" stroke="#3a1a0c" stroke-width="5"/>
+ <path d="M-250 -18 Q0 26 250 -18 M-210 12 Q0 44 210 12" fill="none" stroke="#9a6a38" stroke-width="4" opacity=".7"/>
+ <path d="M-240 -52 L-240 -40 M-200 -48 L-200 -36 M-160 -46 L-160 -34 M-120 -44 L-120 -32 M120 -44 L120 -32 M160 -46 L160 -34 M200 -48 L200 -36 M240 -52 L240 -40" stroke="#3a1a0c" stroke-width="4"/>
+ <circle cx="-286" cy="-120" r="9" fill="#e0b040" stroke="#3a1a0c" stroke-width="3"/><circle cx="286" cy="-120" r="9" fill="#e0b040" stroke="#3a1a0c" stroke-width="3"/></g>
+<g id="vase"><path d="M-18 0 Q-34 -40 -14 -70 L-12 -92 L12 -92 L14 -70 Q34 -40 18 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-26 -40 L26 -40 M-18 -62 L18 -62" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-92" rx="14" ry="4" fill="#e0b040"/></g>
+<g id="drumB"><path d="M-30 0 L-38 -30 L-46 -60 L46 -60 L38 -30 L30 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-40 -34 L40 -34" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-60" rx="52" ry="12" fill="#e0b040" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-60" rx="34" ry="7" fill="none" stroke="#5a3a0c" stroke-width="2"/><path d="M0 -66 L0 -54 M-14 -60 L14 -60 M-10 -65 L10 -55 M-10 -55 L10 -65" stroke="#5a3a0c" stroke-width="2"/><rect x="-62" y="-52" width="10" height="20" rx="4" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/><rect x="52" y="-52" width="10" height="20" rx="4" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/></g>
+<g id="ringB"><circle r="26" fill="none" stroke="#5a3a0c" stroke-width="13"/><circle r="26" fill="none" stroke="url(#gBrass)" stroke-width="9"/></g>
+<g id="bellB"><path d="M-24 0 Q-28 -42 0 -62 Q28 -42 24 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-4 0 L-4 -22 L4 -22 L4 0" fill="#3a2a10"/><circle cx="0" cy="-66" r="7" fill="none" stroke="#5a3a0c" stroke-width="4"/></g>
+<g id="axeB"><rect x="-5" y="-82" width="10" height="82" fill="#8a5a30" stroke="#3a1a0c" stroke-width="2"/><path d="M-5 -74 L-40 -68 Q-48 -40 -5 -26Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><rect x="-9" y="-80" width="18" height="12" rx="3" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/></g>
 '''
 
+def palm(x, y, sc=1.0, col='#2f5a2a'):
+    o = f'<path d="M{x} {y} Q{x+14*sc} {y-120*sc} {x+4*sc} {y-250*sc}" stroke="#5a3a1c" stroke-width="{12*sc:.0f}" fill="none" stroke-linecap="round"/>'
+    for ang in (-150, -110, -70, -30, 10, 40):
+        import math
+        r = math.radians(ang); ex = x + 4*sc + math.cos(r) * 120 * sc; ey = y - 250*sc + math.sin(r) * 70 * sc + 30*sc
+        o += f'<path d="M{x+4*sc} {y-250*sc} Q{(x+4*sc+ex)/2} {y-250*sc-60*sc} {ex} {ey}" stroke="{col}" stroke-width="{9*sc:.0f}" fill="none" stroke-linecap="round"/>'
+    return o
+def hut(x, y, sc=1.0):
+    return (f'<polygon points="{x-60*sc},{y-30*sc} {x},{y-86*sc} {x+60*sc},{y-30*sc}" fill="#a07a3a" stroke="#3a1a0c" stroke-width="3"/>'
+            f'<rect x="{x-46*sc}" y="{y-30*sc}" width="{92*sc}" height="{36*sc}" fill="#d8b878" stroke="#3a1a0c" stroke-width="3"/><rect x="{x-8*sc}" y="{y-20*sc}" width="{16*sc}" height="{26*sc}" fill="#4a2a14"/>')
+def cloud(x, y, sc=1.0, op=.55):
+    return f'<g opacity="{op}" fill="#fff6e0"><ellipse cx="{x}" cy="{y}" rx="{120*sc}" ry="{26*sc}"/><ellipse cx="{x-50*sc}" cy="{y-18*sc}" rx="{60*sc}" ry="{24*sc}"/><ellipse cx="{x+40*sc}" cy="{y-24*sc}" rx="{70*sc}" ry="{28*sc}"/></g>'
+def field_rows(y0, rows, cols=6, sc=1.0, dusk=False):
+    out = ''
+    for r in range(rows):
+        y = y0 + r * 150 * sc
+        for c in range(-1, cols):
+            x = 40 + c * 210 + (r % 2) * 70
+            col = '#6f9a44' if (r + c) % 2 else '#88b054'
+            if dusk: col = '#5a7a3a' if (r + c) % 2 else '#6a8a46'
+            pts = f'{x},{y} {x+190},{y} {x+215},{y+120*sc} {x-25},{y+120*sc}'
+            out += f'<polygon points="{pts}" fill="{col}"/><polygon points="{pts}" fill="url(#riceP)"/><polygon points="{pts}" fill="none" stroke="#d6c58a" stroke-width="6" stroke-linejoin="round"/>'
+            if (r * 3 + c) % 4 == 0: out += f'<path d="M{x+30} {y+30} L{x+90} {y+30}" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>'
+    return out
 def bg_field(n, kind='dawn'):
     g = 'gDawn' if kind == 'dawn' else 'gDusk'
-    out = f'<rect x="-300" y="-300" width="1680" height="2600" fill="url(#{g})"/>'
+    far = f'<rect x="-300" y="-300" width="1680" height="2600" fill="url(#{g})"/>'
     if kind == 'dawn':
-        out += '<circle cx="840" cy="420" r="130" fill="#fff2c4" opacity=".92"/><circle cx="840" cy="420" r="210" fill="#fff2c4" opacity=".18"/>'
+        far += '<circle cx="820" cy="470" r="360" fill="url(#gSun)" opacity=".7"/><circle cx="820" cy="470" r="110" fill="#fffbe6"/>'
+        far += ''.join(f'<path d="M820 470 L{820+math.cos(a)*1400:.0f} {470+math.sin(a)*1400:.0f} L{820+math.cos(a+.07)*1400:.0f} {470+math.sin(a+.07)*1400:.0f}Z" fill="#fff2c4" opacity=".07"/>' for a in [i * .45 for i in range(14)])
     else:
-        out += '<circle cx="230" cy="380" r="72" fill="#f4eed8"/>'
-    out += '<path d="M-100 940 Q200 840 470 920 T1180 880 L1180 1010 L-100 1010Z" fill="#6c8a4a" opacity=".65"/>'
-    # ruộng phía dưới
-    for r in range(5):
-        y = 1010 + r * 150
-        for c in range(-1, 6):
-            x = 40 + c * 210 + (r % 2) * 70
-            col = '#7ea34a' if (r + c) % 2 else '#93b858'
-            out += f'<polygon points="{x},{y} {x+190},{y} {x+215},{y+120} {x-25},{y+120}" fill="{col}" stroke="#4f6e2c" stroke-width="4"/>'
-    return out
+        far += '<circle cx="230" cy="400" r="150" fill="#f4eed8" opacity=".12"/><circle cx="230" cy="400" r="72" fill="#f4eed8"/>'
+    far += cloud(240, 520, 1.1) + cloud(780, 640, .8, .45) + cloud(520, 400, .7, .4)
+    far += '<path d="M-100 930 Q120 760 330 880 Q520 740 740 870 Q930 780 1180 900 L1180 1020 L-100 1020Z" fill="#7f9aa4" opacity=".55"/>'
+    far += '<path d="M-100 960 Q200 850 470 940 T1180 920 L1180 1030 L-100 1030Z" fill="#5f8a5a" opacity=".85"/>'
+    far += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.7:.0f}" fill="#3f6a3a"/>' for x, y, r in [(90, 990, 60), (200, 1000, 48), (880, 985, 66), (990, 1000, 50)])
+    near = hut(150, 1010, .9) + hut(930, 1020, 1.0) + palm(300, 1020, .8) + palm(820, 1030, .9)
+    near += field_rows(1020, 5, 6, 1.0, kind != 'dawn')
+    return f'<g id="s{n}_far">{far}</g><g id="s{n}_near">{near}</g>'
 
 def bg_room(n):
-    out = '<rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/>'
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/>'
+    for x in (-40, 1120):
+        out += f'<rect x="{x-50}" y="-300" width="100" height="1340" fill="url(#gWood)" opacity=".85"/><path d="M{x-30} -300 L{x-30} 1040 M{x+8} -300 L{x+8} 1040" stroke="#4a2410" stroke-width="3" opacity=".5"/>'
+    for x in (80, 1000):
+        out += f'<rect x="{x-46}" y="240" width="92" height="600" rx="6" fill="#b82a1e" stroke="#ffd24a" stroke-width="5"/>'
+        for k in range(5):
+            out += f'<path d="M{x-14} {300+k*100} h28 M{x} {290+k*100} v36 M{x-14} {330+k*100} q14 20 28 0" stroke="#ffd24a" stroke-width="5" fill="none" stroke-linecap="round"/>'
     out += '<rect x="-300" y="1040" width="1680" height="1100" fill="#2a0e08"/><rect x="-300" y="1030" width="1680" height="12" fill="#6b3a1c"/>'
-    for x in (120, 540, 960):
-        out += f'<rect x="{x-6}" y="-300" width="12" height="1470" fill="#331008" opacity=".7"/>'
-    out += f'<circle id="s{n}_glow" cx="540" cy="760" r="620" fill="url(#gGlow)"/>'
+    for k in range(8): out += f'<path d="M-300 {1090+k*120} L1380 {1090+k*120}" stroke="#3a160c" stroke-width="3" opacity=".7"/>'
+    out += '<polygon points="140,-300 420,-300 760,1040 380,1040" fill="url(#gBeam)" opacity=".5"/><polygon points="520,-300 640,-300 920,1040 700,1040" fill="url(#gBeam)" opacity=".3"/>'
+    out += f'<circle id="s{n}_glow" cx="540" cy="760" r="620" fill="url(#gGlow)"/></g>'
     return out
 
 def bg_earth(n):
-    out = '<rect x="-300" y="-300" width="1680" height="2600" fill="url(#gEarth)"/>'
-    out += '<rect x="-300" y="-300" width="1680" height="680" fill="url(#gDawn)"/><path d="M-300 380 Q300 330 540 372 T1380 360 L1380 420 L-300 420Z" fill="#6c8a4a"/>'
-    for i in range(70):
-        x = rnd.randint(-100, 1180); y = rnd.randint(440, 2000); r = rnd.randint(4, 16)
-        out += f'<ellipse cx="{x}" cy="{y}" rx="{r*1.4}" ry="{r}" fill="{rnd.choice(["#6a3e20","#9a6a3c","#4a2a14"])}" opacity=".55"/>'
-    return out
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gEarth)"/>'
+    out += '<rect x="-300" y="-300" width="1680" height="700" fill="url(#gDawn)"/><circle cx="820" cy="300" r="130" fill="url(#gSun)"/>'
+    out += '<path d="M-300 392 Q300 340 540 382 T1380 370 L1380 440 L-300 440Z" fill="#6c8a4a"/>'
+    for x in range(-280, 1380, 26): out += f'<path d="M{x} 392 q4 -26 10 -34 M{x+8} 392 q8 -22 14 -26" stroke="#4f7a2c" stroke-width="4" fill="none"/>'
+    out += '<path d="M-300 520 Q300 480 640 540 T1380 520 L1380 1900 L-300 1900Z" fill="#7a4a28" opacity=".5"/><path d="M-300 800 Q300 760 700 830 T1380 790 L1380 1900 L-300 1900Z" fill="#5a3418" opacity=".5"/><path d="M-300 1120 Q300 1080 600 1150 T1380 1110 L1380 1900 L-300 1900Z" fill="#40240e" opacity=".55"/>'
+    for i in range(80):
+        x = rnd.randint(-100, 1180); y = rnd.randint(470, 2000); r = rnd.randint(4, 17)
+        out += f'<ellipse cx="{x}" cy="{y}" rx="{r*1.4:.0f}" ry="{r}" fill="{rnd.choice(["#6a3e20","#9a6a3c","#4a2a14","#b08050"])}" opacity=".6"/>'
+    for i in range(9):
+        x = rnd.randint(0, 1080); y = rnd.randint(520, 1700)
+        out += f'<polygon points="{x},{y} {x+22},{y-10} {x+36},{y+6} {x+14},{y+16}" fill="#c9a070" stroke="#5a3418" stroke-width="2" opacity=".8"/>'
+    for i in range(8):
+        x = rnd.randint(40, 1040); out += f'<path d="M{x} 440 q{rnd.randint(-30,30)} 90 {rnd.randint(-40,40)} {rnd.randint(140,300)}" stroke="#4a2a14" stroke-width="5" fill="none" opacity=".6"/>'
+    return out + '</g>'
 
 def bg_night(n):
-    out = '<rect x="-300" y="-300" width="1680" height="2600" fill="url(#gNight)"/><circle cx="840" cy="330" r="82" fill="#f4eed8"/><circle cx="840" cy="330" r="150" fill="#f4eed8" opacity=".12"/>'
-    for i in range(36):
-        out += f'<circle cx="{rnd.randint(0,1080)}" cy="{rnd.randint(40,700)}" r="{rnd.choice([2,3,4])}" fill="#fff6d8" opacity=".{rnd.randint(4,9)}"/>'
-    out += '<rect x="-300" y="860" width="1680" height="1300" fill="#1a3a52"/>'
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gNight)"/><circle cx="840" cy="340" r="190" fill="#f4eed8" opacity=".1"/><circle cx="840" cy="340" r="84" fill="#f6f0dc"/><circle cx="816" cy="322" r="14" fill="#e0d8bc"/><circle cx="858" cy="360" r="10" fill="#e0d8bc"/>'
+    for i in range(46):
+        out += f'<circle class="s{n}_star" cx="{rnd.randint(0,1080)}" cy="{rnd.randint(30,760)}" r="{rnd.choice([2,3,4])}" fill="#fff6d8" opacity=".{rnd.randint(4,9)}"/>'
+    out += '<path d="M-100 800 Q150 700 420 780 T1180 760 L1180 900 L-100 900Z" fill="#1a2a44"/></g>'
+    out += '<rect x="-300" y="860" width="1680" height="1300" fill="#17344c"/><rect x="760" y="860" width="160" height="1300" fill="#f4eed8" opacity=".12"/>'
     for i in range(14):
         y = 900 + i * 70
-        out += f'<path class="s{n}_wv" d="M-100 {y} q 80 -24 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#6fa0c0" stroke-width="5" opacity=".{3+i%3}"/>'
+        out += f'<path class="s{n}_wv" d="M-100 {y} q 80 -24 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#7fb0d0" stroke-width="5" opacity=".{3+i%3}"/>'
+    for x in (60, 150, 980):
+        out += f'<path d="M{x} 900 Q{x-10} 780 {x-30} 700 M{x} 900 Q{x+6} 770 {x+26} 690 M{x} 900 Q{x} 790 {x+2} 680" stroke="#2a4a3a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    out += '<rect x="-300" y="880" width="1680" height="80" fill="#cfe0f0" opacity=".08"/>'
     return out
 
 def bg_dark(n):
@@ -191,17 +292,22 @@ def sticks(n, x, y, cnt=3, lit=True, ln=250, tag='st'):
         if lit: out += f'<circle class="s{n}_em" cx="{tx}" cy="{y-ln-(14 if k==1 else 0)}" r="11" fill="#ff7a2a"/>'
     return out
 
-def altar(n, x, y, photo=True, lamp=True, bowl=True):
+def altar(n, x, y, photo=True, lamp=True, bowl=True, rich=True):
     o = f'<use href="#altarT" x="{x}" y="{y}"/>'
     if photo:
-        o += (f'<g transform="translate({x},{y})"><rect x="-72" y="-262" width="144" height="190" rx="8" fill="#2a1810" stroke="#c9a06a" stroke-width="8"/>'
-              '<circle cx="0" cy="-196" r="30" fill="#cdbd9a"/><path d="M-52 -76 Q0 -150 52 -76Z" fill="#cdbd9a"/></g>')
+        o += (f'<g transform="translate({x},{y})"><rect x="-82" y="-286" width="164" height="214" rx="10" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>'
+              '<rect x="-68" y="-272" width="136" height="186" rx="6" fill="#2a1810"/><circle cx="0" cy="-206" r="30" fill="#d8cba8"/><path d="M-30 -226 Q0 -262 30 -226 Q0 -232 -30 -226Z" fill="#1c1410"/><path d="M-54 -88 Q0 -176 54 -88Z" fill="#d8cba8"/>'
+              '<path d="M-14 -178 L0 -160 L14 -178" fill="none" stroke="#8a7a5a" stroke-width="3"/><polygon points="68,-272 68,-232 28,-272" fill="#111"/></g>')
+    if rich:
+        o += f'<use href="#vaseF" x="{x-200}" y="{y}"/><use href="#fruitF" x="{x+200}" y="{y}"/>'
     if bowl: o += f'<use href="#bowlG" x="{x}" y="{y}"/>'
     if lamp:
-        for dx in (-290, 290):
-            o += f'<use href="#lampG" x="{x+dx}" y="{y}"/><ellipse class="s{n}_fl" cx="{x+dx}" cy="{y-72}" rx="15" ry="34" fill="#ffb347"/><ellipse cx="{x+dx}" cy="{y-66}" rx="7" ry="18" fill="#fff0b0"/>'
+        for dx in (-300, 300):
+            o += f'<use href="#lampG" x="{x+dx}" y="{y}"/><ellipse class="s{n}_fl" cx="{x+dx}" cy="{y-78}" rx="14" ry="34" fill="#ffb347"/><ellipse cx="{x+dx}" cy="{y-70}" rx="7" ry="18" fill="#fff0b0"/><circle cx="{x+dx}" cy="{y-72}" r="60" fill="url(#gGlow)" opacity=".6"/>'
     return o
 
+# ---------- danh sách cảnh ----------
+SCENES = []   # (row, weight, fn)
 def fix(c):
     def rep(m):
         x, y, mid, sc = float(m.group(1)), float(m.group(2)), m.group(3), float(m.group(4))
@@ -221,7 +327,8 @@ def js(s): JS.append(s)
 def cam(n, a, d, mode, svgo='540 800'):
     z = {'in': (1, 1.12, 0, 0, 0, 0), 'out': (1.12, 1, 0, 0, 0, 0), 'panR': (1.08, 1.08, -26, 26, 0, 0), 'panL': (1.08, 1.08, 26, -26, 0, 0),
          'rise': (1.08, 1.08, 0, 0, 36, -36), 'fall': (1.08, 1.08, 0, 0, -36, 36), 'hold': (1.04, 1.06, 0, 0, 0, 0)}[mode]
-    js(f"gsap.set('#s{n}_cam',{{svgOrigin:'{svgo}'}});tl.fromTo('#s{n}_cam',{{scale:{z[0]},x:{z[2]},y:{z[4]}}},{{scale:{z[1]},x:{z[3]},y:{z[5]},duration:{d:.2f},ease:'power1.inOut'}},{a:.2f});")
+    rt = {'in': (-.5, .4), 'out': (.4, -.4), 'panR': (-.3, .5), 'panL': (.3, -.5), 'rise': (0, .4), 'fall': (.2, -.3), 'hold': (-.2, .2)}[mode]
+    js(f"gsap.set('#s{n}_cam',{{svgOrigin:'{svgo}'}});tl.fromTo('#s{n}_cam',{{scale:{z[0]},x:{z[2]},y:{z[4]},rotation:{rt[0]}}},{{scale:{z[1]},x:{z[3]},y:{z[5]},rotation:{rt[1]},duration:{d:.2f},ease:'power1.inOut'}},{a:.2f});")
 
 def flames(n, a, d):
     js(f"tl.to('.s{n}_fl',{{scaleY:1.22,transformOrigin:'50% 100%',duration:.17,yoyo:true,repeat:{max(1,int(d/.17))},ease:'sine.inOut'}},{a:.2f});")
@@ -254,7 +361,7 @@ def s_figure_field(n, a, d):
 @shot(1, 1.0)
 def s_plot_gold(n, a, d):
     c = '<use href="#plotP" x="300" y="760" fill="#93b858" stroke="#4f6e2c" stroke-width="5"/><use href="#plotP" x="790" y="760" fill="#7ea34a" stroke="#4f6e2c" stroke-width="5"/>'
-    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="860" transform="translate(0,0) scale(1.35)" fill="#ffd24a" stroke="#fff3c4" stroke-width="8" opacity="0"/>'
+    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="860" transform="translate(0,0) scale(1.35)" fill="url(#gGold)" stroke="#fff3c4" stroke-width="8" opacity="0"/>'
     c += f'<g id="s{n}_sign" opacity="0"><rect x="522" y="560" width="16" height="190" fill="#6b3a1c"/><rect x="460" y="520" width="140" height="70" rx="8" fill="#e8c88a" stroke="#6b3a1c" stroke-width="6"/><circle cx="530" cy="556" r="14" fill="#b82a1e"/></g>'
     c += f'<use id="s{n}_fig" href="#manW" x="270" y="1040" transform="scale(1)"/>'
     js(f"tl.to('#s{n}_plot',{{opacity:1,duration:.7,ease:'power2.out'}},{a+.3:.2f});tl.fromTo('#s{n}_sign',{{opacity:0,y:-120}},{{opacity:1,y:0,duration:.35,ease:'bounce.out'}},{a+1.4:.2f});")
@@ -263,7 +370,7 @@ def s_plot_gold(n, a, d):
 
 @shot(2, 1.0, dy=-290)
 def s_plot_to_altar(n, a, d):
-    c = f'<use id="s{n}_plot" href="#plotP" x="540" y="860" transform="scale(1.35)" fill="#ffd24a" stroke="#fff3c4" stroke-width="8"/>'
+    c = f'<use id="s{n}_plot" href="#plotP" x="540" y="860" transform="scale(1.35)" fill="url(#gGold)" stroke="#fff3c4" stroke-width="8"/>'
     c += f'<g id="s{n}_room" opacity="0"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/><rect x="-300" y="1040" width="1680" height="1100" fill="#2a0e08"/><circle cx="540" cy="760" r="620" fill="url(#gGlow)"/>'
     c += f'<g id="s{n}_alt">{altar(n,540,980)}</g></g>'
     js(f"tl.to('#s{n}_room',{{opacity:1,duration:.5,ease:'power2.inOut'}},{a+d*.45:.2f});tl.to('#s{n}_plot',{{scale:1.7,opacity:0,duration:.5}},{a+d*.45:.2f});flame_{n}();")
@@ -348,7 +455,7 @@ def s_nhang_light(n, a, d):
 def s_smoke_to_plot(n, a, d):
     c = '<rect x="-300" y="-300" width="1680" height="760" fill="#2a1008"/>'
     c += f'<rect x="300" y="360" width="480" height="560" rx="14" fill="#1c0705" stroke="#6b3a1c" stroke-width="16"/><rect x="330" y="390" width="420" height="500" fill="url(#gDawn)"/>'
-    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="700" fill="#ffd24a" stroke="#fff3c4" stroke-width="6" transform="scale(.8)" opacity=".4"/>'
+    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="700" fill="url(#gGold)" stroke="#fff3c4" stroke-width="6" transform="scale(.8)" opacity=".4"/>'
     c += f'<g id="s{n}_sign" opacity="0"><rect x="530" y="560" width="10" height="110" fill="#6b3a1c"/><rect x="480" y="530" width="110" height="52" rx="6" fill="#e8c88a" stroke="#6b3a1c" stroke-width="5"/></g>'
     c += smoke(n, 540, 1100, 0, 'sm', h=700, op=.8) + smoke(n, 470, 1100, 0, 'sm', h=620, op=.7)
     js(f"tl.to('.s{n}_sm',{{strokeDashoffset:0,duration:1.8,stagger:.3,ease:'sine.out'}},{a+.2:.2f});tl.to('#s{n}_plot',{{opacity:1,duration:.8}},{a+1.4:.2f});tl.to('#s{n}_sign',{{opacity:1,duration:.4}},{a+2.2:.2f});")
@@ -357,7 +464,7 @@ def s_smoke_to_plot(n, a, d):
 
 @shot(10, 1.0)
 def s_ground_open(n, a, d):
-    c = f'<use id="s{n}_plot" href="#plotP" x="540" y="560" fill="#ffd24a" stroke="#fff3c4" stroke-width="6"/>'
+    c = f'<use id="s{n}_plot" href="#plotP" x="540" y="560" fill="url(#gGold)" stroke="#fff3c4" stroke-width="6"/>'
     c += f'<rect id="s{n}_gap" x="-300" y="620" width="1680" height="0" fill="#2e180c"/>'
     js(f"tl.to('#s{n}_plot',{{scale:.45,y:-60,duration:{d:.2f},ease:'power2.inOut'}},{a:.2f});tl.to('#s{n}_gap',{{attr:{{height:700}},duration:{d*.8:.2f}}},{a+.2:.2f});")
     cam(n, a, d, 'fall', '540 900')
@@ -376,11 +483,11 @@ def s_dig(n, a, d):
 @shot(12, 1.0)
 def s_boat_count(n, a, d):
     c = f'<use href="#boatH" x="540" y="1000" transform="scale(1.5)"/><use href="#boatH" x="540" y="1000" transform="scale(1.5)" opacity="0"/>'
-    ids = ['vase', 'ringB', 'bellB', 'axeB']
+    ids = ['drumB', 'vase', 'bellB', 'axeB', 'ringB']
     items = ''
     for k in range(14):
-        x = 300 + k * 36 - (k // 7) * 252 + (k % 3) * 10; y = 930 - (k // 7) * 38
-        items += f'<use class="s{n}_it" href="#{ids[k % 4]}" x="{x}" y="{y}" transform="scale(1.1)" opacity="0"/>'
+        x = 270 + (k % 7) * 90; y = 900 - (k // 7) * 70
+        items += f'<use class="s{n}_it" href="#{ids[k % 5]}" x="{x}" y="{y}" transform="scale(1.35)" opacity="0"/>'
     c += items
     c += f'<text id="s{n}_cnt" x="540" y="560" text-anchor="middle" font-size="260" font-weight="900" fill="#ffd24a" stroke="#2a1008" stroke-width="14" paint-order="stroke" font-family="Noto Serif,serif">0</text>'
     js(f"var c{n}={{v:0}};tl.to(c{n},{{v:107,duration:{d*.8:.2f},ease:'power1.out',onUpdate:function(){{document.getElementById('s{n}_cnt').textContent=Math.round(c{n}.v)}}}},{a+.2:.2f});")
@@ -398,10 +505,10 @@ def s_boat_river(n, a, d):
 @shot(14, 1.0)
 def s_items_glow(n, a, d):
     c = ''
-    ids = ['vase', 'ringB', 'bellB', 'axeB']
+    ids = ['drumB', 'vase', 'bellB', 'axeB', 'ringB']
     for k in range(12):
         x = 180 + (k % 6) * 140; y = 700 + (k // 6) * 220
-        c += f'<g class="s{n}_it" opacity="0"><circle cx="{x}" cy="{y-30}" r="80" fill="url(#gGlow)"/><use href="#{ids[k%4]}" x="{x}" y="{y}" transform="translate(0,0) scale(1.4)"/></g>'
+        c += f'<g class="s{n}_it" opacity="0"><circle cx="{x}" cy="{y-30}" r="80" fill="url(#gGlow)"/><use href="#{ids[k%5]}" x="{x}" y="{y}" transform="translate(0,0) scale(1.4)"/></g>'
     js(f"tl.to('.s{n}_it',{{opacity:1,duration:.3,stagger:{d*.6/12:.3f}}},{a+.2:.2f});tl.to('#s{n}_dk',{{opacity:1,duration:{d*.4:.2f}}},{a+d*.6:.2f});")
     c += f'<rect id="s{n}_dk" x="-300" y="-300" width="1680" height="2600" fill="#0a0302" opacity="0"/>'
     cam(n, a, d, 'out', '540 800')
@@ -410,7 +517,7 @@ def s_items_glow(n, a, d):
 @shot(15, 1.0, dy=-100)
 def s_boat_to_seal(n, a, d):
     c = f'<use id="s{n}_boat" href="#boatH" x="540" y="780" transform="scale(1.3)" fill="#ffd24a"/>'
-    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="780" fill="#ffd24a" stroke="#fff3c4" stroke-width="6" opacity="0" transform="scale(1.1)"/>'
+    c += f'<use id="s{n}_plot" href="#plotP" x="540" y="780" fill="url(#gGold)" stroke="#fff3c4" stroke-width="6" opacity="0" transform="scale(1.1)"/>'
     c += f'<g id="s{n}_sc" opacity="0"><rect x="250" y="560" width="580" height="700" rx="20" fill="#f1e2bd" stroke="#8a5a34" stroke-width="10"/>'
     for k in range(7): c += f'<rect x="300" y="{620+k*70}" width="{440 if k%3 else 380}" height="12" rx="6" fill="#8a7a5a"/>'
     c += '</g>'
@@ -423,7 +530,7 @@ def s_boat_to_seal(n, a, d):
 
 @shot(16, 1.0, dy=-60)
 def s_plot_sign_lamp(n, a, d):
-    c = f'<use href="#plotP" x="540" y="1000" fill="#ffd24a" stroke="#fff3c4" stroke-width="6" transform="scale(1.4)"/>'
+    c = f'<use href="#plotP" x="540" y="1000" fill="url(#gGold)" stroke="#fff3c4" stroke-width="6" transform="scale(1.4)"/>'
     c += f'<rect x="525" y="640" width="16" height="190" fill="#6b3a1c"/><rect x="450" y="600" width="170" height="80" rx="8" fill="#e8c88a" stroke="#6b3a1c" stroke-width="6"/><circle cx="535" cy="640" r="16" fill="#b82a1e"/>'
     c += f'<use href="#lampG" x="250" y="1010"/><ellipse class="s{n}_fl" cx="250" cy="942" rx="16" ry="38" fill="#ffb347"/>'
     c += '<path d="M770 1010 Q800 880 880 880 Q960 880 980 1010Z" fill="#8a8e96" stroke="#4a4e56" stroke-width="6"/><rect x="800" y="990" width="170" height="26" fill="#4a4e56"/>'
@@ -457,7 +564,7 @@ def s_incense_first(n, a, d):
 
 @shot(19, 1.0)
 def s_old_field(n, a, d):
-    c = '<use href="#plotP" x="540" y="900" fill="#ffd24a" stroke="#fff3c4" stroke-width="6" transform="scale(1.3)"/>'
+    c = '<use href="#plotP" x="540" y="900" fill="url(#gGold)" stroke="#fff3c4" stroke-width="6" transform="scale(1.3)"/>'
     c += '<use href="#plotP" x="140" y="840" fill="#93b858" stroke="#4f6e2c" stroke-width="4"/><use href="#plotP" x="940" y="840" fill="#7ea34a" stroke="#4f6e2c" stroke-width="4"/>'
     c += f'<use id="s{n}_fig" href="#manO" x="330" y="1040" transform="scale(1.3)"/>'
     js(f"tl.from('#s{n}_fig',{{opacity:0,duration:.8}},{a+.2:.2f});")
@@ -491,7 +598,7 @@ def s_three_altars(n, a, d):
 def s_old_altar(n, a, d):
     c = altar(n, 540, 920) + sticks(n, 540, 850, 3, ln=200) + smoke(n, 506, 640, 0, 'sm', h=340) + smoke(n, 574, 640, 0, 'sm', h=340)
     c += f'<use href="#manO" x="360" y="1330" transform="scale(1.4)"/><use id="s{n}_gh" href="#ghostF" x="730" y="1330" opacity=".45" transform="scale(1.4)"/>'
-    c += '<rect x="940" y="380" width="200" height="300" rx="12" fill="url(#gDawn)" stroke="#6b3a1c" stroke-width="10"/><use href="#plotP" x="1040" y="620" fill="#ffd24a" stroke="#fff3c4" stroke-width="3" transform="translate(0,0) scale(.35)"/>'
+    c += '<rect x="940" y="380" width="200" height="300" rx="12" fill="url(#gDawn)" stroke="#6b3a1c" stroke-width="10"/><use href="#plotP" x="1040" y="620" fill="url(#gGold)" stroke="#fff3c4" stroke-width="3" transform="translate(0,0) scale(.35)"/>'
     js(f"tl.to('.s{n}_sm',{{strokeDashoffset:0,duration:1.6,stagger:.3}},{a+.3:.2f});")
     flames(n, a, d); embers(n, a, d); cam(n, a, d, 'panL', '540 900')
     return c, 'room'
@@ -545,10 +652,12 @@ def build():
     for k, (r, a, d, f, dy) in enumerate(plan):
         n = k + 1
         content, bgk = f(n, a, d)
+        content += ''.join(f'<circle class="s{n}_mt" cx="{rnd.randint(60,1020)}" cy="{rnd.randint(520,1000)}" r="{rnd.choice([2,3,4,5])}" fill="#ffe9a8" opacity=".{rnd.randint(2,5)}"/>' for _ in range(14))
+        js(f"tl.to('.s{n}_mt',{{y:-300,x:'+=26',duration:{d+.4:.2f},ease:'none',stagger:.05}},{max(0,a-.2):.2f});")
+        js(f"if(document.getElementById('s{n}_far'))tl.fromTo('#s{n}_far',{{x:14}},{{x:-24,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});if(document.getElementById('s{n}_near'))tl.fromTo('#s{n}_near',{{x:-8}},{{x:10,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});")
+        if f'id="s{n}_gh"' in content: js(f"tl.to('#s{n}_gh',{{y:-14,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});")
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
-        if bgk == 'dawn_nofield': bgsvg = '<rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>' + ''.join(
-            f'<polygon points="{x},{y} {x+180},{y} {x+210},{y+120} {x-30},{y+120}" fill="{"#7ea34a" if (rr+kk)%2 else "#93b858"}" stroke="#4f6e2c" stroke-width="4"/>'
-            for rr in range(7) for kk in range(5) for x, y in [(120 + kk * 210 + (rr % 2) * 60, 330 + rr * 150)])
+        if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
         sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
@@ -599,6 +708,9 @@ doc = f'''<!doctype html>
   .scene{{position:absolute;inset:0;overflow:hidden}}
   .scene svg{{position:absolute;inset:0;width:1080px;height:1920px}}
   #vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(30,8,4,0) 48%,rgba(30,8,4,.5) 100%)}}
+  #grain{{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}}
+  #title{{position:absolute;left:100px;right:100px;top:380px;text-align:center;font-family:"Noto Sans",sans-serif;font-weight:900;color:#fff3d6;text-shadow:-5px -5px 0 #2a0c08,5px -5px 0 #2a0c08,-5px 5px 0 #2a0c08,5px 5px 0 #2a0c08,0 10px 24px rgba(0,0,0,.6)}}
+  #title .t1{{font-size:78px;line-height:1.2}}#title .t2{{font-size:112px;line-height:1.15;color:#ffd24a}}
   #warm{{position:absolute;inset:0;pointer-events:none;background:rgba(255,170,70,.05)}}
   #caps{{position:absolute;left:120px;right:300px;top:1100px;height:200px}}
   .chunk{{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0;font-weight:800;font-size:64px;line-height:1.24;color:var(--ink)}}
@@ -611,13 +723,15 @@ doc = f'''<!doctype html>
   <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="98.4" data-track-index="9" data-volume="1"></audio>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
-  <div id="warm"></div><div id="vig"></div>
+  <div id="warm"></div><div id="vig"></div><div id="grain"></div>
+  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Vì sao người Việt</div><div class="t2">THỜ TỔ TIÊN?</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>
 </div>
 <script>
 const tl=gsap.timeline({{paused:true}});
 {chr(10).join(JS)}
 {chr(10).join(cap_js)}
+tl.fromTo('#title',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.5,ease:'power3.out'}},.05);tl.to('#title',{{opacity:0,y:-20,duration:.5}},2.1);
 window.__timelines=window.__timelines||{{}};window.__timelines['main']=tl;tl.seek(0);
 </script>
 </body>

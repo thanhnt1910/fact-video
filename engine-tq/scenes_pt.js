@@ -1125,7 +1125,7 @@ PO.dgfield=(a,t)=>{const [x,y,s,sign]=a;g.save();g.translate(x,y);g.scale(s||1,s
 // ---- tập 25 (v2, hoạt cảnh sự việc)
 const _sm=(x,y,h,t,k0)=>{g.save();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=5;g.lineCap='round';g.beginPath();for(let k=0;k<=h/10;k++){const yy=y-k*10,xx=x+Math.sin(t*2.6+k*.7+k0)*(3+k*.9);k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();g.restore()};
 PO.dgbat=(a,t,u)=>{const [x,y,s,n,burn]=a;g.save();g.translate(x,y);g.scale(s||1,s||1);g.strokeStyle=DGO;g.lineWidth=4;
- const len=burn==null?90:90*(1-.75*Math.min(1,u));const N=n||1;
+ const len=burn==null?90:90*(1-.75*Math.min(1,u));const N=(n==null?1:n);
  g.fillStyle='#c8a05a';g.beginPath();g.moveTo(-60,-28);g.lineTo(60,-28);g.quadraticCurveTo(66,0,40,22);g.lineTo(-40,22);g.quadraticCurveTo(-66,0,-60,-28);g.closePath();g.fill();g.stroke();
  g.fillStyle='#e8d8b0';g.fillRect(-66,-34,132,10);g.strokeRect(-66,-34,132,10);
  for(let i=0;i<N;i++){const dx=(i-(N-1)/2)*16;g.strokeStyle='#8a3a20';g.lineWidth=4;g.beginPath();g.moveTo(dx,-30);g.lineTo(dx,-30-len);g.stroke();g.fillStyle='#ff5a20';g.beginPath();g.arc(dx,-30-len,4,0,7);g.fill();_sm(dx,-34-len,110,t,i*1.7)}

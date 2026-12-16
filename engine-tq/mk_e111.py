@@ -70,8 +70,8 @@ sp.append([P(RM,[D('grandpa',170,1.7,pose='bow'),D('dad',270,1.7,pose='bow'),D('
 sp.append([P(RM,[IT('mam',360,400,2.4),BAT(540,380,1.0,3)]),P(RM,[BAT(360,400,2.4,1,1),SP(360,180,8)])])
 # 23 nhà bạn đặt bàn thờ ở đâu
 sp.append([P(V,[["dghouse",360,420,.95],RFQ(360,40,1.3)])])
-# 24 ai thắp nén nhang đầu tiên
-sp.append([P(RM,[BAT(360,400,2.2,0),TW("dghand",[[0,520,90,1.3,.5],[1,400,150,1.3,.15]],[0,1],{}),RFQ(240,80,1.4)])])
+# 24 ai thắp nén nhang đầu tiên: ba thế hệ quanh bát hương trống, một người cầm nén nhang chưa thắp
+sp.append([P(RM,[D('grandpa',165,1.6,look=1),D('dad',255,1.6,look=1),D('kid',345,1.4,pose='hold',look=1),BAT(490,400,1.3,0),RFQ(300,60,1.5)])])
 # 25 bình luận
 sp.append([P(V,[D('kid',250,2.2,pose='wave',talk=1),D('mom',490,1.9,f=-1),["bubble",360,60,300,60,"Bình luận nhé!",28]])])
 assert len(sp)==26,len(sp)

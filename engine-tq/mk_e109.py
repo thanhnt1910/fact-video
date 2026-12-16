@@ -18,14 +18,14 @@ sp.append([P(RM,[TI(160,look=1),CAL(520,210,1.3,1981,'moc','Tân Dậu'),["dgtag
  P(RM,[TI(200,pose='hold',look=1),CAL(480,210,1.5,1981,'moc','Tân Dậu')]),
  P(RM,[CAL(360,215,1.8,1981,'moc','Tân Dậu')])])
 # 2 Mệnh được tính ra sao
-sp.append([P(RM,[TI(360,2.2,y=450,look=0,talk=1),["rfq",520,110,1.3]]),P(RM,[TI(360,2.2,y=450,look=0),["rfq",520,110,1.3]])])
+sp.append([P(RM,[TI(360,2.2,y=450,look=0,talk=1),["rfq",520,110,1.3]],hl="MỆNH TÍNH RA SAO?"),P(RM,[TI(360,2.2,y=450,look=0),["rfq",520,110,1.3]])])
 # 3 Trước hết ngũ hành là gì
-sp.append([P(RM,[ONG(500,talk=1,look=-1),TI(210,look=1),TB(),["dglamp",330,333,1,1]]),P(RM,[ONG(480,pose='hold',talk=1),TB(),["dgbowl",330,335,1]])])
+sp.append([P(RM,[ONG(500,talk=1,look=-1),TI(210,look=1),TB(),["dglamp",330,333,1,1]],hl="NGŨ HÀNH LÀ GÌ"),P(RM,[ONG(480,pose='hold',talk=1),TB(),["dgbowl",330,335,1]])])
 # 4 năm thứ
-FIVE=lambda:[["dgat",.05,"dgplough",150,333,1.3,0],["dgat",.22,"dgbranch",270,308,.9,.3],["dgat",.4,"dgbowl",390,335,1,0,1],["dgat",.58,"dglamp",490,333,1,1],["dgat",.75,"dgsprout",590,335,1,0]]
-sp.append([P(RM,[ONG(360,1.5,talk=1,pose='point')]+[TB()]+FIVE()),P(RM,[TB()]+FIVE()+[["sparkle",360,260,10]]),P(RM,[TI(150,look=1),ONG(560,talk=1),TB()]+FIVE())])
+FIVE=lambda:[["dgat",.05,"dgplough",90,333,1.2,0],["dgat",.22,"dgbranch",205,308,.9,.3],["dgat",.4,"dgbowl",320,335,1,0,1],["dgat",.58,"dglamp",430,333,1,1],["dgat",.75,"dgsprout",545,335,1,0]]
+sp.append([P(RM,[ONG(680,1.5,talk=1,pose='point')]+[TB()]+FIVE(),hl="NĂM THỨ QUANH TA"),P(RM,[TB()]+FIVE()+[["sparkle",360,260,10]]),P(RM,[TI(150,look=1),ONG(560,talk=1),TB()]+FIVE())])
 # 5 mỗi thứ một tính riêng
-sp.append([P(RM,[ONG(360,1.5,pose='point',talk=1),TB()]+[["dgicon",k,x,300,1.4] for k,x in zip(['kim','moc','thuy','hoa','tho'],[110,235,360,485,610])]+[["sparkle",360,200,8]])])
+sp.append([P(RM,[ONG(660,1.5,pose='point',talk=1),TB()]+[["dgicon",k,x,300,1.3] for k,x in zip(['kim','moc','thuy','hoa','tho'],[70,180,290,400,510])]+[["sparkle",360,200,8]],hl="MỖI THỨ MỘT TÍNH RIÊNG")])
 # 6 nước xuống, lửa lên, cây cong thẳng, kim loại đổi hình, đất gieo trồng
 sp.append([
  P(RM,[TI(160,look=1),TB(),TW("dgbowl",[[0,430,310,1.4,0],[1,430,310,1.4,1.1]],[1.1,1]),["dglamp",560,333,1.3,1]],hl="NƯỚC CHẢY XUỐNG, LỬA BỐC LÊN"),
@@ -37,7 +37,7 @@ sp.append([P(["dgpaper"],[["dgcircle",360,205,120,0]],hl="NUÔI NHAU VÀ CHẾ N
  P(RM,[TI(200,pose='hold',look=1),TB(),["dglamp",470,333,1.5,1],TW("dgbowl",[[0,300,300,1.2,0],[1,470,250,1.2,.8]],[.8,1])]),
  P(RM,[TI(200,look=1),TB(),["dglamp",470,333,1.5,0],["dgsteam",470,260,1.2]])])
 # 8 gắn hành cho can chi
-sp.append([P(RM,[ONG(150,pose='point',talk=1),TB(310),["dgrows",470,215,.75,[]]]),P(RM,[["dgrows",360,205,1.0,[]]])])
+sp.append([P(RM,[ONG(150,pose='point',talk=1),TB(310),["dgrows",470,215,.75,[]]],hl="GẮN HÀNH CHO CAN CHI"),P(RM,[["dgrows",360,205,1.0,[]]])])
 # 9 Tân và Dậu đều Kim
 sp.append([P(RM,[["dgrows",360,150,.9,['Tân','Dậu']],TI(220,look=1,y=440),["sparkle",360,260,10]],hl="TÂN VÀ DẬU ĐỀU KIM"),P(RM,[["dgtag",270,200,2.0,'#fff2a0','Tân'],["dgingot",270,290,2.0,1],["dgtag",450,200,2.0,'#fff2a0','Dậu'],["dgingot",450,290,2.0,1]])])
 # 10 mười can đi cặp mười hai chi, vòng sáu mươi năm
@@ -50,7 +50,7 @@ sp.append([P(["dgsea"],[["dgingot",360,330,1.8,1],["sparkle",360,300,10]],hl="H�
  P(["dgsea"],[["dgingot",360,350,2.2,1],["sparkle",330,320,12]]),
  P(["dgsea"],[["dgtag",260,250,1.5,'#f0e0b0','Giáp Tý'],["dgingot",360,330,1.8,1]])])
 # 12 mỗi tên dùng cho hai năm liền
-sp.append([P(["dgsea"],[["dgtag",290,240,1.5,'#f0e0b0','1984'],["dgtag",430,244,1.5,'#f0e0b0','1985'],["dgingot",360,330,2.0,1]])])
+sp.append([P(["dgsea"],[["dgtag",290,240,1.5,'#f0e0b0','1984'],["dgtag",430,244,1.5,'#f0e0b0','1985'],["dgingot",360,330,2.0,1]],hl="MỘT TÊN, HAI NĂM")])
 # 13 Giáp Tý và Ất Sửu cùng vàng trong biển
 sp.append([P(["dgsea"],[CAL(270,250,1.0,1984,'kim','Giáp Tý'),CAL(450,254,1.0,1985,'kim','Ất Sửu'),["dgingot",360,330,1.8,1]]),P(["dgsea"],[["dgingot",360,300,2.6,1],["sparkle",360,260,14]],hl="CÙNG MỆNH KIM")])
 # 14 mệnh tính theo năm âm lịch
@@ -60,12 +60,12 @@ sp.append([P(RM,[CAL(250,215,1.4,1984,'','Tết 2/2'),CAL(470,215,1.4,1983,'','Q
 # 16 cách tính nhẩm khớp bảng
 sp.append([P(RM,[TI(200,look=1),ONG(540,pose='hold',talk=1),TB(),["dgsticks",360,336,1.3,5,18]],hl="CÁCH TÍNH NHẨM")])
 # 17 mỗi can có một số
-sp.append([P(RM,[["dgboard",360,205,1.05,[{"names":["Giáp","Ất"],"num":1},{"names":["Bính","Đinh"],"num":2},{"names":["Mậu","Kỷ"],"num":3},{"names":["Canh","Tân"],"num":4},{"names":["Nhâm","Quý"],"num":5}]]])])
+sp.append([P(RM,[["dgboard",360,205,1.05,[{"names":["Giáp","Ất"],"num":1},{"names":["Bính","Đinh"],"num":2},{"names":["Mậu","Kỷ"],"num":3},{"names":["Canh","Tân"],"num":4},{"names":["Nhâm","Quý"],"num":5}]]],hl="MỖI CAN MỘT SỐ")])
 # 18 Giáp Ất là một ... Nhâm Quý là năm
 BC=[{"names":["Giáp","Ất"],"num":1},{"names":["Bính","Đinh"],"num":2},{"names":["Mậu","Kỷ"],"num":3},{"names":["Canh","Tân"],"num":4},{"names":["Nhâm","Quý"],"num":5}]
 sp.append([P(RM,[["dgboard",360,205,1.1,BC],TI(70,1.3,look=1)]),P(RM,[["dgboard",360,205,1.1,BC],ONG(660,1.3,look=-1,talk=1)]),P(RM,[["dgboard",360,205,1.3,BC]])])
 # 19 mỗi chi cũng có số
-sp.append([P(RM,[ONG(200,pose='point',talk=1),TB(),TW("dgboard",[[0,820,205,.9],[.5,520,205,.9],[1,520,205,.9]],[[{"names":["Tý","Sửu","Ngọ","Mùi"],"num":0}]])])])
+sp.append([P(RM,[ONG(200,pose='point',talk=1),TB(),TW("dgboard",[[0,820,205,.9],[.5,520,205,.9],[1,520,205,.9]],[[{"names":["Tý","Sửu","Ngọ","Mùi"],"num":0}]])],hl="MỖI CHI CŨNG CÓ SỐ")])
 # 20 Tý Sửu Ngọ Mùi là không ...
 BCH=[{"names":["Tý","Sửu","Ngọ","Mùi"],"num":0},{"names":["Dần","Mão","Thân","Dậu"],"num":1},{"names":["Thìn","Tỵ","Tuất","Hợi"],"num":2}]
 sp.append([P(RM,[["dgboard",360,205,1.2,BCH]]),P(RM,[["dgboard",360,205,1.4,BCH],["sparkle",360,120,8]]),P(RM,[["dgboard",360,205,1.2,BCH]])])
@@ -76,7 +76,7 @@ sp.append([P(RM,[["dgresult",360,200,1]],hl="1 KIM · 2 THỦY · 3 HỎA · 4 T
 # 23 Giáp Tý: một cộng không được một, Kim
 sp.append([P(RM,[TI(200,look=1),TB(),["dgsticks",330,336,1.4,1,18],["dgsticks",470,336,1.4,0,18],["dgingot",520,320,1.6,1]]),P(["dgsea"],[["dgingot",360,330,2.0,1],["dgsticks",200,380,1.0,1,16]]),P(RM,[ONG(150,talk=1),TB(),["dgingot",420,322,2.2,1]])])
 # 24 thử với năm Tân Dậu
-sp.append([P(RM,[ONG(190,pose='point',talk=1),CAL(500,210,1.6,1981,'','Tân Dậu')])])
+sp.append([P(RM,[ONG(190,pose='point',talk=1),CAL(500,210,1.6,1981,'','Tân Dậu')],hl="THỬ VỚI TÂN DẬU")])
 # 25 Tân là bốn, Dậu là một, cộng lại là năm, Mộc
 sp.append([P(RM,[TI(180,pose='hold',look=1),TB(),["dgsticks",360,336,1.3,4,18],["dgat",.45,"dgsticks",500,336,1.3,1,18],["dgat",.6,"dgsprout",620,335,.8,.5]],hl="TÂN DẬU: 4 + 1 = 5, MỘC"),
  P(RM,[TB(),TW("dgsprout",[[0,360,335,1.6,0]],[0]),["sparkle",360,200,12],TI(160,look=1)])])

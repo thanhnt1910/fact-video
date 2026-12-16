@@ -10,7 +10,7 @@ Người chỉ là hình minh họa (không nói, không chỉ tay). Vật chín
 | 2 | HOOK | Trong đó, một thửa được giữ lại riêng để lo nhang đèn. | Một thửa chuyển màu vàng, người con cắm biển nhỏ xuống bờ |
 | 3 | HOOK | Người ta gọi đó là ruộng hương hỏa. | Biển hiện hai chữ "hương hỏa", thửa vàng sáng lên |
 | 4 | HOOK | Vì sao một thửa ruộng lại gắn với một nén nhang? | Hình thang vàng lật thành mặt bàn thờ, một nén nhang cắm lên, dấu hỏi |
-| 5 | NIỀM TIN | Người xưa tin người mất không biến đi hẳn. | Người con ngồi bên bàn thờ, hình bóng mờ của cha ngồi cạnh |
+| 5 | NIỀM TIN | Người xưa tin người đã khuất vẫn còn ở bên con cháu. | Người con ngồi bên bàn thờ, hình bóng mờ của cha ngồi cạnh |
 | 6 | NIỀM TIN | Họ nói tổ tiên khi sống thì khôn, khi mất thì thiêng. | Bóng đặt tay lên vai người con |
 | 7 | NIỀM TIN | Con cháu ăn ở thế nào, ông bà đều thấy, có khi quở, có khi che chở. | Đứa bé làm rơi bát, bóng ông đứng sau, rồi che tay lên đầu đứa bé |
 | 8 | NIỀM TIN | Nhà có việc lớn đều thắp nhang thưa với ông bà. | Bốn cảnh nhanh: cưới, sinh con, dựng nhà, người đi xa, mỗi cảnh một nén nhang |

@@ -25,3 +25,9 @@ Công cụ không trả lời được các câu này; Claude và chủ kênh đ
 - Mục "Cần bạn quyết" chỉ gồm câu chạm vào quy tắc chủ kênh đã đặt (nêu tên nước khác, gán tên người, phán vận hạn) hoặc việc không thể làm lại. Mỗi hồ sơ nên có không quá 2 câu.
 - Mọi lựa chọn còn lại (giữ hay bỏ chi tiết chỉ có một nguồn, cách mở bài, câu kết) Claude tự chọn theo hướng an toàn và ghi trong mục "Tôi đã tự chọn", mỗi chọn một dòng kèm lý do ngắn, để chủ kênh đọc lướt và sửa nếu muốn. Mặc định an toàn: bỏ chi tiết một nguồn, bỏ chi tiết gần tôn giáo hoặc chính sách, giữ giọng trung lập.
 - Trước: hồ sơ tập 28 hỏi 5 câu, 4 câu là lựa chọn biên tập. Sau: 1 câu hỏi, 4 lựa chọn ghi ở "Tôi đã tự chọn".
+
+## Lời kể phải dựng được thành hình (chủ kênh nhắc 16/12/2026, từ tập 25)
+- Ở cổng C, mỗi câu lời kể kèm một dòng "hình": cảnh gì, ai hoặc vật gì làm gì. Câu nào không viết nổi dòng hình bằng một câu thì viết lại câu đó trước khi gửi duyệt.
+- Ưu tiên câu có chủ thể và hành động (thắp, đào, chép, đóng dấu, đi, đưa). Ý trừu tượng (tranh luận học giả, đạo lý, tấm lòng) chỉ một hai câu, đi kèm một việc cụ thể.
+- Lời kể và cột hình gửi chủ kênh cùng một lúc; chủ kênh duyệt cả hai, rồi mới thu giọng và dựng.
+- Trước: tập 25 bản đầu viết nhiều câu về ý ("chưa thống nhất", "nền tảng vững", "tấm lòng"), phải bịa hình nên gượng. Sau: mỗi câu một việc nhìn thấy được.

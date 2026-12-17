@@ -176,8 +176,8 @@ doc = f'''<!doctype html>
   .scene svg{{position:absolute;inset:0;width:1080px;height:1920px}}
   #vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(30,8,4,0) 48%,rgba(30,8,4,.5) 100%)}}
   #grain{{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}}
-  #title{{position:absolute;left:100px;right:100px;top:380px;text-align:center;font-family:"Noto Sans",sans-serif;font-weight:900;color:#fff3d6;text-shadow:-5px -5px 0 #2a0c08,5px -5px 0 #2a0c08,-5px 5px 0 #2a0c08,5px 5px 0 #2a0c08,0 10px 24px rgba(0,0,0,.6)}}
-  #title .t1{{font-size:78px;line-height:1.2}}#title .t2{{font-size:84px;line-height:1.15;color:#ffd24a}}
+  #title{{position:absolute;left:40px;right:40px;top:170px;text-align:center;font-family:"Noto Sans",sans-serif;font-weight:900;color:#fff3d6;text-shadow:-5px -5px 0 #2a0c08,5px -5px 0 #2a0c08,-5px 5px 0 #2a0c08,5px 5px 0 #2a0c08,0 10px 24px rgba(0,0,0,.6)}}
+  #title .t1{{font-size:62px;line-height:1.2;white-space:nowrap}}#title .t2{{font-size:62px;line-height:1.15;color:#ffd24a;white-space:nowrap}}
   #warm{{position:absolute;inset:0;pointer-events:none;background:rgba(255,170,70,.05)}}
   #caps{{position:absolute;left:120px;right:300px;top:1100px;height:200px}}
   .chunk{{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0;font-weight:800;font-size:64px;line-height:1.24;color:var(--ink)}}

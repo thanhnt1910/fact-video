@@ -33,6 +33,7 @@ for(const [r,a,d,name] of plan){for(const f of [.25,.6,.9]){const t=a+d*f;const 
  for(let i=0;i<T.length;i++){const x=T[i];if(x.l<-5||x.r>1085)out.out.push([name,+t.toFixed(2),x.s]);
   if(x.t<1330&&x.b>1085&&!/^[\s]*$/.test(x.s))out.zone.push([name,+t.toFixed(2),x.s]);
   for(let j=i+1;j<T.length;j++){const y=T[j];const ox=Math.min(x.r,y.r)-Math.max(x.l,y.l),oy=Math.min(x.b,y.b)-Math.max(x.t,y.t);if(ox>12&&oy>12)out.overlap.push([name,+t.toFixed(2),x.s,y.s])}}}}
+{const q=await pg.evaluate(()=>{window.__timelines.main.seek(1.5);const e=document.querySelector('#title');if(!e)return null;const r=e.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right}});if(q&&(q.b>520||q.l<0||q.r>1080))out.out.push(['dòng hook đầu video',1.5,'hook cao quá '+Math.round(q.b)+' hoặc tràn ngang (tối đa 2 dòng, đáy dưới 520)'])}
 console.log(JSON.stringify(out));await b.close()})();'''
 open('/tmp/_kiem_nx.cjs','w').write(js)
 r = subprocess.run(['node','/tmp/_kiem_nx.cjs',D,json.dumps(T['plan'])],capture_output=True,text=True,timeout=600)

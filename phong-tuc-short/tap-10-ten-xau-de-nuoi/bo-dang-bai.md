@@ -16,4 +16,4 @@
 - Nguồn đều là báo phổ thông, chưa có sách dân tộc học; lời kể không nói tục bắt đầu từ khi nào.
 - Cảnh mở (ông đặt tên Chuột) là minh họa "Thử nghĩ".
 - Tên "Tép" trên giấy khai sinh/tên ở nhà là ví dụ minh họa trong hình.
-- Hình ở 122 s, dài hơn các tập trước.
+- Video dài 120,8 s, dài hơn các tập trước.

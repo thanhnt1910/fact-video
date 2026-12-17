@@ -243,6 +243,23 @@ def bg_field(n, kind='dawn'):
     near += field_rows(1020, 5, 6, 1.0, kind != 'dawn')
     return f'<g id="s{n}_far">{far}</g><g id="s{n}_near">{near}</g>'
 
+def bg_street(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDusk)"/>'
+    out += '<circle cx="880" cy="300" r="140" fill="#f4eed8" opacity=".12"/><circle cx="880" cy="300" r="66" fill="#f4eed8"/>' + cloud(240, 360, 1.0, .4)
+    cols = ['#7a4a30', '#8a5236', '#6e4430']
+    for k, x in enumerate((-20, 330, 700)):
+        w = 380 if k != 1 else 370
+        out += f'<rect x="{x}" y="640" width="{w}" height="400" fill="{cols[k]}" stroke="#2a1408" stroke-width="6"/><rect x="{x-8}" y="620" width="{w+16}" height="34" fill="#3a1a0c"/>'
+        out += f'<path d="M{x+10} 654 L{x+w-10} 654 L{x+w-40} 760 L{x+40} 760Z" fill="{"#c0392b" if k != 1 else "#d8a030"}" stroke="#2a1408" stroke-width="5"/>'
+        out += f'<rect x="{x+50}" y="790" width="{w-100}" height="250" fill="#2a1208" stroke="#1a0a04" stroke-width="5"/><rect x="{x+70}" y="810" width="{w-140}" height="210" fill="#ffd488" opacity=".35"/>'
+        out += f'<circle cx="{x+w//2}" cy="805" r="14" fill="#c0392b"/><circle cx="{x+w//2}" cy="805" r="50" fill="url(#gGlow)"/>'
+    out += '<rect x="330" y="560" width="370" height="64" rx="6" fill="#c0392b" stroke="#ffd24a" stroke-width="6"/>'
+    out += '<text x="515" y="606" text-anchor="middle" font-family="Noto Sans" font-weight="800" font-size="44" fill="#ffd24a">ĐỒ MÃ</text></g>'
+    near = '<rect x="-300" y="1040" width="1680" height="1100" fill="#4a3a38"/><rect x="-300" y="1040" width="1680" height="26" fill="#8a7a70"/>'
+    for k in range(9): near += f'<path d="M-300 {1110+k*110} L1380 {1110+k*110}" stroke="#3a2c2a" stroke-width="4" opacity=".7"/>'
+    for x in range(-200, 1300, 220): near += f'<path d="M{x} 1066 L{x-60} 2100" stroke="#3a2c2a" stroke-width="4" opacity=".5"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+
 def bg_room(n):
     out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/>'
     for x in (-40, 1120):
@@ -420,7 +437,7 @@ def s_stall(n, a, d):
     c += G(n, 'tho', U('tho', 300, 1040, 1.5))
     c += txt(300, 560, '…', 150, '#fff3d6')
     js(f"tl.from('#s{n}_pp',{{opacity:0,y:30,duration:.5}},{a+.2:.2f});tl.to('#s{n}_tho',{{y:-8,duration:.9,yoyo:true,repeat:{max(1,int(d/.9))},ease:'sine.inOut'}},{a:.2f});")
-    cam(n, a, d, 'panR', '540 800'); return c, 'dusk'
+    cam(n, a, d, 'panR', '540 800'); return c, 'street'
 
 # 1 Ông bèn giả chết
 def coffin_scene(n, a, d, rise=False):
@@ -807,7 +824,7 @@ def s_grow(n, a, d):
     c = ''
     for k, (i, x, y, s) in enumerate(its):
         c += G(n, f'i{k}', U(i, x, y, s)); pop(n, f'i{k}', a + .3 + k * d * .25, .5, 40)
-    cam(n, a, d, 'out', '540 800'); return c, 'dusk'
+    cam(n, a, d, 'out', '540 800'); return c, 'street'
 # 40 mỗi nhà tự chọn
 @shot(40, 1.0)
 def s_slider(n, a, d):
@@ -839,24 +856,24 @@ def car_big(n, x=540, y=1040, s=2.6): return G(n, 'car', U('carP', x, y, s))
 
 @shot(0, 1.0)
 def s_car_shop(n, a, d):
-    c = '<rect x="-60" y="540" width="1200" height="40" fill="#8a4a2a" stroke="#3a1a0c" stroke-width="6"/><rect x="-60" y="580" width="1200" height="40" fill="#c0392b"/>'
+    c = ''
     c += ''.join(U('paperM', 90 + k * 150, 540, .5) for k in range(7)) if False else ''
-    c += '<g opacity=".9">' + U('mansion', 130, 520, .45) + U('mansion', 960, 520, .45) + '</g>'
+    c += '<g opacity=".9">' + U('mansion', 110, 1040, .5) + U('mansion', 980, 1040, .5) + '</g>'
     c += car_big(n, 540, 1030, 2.7) + f'<circle cx="760" cy="860" r="14" fill="#fff6b0"/><circle cx="760" cy="860" r="70" fill="url(#gGlow)" id="s{n}_hl"/>'
     js(f"tl.from('#s{n}_car',{{opacity:0,y:60,duration:.7,ease:'power2.out'}},{a+.1:.2f});tl.fromTo('#s{n}_hl',{{opacity:.3}},{{opacity:1,duration:.5,yoyo:true,repeat:{max(1,int(d/.5))}}},{a+.6:.2f});")
-    cam(n, a, d, 'in', '540 900'); return c, 'dusk'
+    cam(n, a, d, 'in', '540 900'); return c, 'street'
 @shot(1, 1.0)
 def s_match(n, a, d):
     c = car_big(n, 760, 1040, 2.4)
     c += G(n, 'mt', '<g transform="translate(230,760) rotate(25)"><rect x="-8" y="-6" width="260" height="12" rx="6" fill="#e0b070" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="270" cy="0" rx="22" ry="38" fill="#ffb347" class="s%d_fl"/><ellipse cx="270" cy="0" rx="10" ry="20" fill="#fff0b0" class="s%d_fl"/><circle cx="262" cy="0" r="14" fill="#c0392b"/></g>' % (n, n))
     js(f"tl.fromTo('#s{n}_mt',{{x:-300,y:100}},{{x:0,y:0,duration:{d*.8:.2f},ease:'power2.out'}},{a:.2f});")
-    flames(n, a, d); cam(n, a, d, 'in', '700 900'); return c, 'dusk'
+    flames(n, a, d); cam(n, a, d, 'in', '700 900'); return c, 'street'
 @shot(2, 1.0)
 def s_q_car(n, a, d):
-    c = car_big(n, 540, 1040, 2.7) + txt(540, 620, '?', 360, '#ffd24a', f' id="s{n}_q"')
+    c = car_big(n, 540, 1040, 2.7) + txt(540, 430, '?', 360, '#ffd24a', f' id="s{n}_q"')
     c += f'<g transform="translate(700,860) rotate(25)"><ellipse cx="0" cy="0" rx="18" ry="32" fill="#ffb347" class="s{n}_fl"/></g>'
-    js(f"tl.from('#s{n}_q',{{opacity:0,y:40,scale:.6,svgOrigin:'540 520',duration:.5,ease:'back.out(2)'}},{a+.3:.2f});")
-    flames(n, a, d); cam(n, a, d, 'out', '540 900'); return c, 'dusk'
+    js(f"tl.from('#s{n}_q',{{opacity:0,y:40,scale:.6,svgOrigin:'540 330',duration:.5,ease:'back.out(2)'}},{a+.3:.2f});")
+    flames(n, a, d); cam(n, a, d, 'out', '540 900'); return c, 'street'
 @shot(25, 1.0)
 def s_bottom(n, a, d):
     c = '<polygon points="260,0 820,0 1000,1100 80,1100" fill="url(#gBeam)" opacity=".6"/>'
@@ -900,7 +917,7 @@ for r, w, nm, pl in PLAN:
     SCENES.append((r, w, peeled(f) if pl else f, dy))
 
 BGS = {'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda n: '<rect x="-300" y="-300" width="1680" height="2600" fill="#93b858"/>', 'dusk': lambda n: bg_field(n, 'dusk'),
-       'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
+       'street': bg_street, 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
 
 # ---------- ghép ----------
 def build():

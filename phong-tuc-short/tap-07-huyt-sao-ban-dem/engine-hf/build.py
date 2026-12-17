@@ -796,20 +796,20 @@ BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda 
 # ---------- diễn xuất ----------
 # tên cảnh -> {chỉ số người: [(giây tương đối so với đầu cảnh, hành động, ...)]}
 MOODS = {
- 's_q_shiver': {0: [(.3, 'surprise'), (1.6, 'think')]},
- 's_warn_kid': {0: [(.3, 'talk', 5), (2.2, 'no')], 1: [(.8, 'nod', 3)]},
- 's_call_in': {0: [(.2, 'talk', 4)]},
- 's_sick': {0: [(.3, 'sad')], 1: [(.5, 'sad')]},
- 's_snake_come': {0: [(.2, 'talk', 4)]},
- 's_low_roof': {0: [(1.0, 'surprise')], 1: [(1.2, 'surprise')]},
- 's_no_phone': {0: [(.4, 'talk', 4)], 1: [(1.4, 'surprise')]},
- 's_baby_wake': {0: [(.2, 'sob', 6)], 1: [(.6, 'offer', 1.5)]},
- 's_dont_noise': {0: [(.3, 'talk', 4)], 1: [(.5, 'hop', 4)]},
- 's_ghost_warn': {0: [(.3, 'talk', 4)], 1: [(.9, 'surprise'), (2.0, 'nod', 2)]},
- 's_generations': {0: [(.5, 'nod', 2)], 1: [(1.2, 'nod', 2)], 2: [(1.9, 'nod', 2)]},
- 's_two_houses': {0: [(.3, 'talk', 4)], 1: [(.6, 'nod', 3)], 2: [(.5, 'think')]},
- 's_ask_elders': {0: [(.3, 'talk', 4), (1.5, 'think')]},
- 's_end_comment': {0: [(.1, 'talk', 4), (.3, 'wave', 3)]},
+ 's_q_shiver': {0: [(.1, 'walkin', 420, 1.2), (1.6, 'surprise'), (2.6, 'think')]},
+ 's_warn_kid': {0: [(.1, 'walkin', -420, 1.3), (1.6, 'talk', 5), (3.0, 'no')], 1: [(.1, 'walkin', 420, 1.1), (1.8, 'nod', 3)]},
+ 's_call_in': {0: [(.1, 'walkin', -400, 1.2), (1.5, 'talk', 4)]},
+ 's_sick': {0: [(.1, 'walkin', -400, 1.0), (1.3, 'sad')], 1: [(.1, 'walkin', 400, 1.0), (1.4, 'sad')]},
+ 's_snake_come': {0: [(.1, 'walkin', -380, 1.0), (1.3, 'talk', 4)]},
+ 's_low_roof': {0: [(1.0, 'surprise'), (1.5, 'walkto', -120, .8)], 1: [(1.2, 'surprise'), (1.7, 'walkto', -90, .8)]},
+ 's_no_phone': {0: [(.1, 'walkin', -400, 1.0), (1.2, 'talk', 4)], 1: [(.1, 'walkin', 400, 1.0), (1.8, 'surprise')]},
+ 's_baby_wake': {0: [(.2, 'sob', 6)], 1: [(.1, 'walkin', 500, 1.4), (1.8, 'offer', 1.5)]},
+ 's_dont_noise': {0: [(.1, 'walkin', -400, 1.0), (1.3, 'talk', 4)], 1: [(.5, 'walkto', -220, 1.0), (1.6, 'hop', 2), (2.6, 'walkto', 260, 1.0)]},
+ 's_ghost_warn': {0: [(.1, 'walkin', -400, 1.0), (1.3, 'talk', 4)], 1: [(1.0, 'surprise'), (2.0, 'nod', 2)]},
+ 's_generations': {0: [(.1, 'walkin', -300, 1.0), (1.5, 'nod', 2)], 1: [(.6, 'walkin', 700, 1.2), (2.0, 'nod', 2)], 2: [(1.2, 'walkin', 500, 1.0), (2.4, 'nod', 2)]},
+ 's_two_houses': {0: [(.1, 'walkin', -300, 1.0), (1.3, 'talk', 4)], 1: [(.3, 'walkin', -300, 1.0), (1.6, 'nod', 3)], 2: [(.2, 'walkin', 400, 1.0), (1.5, 'think')]},
+ 's_ask_elders': {0: [(.1, 'walkin', -500, 1.2), (1.5, 'talk', 4)]},
+ 's_end_comment': {0: [(.1, 'walkin', -500, 1.0), (1.2, 'talk', 4), (1.4, 'wave', 3)]},
 }
 def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
     P = _PCACHE[_KIND[uid]]; sx, sy = P['sh'][0 if side == 'L' else 1]
@@ -870,6 +870,15 @@ def act(n, a, d, name):
             elif kindc == 'sob':
                 for j in range(int(cue[2]) if len(cue) > 2 else 4): _torso(uid, ti + j * .5, y=4, dur=.2); _torso(uid, ti + j * .5 + .2, y=0, dur=.3)
                 _mouth(uid, 'mf', ti); _head(uid, 7, ti, .6, 8)
+            elif kindc in ('walkin', 'walkto'):
+                dx, dur = cue[2], cue[3]
+                if kindc == 'walkin': js(f"tl.from('#{uid}',{{x:{dx},duration:{dur},ease:'none'}},{ti:.2f});")
+                else: js(f"tl.to('#{uid}',{{x:'+={dx}',duration:{dur},ease:'none'}},{ti:.2f});")
+                for j in range(max(1, int(dur / .34))):
+                    tj = ti + j * .34
+                    _torso(uid, tj, y=-9, dur=.17); _torso(uid, tj + .17, y=0, dur=.17)
+                    _arm(uid, 'L', 24 if j % 2 == 0 else -24, tj, .17, 'none'); _arm(uid, 'R', -24 if j % 2 == 0 else 24, tj, .17, 'none')
+                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3)
             elif kindc == 'lie': pass
     if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])

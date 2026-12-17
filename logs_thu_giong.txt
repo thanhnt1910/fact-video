@@ -1,0 +1,25 @@
+   [khóa] GEMINI_API_KEY: …8www
+   [khóa] GEMINI_API_KEY_2: …fACw
+   [khóa] GEMINI_API_KEY_3: …Ag8A
+   [khóa] GEMINI_API_KEY_4: …mplw
+   [khóa] GEMINI_API_KEY_5: …Qp4A
+   [khóa] GEMINI_API_KEY_6: …pPaA
+   [khóa] GEMINI_API_KEY_7: …g7rQ
+   [khóa] GEMINI_API_KEY_8: …DmvQ
+   [khóa] GEMINI_API_KEY_9: …2eGQ
+   [khóa] GEMINI_API_KEY_10: …xfFA
+   [khóa] GEMINI_API_KEY_11: …XVkg
+   [khóa] GEMINI_API_KEY_12: …6oKQ
+   [khóa] GEMINI_API_KEY_13: …Qvug
+   [khóa] GEMINI_API_KEY_14: …S_3g
+   [khóa] GEMINI_API_KEY_15: …Snsg
+   [khóa] GEMINI_API_KEY_16: trống
+   [khóa] GEMINI_API_KEYS: trống
+   [gemini] dùng gemini-3.8-flash-tts (interactions)
+OK chương c2576001 (9 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/9 đoạn có nhật ký tạo giọng
+   model: 
+   cach_goi: 
+   voice: 
+   style_id: 
+   9 đoạn không có nhật ký (tạo trước khi có nhật ký): 2576001…2576009

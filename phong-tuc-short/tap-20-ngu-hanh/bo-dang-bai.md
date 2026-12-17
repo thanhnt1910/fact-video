@@ -10,7 +10,7 @@ Bạn thử cộng số can chi năm sinh của mình xem ra mệnh gì? Bình l
 #NepXua #PhongTucViet #NguHanh #TuoiMenh #CanChi #VanHoaDanGian
 
 ## Ảnh bìa
-`bia.jpg` (1080x1920): năm vòng Kim, Mộc, Thủy, Hỏa, Thổ quanh dấu hỏi, hai thẻ năm 1984 (Kim) và 1981 (Mộc), nhãn "mệnh tính sao?", chip PHONG TỤC · 20, bảng đỏ "Ngũ hành và mệnh / TÍNH RA SAO?". Không có người.
+`bia.jpg` (1080x1920): năm vòng Kim, Mộc, Thủy, Hỏa, Thổ quanh dấu hỏi, hai thẻ năm 1984 (Kim) và 1981 (Mộc), nhãn "mệnh tính sao?", chip PHONG TỤC · 07, bảng đỏ "Ngũ hành và mệnh / TÍNH RA SAO?". Không có người.
 
 ## Ba câu bình luận ví von (ghim hoặc gài tương tác)
 1. Tính mệnh mà chỉ cần cộng hai số rồi trừ 5, nhanh hơn cả tính tiền thối ở quán. Bạn cộng thử ra mệnh gì?

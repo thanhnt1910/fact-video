@@ -64,7 +64,7 @@ html=f'''<html><body style="margin:0"><div style="width:1080px;height:1920px;pos
 </svg>
 <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
 {tag(190,1215,"cá?",True,-4)}{tag(800,1230,"voi?",False,4)}
-<g transform="translate(540,345)"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#f2b84a" stroke="#2a0c08" stroke-width="5"/><text x="0" y="14" text-anchor="middle" font-family="Noto Serif" font-weight="900" font-size="34" fill="#4a120d">PHONG TỤC · 19</text></g>
+<g transform="translate(540,345)"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#f2b84a" stroke="#2a0c08" stroke-width="5"/><text x="0" y="14" text-anchor="middle" font-family="Noto Serif" font-weight="900" font-size="34" fill="#4a120d">PHONG TỤC · 04</text></g>
 </svg>
 <svg width="1080" height="60" style="position:absolute;left:0;top:1872px">{border(0,50)}</svg><div style="position:absolute;left:60px;right:60px;top:1590px;height:206px;border-radius:22px;background:#b82a1e;border:8px solid #f2b84a;box-shadow:0 0 0 6px #4a120d inset;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;font:900 80px/1.08 'Noto Serif',serif;color:#fff3d6;text-shadow:0 5px 0 #2a0c08"><div>Mười hai con giáp</div><div style="color:#ffd84a">VÌ SAO CHỈ CÓ 12?</div></div>
 <div style="position:absolute;right:70px;top:1768px;width:88px;height:88px;border-radius:50%;background:#f2b84a;border:6px solid #4a120d;display:flex;align-items:center;justify-content:center;font:900 40px 'Noto Serif',serif;color:#4a120d">NX</div>

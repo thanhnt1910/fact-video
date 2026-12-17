@@ -12,7 +12,7 @@ Nhà bạn đặt bàn thờ ở đâu, và ai thắp nén nhang đầu tiên? B
 #NepXua #PhongTucViet #ThoCungToTien #HuongHoa
 
 ## Ảnh bìa
-`bia-huong-b.jpg` (1080x1920): khung từ video, bàn thờ có di ảnh, bát hương, người con áo tang và bóng người đã khuất bên cạnh. Chip "PHONG TỤC · 25", tiêu đề "Vì sao người Việt / THỜ TỔ TIÊN?" ở nửa dưới, nằm ngoài vùng giao diện của ứng dụng. Chữ phụ đề trong khung gốc đã được xóa.
+`bia-huong-b.jpg` (1080x1920): khung từ video, bàn thờ có di ảnh, bát hương, người con áo tang và bóng người đã khuất bên cạnh. Chip "PHONG TỤC · 05", tiêu đề "Vì sao người Việt / THỜ TỔ TIÊN?" ở nửa dưới, nằm ngoài vùng giao diện của ứng dụng. Chữ phụ đề trong khung gốc đã được xóa.
 
 ## Ba câu bình luận ghim
 1. Một thửa ruộng chỉ để lo nhang đèn, nghe lạ mà có thật. Nhà bạn có phần đất hương hỏa không?

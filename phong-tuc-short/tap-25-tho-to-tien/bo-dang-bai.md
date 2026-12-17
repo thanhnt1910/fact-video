@@ -10,7 +10,7 @@ Nhà bạn đặt bàn thờ ở đâu, và ai thắp nén nhang đầu tiên? B
 #NepXua #PhongTucViet #ThoCungToTien #TinNguong
 
 ## Ảnh bìa
-`bia.jpg` (1080x1920): bàn thờ có khói nhang, nhãn "hương hỏa là gì?" gắn dấu hỏi đỏ, chip PHONG TỤC · 25, bảng đỏ "Vì sao người Việt / THỜ TỔ TIÊN?". Không có người.
+`bia.jpg` (1080x1920): bàn thờ có khói nhang, nhãn "hương hỏa là gì?" gắn dấu hỏi đỏ, chip PHONG TỤC · 05, bảng đỏ "Vì sao người Việt / THỜ TỔ TIÊN?". Không có người.
 
 ## Ba câu bình luận ghim
 1. Một nén nhang mà phải vào luật, nghe lạ nhưng có thật. Nhà bạn có phần đất hương hỏa không?

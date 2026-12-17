@@ -190,7 +190,7 @@ doc = f'''<!doctype html>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <svg width="0" height="0" style="position:absolute"><defs>{DEFS}</defs></svg>
-  <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="102.4" data-track-index="9" data-volume="1"></audio>
+  <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="{TOTAL - LEAD:.2f}" data-track-index="9" data-volume="1"></audio>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>

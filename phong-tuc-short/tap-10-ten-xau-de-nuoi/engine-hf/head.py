@@ -13,7 +13,7 @@ ROWS = [
  "Có nhà gọi con là Cu, là Hĩm, là Tí, là Út.",
  "Có nhà gọi con là Heo, là Quạ, là Chồn, là Cò.",
  "Người xưa tin rằng tên con càng xấu thì con càng dễ nuôi.",
- "Họ tin rằng quỷ thần để ý đến đứa trẻ nào, thì đứa trẻ ấy khó nuôi.",
+ "Họ tin rằng quỷ thần để ý đến đứa bé nào, thì đứa bé ấy khó nuôi.",
  "Nghĩ theo cách ấy, cái tên đẹp chẳng khác nào tấm biển chỉ đường cho kẻ khuất mặt.",
  "Còn cái tên xấu thì như tấm màn che, ma quỷ nhìn thấy cũng chán mà bỏ đi.",
  "Nghe thì ngộ nghĩnh, nhưng đó là cách người xưa gửi lời cầu bình an vào cái tên.",

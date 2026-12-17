@@ -13,7 +13,7 @@ ROWS = [
  "Có nhà gọi con là Cu, là Hĩm, là Tí, là Út.",
  "Có nhà gọi con là Heo, là Quạ, là Chồn, là Cò.",
  "Người xưa tin rằng tên con càng xấu thì con càng dễ nuôi.",
- "Họ tin rằng quỷ thần để ý đến đứa trẻ nào, thì đứa trẻ ấy khó nuôi.",
+ "Họ tin rằng quỷ thần để ý đến đứa bé nào, thì đứa bé ấy khó nuôi.",
  "Nghĩ theo cách ấy, cái tên đẹp chẳng khác nào tấm biển chỉ đường cho kẻ khuất mặt.",
  "Còn cái tên xấu thì như tấm màn che, ma quỷ nhìn thấy cũng chán mà bỏ đi.",
  "Nghe thì ngộ nghĩnh, nhưng đó là cách người xưa gửi lời cầu bình an vào cái tên.",
@@ -1065,7 +1065,7 @@ doc = f'''<!doctype html>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <svg width="0" height="0" style="position:absolute"><defs>{DEFS}</defs></svg>
-  <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="102.4" data-track-index="9" data-volume="1"></audio>
+  <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="{TOTAL - LEAD:.2f}" data-track-index="9" data-volume="1"></audio>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>

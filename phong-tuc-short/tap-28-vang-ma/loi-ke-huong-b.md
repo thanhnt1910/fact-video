@@ -2,7 +2,7 @@
 
 Học thuyết: một ví dụ kể trọn từ đầu đến cuối. Ví dụ ở đây là một chiếc xe hơi giấy, mỗi lớp bóc ra trả lời một câu hỏi "vì sao nó có". Ba mốc được giữ từ bài cũ vì nguồn đã tra: sử chép quan đốt giấy và bị chê, sách ghi phong tục hơn một trăm năm trước, đồ thật rồi đồ gốm gỗ rồi giấy.
 
-## Lời kể (văn xuôi liền mạch, 30 câu, khoảng 360 chữ)
+## Lời kể (văn xuôi liền mạch, 34 câu, khoảng 500 chữ)
 Trước cửa một tiệm đồ mã có chiếc xe hơi bằng giấy, đỏ bóng, đủ đèn, đủ bánh. Có người cầm que diêm bước lại gần. Ai đã nghĩ ra việc đốt cả một chiếc xe thế này?
 
 Nghe nhiều nhất là chuyện người làm giấy bán mãi không được. Ông bèn giả chết, nằm vào quan tài, để người nhà ngồi bên đốt giấy. Rồi ông "sống lại", bảo giấy đốt ở trần sẽ thành tiền ở cõi âm. Hay thật, nhưng đó chỉ là chuyện kể cho vui, không phải sử.
@@ -80,7 +80,7 @@ Nhà bạn hóa vàng vào ngày nào, và đốt những gì? Bao nhiêu là đ
 - Một chiếc xe hơi giấy xuyên suốt, mỗi lớp bóc là một câu hỏi và một câu trả lời, thay cho tám đoạn dữ kiện nối nhau.
 - Đúng thứ tự thời gian lùi (nay, hơn một trăm năm trước, sử cũ, trước cả sử, đồ thật), không nhảy qua lại.
 - Gộp phần "nước ta từ rất xa xưa" và "cách nhìn của Nếp Xưa", bỏ hai câu lặp ý. Giai thoại thợ giấy còn ba câu, không bàn thêm về người thợ giấy nổi tiếng.
-- Dài khoảng hai phút ba mươi giây, ngắn hơn bản cũ (một trăm bảy mươi lăm giây).
+- Dài khoảng hai phút hai mươi giây (ước theo tốc độ đọc của lời kể cũ), ngắn hơn lời kể cũ một trăm bảy mươi lăm giây.
 
 ## Đã tuân quy tắc
 Không nêu tên nước, triều đại, tên người, tên sách; không so với nước ngoài; không "chưa có tài liệu"; không phán đúng sai; không dấu hai chấm; không dùng chữ "bản"; số viết bằng chữ; kính trọng người đã khuất ("người đã khuất", "người đi trước", "người mất"), không dùng "biến đi, tan mất".

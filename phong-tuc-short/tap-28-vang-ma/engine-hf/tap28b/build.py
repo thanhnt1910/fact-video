@@ -260,6 +260,26 @@ def bg_street(n):
     for x in range(-200, 1300, 220): near += f'<path d="M{x} 1066 L{x-60} 2100" stroke="#3a2c2a" stroke-width="4" opacity=".5"/>'
     return out + f'<g id="s{n}_near">{near}</g>'
 
+def bg_yard(n, night=False):
+    sky = 'gNight' if night else 'gDawn'
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#{sky})"/>'
+    if not night:
+        out += '<circle cx="860" cy="380" r="200" fill="url(#gSun)" opacity=".7"/><circle cx="860" cy="380" r="70" fill="#fffbe6"/>' + cloud(240, 420, 1.0)
+    else:
+        out += ''.join(f'<circle class="s{n}_star" cx="{(k*173)%1080}" cy="{60+(k*97)%520}" r="{2+k%3}" fill="#fff6d8" opacity=".{4+k%5}"/>' for k in range(36))
+    wall = '#6a4a38' if night else '#d9b98a'; roof = '#2a1e1a' if night else '#7a3a24'; edge = '#1a0e08'
+    out += f'<rect x="-40" y="700" width="1160" height="340" fill="{wall}" stroke="{edge}" stroke-width="6"/>'
+    out += f'<path d="M-80 700 L120 600 L960 600 L1160 700Z" fill="{roof}" stroke="{edge}" stroke-width="6"/>'
+    for k in range(14): out += f'<path d="M{-40+k*88} 612 L{-60+k*88} 696" stroke="{edge}" stroke-width="3" opacity=".4"/>'
+    for x in (150, 780): out += f'<rect x="{x}" y="760" width="150" height="150" fill="{"#ffd488" if night else "#4a2a18"}" opacity="{".5" if night else ".85"}" stroke="{edge}" stroke-width="5"/><path d="M{x+75} 760 v150 M{x} 835 h150" stroke="{edge}" stroke-width="4"/>'
+    out += f'<rect x="450" y="780" width="180" height="260" fill="#3a1e10" stroke="{edge}" stroke-width="6"/><path d="M540 780 v260" stroke="{edge}" stroke-width="4"/><circle cx="520" cy="920" r="8" fill="#ffd24a"/><circle cx="560" cy="920" r="8" fill="#ffd24a"/>'
+    out += '</g>'
+    gr = '#4a3a34' if night else '#c9a574'; ln = '#2e221e' if night else '#9a7a50'
+    near = f'<rect x="-300" y="1040" width="1680" height="1100" fill="{gr}"/><rect x="-300" y="1040" width="1680" height="20" fill="{ln}"/>'
+    for k in range(9): near += f'<path d="M-300 {1110+k*110} L1380 {1110+k*110}" stroke="{ln}" stroke-width="4" opacity=".6"/>'
+    for x in range(-200, 1300, 200): near += f'<path d="M{x} 1060 L{x-50} 2100" stroke="{ln}" stroke-width="4" opacity=".4"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+
 def bg_room(n):
     out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/>'
     for x in (-40, 1120):
@@ -492,11 +512,11 @@ def s_q_burn(n, a, d):
 # 5 trần sao âm vậy
 @shot(5, 1.0)
 def s_two_worlds(n, a, d):
-    c = '<rect x="-300" y="720" width="1680" height="1400" fill="url(#gNight)"/><path d="M-100 720 Q200 690 540 722 T1180 716" fill="none" stroke="#fff3d6" stroke-width="8"/>'
+    c = '<rect x="-300" y="720" width="1680" height="1400" fill="url(#gNight)"/><rect x="-300" y="700" width="1680" height="40" fill="#6a4020"/><rect x="-300" y="696" width="1680" height="14" fill="#5f8a3a"/>'
     c += hut(540, 700, 2.2) + G(n, 'low', f'<g transform="translate(0,1440) scale(1,-1)" opacity=".75">{hut(540, 700, 2.2)}</g>')
     c += U('manO', 290, 700, 1.0)
     c += G(n, 'gh', U('ghostF', 300, 1230, 1.0, ' opacity=".7"'))
-    c += txt(540, 980, '≈', 150, '#fff3d6')
+    c += txt(900, 640, 'TRẦN', 56, '#7a3a24') + txt(900, 1330, 'ÂM', 56, '#cfd6ff')
     js(f"tl.from('#s{n}_low',{{opacity:0,duration:.8}},{a+.5:.2f});tl.from('#s{n}_gh',{{opacity:0,duration:.8}},{a+1.2:.2f});")
     cam(n, a, d, 'in', '540 900'); return c, 'dawn'
 # 6 vật thật đi theo
@@ -597,7 +617,7 @@ def s_poem_fire(n, a, d):
     c += smoke(n, 540, 940, 0, 'sm', h=520)
     js(f"tl.to('.s{n}_sm',{{strokeDashoffset:0,duration:{d*.7:.2f},stagger:.2}},{a+.3:.2f});tl.from('#s{n}_gh',{{opacity:0,duration:.8}},{a+d*.55:.2f});")
     rising(n, 'pp', [], 0, a + .3, 260, 1.4, .35)
-    flames(n, a, d); embers(n, a, d); cam(n, a, d, 'rise', '540 800'); return c, 'night'
+    flames(n, a, d); embers(n, a, d); cam(n, a, d, 'rise', '540 800'); return c, 'yard_night'
 # 17 không chép ông nghĩ ra
 @shot(17, 1.0, dy=-290)
 def s_not_inventor(n, a, d):
@@ -673,7 +693,7 @@ def s_tet_burn(n, a, d):
     c += furnace(n, 540, 1040, 1.5) + sheets(n, 'pp', [490, 540, 590, 515], 800, .55) + U('manO', 230, 1040, 1.3) + U('kid', 850, 1040, 1.5)
     js(f"tl.from('#s{n}_cal',{{y:-100,opacity:0,duration:.5,ease:'back.out(1.6)'}},{a+.1:.2f});")
     rising(n, 'pp', [], 0, a + .8, 260, 1.5, .3)
-    flames(n, a, d); embers(n, a, d); cam(n, a, d, 'in', '540 800'); return c, 'dawn'
+    flames(n, a, d); embers(n, a, d); cam(n, a, d, 'in', '540 800'); return c, 'yard'
 # 25 hóa sớm muộn, đến mùng bảy
 @shot(25, 1.0)
 def s_days_row(n, a, d):
@@ -695,7 +715,7 @@ def s_moon_market(n, a, d):
     c += G(n, 'pp', ''.join(U('paperM', 320 + k * 80, 900, .75) for k in range(6)) + U('ingotP', 480, 900, .9) + U('ingotP', 700, 900, .9))
     c += U('manO', 120, 1040, 1.2) + U('kid', 940, 1040, 1.4)
     js(f"tl.from('#s{n}_pp',{{opacity:0,y:30,duration:.5}},{a+.2:.2f});")
-    cam(n, a, d, 'in', '540 800'); return c, 'night'
+    cam(n, a, d, 'in', '540 800'); return c, 'yard_night'
 # 27 đám tang hai kỳ
 @shot(27, 1.0, dy=-290)
 def s_two_burns(n, a, d):
@@ -756,14 +776,14 @@ def s_silver(n, a, d):
         c += G(n, f'c{k}', U('coinS', x, y, 1.5))
         js(f"tl.from('#s{n}_c{k}',{{y:-{760 + (k % 5) * 40},duration:.55,ease:'bounce.out'}},{a+.15+k*d*.028:.2f});")
     c += U('mansion', 190, 1040, .8)
-    cam(n, a, d, 'in', '540 900'); return c, 'dusk'
+    cam(n, a, d, 'in', '540 900'); return c, 'yard'
 # 32 từ hơn trăm năm trước nhà sắm lớn
 @shot(32, 1.0)
 def s_old_big(n, a, d):
     c = G(n, 'mn', U('mansion', 540, 1040, 1.6)) + U('manO', 180, 1040, 1.1) + U('kid', 920, 1040, 1.3)
     c += ''.join(U('paperM', 320 + k * 60, 1040, .5) for k in range(4))
     pop(n, 'mn', a + .1, .6, 60)
-    cam(n, a, d, 'out', '540 800'); return c, 'dusk'
+    cam(n, a, d, 'out', '540 800'); return c, 'yard'
 # 33 nhà lầu, xe hơi bằng giấy
 @shot(33, 1.0)
 def s_mansion(n, a, d):
@@ -791,7 +811,7 @@ def s_smoke_cost(n, a, d):
     c += G(n, 'sk', ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#9a9a9a" opacity=".6"/>' for x, y, r in [(520, 560, 120), (620, 500, 100), (440, 480, 110), (560, 420, 130), (680, 600, 90), (380, 580, 80)]))
     c += G(n, 'co', ''.join(U('coinS', 800, 800 - k * 26, 1.6) for k in range(4)) + '<path d="M900 620 L900 780 M850 730 L900 790 L950 730" stroke="#d63a2a" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
     js(f"tl.from('#s{n}_sk',{{opacity:0,y:120,scale:.6,svgOrigin:'540 760',duration:{d*.6:.2f},ease:'power2.out'}},{a+.2:.2f});tl.from('#s{n}_co',{{opacity:0,x:60,duration:.5}},{a+d*.45:.2f});")
-    cam(n, a, d, 'rise', '540 800'); return c, 'dusk'
+    cam(n, a, d, 'rise', '540 800'); return c, 'yard'
 # 36 hai cách nghĩ trong nhiều gia đình
 @shot(36, 1.0)
 def s_two_views(n, a, d):
@@ -917,7 +937,7 @@ for r, w, nm, pl in PLAN:
     SCENES.append((r, w, peeled(f) if pl else f, dy))
 
 BGS = {'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda n: '<rect x="-300" y="-300" width="1680" height="2600" fill="#93b858"/>', 'dusk': lambda n: bg_field(n, 'dusk'),
-       'street': bg_street, 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
+       'street': bg_street, 'yard': bg_yard, 'yard_night': lambda n: bg_yard(n, True), 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
 
 # ---------- ghép ----------
 def build():

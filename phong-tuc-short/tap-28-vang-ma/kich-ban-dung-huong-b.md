@@ -3,7 +3,7 @@
 Lời kể: `loi-ke-huong-b.md` ("Chiếc xe hơi giấy", 34 câu). Giọng Gemini Puck `c2575001` (149,2 giây), mốc từ `assets/asr_tq/mpt28b.json`. Dựng bằng HyperFrames 0.10.46 từ `engine-hf/tap28b/{build.py,scenes2.py,bed.py}`. Phụ đề hiện số bằng chữ số (quy tắc 20). Vật chính nằm trên y 1040, phụ đề y 1100 đến 1300. Ba cảnh "bóc lớp" (câu 7, 14, 19) có lớp giấy cam trượt lên để lộ cảnh dưới.
 
 
-Nền: cảnh 1 đến 4 và cảnh "người ngày một nhiều" (câu 28) đặt ở phố có tiệm đồ mã (biển ĐỒ MÃ, vỉa hè), không dùng nền ruộng; nền ruộng chỉ còn ở cảnh kết.
+Nền: cảnh 1 đến 4 và cảnh "người ngày một nhiều" (câu 28) đặt ở phố có tiệm đồ mã (biển ĐỒ MÃ, vỉa hè), không dùng nền ruộng; nền ruộng chỉ còn ở cảnh kết. Các cảnh có lửa hoặc khói (mùng 4, rằm tháng bảy, bài thơ, khói bụi) đặt ở sân nhà, không đặt trên ruộng hay trên sông. Cảnh "trần sao, âm vậy" có mặt đất cắt ngang, nhãn TRẦN và ÂM, không dùng mặt nước.
 
 | # | Từ giây | Dài | Câu | Cảnh |
 |---|---|---|---|---|

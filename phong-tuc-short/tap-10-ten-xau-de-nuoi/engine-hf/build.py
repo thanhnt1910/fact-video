@@ -1,0 +1,1087 @@
+#!/usr/bin/env python3
+# Sinh composition HyperFrames cho tập 10 tên xấu (hướng B) từ mốc từ của giọng đọc.
+import json, re, difflib, math, os, sys, random
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASR = sys.argv[1] if len(sys.argv) > 1 else ''
+LEAD = 0.5
+ROWS = [
+ "Thử nghĩ một đứa bé vừa chào đời, cả nhà mừng rỡ, rồi ông nội đặt cho cháu cái tên là Chuột.",
+ "Chuột ư?",
+ "Thương cháu như thế, mà lại gọi cháu bằng cái tên chẳng ai ưa?",
+ "Vì sao nhiều nhà xưa thương con đến vậy mà vẫn đặt cho con tên xấu?",
+ "Những cái tên như thế không hiếm.",
+ "Có nhà gọi con là Cu, là Hĩm, là Tí, là Út.",
+ "Có nhà gọi con là Heo, là Quạ, là Chồn, là Cò.",
+ "Người xưa tin rằng tên con càng xấu thì con càng dễ nuôi.",
+ "Họ tin rằng quỷ thần để ý đến đứa trẻ nào, thì đứa trẻ ấy khó nuôi.",
+ "Nghĩ theo cách ấy, cái tên đẹp chẳng khác nào tấm biển chỉ đường cho kẻ khuất mặt.",
+ "Còn cái tên xấu thì như tấm màn che, ma quỷ nhìn thấy cũng chán mà bỏ đi.",
+ "Nghe thì ngộ nghĩnh, nhưng đó là cách người xưa gửi lời cầu bình an vào cái tên.",
+ "Cái tên xấu cũng có nhiều kiểu.",
+ "Có nhà lấy luôn năm sinh của con làm tên, sinh năm Tý thì gọi Tý, sinh năm Dậu thì gọi Dậu.",
+ "Có nhà đặt theo những con vật quanh nhà, như chuột, heo, chồn, quạ, diều, cò.",
+ "Có nhà đặt theo cảm xúc lúc con chào đời, vui buồn giận ghét, nên nhiều tên nghe thật lạ tai.",
+ "Thường đó là tên gọi ở nhà, tên của thuở bé.",
+ "Đến nay nhiều bé vẫn có tên khai sinh một đằng, tên ở nhà một nẻo.",
+ "Có người đặt tên ở nhà là Củ Tỏi, với hy vọng con đỡ sợ ma.",
+ "Thời nay, tên con còn phải mang cả ước mơ của cha mẹ.",
+ "Cũng có người lo rằng tên xấu theo con vào đời, đến lúc đi học thì bị trêu, sinh ra mặc cảm.",
+ "Hai nỗi lo ấy, nỗi lo nào cũng có cái lý của nó.",
+ "Một bên lo cho đứa trẻ yên ổn lúc còn bé.",
+ "Một bên lo cho đứa trẻ tự tin lúc lớn lên.",
+ "Còn tên xấu có thật sự giúp con dễ nuôi hay không, thì mỗi nhà một cách nghĩ.",
+ "Chỉ có một điều chắc chắn, đằng sau cái tên nghe chẳng ra gì ấy là lòng thương con.",
+ "Bạn có tên ở nhà không?",
+ "Tên ấy có nghĩa là gì?",
+ "Bình luận cho mình biết."
+]
+N = len(ROWS)
+norm = lambda w: re.sub(r'[^\w]', '', w.lower())
+
+# ---------- mốc từ ----------
+if ASR and os.path.exists(ASR):
+    A = json.load(open(ASR))
+else:  # giả lập để thử hình
+    A = []; t = 0.0
+    for r in ROWS:
+        for w in r.split():
+            A.append([round(t, 2), round(t + .3, 2), w]); t += .33
+        t += .5
+aw = [(norm(w), s, e, w) for s, e, w in A if norm(w)]
+sw, sid = [], []
+for i, r in enumerate(ROWS):
+    for w in r.split():
+        if norm(w): sw.append(norm(w)); sid.append(i)
+sm = difflib.SequenceMatcher(None, sw, [x[0] for x in aw], autojunk=False)
+first, last = {}, {}
+for bl in sm.get_matching_blocks():
+    for q in range(bl.size):
+        i = sid[bl.a + q]; j = bl.b + q
+        first.setdefault(i, aw[j][1]); last[i] = aw[j][2]
+st = [first.get(i) for i in range(N)]; en = [last.get(i) for i in range(N)]
+for i in range(N):
+    if st[i] is None:
+        p = max([j for j in range(i) if st[j] is not None], default=None)
+        q = min([j for j in range(i + 1, N) if st[j] is not None], default=None)
+        a0 = en[p] if p is not None else 0; b0 = st[q] if q is not None else a0 + 1
+        st[i] = a0 + (b0 - a0) * .05; en[i] = b0 - .05
+RS = [round(st[i] + LEAD, 2) for i in range(N)]
+RE = [round(en[i] + LEAD + .05, 2) for i in range(N)]
+TOTAL = round(aw[-1][2] + LEAD + 1.6, 2)
+print('khớp', len(first), '/', N, 'tổng', TOTAL, file=sys.stderr)
+REG = [0.0] + [round(RS[i] - .04, 2) for i in range(1, N)] + [TOTAL]
+
+# ---------- từ cho phụ đề: chữ lấy từ lời kể, thời gian lấy từ giọng đọc ----------
+TOK = []   # [chữ hiện, norm, thời bắt đầu, kết thúc]
+for i, r in enumerate(ROWS):
+    for w in r.split():
+        TOK.append([w, norm(w), None, None])
+idxmap = [k for k, t in enumerate(TOK) if t[1]]
+for bl in sm.get_matching_blocks():
+    for q in range(bl.size):
+        k = idxmap[bl.a + q]; j = bl.b + q
+        TOK[k][2] = aw[j][1] + LEAD; TOK[k][3] = aw[j][2] + LEAD
+k = 0
+while k < len(TOK):
+    if TOK[k][2] is None:
+        k2 = k
+        while k2 < len(TOK) and TOK[k2][2] is None: k2 += 1
+        p = TOK[k - 1][3] if k > 0 else 0.0
+        q = TOK[k2][2] if k2 < len(TOK) else p + .4 * (k2 - k)
+        step = (q - p) / (k2 - k)
+        for m in range(k, k2):
+            TOK[m][2] = p + step * (m - k); TOK[m][3] = p + step * (m - k + 1) - .02
+        k = k2
+    else: k += 1
+WORDS = []
+i = 0
+for _k in range(len(TOK) - 1):
+    if TOK[_k][1] == 'bốn' and TOK[_k + 1][1] == 'nỗi': TOK[_k][0] = '4'
+while i < len(TOK):
+    seq = [x[1] for x in TOK[i:i + 2]]
+    rep = {('mùng', 'bốn'): 'mùng 4', ('mùng', 'bảy'): 'mùng 7', ('tháng', 'bảy'): 'tháng 7', ('một', 'trăm'): '100', ('hai', 'kỳ'): '2 kỳ'}
+    if tuple(seq) in rep:
+        t = tuple(seq)
+        if t == ('hai', 'kỳ') or t[0] in ('mùng', 'tháng'):
+            WORDS.append([rep[t], TOK[i][2], TOK[i + 1][3]]); i += 2; continue
+        if t == ('một', 'trăm') and i + 2 < len(TOK) and TOK[i + 2][1] == 'năm':
+            WORDS.append(['100', TOK[i][2], TOK[i + 1][3]]); i += 2; continue
+    WORDS.append([TOK[i][0], TOK[i][2], TOK[i][3]]); i += 1
+
+# ---------- bộ dựng ----------
+rnd = random.Random(7)
+PAL = dict(gold='#ffd24a', red='#a0481c', cream='#fff3d6')
+
+DEFS = '''
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee9c62"/><stop offset=".3" stop-color="#f6c98a"/><stop offset=".55" stop-color="#fbe6b4"/><stop offset="1" stop-color="#9dba62"/></linearGradient>
+<linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40120b"/><stop offset="1" stop-color="#1a0604"/></linearGradient>
+<linearGradient id="gEarth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5630"/><stop offset="1" stop-color="#2e180c"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1440"/><stop offset=".55" stop-color="#37396a"/><stop offset="1" stop-color="#10202e"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f5a"/><stop offset=".45" stop-color="#8a5a70"/><stop offset=".7" stop-color="#e0a070"/><stop offset="1" stop-color="#46583a"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".5" stop-color="#ffd24a"/><stop offset="1" stop-color="#e8a820"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6030"/><stop offset="1" stop-color="#6b3a1c"/></linearGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6e1c"/><stop offset=".4" stop-color="#ecc25a"/><stop offset="1" stop-color="#9a6e1c"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
+<radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".6"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#fff2c4"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+<pattern id="riceP" width="46" height="30" patternUnits="userSpaceOnUse"><path d="M8 24 q3-12 -3-18 M8 24 q1-10 7-14 M8 24 q-1-8 2-15 M31 14 q3-12 -3-18 M31 14 q1-10 7-14 M31 14 q-1-8 2-15" stroke="#3f6a22" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></pattern>
+<pattern id="carve" width="44" height="60" patternUnits="userSpaceOnUse"><path d="M22 8 L38 30 L22 52 L6 30Z" fill="none" stroke="#d9b070" stroke-width="3"/><circle cx="22" cy="30" r="4" fill="#d9b070"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+<polygon id="plotP" points="-190,-60 190,-60 235,60 -235,60"/>
+<g id="manW"><ellipse cx="0" cy="2" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+ <ellipse cx="-24" cy="-5" rx="22" ry="9" fill="#2a1a10"/><ellipse cx="24" cy="-5" rx="22" ry="9" fill="#2a1a10"/>
+ <path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M0 -212 L0 -14" stroke="#d6cdb6" stroke-width="3"/><path d="M-26 -130 Q-34 -70 -32 -14 M26 -130 Q34 -70 32 -14" stroke="#e3dac4" stroke-width="3" fill="none"/>
+ <path d="M-16 -216 L0 -188 L16 -216" fill="#ebe3d0" stroke="#bfb69c" stroke-width="3"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#f6f1e6" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="-55" cy="-66" rx="12" ry="14" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="55" cy="-66" rx="12" ry="14" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-10" y="-238" width="20" height="28" fill="#e8b88a"/>
+ <circle cx="0" cy="-264" r="33" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="4"/>
+ <ellipse cx="-33" cy="-260" rx="5" ry="8" fill="#e8b88a" stroke="#3a1a0c" stroke-width="2"/><ellipse cx="33" cy="-260" rx="5" ry="8" fill="#e8b88a" stroke="#3a1a0c" stroke-width="2"/>
+ <path d="M-35 -268 Q-33 -306 0 -308 Q33 -306 35 -268 Q18 -288 0 -286 Q-18 -288 -35 -268Z" fill="#231510" stroke="#3a1a0c" stroke-width="3"/>
+ <path d="M-36 -272 Q0 -288 36 -272 L36 -258 Q0 -274 -36 -258Z" fill="#fff" stroke="#c9c0a8" stroke-width="3"/>
+ <path d="M30 -266 L56 -250 L42 -242Z" fill="#fff" stroke="#c9c0a8" stroke-width="3"/>
+ <ellipse cx="-12" cy="-246" rx="3.4" ry="4.6" fill="#2a1a10"/><ellipse cx="12" cy="-246" rx="3.4" ry="4.6" fill="#2a1a10"/>
+ <path d="M-20 -254 Q-12 -258 -5 -254 M5 -254 Q12 -258 20 -254" stroke="#2a1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M-8 -232 Q0 -227 8 -232" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="-20" cy="-238" r="6" fill="#f08a7a" opacity=".3"/><circle cx="20" cy="-238" r="6" fill="#f08a7a" opacity=".3"/></g>
+<g id="manO"><ellipse cx="0" cy="2" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+ <ellipse cx="-24" cy="-5" rx="22" ry="9" fill="#2a1a10"/><ellipse cx="24" cy="-5" rx="22" ry="9" fill="#2a1a10"/>
+ <path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M0 -212 L0 -14" stroke="#5a3318" stroke-width="3"/><path d="M-30 -150 Q-38 -70 -34 -14 M30 -150 Q38 -70 34 -14" stroke="#946034" stroke-width="3" fill="none"/>
+ <path d="M-16 -216 L0 -188 L16 -216" fill="#e8dcc0" stroke="#9a8a6a" stroke-width="3"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#7a4a2a" stroke="#3a1a0c" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="-55" cy="-66" rx="12" ry="14" fill="#e0b88c" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="55" cy="-66" rx="12" ry="14" fill="#e0b88c" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-10" y="-238" width="20" height="28" fill="#d8ae80"/>
+ <circle cx="0" cy="-264" r="33" fill="#e0b88c" stroke="#3a1a0c" stroke-width="4"/>
+ <path d="M-36 -274 Q-36 -316 0 -318 Q36 -316 36 -274 Q0 -292 -36 -274Z" fill="#1c1410" stroke="#3a1a0c" stroke-width="3"/><path d="M-30 -296 Q0 -304 30 -296 M-34 -284 Q0 -292 34 -284" stroke="#4a3a2a" stroke-width="3" fill="none"/>
+ <ellipse cx="-12" cy="-258" rx="3.2" ry="3.4" fill="#2a1a10"/><ellipse cx="12" cy="-258" rx="3.2" ry="3.4" fill="#2a1a10"/>
+ <path d="M-21 -266 Q-12 -271 -4 -266 M4 -266 Q12 -271 21 -266" stroke="#e8e4dc" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M-22 -244 Q0 -226 22 -244 Q12 -214 0 -208 Q-12 -214 -22 -244Z" fill="#ece8e0" stroke="#bbb4a6" stroke-width="2"/>
+ <path d="M-7 -246 Q0 -242 7 -246" stroke="#8a4a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g id="ghostF"><path d="M-44 -206 Q-66 -110 -62 -12 L62 -12 Q66 -110 44 -206 Q0 -230 -44 -206Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="4"/>
+ <path d="M-44 -200 Q-82 -140 -66 -78 L-42 -76 Q-50 -130 -30 -176Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="3"/><path d="M44 -200 Q82 -140 66 -78 L42 -76 Q50 -130 30 -176Z" fill="#eceaff" stroke="#bdb8ff" stroke-width="3"/>
+ <circle cx="0" cy="-264" r="33" fill="#f4f2ff" stroke="#bdb8ff" stroke-width="3"/><path d="M-36 -274 Q-36 -316 0 -318 Q36 -316 36 -274 Q0 -292 -36 -274Z" fill="#cfcaf6"/>
+ <path d="M-18 -250 Q-12 -246 -6 -250 M6 -250 Q12 -246 18 -250" stroke="#8a84c8" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="kid"><ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.28)"/><ellipse cx="-16" cy="-4" rx="15" ry="7" fill="#2a1a10"/><ellipse cx="16" cy="-4" rx="15" ry="7" fill="#2a1a10"/>
+ <path d="M-34 -150 Q-48 -70 -44 -10 L44 -10 Q48 -70 34 -150 Q0 -168 -34 -150Z" fill="#c0392b" stroke="#3a1a0c" stroke-width="4"/><path d="M-30 -60 L30 -60" stroke="#f4c84a" stroke-width="5"/><path d="M0 -150 L0 -12" stroke="#8a2418" stroke-width="3"/>
+ <ellipse cx="-42" cy="-92" rx="9" ry="11" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/><ellipse cx="42" cy="-92" rx="9" ry="11" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="3"/>
+ <circle cx="0" cy="-196" r="30" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="4"/><circle cx="-26" cy="-222" r="12" fill="#231510" stroke="#3a1a0c" stroke-width="3"/><circle cx="26" cy="-222" r="12" fill="#231510" stroke="#3a1a0c" stroke-width="3"/>
+ <path d="M-30 -204 Q0 -232 30 -204 Q0 -216 -30 -204Z" fill="#231510"/>
+ <ellipse cx="-10" cy="-192" rx="3.4" ry="4.6" fill="#2a1a10"/><ellipse cx="10" cy="-192" rx="3.4" ry="4.6" fill="#2a1a10"/><path d="M-6 -178 Q0 -174 6 -178" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="-19" cy="-184" r="5" fill="#f08a7a" opacity=".35"/><circle cx="19" cy="-184" r="5" fill="#f08a7a" opacity=".35"/></g>
+<g id="altarT"><rect x="-390" y="0" width="780" height="40" rx="8" fill="url(#gWood)" stroke="#3a1a0c" stroke-width="4"/><rect x="-382" y="4" width="764" height="8" rx="4" fill="#c88a4a" opacity=".5"/>
+ <rect x="-350" y="40" width="700" height="62" fill="#6b3a1c" stroke="#3a1a0c" stroke-width="3"/><rect x="-350" y="40" width="700" height="62" fill="url(#carve)"/>
+ <path d="M-344 102 L-322 102 Q-326 250 -356 332 L-312 332 Q-300 250 -300 102Z" fill="#4d2812" stroke="#3a1a0c" stroke-width="3"/><path d="M344 102 L322 102 Q326 250 356 332 L312 332 Q300 250 300 102Z" fill="#4d2812" stroke="#3a1a0c" stroke-width="3"/>
+ <rect x="-330" y="-5" width="660" height="11" fill="#b82a1e"/>
+ <path d="M-180 40 L180 40 L180 210 Q0 244 -180 210Z" fill="#b82a1e" stroke="#7a1a10" stroke-width="4"/><path d="M-164 52 L164 52 L164 196 Q0 226 -164 196Z" fill="none" stroke="#ffd24a" stroke-width="4"/>
+ <circle cx="0" cy="118" r="40" fill="none" stroke="#ffd24a" stroke-width="6"/><circle cx="0" cy="118" r="26" fill="#ffd24a" opacity=".85"/><path d="M-14 118 L14 118 M0 104 L0 132" stroke="#b82a1e" stroke-width="6"/></g>
+<g id="bowlG"><path d="M-100 -74 Q0 -52 100 -74 L80 -8 Q0 6 -80 -8Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="4"/><path d="M-92 -50 Q0 -30 92 -50" stroke="#8a5e14" stroke-width="5" fill="none"/><path d="M-84 -26 Q0 -8 84 -26" stroke="#8a5e14" stroke-width="3" fill="none"/>
+ <ellipse cx="0" cy="-74" rx="100" ry="18" fill="#e0b040" stroke="#5a3a0c" stroke-width="4"/><ellipse cx="0" cy="-74" rx="84" ry="11" fill="#3a2a1a"/><path d="M-60 -74 Q0 -70 60 -74" stroke="#6a5a4a" stroke-width="2" fill="none"/>
+ <ellipse cx="-62" cy="0" rx="16" ry="8" fill="#8a5e14"/><ellipse cx="62" cy="0" rx="16" ry="8" fill="#8a5e14"/></g>
+<g id="lampG"><path d="M-40 0 L-30 -42 L30 -42 L40 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-42" rx="30" ry="8" fill="#e0b040"/>
+ <path d="M-22 -48 Q-26 -110 0 -124 Q26 -110 22 -48Z" fill="#fff6dc" opacity=".22" stroke="#e8dcc0" stroke-width="2"/></g>
+<g id="vaseF"><path d="M-22 0 Q-40 -34 -18 -70 L-14 -92 L14 -92 L18 -70 Q40 -34 22 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/>
+ <path d="M0 -92 L-26 -190 M0 -92 L4 -210 M0 -92 L30 -184" stroke="#4a7a2a" stroke-width="5" fill="none"/>
+ <circle cx="-26" cy="-196" r="19" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="-26" cy="-196" r="7" fill="#ffd24a"/><circle cx="4" cy="-216" r="19" fill="#ff9a3a" stroke="#8a4a10" stroke-width="3"/><circle cx="4" cy="-216" r="7" fill="#ffd24a"/><circle cx="30" cy="-190" r="19" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="30" cy="-190" r="7" fill="#ffd24a"/></g>
+<g id="fruitF"><ellipse cx="0" cy="0" rx="70" ry="14" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/>
+ <circle cx="-34" cy="-26" r="22" fill="#d9362a" stroke="#7a1a10" stroke-width="3"/><circle cx="2" cy="-30" r="22" fill="#ff9a3a" stroke="#8a4a10" stroke-width="3"/><circle cx="36" cy="-24" r="21" fill="#8ac03a" stroke="#4a7a1a" stroke-width="3"/><circle cx="-14" cy="-58" r="21" fill="#ffd24a" stroke="#9a7a10" stroke-width="3"/><circle cx="20" cy="-58" r="20" fill="#b83a6a" stroke="#6a1a3a" stroke-width="3"/></g>
+<g id="boatH"><path d="M-282 -76 Q-300 -100 -288 -136 Q-236 -70 -196 -44 L196 -44 Q236 -70 288 -136 Q300 -100 282 -76 Q226 44 0 56 Q-226 44 -282 -76Z" fill="#7a4a24" stroke="#3a1a0c" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M-262 -62 Q0 -92 262 -62 Q0 -18 -262 -62Z" fill="#2a1408" stroke="#3a1a0c" stroke-width="5"/>
+ <path d="M-250 -18 Q0 26 250 -18 M-210 12 Q0 44 210 12" fill="none" stroke="#9a6a38" stroke-width="4" opacity=".7"/>
+ <path d="M-240 -52 L-240 -40 M-200 -48 L-200 -36 M-160 -46 L-160 -34 M-120 -44 L-120 -32 M120 -44 L120 -32 M160 -46 L160 -34 M200 -48 L200 -36 M240 -52 L240 -40" stroke="#3a1a0c" stroke-width="4"/>
+ <circle cx="-286" cy="-120" r="9" fill="#e0b040" stroke="#3a1a0c" stroke-width="3"/><circle cx="286" cy="-120" r="9" fill="#e0b040" stroke="#3a1a0c" stroke-width="3"/></g>
+<g id="vase"><path d="M-18 0 Q-34 -40 -14 -70 L-12 -92 L12 -92 L14 -70 Q34 -40 18 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-26 -40 L26 -40 M-18 -62 L18 -62" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-92" rx="14" ry="4" fill="#e0b040"/></g>
+<g id="drumB"><path d="M-30 0 L-38 -30 L-46 -60 L46 -60 L38 -30 L30 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-40 -34 L40 -34" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-60" rx="52" ry="12" fill="#e0b040" stroke="#5a3a0c" stroke-width="3"/><ellipse cx="0" cy="-60" rx="34" ry="7" fill="none" stroke="#5a3a0c" stroke-width="2"/><path d="M0 -66 L0 -54 M-14 -60 L14 -60 M-10 -65 L10 -55 M-10 -55 L10 -65" stroke="#5a3a0c" stroke-width="2"/><rect x="-62" y="-52" width="10" height="20" rx="4" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/><rect x="52" y="-52" width="10" height="20" rx="4" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/></g>
+<g id="ringB"><circle r="26" fill="none" stroke="#5a3a0c" stroke-width="13"/><circle r="26" fill="none" stroke="url(#gBrass)" stroke-width="9"/></g>
+<g id="bellB"><path d="M-24 0 Q-28 -42 0 -62 Q28 -42 24 0Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><path d="M-4 0 L-4 -22 L4 -22 L4 0" fill="#3a2a10"/><circle cx="0" cy="-66" r="7" fill="none" stroke="#5a3a0c" stroke-width="4"/></g>
+<g id="axeB"><rect x="-5" y="-82" width="10" height="82" fill="#8a5a30" stroke="#3a1a0c" stroke-width="2"/><path d="M-5 -74 L-40 -68 Q-48 -40 -5 -26Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="3"/><rect x="-9" y="-80" width="18" height="12" rx="3" fill="#c9922e" stroke="#5a3a0c" stroke-width="2"/></g>
+'''
+
+def palm(x, y, sc=1.0, col='#2f5a2a'):
+    o = f'<path d="M{x} {y} Q{x+14*sc} {y-120*sc} {x+4*sc} {y-250*sc}" stroke="#5a3a1c" stroke-width="{12*sc:.0f}" fill="none" stroke-linecap="round"/>'
+    for ang in (-150, -110, -70, -30, 10, 40):
+        import math
+        r = math.radians(ang); ex = x + 4*sc + math.cos(r) * 120 * sc; ey = y - 250*sc + math.sin(r) * 70 * sc + 30*sc
+        o += f'<path d="M{x+4*sc} {y-250*sc} Q{(x+4*sc+ex)/2} {y-250*sc-60*sc} {ex} {ey}" stroke="{col}" stroke-width="{9*sc:.0f}" fill="none" stroke-linecap="round"/>'
+    return o
+def hut(x, y, sc=1.0):
+    return (f'<polygon points="{x-60*sc},{y-30*sc} {x},{y-86*sc} {x+60*sc},{y-30*sc}" fill="#a07a3a" stroke="#3a1a0c" stroke-width="3"/>'
+            f'<rect x="{x-46*sc}" y="{y-30*sc}" width="{92*sc}" height="{36*sc}" fill="#d8b878" stroke="#3a1a0c" stroke-width="3"/><rect x="{x-8*sc}" y="{y-20*sc}" width="{16*sc}" height="{26*sc}" fill="#4a2a14"/>')
+def cloud(x, y, sc=1.0, op=.55):
+    return f'<g opacity="{op}" fill="#fff6e0"><ellipse cx="{x}" cy="{y}" rx="{120*sc}" ry="{26*sc}"/><ellipse cx="{x-50*sc}" cy="{y-18*sc}" rx="{60*sc}" ry="{24*sc}"/><ellipse cx="{x+40*sc}" cy="{y-24*sc}" rx="{70*sc}" ry="{28*sc}"/></g>'
+def field_rows(y0, rows, cols=6, sc=1.0, dusk=False):
+    out = ''
+    for r in range(rows):
+        y = y0 + r * 150 * sc
+        for c in range(-1, cols):
+            x = 40 + c * 210 + (r % 2) * 70
+            col = '#6f9a44' if (r + c) % 2 else '#88b054'
+            if dusk: col = '#5a7a3a' if (r + c) % 2 else '#6a8a46'
+            pts = f'{x},{y} {x+190},{y} {x+215},{y+120*sc} {x-25},{y+120*sc}'
+            out += f'<polygon points="{pts}" fill="{col}"/><polygon points="{pts}" fill="url(#riceP)"/><polygon points="{pts}" fill="none" stroke="#d6c58a" stroke-width="6" stroke-linejoin="round"/>'
+            if (r * 3 + c) % 4 == 0: out += f'<path d="M{x+30} {y+30} L{x+90} {y+30}" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>'
+    return out
+def bg_field(n, kind='dawn'):
+    g = 'gDawn' if kind == 'dawn' else 'gDusk'
+    far = f'<rect x="-300" y="-300" width="1680" height="2600" fill="url(#{g})"/>'
+    if kind == 'dawn':
+        far += '<circle cx="820" cy="470" r="360" fill="url(#gSun)" opacity=".7"/><circle cx="820" cy="470" r="110" fill="#fffbe6"/>'
+        far += ''.join(f'<path d="M820 470 L{820+math.cos(a)*1400:.0f} {470+math.sin(a)*1400:.0f} L{820+math.cos(a+.07)*1400:.0f} {470+math.sin(a+.07)*1400:.0f}Z" fill="#fff2c4" opacity=".07"/>' for a in [i * .45 for i in range(14)])
+    else:
+        far += '<circle cx="230" cy="400" r="150" fill="#f4eed8" opacity=".12"/><circle cx="230" cy="400" r="72" fill="#f4eed8"/>'
+    far += cloud(240, 520, 1.1) + cloud(780, 640, .8, .45) + cloud(520, 400, .7, .4)
+    far += '<path d="M-100 930 Q120 760 330 880 Q520 740 740 870 Q930 780 1180 900 L1180 1020 L-100 1020Z" fill="#7f9aa4" opacity=".55"/>'
+    far += '<path d="M-100 960 Q200 850 470 940 T1180 920 L1180 1030 L-100 1030Z" fill="#5f8a5a" opacity=".85"/>'
+    far += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.7:.0f}" fill="#3f6a3a"/>' for x, y, r in [(90, 990, 60), (200, 1000, 48), (880, 985, 66), (990, 1000, 50)])
+    near = hut(150, 1010, .9) + hut(930, 1020, 1.0) + palm(300, 1020, .8) + palm(820, 1030, .9)
+    near += field_rows(1020, 5, 6, 1.0, kind != 'dawn')
+    return f'<g id="s{n}_far">{far}</g><g id="s{n}_near">{near}</g>'
+
+def bg_street(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDusk)"/>'
+    out += '<circle cx="880" cy="300" r="140" fill="#f4eed8" opacity=".12"/><circle cx="880" cy="300" r="66" fill="#f4eed8"/>' + cloud(240, 360, 1.0, .4)
+    cols = ['#7a4a30', '#8a5236', '#6e4430']
+    for k, x in enumerate((-20, 330, 700)):
+        w = 380 if k != 1 else 370
+        out += f'<rect x="{x}" y="640" width="{w}" height="400" fill="{cols[k]}" stroke="#2a1408" stroke-width="6"/><rect x="{x-8}" y="620" width="{w+16}" height="34" fill="#3a1a0c"/>'
+        out += f'<path d="M{x+10} 654 L{x+w-10} 654 L{x+w-40} 760 L{x+40} 760Z" fill="{"#c0392b" if k != 1 else "#d8a030"}" stroke="#2a1408" stroke-width="5"/>'
+        out += f'<rect x="{x+50}" y="790" width="{w-100}" height="250" fill="#2a1208" stroke="#1a0a04" stroke-width="5"/><rect x="{x+70}" y="810" width="{w-140}" height="210" fill="#ffd488" opacity=".35"/>'
+        out += f'<circle cx="{x+w//2}" cy="805" r="14" fill="#c0392b"/><circle cx="{x+w//2}" cy="805" r="50" fill="url(#gGlow)"/>'
+    out += '<rect x="330" y="560" width="370" height="64" rx="6" fill="#c0392b" stroke="#ffd24a" stroke-width="6"/>'
+    out += '<text x="515" y="606" text-anchor="middle" font-family="Noto Sans" font-weight="800" font-size="44" fill="#ffd24a">ĐỒ MÃ</text></g>'
+    near = '<rect x="-300" y="1040" width="1680" height="1100" fill="#4a3a38"/><rect x="-300" y="1040" width="1680" height="26" fill="#8a7a70"/>'
+    for k in range(9): near += f'<path d="M-300 {1110+k*110} L1380 {1110+k*110}" stroke="#3a2c2a" stroke-width="4" opacity=".7"/>'
+    for x in range(-200, 1300, 220): near += f'<path d="M{x} 1066 L{x-60} 2100" stroke="#3a2c2a" stroke-width="4" opacity=".5"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+
+def bg_yard(n, night=False):
+    sky = 'gNight' if night else 'gDawn'
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#{sky})"/>'
+    if not night:
+        out += '<circle cx="860" cy="380" r="200" fill="url(#gSun)" opacity=".7"/><circle cx="860" cy="380" r="70" fill="#fffbe6"/>' + cloud(240, 420, 1.0)
+    else:
+        out += ''.join(f'<circle class="s{n}_star" cx="{(k*173)%1080}" cy="{60+(k*97)%520}" r="{2+k%3}" fill="#fff6d8" opacity=".{4+k%5}"/>' for k in range(36))
+    wall = '#6a4a38' if night else '#d9b98a'; roof = '#2a1e1a' if night else '#7a3a24'; edge = '#1a0e08'
+    out += f'<rect x="-40" y="700" width="1160" height="340" fill="{wall}" stroke="{edge}" stroke-width="6"/>'
+    out += f'<path d="M-80 700 L120 600 L960 600 L1160 700Z" fill="{roof}" stroke="{edge}" stroke-width="6"/>'
+    for k in range(14): out += f'<path d="M{-40+k*88} 612 L{-60+k*88} 696" stroke="{edge}" stroke-width="3" opacity=".4"/>'
+    for x in (150, 780): out += f'<rect x="{x}" y="760" width="150" height="150" fill="{"#ffd488" if night else "#4a2a18"}" opacity="{".5" if night else ".85"}" stroke="{edge}" stroke-width="5"/><path d="M{x+75} 760 v150 M{x} 835 h150" stroke="{edge}" stroke-width="4"/>'
+    out += f'<rect x="450" y="710" width="180" height="330" fill="#3a1e10" stroke="{edge}" stroke-width="6"/><path d="M540 780 v260" stroke="{edge}" stroke-width="4"/><circle cx="520" cy="920" r="8" fill="#ffd24a"/><circle cx="560" cy="920" r="8" fill="#ffd24a"/>'
+    out += '</g>'
+    gr = '#4a3a34' if night else '#c9a574'; ln = '#2e221e' if night else '#9a7a50'
+    near = f'<rect x="-300" y="1040" width="1680" height="1100" fill="{gr}"/><rect x="-300" y="1040" width="1680" height="20" fill="{ln}"/>'
+    for k in range(9): near += f'<path d="M-300 {1110+k*110} L1380 {1110+k*110}" stroke="{ln}" stroke-width="4" opacity=".6"/>'
+    for x in range(-200, 1300, 200): near += f'<path d="M{x} 1060 L{x-50} 2100" stroke="{ln}" stroke-width="4" opacity=".4"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+
+def bg_room(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gRoom)"/>'
+    for x in (-40, 1120):
+        out += f'<rect x="{x-50}" y="-300" width="100" height="1340" fill="url(#gWood)" opacity=".85"/><path d="M{x-30} -300 L{x-30} 1040 M{x+8} -300 L{x+8} 1040" stroke="#4a2410" stroke-width="3" opacity=".5"/>'
+    for x in (80, 1000):
+        out += f'<rect x="{x-46}" y="240" width="92" height="600" rx="6" fill="#b82a1e" stroke="#ffd24a" stroke-width="5"/>'
+        for k in range(5):
+            out += f'<path d="M{x-14} {300+k*100} h28 M{x} {290+k*100} v36 M{x-14} {330+k*100} q14 20 28 0" stroke="#ffd24a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    out += '<rect x="-300" y="1040" width="1680" height="1100" fill="#2a0e08"/><rect x="-300" y="1030" width="1680" height="12" fill="#6b3a1c"/>'
+    for k in range(8): out += f'<path d="M-300 {1090+k*120} L1380 {1090+k*120}" stroke="#3a160c" stroke-width="3" opacity=".7"/>'
+    out += '<polygon points="140,-300 420,-300 760,1040 380,1040" fill="url(#gBeam)" opacity=".5"/><polygon points="520,-300 640,-300 920,1040 700,1040" fill="url(#gBeam)" opacity=".3"/>'
+    out += f'<circle id="s{n}_glow" cx="540" cy="760" r="620" fill="url(#gGlow)"/></g>'
+    return out
+
+def bg_earth(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gEarth)"/>'
+    out += '<rect x="-300" y="-300" width="1680" height="700" fill="url(#gDawn)"/><circle cx="820" cy="300" r="130" fill="url(#gSun)"/>'
+    out += '<path d="M-300 392 Q300 340 540 382 T1380 370 L1380 440 L-300 440Z" fill="#6c8a4a"/>'
+    for x in range(-280, 1380, 26): out += f'<path d="M{x} 392 q4 -26 10 -34 M{x+8} 392 q8 -22 14 -26" stroke="#4f7a2c" stroke-width="4" fill="none"/>'
+    out += '<path d="M-300 520 Q300 480 640 540 T1380 520 L1380 1900 L-300 1900Z" fill="#7a4a28" opacity=".5"/><path d="M-300 800 Q300 760 700 830 T1380 790 L1380 1900 L-300 1900Z" fill="#5a3418" opacity=".5"/><path d="M-300 1120 Q300 1080 600 1150 T1380 1110 L1380 1900 L-300 1900Z" fill="#40240e" opacity=".55"/>'
+    for i in range(80):
+        x = rnd.randint(-100, 1180); y = rnd.randint(470, 2000); r = rnd.randint(4, 17)
+        out += f'<ellipse cx="{x}" cy="{y}" rx="{r*1.4:.0f}" ry="{r}" fill="{rnd.choice(["#6a3e20","#9a6a3c","#4a2a14","#b08050"])}" opacity=".6"/>'
+    for i in range(9):
+        x = rnd.randint(0, 1080); y = rnd.randint(520, 1700)
+        out += f'<polygon points="{x},{y} {x+22},{y-10} {x+36},{y+6} {x+14},{y+16}" fill="#c9a070" stroke="#5a3418" stroke-width="2" opacity=".8"/>'
+    for i in range(8):
+        x = rnd.randint(40, 1040); out += f'<path d="M{x} 440 q{rnd.randint(-30,30)} 90 {rnd.randint(-40,40)} {rnd.randint(140,300)}" stroke="#4a2a14" stroke-width="5" fill="none" opacity=".6"/>'
+    return out + '</g>'
+
+def bg_night(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gNight)"/><circle cx="840" cy="340" r="190" fill="#f4eed8" opacity=".1"/><circle cx="840" cy="340" r="84" fill="#f6f0dc"/><circle cx="816" cy="322" r="14" fill="#e0d8bc"/><circle cx="858" cy="360" r="10" fill="#e0d8bc"/>'
+    for i in range(46):
+        out += f'<circle class="s{n}_star" cx="{rnd.randint(0,1080)}" cy="{rnd.randint(30,760)}" r="{rnd.choice([2,3,4])}" fill="#fff6d8" opacity=".{rnd.randint(4,9)}"/>'
+    out += '<path d="M-100 800 Q150 700 420 780 T1180 760 L1180 900 L-100 900Z" fill="#1a2a44"/></g>'
+    out += '<rect x="-300" y="860" width="1680" height="1300" fill="#17344c"/><rect x="760" y="860" width="160" height="1300" fill="#f4eed8" opacity=".12"/>'
+    for i in range(14):
+        y = 900 + i * 70
+        out += f'<path class="s{n}_wv" d="M-100 {y} q 80 -24 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#7fb0d0" stroke-width="5" opacity=".{3+i%3}"/>'
+    for x in (60, 150, 980):
+        out += f'<path d="M{x} 900 Q{x-10} 780 {x-30} 700 M{x} 900 Q{x+6} 770 {x+26} 690 M{x} 900 Q{x} 790 {x+2} 680" stroke="#2a4a3a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    out += '<rect x="-300" y="880" width="1680" height="80" fill="#cfe0f0" opacity=".08"/>'
+    return out
+
+def bg_dark(n):
+    return '<rect x="-300" y="-300" width="1680" height="2600" fill="#120504"/>'
+
+def smoke(n, x, y, k, tag='sm', col='#f4e8d0', h=420, op=.6):
+    return (f'<path class="s{n}_{tag}" d="M{x} {y} C{x-50} {y-h*.2} {x+50} {y-h*.4} {x-4} {y-h*.6} C{x-44} {y-h*.8} {x+30} {y-h*.9} {x+8} {y-h}" '
+            f'fill="none" stroke="{col}" stroke-width="8" stroke-linecap="round" opacity="{op}" stroke-dasharray="{h*1.4:.0f}" stroke-dashoffset="{h*1.4:.0f}"/>')
+
+def sticks(n, x, y, cnt=3, lit=True, ln=250, tag='st'):
+    out = ''
+    offs = {1: [0], 2: [-22, 22], 3: [-34, 0, 34]}[cnt]
+    for k, o in enumerate(offs):
+        tx = x + o * 1.0 + (o / 34) * 14
+        out += f'<line class="s{n}_{tag}" x1="{x+o}" y1="{y}" x2="{tx}" y2="{y-ln-(14 if k==1 else 0)}" stroke="#a0481c" stroke-width="9" stroke-linecap="round"/>'
+        if lit: out += f'<circle class="s{n}_em" cx="{tx}" cy="{y-ln-(14 if k==1 else 0)}" r="11" fill="#ff7a2a"/>'
+    return out
+
+def altar(n, x, y, photo=True, lamp=True, bowl=True, rich=True):
+    o = f'<use href="#altarT" x="{x}" y="{y}"/>'
+    if photo:
+        o += (f'<g transform="translate({x},{y})"><rect x="-82" y="-286" width="164" height="214" rx="10" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>'
+              '<rect x="-68" y="-272" width="136" height="186" rx="6" fill="#2a1810"/><circle cx="0" cy="-206" r="30" fill="#d8cba8"/><path d="M-30 -226 Q0 -262 30 -226 Q0 -232 -30 -226Z" fill="#1c1410"/><path d="M-54 -88 Q0 -176 54 -88Z" fill="#d8cba8"/>'
+              '<path d="M-14 -178 L0 -160 L14 -178" fill="none" stroke="#8a7a5a" stroke-width="3"/><polygon points="68,-272 68,-232 28,-272" fill="#111"/></g>')
+    if rich:
+        o += f'<use href="#vaseF" x="{x-200}" y="{y}"/><use href="#fruitF" x="{x+200}" y="{y}"/>'
+    if bowl: o += f'<use href="#bowlG" x="{x}" y="{y}"/>'
+    if lamp:
+        for dx in (-300, 300):
+            o += f'<use href="#lampG" x="{x+dx}" y="{y}"/><ellipse class="s{n}_fl" cx="{x+dx}" cy="{y-78}" rx="14" ry="34" fill="#ffb347"/><ellipse cx="{x+dx}" cy="{y-70}" rx="7" ry="18" fill="#fff0b0"/><circle cx="{x+dx}" cy="{y-72}" r="60" fill="url(#gGlow)" opacity=".6"/>'
+    return o
+
+# ---------- danh sách cảnh ----------
+SCENES = []   # (row, weight, fn)
+def fix(c):
+    def rep(m):
+        x, y, mid, sc = float(m.group(1)), float(m.group(2)), m.group(3), float(m.group(4))
+        return f'x="{x/sc:.1f}" y="{y/sc:.1f}"{mid}transform="scale({sc})"'
+    return re.sub(r'x="(-?[\d.]+)" y="(-?[\d.]+)"([^>]*?)transform="(?:translate\(0,0\) )?scale\(([\d.]+)\)"', rep, c)
+
+# ---------- danh sách cảnh ----------
+SCENES = []   # (row, weight, fn)
+def shot(row, w=1.0, dy=0):
+    def deco(f):
+        SCENES.append((row, w, f, dy)); return f
+    return deco
+
+JS = []       # lệnh timeline
+def js(s): JS.append(s)
+
+def cam(n, a, d, mode, svgo='540 800'):
+    z = {'in': (1, 1.12, 0, 0, 0, 0), 'out': (1.12, 1, 0, 0, 0, 0), 'panR': (1.08, 1.08, -26, 26, 0, 0), 'panL': (1.08, 1.08, 26, -26, 0, 0),
+         'rise': (1.08, 1.08, 0, 0, 36, -36), 'fall': (1.08, 1.08, 0, 0, -36, 36), 'hold': (1.04, 1.06, 0, 0, 0, 0)}[mode]
+    rt = {'in': (-.5, .4), 'out': (.4, -.4), 'panR': (-.3, .5), 'panL': (.3, -.5), 'rise': (0, .4), 'fall': (.2, -.3), 'hold': (-.2, .2)}[mode]
+    js(f"gsap.set('#s{n}_cam',{{svgOrigin:'{svgo}'}});tl.fromTo('#s{n}_cam',{{scale:{z[0]},x:{z[2]},y:{z[4]},rotation:{rt[0]}}},{{scale:{z[1]},x:{z[3]},y:{z[5]},rotation:{rt[1]},duration:{d:.2f},ease:'power1.inOut'}},{a:.2f});")
+
+def flames(n, a, d):
+    js(f"tl.to('.s{n}_fl',{{scaleY:1.22,transformOrigin:'50% 100%',duration:.17,yoyo:true,repeat:{max(1,int(d/.17))},ease:'sine.inOut'}},{a:.2f});")
+def embers(n, a, d):
+    js(f"tl.to('.s{n}_em',{{opacity:.5,duration:.13,yoyo:true,repeat:{max(1,int(d/.13))},ease:'none'}},{a:.2f});")
+def wave(n, a, d):
+    js(f"tl.to('.s{n}_wv',{{x:-160,duration:{d:.2f},ease:'none'}},{a:.2f});")
+def draw(n, tag, a, dur, stagger=.2):
+    js(f"tl.to('.s{n}_{tag}',{{strokeDashoffset:0,duration:{dur:.2f},stagger:{stagger},ease:'sine.out'}},{a:.2f});")
+
+
+# ===== ký hiệu mới cho tập 28 =====
+_m = re.search(r'<g id="manO">(.*?)</g>', DEFS, re.S).group(1)
+_tho = (_m.replace('#7a4a2a', '#4f7a4a').replace('#946034', '#6a9a64').replace('#5a3318', '#3a5a36')
+        .replace('fill="#ece8e0" stroke="#bbb4a6"', 'fill="none" stroke="none"').replace('stroke="#e8e4dc"', 'stroke="#2a1a10"'))
+_quan = (_m.replace('#7a4a2a', '#9a2a1e').replace('#946034', '#c04a38').replace('#5a3318', '#6a1810').replace('#ece8e0', '#2a1a14').replace('#bbb4a6', '#1a1008')
+         + '<path d="M-40 -296 Q0 -334 40 -296 L40 -284 L-40 -284Z" fill="#1c1410" stroke="#3a1a0c" stroke-width="3"/><rect x="-88" y="-314" width="52" height="10" rx="5" fill="#1c1410"/><rect x="36" y="-314" width="52" height="10" rx="5" fill="#1c1410"/>')
+DEFS += f'''
+<g id="tho">{_tho}</g><g id="quan">{_quan}</g>
+<g id="paperM"><rect x="-50" y="-130" width="100" height="130" rx="4" fill="#f3d36a" stroke="#8a5a14" stroke-width="4"/><rect x="-36" y="-116" width="72" height="102" fill="none" stroke="#c0392b" stroke-width="3"/><circle cx="0" cy="-82" r="20" fill="none" stroke="#c0392b" stroke-width="3"/><rect x="-8" y="-90" width="16" height="16" fill="#c0392b"/><path d="M-26 -42 h52 M-26 -30 h52" stroke="#c0392b" stroke-width="3"/></g>
+<g id="ingotP"><path d="M-60 0 L-44 -44 Q0 -66 44 -44 L60 0Z" fill="url(#gGold)" stroke="#8a5a14" stroke-width="4"/><path d="M-50 -46 Q0 -92 50 -46 Q0 -64 -50 -46Z" fill="#ffe58a" stroke="#8a5a14" stroke-width="3"/></g>
+<g id="barG"><path d="M-70 0 L-54 -50 L54 -50 L70 0Z" fill="url(#gGold)" stroke="#8a5a14" stroke-width="4"/><path d="M-50 -42 H50" stroke="#fff3c4" stroke-width="4" opacity=".8"/></g>
+<g id="furn"><path d="M-80 0 L-64 -130 L64 -130 L80 0Z" fill="#8a4a2a" stroke="#3a1a0c" stroke-width="5"/><path d="M-30 0 Q-30 -80 0 -88 Q30 -80 30 0Z" fill="#1a0a06"/><rect x="-72" y="-142" width="144" height="16" rx="6" fill="#6a3a1c" stroke="#3a1a0c" stroke-width="4"/><path d="M-60 -64 h120" stroke="#6a3a1c" stroke-width="3"/></g>
+<g id="pot"><path d="M-40 0 Q-60 -50 -34 -84 L-26 -100 L26 -100 L34 -84 Q60 -50 40 0Z" fill="#b87a4a" stroke="#4a2a14" stroke-width="4"/><path d="M-50 -40 Q0 -28 50 -40" stroke="#7a4a2a" stroke-width="4" fill="none"/><ellipse cx="0" cy="-100" rx="28" ry="7" fill="#7a4a2a"/></g>
+<g id="horseW"><rect x="-50" y="-62" width="90" height="36" rx="14" fill="#a06a3a" stroke="#3a1a0c" stroke-width="4"/><path d="M30 -60 L56 -106 L74 -96 L58 -56Z" fill="#a06a3a" stroke="#3a1a0c" stroke-width="4"/><rect x="-44" y="-28" width="12" height="30" fill="#8a5a2a" stroke="#3a1a0c" stroke-width="3"/><rect x="18" y="-28" width="12" height="30" fill="#8a5a2a" stroke="#3a1a0c" stroke-width="3"/><circle cx="64" cy="-98" r="3" fill="#2a1408"/></g>
+<g id="figN"><path d="M-22 0 L-16 -70 L16 -70 L22 0Z" fill="#e8c88a" stroke="#3a1a0c" stroke-width="3"/><circle cx="0" cy="-90" r="18" fill="#f0d8b0" stroke="#3a1a0c" stroke-width="3"/><circle cx="-6" cy="-92" r="2.4" fill="#2a1408"/><circle cx="6" cy="-92" r="2.4" fill="#2a1408"/><path d="M-8 -82 Q0 -77 8 -82" stroke="#8a3a2a" stroke-width="2.4" fill="none"/><rect x="-15" y="-112" width="30" height="11" rx="4" fill="#2a1a10"/></g>
+<g id="chest"><rect x="-60" y="-70" width="120" height="70" rx="6" fill="#9a2a1e" stroke="#3a1a0c" stroke-width="4"/><path d="M-60 -48 H60" stroke="#ffd24a" stroke-width="4"/><rect x="-10" y="-56" width="20" height="18" fill="#ffd24a" stroke="#3a1a0c" stroke-width="2"/></g>
+<g id="cloth"><path d="M-40 -70 L-14 -80 Q0 -66 14 -80 L40 -70 L56 -30 L32 -22 L28 -50 L28 0 L-28 0 L-28 -50 L-32 -22 L-56 -30Z" fill="#c0392b" stroke="#3a1a0c" stroke-width="4"/><path d="M-14 -80 L0 -52 L14 -80" fill="none" stroke="#ffd24a" stroke-width="4"/></g>
+<g id="blanket"><rect x="-60" y="-40" width="120" height="40" rx="8" fill="#3a6a9a" stroke="#1a2a4a" stroke-width="4"/><path d="M-60 -24 H60" stroke="#fff" stroke-width="3" opacity=".5"/></g>
+<g id="bowlS"><path d="M-34 -40 Q0 -2 34 -40Z" fill="#f0f0ff" stroke="#3a4a8a" stroke-width="4"/><path d="M-28 -30 Q0 -14 28 -30" stroke="#3a4a8a" stroke-width="3" fill="none"/></g>
+<g id="dogP"><ellipse cx="0" cy="-40" rx="44" ry="26" fill="#d8b070" stroke="#3a1a0c" stroke-width="4"/><circle cx="46" cy="-58" r="22" fill="#d8b070" stroke="#3a1a0c" stroke-width="4"/><path d="M36 -76 L30 -98 L52 -80Z" fill="#a07a3a" stroke="#3a1a0c" stroke-width="3"/><circle cx="53" cy="-62" r="3" fill="#2a1408"/><rect x="-36" y="-20" width="12" height="22" fill="#c09a58" stroke="#3a1a0c" stroke-width="3"/><rect x="22" y="-20" width="12" height="22" fill="#c09a58" stroke="#3a1a0c" stroke-width="3"/><path d="M-44 -50 Q-72 -70 -62 -92" stroke="#a07a3a" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<g id="catP"><ellipse cx="0" cy="-34" rx="36" ry="24" fill="#8a8a98" stroke="#2a2a3a" stroke-width="4"/><circle cx="34" cy="-52" r="20" fill="#8a8a98" stroke="#2a2a3a" stroke-width="4"/><path d="M22 -66 L20 -90 L36 -72Z M44 -70 L58 -90 L52 -64Z" fill="#8a8a98" stroke="#2a2a3a" stroke-width="3"/><circle cx="40" cy="-54" r="3" fill="#2a1408"/><path d="M-34 -30 Q-74 -40 -58 -80" stroke="#8a8a98" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="-24" y="-16" width="10" height="18" fill="#7a7a88"/><rect x="16" y="-16" width="10" height="18" fill="#7a7a88"/></g>
+<g id="mansion"><rect x="-120" y="-150" width="240" height="150" fill="#f2e4b8" stroke="#3a1a0c" stroke-width="5"/><rect x="-100" y="-290" width="200" height="140" fill="#f6ecc8" stroke="#3a1a0c" stroke-width="5"/><polygon points="-140,-150 -110,-190 110,-190 140,-150" fill="#c0392b" stroke="#3a1a0c" stroke-width="5"/><polygon points="-118,-290 0,-352 118,-290" fill="#c0392b" stroke="#3a1a0c" stroke-width="5"/><rect x="-24" y="-80" width="48" height="80" fill="#8a4a2a" stroke="#3a1a0c" stroke-width="3"/><rect x="-92" y="-122" width="40" height="40" fill="#8ac0e0" stroke="#3a1a0c" stroke-width="3"/><rect x="52" y="-122" width="40" height="40" fill="#8ac0e0" stroke="#3a1a0c" stroke-width="3"/><rect x="-24" y="-262" width="48" height="50" fill="#8ac0e0" stroke="#3a1a0c" stroke-width="3"/></g>
+<g id="carP"><path d="M-110 0 L-110 -50 Q-100 -64 -70 -66 L-40 -100 Q-30 -110 -10 -110 L50 -110 Q70 -110 80 -92 L96 -66 Q112 -60 112 -44 L112 0Z" fill="#c0392b" stroke="#3a1a0c" stroke-width="5"/><path d="M-30 -96 L-52 -66 L-4 -66 L-4 -96Z M6 -96 L6 -66 L66 -66 L52 -96Z" fill="#cfe6f2" stroke="#3a1a0c" stroke-width="3"/><circle cx="-62" cy="0" r="26" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="3"/><circle cx="-62" cy="0" r="11" fill="#aaa"/><circle cx="64" cy="0" r="26" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="3"/><circle cx="64" cy="0" r="11" fill="#aaa"/></g>
+<g id="bookO"><path d="M-110 0 Q-55 -22 0 0 L0 -140 Q-55 -162 -110 -140Z" fill="#f1e2bd" stroke="#6b4a24" stroke-width="5"/><path d="M110 0 Q55 -22 0 0 L0 -140 Q55 -162 110 -140Z" fill="#f6ecc8" stroke="#6b4a24" stroke-width="5"/><path d="M-90 -112 h66 M-90 -92 h66 M-90 -72 h66 M-90 -52 h50 M24 -112 h66 M24 -92 h66 M24 -72 h66 M24 -52 h46" stroke="#8a6a44" stroke-width="4" opacity=".7"/></g>
+<g id="coinS"><circle r="22" fill="#dfe3ee" stroke="#6a7080" stroke-width="4"/><circle r="11" fill="none" stroke="#6a7080" stroke-width="3"/></g>
+<g id="coinG"><circle r="22" fill="url(#gGold)" stroke="#8a5a14" stroke-width="4"/><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#8a5a14" stroke-width="3"/></g>
+<g id="bulb"><circle cx="0" cy="-70" r="34" fill="#ffe58a" stroke="#8a6a14" stroke-width="5"/><rect x="-16" y="-38" width="32" height="26" rx="4" fill="#9a9a9a" stroke="#4a4a4a" stroke-width="4"/><path d="M-14 -72 Q0 -50 14 -72" stroke="#8a6a14" stroke-width="4" fill="none"/></g>
+<g id="heart"><path d="M0 0 C-70 -50 -60 -110 -24 -110 C-8 -110 0 -98 0 -90 C0 -98 8 -110 24 -110 C60 -110 70 -50 0 0Z" fill="#e0453a" stroke="#7a1a10" stroke-width="5"/></g>
+<g id="bubbleS"><ellipse cx="0" cy="-60" rx="70" ry="52" fill="#fff3d6" stroke="#6b3a1c" stroke-width="5"/><path d="M-14 -12 L-26 18 L12 -10Z" fill="#fff3d6" stroke="#6b3a1c" stroke-width="5"/><rect x="-14" y="-16" width="40" height="12" fill="#fff3d6"/></g>
+'''
+
+# ===== nhân vật cử động được: tách thân, tay, đầu, mắt, mày, miệng =====
+PEOPLE = []   # (uid, kind, x, y, s) của cảnh đang dựng
+_PCNT = [0]
+PKINDS = ('manO', 'manW', 'kid', 'tho', 'quan')
+_PCACHE = {}
+def _parts(kind):
+    if kind in _PCACHE: return _PCACHE[kind]
+    mk = {'manO': _m, 'tho': _tho, 'quan': _quan}.get(kind) or re.search(rf'<g id="{kind}">(.*?)</g>', DEFS, re.S).group(1)
+    tags = re.findall(r'<(?:ellipse|circle|path|rect|polygon)\b[^>]*?/>', mk)
+    hand = lambda t: re.search(r'<ellipse cx="(-?(?:55|42))" cy="(?:-66|-92)"', t)
+    lasth = max(i for i, t in enumerate(tags) if hand(t))
+    shadow, feet, body, aL, aR, head = [], [], [], [], [], []
+    for i, t in enumerate(tags):
+        if 'rgba(0,0,0' in t: shadow.append(t)
+        elif re.search(r'<ellipse cx="-?\d+" cy="-[45]" rx="(?:15|22)"', t): feet.append(t)
+        elif t.startswith('<path d="M-44 -200'): aL.append(t)
+        elif t.startswith('<path d="M44 -200'): aR.append(t)
+        elif hand(t): (aL if hand(t).group(1).startswith('-') else aR).append(t)
+        elif i > lasth: head.append(t)
+        else: body.append(t)
+    eyeY = -192 if kind == 'kid' else (-246 if kind == 'manW' else -258)
+    mouthY = -178 if kind == 'kid' else (-232 if kind == 'manW' else -246)
+    typ = []
+    for t in head:
+        if re.search(r'<ellipse cx="-?1[02]" cy="-(?:258|246|192)" rx="3', t): typ.append('e')
+        elif re.match(r'<path d="M-2[01] -2[56]\d Q', t): typ.append('b')
+        elif 'stroke="#8a4a3a"' in t: typ.append('m')
+        else: typ.append('x')
+    if kind == 'kid':
+        k = typ.index('m'); head.insert(k, '<path d="M-16 -205 Q-10 -209 -4 -205 M4 -205 Q10 -209 16 -205" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>'); typ.insert(k, 'b')
+    _PCACHE[kind] = dict(shadow=shadow, feet=feet, body=body, aL=aL, aR=aR, head=head, typ=typ, eyeY=eyeY, mouthY=mouthY, neck=(-170 if kind == 'kid' else -236),
+                         sh=((-34, -140), (34, -140)) if kind == 'kid' else ((-44, -196), (44, -196)))
+    return _PCACHE[kind]
+def person(i, x, y, s):
+    _PCNT[0] += 1; uid = f'pp{_PCNT[0]}'; P = _parts(i)
+    PEOPLE.append((uid, i, x, y, s))
+    out = {'e': '', 'b': '', 'm': '', 'x': ''}; seq = []
+    for t, k in zip(P['head'], P['typ']):
+        if k == 'x': seq.append(t)
+        else:
+            if k not in seq: seq.append(k)
+            out[k] += t
+    my = P['mouthY']; sk = '#8a4a3a'
+    alt = (f'<g id="{uid}_ms" opacity="0"><path d="M-10 {my-2} Q0 {my+9} 10 {my-2}" stroke="{sk}" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+           f'<g id="{uid}_mf" opacity="0"><path d="M-8 {my+3} Q0 {my-5} 8 {my+3}" stroke="{sk}" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+           f'<g id="{uid}_mo" opacity="0"><ellipse cx="0" cy="{my+3}" rx="6" ry="8" fill="#6a2a22" stroke="#3a1a0c" stroke-width="2"/></g>')
+    h = ''
+    for t in seq:
+        if t == 'e': h += f'<g id="{uid}_e">{out["e"]}</g>'
+        elif t == 'b': h += f'<g id="{uid}_b">{out["b"]}</g>'
+        elif t == 'm': h += f'<g id="{uid}_m">{out["m"]}</g>' + alt
+        else: h += t
+    return (f'<g id="{uid}" transform="translate({x},{y}) scale({s})">' + ''.join(P['shadow'] + P['feet']) + f'<g id="{uid}_t">' + ''.join(P['body'])
+            + f'<g id="{uid}_aL">' + ''.join(P['aL']) + '</g>' + f'<g id="{uid}_aR">' + ''.join(P['aR']) + '</g>' + f'<g id="{uid}_h">' + h + '</g></g></g>')
+def U(i, x, y, s=1, ex=''):
+    if i in PKINDS and not ex: return person(i, x, y, s)
+    return f'<use href="#{i}" x="{x}" y="{y}"{ex} transform="scale({s})"/>'
+def G(n, i, inner, ex=''): return f'<g id="s{n}_{i}"{ex}>{inner}</g>'
+def pop(n, i, t, dur=.4, dy=40, ease='back.out(1.7)'): js(f"tl.from('#s{n}_{i}',{{opacity:0,y:{dy},duration:{dur},ease:'{ease}'}},{t:.2f});")
+def fadein(n, i, t, dur=.4): js(f"tl.from('#s{n}_{i}',{{opacity:0,duration:{dur}}},{t:.2f});")
+def gone(n, i, t, dur=.4): js(f"tl.to('#s{n}_{i}',{{opacity:0,duration:{dur}}},{t:.2f});")
+def txt(x, y, s, size=120, fill='#ffd24a', ex=''): return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{size}" font-weight="900" fill="{fill}" stroke="#2a1008" stroke-width="{max(4, size // 9)}" paint-order="stroke" font-family="Noto Sans,sans-serif"{ex}>{s}</text>'
+def furnace(n, x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><use href="#furn" x="0" y="0"/><ellipse class="s{n}_fl" cx="0" cy="-34" rx="24" ry="48" fill="#ffb347"/><ellipse class="s{n}_fl" cx="0" cy="-28" rx="12" ry="26" fill="#fff0b0"/>'
+            f'<circle cx="0" cy="-60" r="110" fill="url(#gGlow)" opacity=".5"/></g>')
+def rising(n, cls, xs, y0, a, rise=330, dur=1.6, gap=.28):
+    for k, x in enumerate(xs): pass
+    js(f"tl.fromTo('.s{n}_{cls}',{{y:0,opacity:0,rotation:0}},{{y:-{rise},opacity:.95,rotation:14,duration:{dur},stagger:{gap},ease:'power1.out'}},{a:.2f});tl.to('.s{n}_{cls}',{{opacity:0,duration:.35,stagger:{gap}}},{a+dur-.3:.2f});")
+def sheets(n, cls, xs, y, sc=.55): return ''.join(f'<g class="s{n}_{cls}" opacity="0">{U("paperM", x, y, sc)}</g>' for x in xs)
+def smoke_up(n, x, y0, h=420, cls='sm'): return smoke(n, x, y0, 0, cls, h=h)
+
+def slider(n, a, d, q=False):
+    c = '<rect x="140" y="940" width="800" height="26" rx="13" fill="#5a3418" stroke="#2a1008" stroke-width="5"/>'
+    c += U('paperM', 140, 900, .8) + U('mansion', 940, 900, .5)
+    c += f'<circle id="s{n}_kn" cx="540" cy="953" r="48" fill="url(#gGold)" stroke="#fff3c4" stroke-width="7"/><circle cx="540" cy="953" r="110" fill="url(#gGlow)" opacity=".6"/>'
+    js(f"tl.fromTo('#s{n}_kn',{{x:-300}},{{keyframes:[{{x:-300,duration:0}},{{x:240,duration:{d*.3:.2f}}},{{x:-100,duration:{d*.3:.2f}}},{{x:{0 if q else 60},duration:{d*.3:.2f}}}],ease:'sine.inOut'}},{a:.2f});")
+    if q: c += txt(540, 780, '?', 220)
+    return c
+
+# ===== bộ nhân vật mới (đầu to, mắt biểu cảm, trang phục Việt), cử động được =====
+_src = open(os.path.join(HERE, 'sheet2_src.py')).read().split('B=700')[0]
+_ns = {}
+exec(_src, _ns)
+OLc = _ns['OL']
+_gdefs = _ns['defs']().replace('<defs>', '').replace('</defs>', '')
+DEFS += _gdefs
+SCALES = {}
+PKINDS = ('manO', 'manW', 'kid', 'ba')
+_CS = {
+ 'manO': dict(fill='url(#g_ong)', cuff='#e8dcc0', pants='#e8e2d6', hb='ong_b', hf='ong_f', sc=1.0, sandal='#3a2a22', tired=True, beard=True),
+ 'ba': dict(fill='url(#g_ba)', cuff='#a8794e', pants='#2a2420', hb='ba_b', hf='ba_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
+ 'manW': dict(fill='url(#g_bo)', cuff='#a0c0d8', pants='#2a2a38', hb='bo_b', hf='bo_f', sc=1.0, sandal='#3a2a22', tired=False, beard=False),
+ 'kid': dict(fill='url(#g_be)', cuff='#fbe0d6', pants='#6a5a60', hb='be_b', hf='be_f', sc=.78, sandal='#3a2a22', tired=False, beard=False),
+}
+for _k, _v in _CS.items():
+    _PCACHE[_k] = dict(neck=-282, eyeY=-366, sh=((-60, -248), (60, -248)))
+def _acc(kind):
+    if kind == 'manO':
+        return '<path d="M-30 -262 Q10 -200 46 -90" stroke="%s" stroke-width="3.5" fill="none"/>' % OLc + ''.join(f'<circle cx="{i*14-26}" cy="{-238+i*34}" r="5" fill="#e8c860" stroke="{OLc}" stroke-width="2.5"/>' for i in range(4))
+    if kind == 'ba':
+        return f'<path d="M-44 -262 Q0 -214 44 -262 L34 -120 Q0 -98 -34 -120Z" fill="#c8503a" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/><path d="M-26 -176 h52" stroke="#f2c864" stroke-width="4"/>'
+    if kind == 'manW':
+        return '<path d="M0 -262 L0 -90" stroke="#264a64" stroke-width="3.5"/>' + ''.join(f'<circle cx="9" cy="{-232+i*38}" r="5" fill="#f0e8d0" stroke="{OLc}" stroke-width="2.5"/>' for i in range(4))
+    return '<path d="M-40 -246 Q0 -216 40 -246" stroke="#fbe0d6" stroke-width="10" fill="none" stroke-linecap="round"/>'
+def _legsvg(cx, c):
+    return (f'<rect x="{cx-17}" y="-110" width="34" height="96" rx="12" fill="{c["pants"]}" stroke="{OLc}" stroke-width="4"/>'
+            f'<path d="M{cx-24} -12 Q{cx} -30 {cx+26} -12 L{cx+28} 2 L{cx-26} 2Z" fill="{c["sandal"]}" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/>')
+def person(i, x, y, s):
+    _PCNT[0] += 1; uid = f'pp{_PCNT[0]}'; c = _CS[i]
+    PEOPLE.append((uid, i, x, y + 30, s))
+    ey = -366
+    hb = _ns[c['hb']](0, -376); hf = _ns[c['hf']](0, -376)
+    beard = _ns['ong_beard'](0, -376) if c['beard'] else ''
+    ears = ''.join(f'<ellipse cx="{sg*100}" cy="-366" rx="14" ry="20" fill="url(#g_face)" stroke="{OLc}" stroke-width="4"/>' for sg in (-1, 1))
+    headc = f'<ellipse cx="0" cy="-376" rx="104" ry="96" fill="url(#g_face)" stroke="{OLc}" stroke-width="4.5"/>'
+    eyes = _ns['eye'](-36, ey, 'tired' if c['tired'] else 'n') + _ns['eye'](36, ey, 'tired' if c['tired'] else 'n')
+    bc = '#bdb8ae' if c['tired'] else OLc
+    brows = f'<path d="M-54 {ey-26} Q-36 {ey-36} -16 {ey-28} M54 {ey-26} Q36 {ey-36} 16 {ey-28}" stroke="{bc}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    nose = f'<path d="M-4 {ey+16} Q0 {ey+22} 4 {ey+16}" stroke="#c99a7a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-62" cy="{ey+28}" rx="20" ry="12" fill="#f58f84" opacity=".5"/><ellipse cx="62" cy="{ey+28}" rx="20" ry="12" fill="#f58f84" opacity=".5"/>'
+    my = ey + 40
+    m0 = f'<path d="M-14 {my} Q0 {my+9} 14 {my}" stroke="{OLc}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    alt = (f'<g id="{uid}_ms" opacity="0"><path d="M-20 {my-6} Q0 {my+26} 20 {my-6}Z" fill="#d4584e" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/></g>'
+           f'<g id="{uid}_mf" opacity="0"><path d="M-14 {my+8} Q0 {my-2} 14 {my+8}" stroke="{OLc}" stroke-width="5" fill="none" stroke-linecap="round"/></g>'
+           f'<g id="{uid}_mo" opacity="0"><ellipse cx="0" cy="{my+4}" rx="11" ry="15" fill="#8a2a22" stroke="{OLc}" stroke-width="4"/><ellipse cx="0" cy="{my+10}" rx="6" ry="5" fill="#d4584e"/></g>')
+    head = hb + ears + headc + beard + hf + nose + f'<g id="{uid}_e">{eyes}</g><g id="{uid}_b">{brows}</g><g id="{uid}_m">{m0}</g>' + alt
+    arms = ''
+    for sg, side in ((-1, 'L'), (1, 'R')):
+        arms += (f'<g id="{uid}_a{side}"><path d="M{sg*60} -248 Q{sg*96} -200 {sg*90} -128 L{sg*58} -128 Q{sg*62} -200 {sg*50} -236Z" fill="{c["fill"]}" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/>'
+                 f'<rect x="{sg*74-17}" y="-136" width="34" height="14" rx="6" fill="{c["cuff"]}" stroke="{OLc}" stroke-width="3.5"/>'
+                 f'<ellipse cx="{sg*74}" cy="-108" rx="17" ry="19" fill="url(#g_face)" stroke="{OLc}" stroke-width="4"/></g>')
+    bodyp = (f'<rect x="-18" y="-282" width="36" height="34" fill="#f1d2b4" stroke="{OLc}" stroke-width="4"/>'
+             f'<path d="M-66 -250 Q-80 -150 -66 -84 Q0 -68 66 -84 Q80 -150 66 -250 Q0 -272 -66 -250Z" fill="{c["fill"]}" stroke="{OLc}" stroke-width="4.5" stroke-linejoin="round"/>' + _acc(i))
+    sc = s * .46 * c['sc']; SCALES[uid] = sc
+    return (f'<g id="{uid}" transform="translate({x},{y + 30})"><g id="{uid}_s" transform="scale({sc})"><ellipse cx="0" cy="4" rx="96" ry="14" fill="#3a2410" opacity=".22"/>'
+            f'<g id="{uid}_lL">{_legsvg(-30, c)}</g><g id="{uid}_lR">{_legsvg(30, c)}</g>'
+            f'<g id="{uid}_t">{bodyp}{arms}<g id="{uid}_h">{head}</g></g></g></g>')
+# ===== cảnh tập 9: huýt sáo ban đêm =====
+def bg_vill(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gNight)"/>'
+    out += '<circle cx="800" cy="330" r="200" fill="#f4eed8" opacity=".1"/><circle cx="800" cy="330" r="86" fill="#f6f0dc"/><circle cx="776" cy="312" r="16" fill="#e2dcc4" opacity=".6"/>'
+    out += ''.join(f'<circle class="s{n}_star" cx="{(k*173)%1080}" cy="{40+(k*97)%560}" r="{2+k%3}" fill="#fff6d8" opacity=".{4+k%5}"/>' for k in range(40))
+    out += '<path d="M-100 1000 Q150 880 420 960 T1180 930 L1180 1060 L-100 1060Z" fill="#16243a"/>'
+    out += '<path d="M-100 1020 Q250 940 560 1010 T1180 990 L1180 1060 L-100 1060Z" fill="#1c2e3e"/></g>'
+    near = '<rect x="-300" y="1036" width="1680" height="1100" fill="#14221e"/><rect x="-300" y="1036" width="1680" height="14" fill="#2a3e34"/>'
+    for k in range(9): near += f'<path d="M-300 {1100+k*110} L1380 {1100+k*110}" stroke="#1e3228" stroke-width="4" opacity=".7"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+def bg_inn(n):
+    out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="#2a2036"/>'
+    for x in range(-60, 1200, 120): out += f'<path d="M{x} -300 V1040" stroke="#3a2c48" stroke-width="5"/>'
+    out += '<rect x="120" y="380" width="200" height="260" fill="#16244a" stroke="#6a4a2a" stroke-width="12"/><circle cx="240" cy="470" r="46" fill="#f4eed8" opacity=".85"/><path d="M220 380 V640 M120 510 H320" stroke="#6a4a2a" stroke-width="8"/>'
+    out += '<polygon points="120,640 320,640 640,1040 240,1040" fill="#bcd0f0" opacity=".08"/></g>'
+    near = '<rect x="-300" y="1040" width="1680" height="1100" fill="#1a1220"/><rect x="-300" y="1030" width="1680" height="14" fill="#5a3c24"/>'
+    for k in range(8): near += f'<path d="M-300 {1090+k*120} L1380 {1090+k*120}" stroke="#2a1c30" stroke-width="3" opacity=".7"/>'
+    return out + f'<g id="s{n}_near">{near}</g>'
+BGS_NEW = {'vill': bg_vill, 'inn': bg_inn}
+
+def house(n, x, y, s, k, lit=False):
+    o = f'<polygon points="{x-170*s},{y-220*s} {x},{y-340*s} {x+170*s},{y-220*s}" fill="#4a3624" stroke="#1a0e08" stroke-width="5"/>'
+    o += f'<rect x="{x-130*s}" y="{y-220*s}" width="{260*s}" height="{220*s}" fill="#7a6048" stroke="#1a0e08" stroke-width="5"/>'
+    for j in range(5): o += f'<path d="M{x-130*s+j*65*s} {y-220*s} V{y}" stroke="#5a4430" stroke-width="3" opacity=".7"/>'
+    o += f'<rect x="{x-92*s}" y="{y-190*s}" width="{54*s}" height="{190*s}" fill="#2a1a10" stroke="#1a0e08" stroke-width="4"/>'
+    o += f'<circle id="s{n}_wg{k}" cx="{x+60*s}" cy="{y-140*s}" r="{110*s}" fill="url(#gGlow)" opacity="{.9 if lit else 0}"/>'
+    o += f'<rect id="s{n}_wn{k}" x="{x+30*s}" y="{y-170*s}" width="{62*s}" height="{58*s}" fill="#ffd488" stroke="#1a0e08" stroke-width="4" opacity="{.95 if lit else .1}"/>'
+    return o
+def light(n, k, t): js(f"tl.to('#s{n}_wn{k}',{{opacity:.95,duration:.15}},{t:.2f});tl.to('#s{n}_wg{k}',{{opacity:.9,duration:.25}},{t:.2f});")
+def rings(n, x, y, a, d, col='#bfe0ff', cnt=3, cls='rg', R=120, sw=8):
+    c = ''.join(f'<circle class="s{n}_{cls}" cx="{x}" cy="{y}" r="{R}" fill="none" stroke="{col}" stroke-width="{sw}" opacity="0"/>' for _ in range(cnt))
+    js(f"tl.fromTo('.s{n}_{cls}',{{scale:.15,opacity:.9,svgOrigin:'{x} {y}'}},{{scale:3.2,opacity:0,duration:1.3,stagger:.38,repeat:{max(0, int(d / 1.5))},ease:'power1.out'}},{a:.2f});")
+    return c
+def snake(n, x, y, s=1.0, tag='sn'):
+    b = 'M0 0 q40 -70 80 0 t80 0 t80 0 t80 0'
+    return (f'<g id="s{n}_{tag}"><g transform="translate({x},{y}) scale({s})"><path d="{b}" fill="none" stroke="#2f5a22" stroke-width="34" stroke-linecap="round"/><path d="{b}" fill="none" stroke="#6aa84a" stroke-width="22" stroke-linecap="round"/>'
+            '<path d="M0 0 q40 -70 80 0 t80 0 t80 0 t80 0" fill="none" stroke="#d8d060" stroke-width="5" stroke-dasharray="6 22" stroke-linecap="round" opacity=".7"/>'
+            '<ellipse cx="338" cy="2" rx="34" ry="24" fill="#6aa84a" stroke="#2f5a22" stroke-width="5"/><circle cx="346" cy="-6" r="6" fill="#fff"/><circle cx="348" cy="-6" r="3" fill="#111"/><path d="M370 4 l30 -4 m-30 4 l28 10" stroke="#d63a2a" stroke-width="4" stroke-linecap="round"/></g></g>')
+def thief(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-46 0 Q-52 -90 -36 -150 L36 -150 Q52 -90 46 0Z" fill="#14141e" stroke="#7a7aa0" stroke-width="4"/>'
+            '<circle cx="0" cy="-186" r="38" fill="#14141e" stroke="#7a7aa0" stroke-width="4"/><rect x="-26" y="-196" width="52" height="16" rx="8" fill="#e8e0c0"/><circle cx="-10" cy="-188" r="4" fill="#111"/><circle cx="10" cy="-188" r="4" fill="#111"/>'
+            '<path d="M-46 -140 Q-76 -100 -60 -60 M46 -140 Q76 -100 60 -60" stroke="#14141e" stroke-width="16" fill="none" stroke-linecap="round"/></g>')
+def bed(n, x, y, k, startle=None):
+    o = f'<rect x="{x-190}" y="{y-60}" width="380" height="60" rx="10" fill="#6a3a1c" stroke="#1a0e08" stroke-width="5"/><rect x="{x-180}" y="{y}" width="14" height="40" fill="#4a2a14"/><rect x="{x+166}" y="{y}" width="14" height="40" fill="#4a2a14"/>'
+    hd = f'<g id="s{n}_sl{k}"><circle cx="{x-120}" cy="{y-100}" r="38" fill="#e0b88c" stroke="#1a0e08" stroke-width="4"/><path d="M{x-158} {y-108} Q{x-156} {y-148} {x-120} {y-148} Q{x-84} {y-148} {x-82} {y-108} Q{x-100} {y-126} {x-120} {y-124} Q{x-140} {y-126} {x-158} {y-108}Z" fill="#1c1410"/>'
+    hd += f'<path d="M{x-136} {y-100} q8 6 16 0 M{x-112} {y-100} q8 6 16 0" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round" id="s{n}_cl{k}"/></g>'
+    o += hd + f'<rect x="{x-80}" y="{y-96}" width="262" height="58" rx="14" fill="#3a6a9a" stroke="#1a2a4a" stroke-width="5"/><path d="M{x-80} {y-72} H{x+182}" stroke="#fff" stroke-width="3" opacity=".4"/>'
+    if startle is not None:
+        js(f"tl.to('#s{n}_sl{k}',{{y:-46,rotation:-10,svgOrigin:'{x-120} {y-60}',duration:.25,ease:'back.out(2)'}},{startle:.2f});")
+        o += f'<g id="s{n}_ex{k}" opacity="0">{txt(x-120, y-190, "!", 110, "#ff8a5a")}</g>'
+        js(f"tl.fromTo('#s{n}_ex{k}',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.25}},{startle:.2f});")
+    return o
+def fearbox(n, x, y, num, s=1.0, tag='bx'):
+    return (f'<g id="s{n}_{tag}{num}" transform="translate({x},{y}) scale({s})"><rect x="-100" y="-100" width="200" height="200" rx="16" fill="#b82a1e" stroke="#ffd24a" stroke-width="7"/>'
+            '<rect x="-14" y="-100" width="28" height="200" fill="#ffd24a"/><rect x="-100" y="-14" width="200" height="28" fill="#ffd24a"/>'
+            '<path d="M0 -100 Q-50 -170 -70 -120 Q-30 -100 0 -100 Q30 -100 70 -120 Q50 -170 0 -100Z" fill="#ffd24a" stroke="#8a5a14" stroke-width="4"/>'
+            f'<circle cx="0" cy="0" r="46" fill="#fff3d6" stroke="#8a5a14" stroke-width="5"/><text x="0" y="28" text-anchor="middle" font-size="76" font-weight="900" fill="#b82a1e" font-family="Noto Sans,sans-serif">{num}</text></g>')
+def badge(n, num, y=330):
+    return G(n, 'bd', f'<circle cx="540" cy="{y}" r="110" fill="url(#gGold)" stroke="#fff3c4" stroke-width="9"/>' + txt(540, y + 48, str(num), 150, '#8a1c10'))
+def mouthsign(n, x, y, r=130):
+    return (f'<g id="s{n}_ms"><circle cx="{x}" cy="{y}" r="{r}" fill="#fff3d6" stroke="#d63a2a" stroke-width="18"/><ellipse cx="{x}" cy="{y+6}" rx="52" ry="24" fill="#d8504a" stroke="#6a1a10" stroke-width="5"/><ellipse cx="{x}" cy="{y+6}" rx="10" ry="8" fill="#4a0e0a"/>'
+            f'<path d="M{x+60} {y-40} q24 -18 24 -44 M{x+80} {y-20} q34 -22 36 -60" stroke="#4a4a6a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+            f'<path d="M{x-r*.7} {y-r*.7} L{x+r*.7} {y+r*.7}" stroke="#d63a2a" stroke-width="18" stroke-linecap="round"/></g>')
+def slash(n, x, y, r, tag='sl'): return G(n, tag, f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#d63a2a" stroke-width="26"/><path d="M{x-r*.7} {y-r*.7} L{x+r*.7} {y+r*.7}" stroke="#d63a2a" stroke-width="26" stroke-linecap="round"/>')
+
+
+# ===== cảnh tập 10: tên xấu dễ nuôi =====
+def plaque(n, x, y, text, s=1.0, tag='pq', w=300, h=130, size=68):
+    return G(n, tag, f'<g transform="translate({x},{y}) scale({s})"><path d="M-60 -{h/2} L-40 -{h/2+60} M60 -{h/2} L40 -{h/2+60}" stroke="#5a3a1c" stroke-width="6" fill="none"/>'
+             f'<rect x="{-w/2}" y="{-h/2}" width="{w}" height="{h}" rx="16" fill="url(#gWood)" stroke="#2a1008" stroke-width="7"/><rect x="{-w/2+10}" y="{-h/2+10}" width="{w-20}" height="{h-20}" rx="10" fill="none" stroke="#e8c88a" stroke-width="3" opacity=".6"/>'
+             f'<text x="0" y="{size*.34:.0f}" text-anchor="middle" font-size="{size}" font-weight="900" fill="#fff3d6" stroke="#2a1008" stroke-width="{max(3,size//14)}" paint-order="stroke" font-family="Noto Sans,sans-serif">{text}</text></g>')
+def animal(kind, x, y, s=1.0):
+    o = f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="4" rx="70" ry="10" fill="#000" opacity=".2"/>'
+    ol = '#3a2a22'
+    if kind == 'chuot':
+        o += f'<path d="M-60 -30 Q-110 -40 -100 -80" stroke="#c8a0a0" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="-4" cy="-40" rx="60" ry="38" fill="#a8a8b4" stroke="{ol}" stroke-width="5"/><circle cx="52" cy="-52" r="28" fill="#a8a8b4" stroke="{ol}" stroke-width="5"/><circle cx="36" cy="-80" r="16" fill="#e8b0b0" stroke="{ol}" stroke-width="4"/><circle cx="62" cy="-82" r="14" fill="#e8b0b0" stroke="{ol}" stroke-width="4"/><circle cx="62" cy="-56" r="4" fill="#111"/><circle cx="80" cy="-48" r="5" fill="#e07a8a"/><path d="M78 -44 l22 -6 M78 -42 l22 4" stroke="{ol}" stroke-width="2"/>'
+    if kind == 'heo':
+        o += f'<ellipse cx="0" cy="-44" rx="64" ry="44" fill="#f6b0b8" stroke="{ol}" stroke-width="5"/><circle cx="56" cy="-52" r="32" fill="#f6b0b8" stroke="{ol}" stroke-width="5"/><ellipse cx="82" cy="-48" rx="14" ry="12" fill="#f090a0" stroke="{ol}" stroke-width="4"/><path d="M40 -80 l-6 -22 l24 12z" fill="#f090a0" stroke="{ol}" stroke-width="4"/><circle cx="58" cy="-62" r="4" fill="#111"/><path d="M-64 -50 q-22 -10 -10 -26 q10 14 -4 18" stroke="{ol}" stroke-width="4" fill="none"/><rect x="-40" y="-12" width="14" height="18" fill="#f090a0" stroke="{ol}" stroke-width="3"/><rect x="26" y="-12" width="14" height="18" fill="#f090a0" stroke="{ol}" stroke-width="3"/>'
+    if kind == 'chon':
+        o += f'<path d="M-60 -34 Q-130 -60 -100 -110 Q-70 -70 -50 -56Z" fill="#a8683a" stroke="{ol}" stroke-width="5"/><ellipse cx="-4" cy="-36" rx="66" ry="26" fill="#c88a4a" stroke="{ol}" stroke-width="5"/><circle cx="64" cy="-46" r="24" fill="#d8a060" stroke="{ol}" stroke-width="5"/><path d="M54 -66 l-4 -16 l16 8z M72 -68 l8 -14 l6 16z" fill="#c88a4a" stroke="{ol}" stroke-width="3"/><circle cx="72" cy="-50" r="4" fill="#111"/><circle cx="86" cy="-42" r="4" fill="#222"/>'
+    if kind == 'qua':
+        o += f'<ellipse cx="0" cy="-52" rx="46" ry="36" fill="#222230" stroke="{ol}" stroke-width="5"/><circle cx="42" cy="-78" r="22" fill="#222230" stroke="{ol}" stroke-width="5"/><path d="M60 -82 l30 6 l-30 10z" fill="#e8a030" stroke="{ol}" stroke-width="4"/><circle cx="48" cy="-84" r="4" fill="#fff"/><path d="M-10 -50 Q-50 -70 -66 -40 Q-30 -34 -10 -50Z" fill="#33334a" stroke="{ol}" stroke-width="4"/><path d="M-10 -18 v18 M10 -18 v18" stroke="#e8a030" stroke-width="5"/>'
+    if kind == 'dieu':
+        o += f'<path d="M-120 -80 Q-60 -130 0 -60 Q60 -130 120 -80 Q60 -90 0 -40 Q-60 -90 -120 -80Z" fill="#8a5a30" stroke="{ol}" stroke-width="5"/><ellipse cx="0" cy="-54" rx="22" ry="30" fill="#a8703a" stroke="{ol}" stroke-width="5"/><circle cx="0" cy="-92" r="16" fill="#e8dcc0" stroke="{ol}" stroke-width="4"/><path d="M6 -92 l18 6 l-18 4z" fill="#e8a030" stroke="{ol}" stroke-width="3"/><circle cx="-2" cy="-95" r="3" fill="#111"/>'
+    if kind == 'co':
+        o += f'<ellipse cx="-10" cy="-100" rx="42" ry="30" fill="#fbfbf6" stroke="{ol}" stroke-width="5"/><path d="M20 -110 Q60 -150 46 -190" stroke="{ol}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M20 -110 Q60 -150 46 -190" stroke="#fbfbf6" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="48" cy="-194" r="14" fill="#fbfbf6" stroke="{ol}" stroke-width="4"/><path d="M58 -196 l44 6 l-44 10z" fill="#e8c030" stroke="{ol}" stroke-width="4"/><circle cx="50" cy="-198" r="3" fill="#111"/><path d="M-16 -72 v70 M6 -72 v70" stroke="#d8a830" stroke-width="5"/>'
+    if kind == 'ga':
+        o += f'<ellipse cx="0" cy="-54" rx="48" ry="40" fill="#d85a2a" stroke="{ol}" stroke-width="5"/><circle cx="40" cy="-96" r="24" fill="#e87a3a" stroke="{ol}" stroke-width="5"/><path d="M30 -118 q4 -22 14 -10 q6 -20 14 -2 q8 -8 6 12z" fill="#d82a2a" stroke="{ol}" stroke-width="3"/><path d="M62 -96 l22 6 l-22 8z" fill="#e8c030" stroke="{ol}" stroke-width="3"/><circle cx="46" cy="-100" r="4" fill="#111"/><path d="M-44 -70 Q-84 -110 -70 -60Z" fill="#3a8a5a" stroke="{ol}" stroke-width="4"/><path d="M-10 -16 v16 M10 -16 v16" stroke="#e8a030" stroke-width="5"/>'
+    return o + '</g>'
+def emo(x, y, kind, r=70):
+    o = f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffd864" stroke="#3a2a22" stroke-width="6"/>'
+    ey = y - 10
+    o += f'<circle cx="{x-24}" cy="{ey}" r="7" fill="#3a2a22"/><circle cx="{x+24}" cy="{ey}" r="7" fill="#3a2a22"/>'
+    if kind == 'vui': o += f'<path d="M{x-28} {y+16} Q{x} {y+50} {x+28} {y+16}Z" fill="#d4584e" stroke="#3a2a22" stroke-width="5"/>'
+    if kind == 'buon': o += f'<path d="M{x-24} {y+36} Q{x} {y+16} {x+24} {y+36}" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/><path d="M{x-38} {ey-18} L{x-12} {ey-26} M{x+38} {ey-18} L{x+12} {ey-26}" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/><path d="M{x-24} {ey+12} q-6 20 0 30" stroke="#6ab0ff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    if kind == 'gian': o += f'<path d="M{x-24} {y+34} Q{x} {y+20} {x+24} {y+34}" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/><path d="M{x-42} {ey-26} L{x-10} {ey-12} M{x+42} {ey-26} L{x+10} {ey-12}" stroke="#a82a1a" stroke-width="8" stroke-linecap="round"/>'
+    if kind == 'ghet': o += f'<path d="M{x-24} {y+30} L{x+24} {y+34}" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/><path d="M{x-40} {ey-14} L{x-12} {ey-20} M{x+40} {ey-14} L{x+12} {ey-20}" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>'
+    return o
+def hop(n, tag, a, d, h=22, per=.5):
+    js(f"tl.to('#s{n}_{tag}',{{y:-{h},duration:{per/2:.2f},yoyo:true,repeat:{max(1,int(d/per))*2 - 1},ease:'sine.out'}},{a:.2f});")
+
+# 0 Thử nghĩ một đứa bé vừa chào đời... ông nội đặt tên là Chuột
+@shot(0, 1.0)
+def s_name_yard(n, a, d):
+    c = U('manO', 230, 1040, 1.5) + U('ba', 540, 1040, 1.5) + U('manW', 860, 1040, 1.5) + plaque(n, 540, 560, 'CHUỘT', 1.3)
+    pop(n, 'pq', a + d * .45, .5, -40)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 1 Chuột ư?
+@shot(1, 1.0)
+def s_chuot_q(n, a, d):
+    c = plaque(n, 540, 640, 'CHUỘT', 1.9) + G(n, 'qq', txt(540, 360, '?', 300, '#ffd24a')) + G(n, 'mo', animal('chuot', 540, 1040, 2.0))
+    js(f"tl.from('#s{n}_qq',{{scale:.2,opacity:0,svgOrigin:'540 300',duration:.45,ease:'back.out(2.5)'}},{a+.25:.2f});tl.from('#s{n}_mo',{{y:80,opacity:0,duration:.4}},{a+.4:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'dark'
+# 2 Thương cháu như thế, mà lại gọi cháu bằng cái tên chẳng ai ưa?
+@shot(2, 1.0)
+def s_parents_surprise(n, a, d):
+    c = U('ba', 230, 1040, 1.5) + U('manW', 540, 1040, 1.5) + U('manO', 860, 1040, 1.5) + G(n, 'q', txt(385, 640, '?', 200, '#ffd24a'))
+    pop(n, 'q', a + .7, .4, 20)
+    cam(n, a, d, 'hold', '540 800'); return c, 'yard'
+# 3 Vì sao nhiều nhà xưa thương con...
+@shot(3, 1.0)
+def s_why_q(n, a, d):
+    c = house(n, 540, 1040, 1.7, 0, True) + U('kid', 540, 1040, 1.5) + G(n, 'q', txt(540, 440, '?', 300, '#ffd24a'))
+    pop(n, 'q', a + .3, .5, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'vill'
+# 4 Những cái tên như thế không hiếm.
+@shot(4, 1.0)
+def s_plaque_row(n, a, d):
+    c = ''.join(plaque(n, 270 + (k % 2) * 540, 420 + (k // 2) * 230, '…', 1.0, f'pq{k}', 440, 150, 90) for k in range(6))
+    for k in range(6): pop(n, f'pq{k}', a + .2 + k * d * .1, .35, 30)
+    cam(n, a, d, 'in', '540 700'); return c, 'dark'
+# 5 Cu, Hĩm, Tí, Út
+@shot(5, 1.0)
+def s_names_a(n, a, d):
+    c = ''
+    for k, (nm, x, y) in enumerate([('Cu', 290, 500), ('Hĩm', 790, 500), ('Tí', 290, 780), ('Út', 790, 780)]):
+        c += plaque(n, x, y, nm, 1.25, f'pq{k}', 320, 150, 86); pop(n, f'pq{k}', a + .2 + k * d * .2, .4, 40)
+    cam(n, a, d, 'in', '540 700'); return c, 'dark'
+# 6 Heo, Quạ, Chồn, Cò
+@shot(6, 1.0)
+def s_names_b(n, a, d):
+    c = ''
+    for k, (nm, kd, x, y) in enumerate([('Heo', 'heo', 290, 560), ('Quạ', 'qua', 790, 560), ('Chồn', 'chon', 290, 960), ('Cò', 'co', 790, 960)]):
+        c += G(n, f'pq{k}', animal(kd, x, y, 1.15) + plaque(n, x, y - 230 if kd != 'co' else y - 280, nm, .85, f'lb{k}', 300, 130, 74)); pop(n, f'pq{k}', a + .2 + k * d * .2, .4, 40)
+    cam(n, a, d, 'in', '540 700'); return c, 'dark'
+# 7 Người xưa tin rằng tên con càng xấu thì con càng dễ nuôi.
+@shot(7, 1.0)
+def s_easy(n, a, d):
+    c = U('manO', 200, 1040, 1.5) + U('ba', 880, 1040, 1.5) + U('kid', 540, 1040, 1.4)
+    c += G(n, 'bd', '<rect x="250" y="360" width="580" height="150" rx="40" fill="url(#gGold)" stroke="#fff3c4" stroke-width="8"/>' + txt(540, 465, 'DỄ NUÔI', 100, '#8a1c10'))
+    js(f"tl.from('#s{n}_bd',{{scale:.4,opacity:0,svgOrigin:'540 440',duration:.5,ease:'back.out(2)'}},{a+.6:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 8 quỷ thần để ý thì khó nuôi
+@shot(8, 1.0)
+def s_ghost_peek(n, a, d):
+    c = bed(n, 540, 1010, 0) + G(n, 'gh', U('ghostF', 230, 700, 1.0, ' opacity=".6"')) + '<circle cx="230" cy="560" r="150" fill="#ff5a3a" opacity=".12"/>'
+    c += f'<g id="s{n}_eye"><ellipse cx="200" cy="610" rx="12" ry="8" fill="#ff5a3a"/><ellipse cx="260" cy="610" rx="12" ry="8" fill="#ff5a3a"/></g>'
+    js(f"tl.fromTo('#s{n}_gh',{{x:-60,opacity:0}},{{x:0,opacity:.6,duration:.9}},{a+.2:.2f});tl.to('#s{n}_gh',{{x:40,y:-16,duration:1.3,yoyo:true,repeat:{max(1,int(d/1.4))},ease:'sine.inOut'}},{a+1.1:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'inn'
+# 9 tên đẹp như tấm biển chỉ đường
+@shot(9, 1.0)
+def s_pretty_sign(n, a, d):
+    c = house(n, 780, 1040, 1.6, 0, True) + plaque(n, 780, 460, 'TÊN ĐẸP', 1.1, 'pq', 360, 140, 66)
+    c += f'<circle cx="780" cy="460" r="260" fill="url(#gGlow)" opacity=".55" id="s{n}_gl"/><path d="M80 760 L420 760 M360 710 L430 760 L360 810" stroke="#ffd24a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    c += G(n, 'gh', U('ghostF', 140, 1000, .9, ' opacity=".6"'))
+    js(f"tl.to('#s{n}_gl',{{opacity:.15,duration:.5,yoyo:true,repeat:{max(1,int(d/.5))}}},{a:.2f});tl.fromTo('#s{n}_gh',{{x:-100}},{{x:430,duration:{d*.8:.2f},ease:'sine.inOut'}},{a+.3:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'vill'
+# 10 tên xấu như tấm màn che, quỷ quay đi
+@shot(10, 1.0)
+def s_ugly_curtain(n, a, d):
+    c = house(n, 780, 1040, 1.6, 0, False) + plaque(n, 780, 460, 'TÊN XẤU', 1.1, 'pq', 360, 140, 66)
+    c += G(n, 'cu', '<rect x="640" y="660" width="280" height="380" fill="#8a3a2a" stroke="#2a1008" stroke-width="6" opacity=".92"/>' + ''.join(f'<path d="M{660+k*38} 664 V1036" stroke="#6a2a1a" stroke-width="4"/>' for k in range(7)))
+    c += G(n, 'gh', U('ghostF', 520, 1000, .9, ' opacity=".6"'))
+    js(f"tl.from('#s{n}_cu',{{y:-380,duration:.5,ease:'bounce.out'}},{a+.3:.2f});tl.to('#s{n}_gh',{{x:-380,opacity:0,duration:{d*.5:.2f},ease:'power1.in'}},{a+d*.45:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'vill'
+# 11 lời cầu bình an
+@shot(11, 1.0)
+def s_peace(n, a, d):
+    c = U('ba', 230, 1040, 1.5) + U('manW', 850, 1040, 1.5) + U('kid', 540, 1040, 1.4)
+    c += G(n, 'bd', '<rect x="270" y="360" width="540" height="150" rx="40" fill="url(#gGold)" stroke="#fff3c4" stroke-width="8"/>' + txt(540, 465, 'BÌNH AN', 100, '#8a1c10'))
+    js(f"tl.from('#s{n}_bd',{{scale:.4,opacity:0,svgOrigin:'540 440',duration:.5,ease:'back.out(2)'}},{a+.4:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 12 Cái tên xấu cũng có nhiều kiểu.
+@shot(12, 1.0)
+def s_kinds(n, a, d):
+    c = ''
+    for k, (nm, x, y) in enumerate([('Tý', 270, 400), ('Heo', 810, 400), ('Vui', 270, 650), ('Cu', 810, 650), ('Chuột', 270, 900), ('Quạ', 810, 900)]):
+        c += plaque(n, x, y, nm, .95, f'pq{k}', 300, 130, 72); pop(n, f'pq{k}', a + .2 + k * d * .1, .35, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'dark'
+# 13 năm sinh: Tý, Dậu
+@shot(13, 1.0)
+def s_zodiac(n, a, d):
+    c = G(n, 'a', animal('chuot', 290, 960, 1.7) + plaque(n, 290, 500, 'Tý', 1.1, 'p1', 300, 150, 90)) + G(n, 'b', animal('ga', 790, 960, 1.7) + plaque(n, 790, 500, 'Dậu', 1.1, 'p2', 300, 150, 90))
+    pop(n, 'a', a + .3, .5, 40); pop(n, 'b', a + d * .5, .5, 40); hop(n, 'a', a + .9, d * .4); hop(n, 'b', a + d * .5 + .5, d * .4)
+    cam(n, a, d, 'hold', '540 800'); return c, 'yard'
+# 14 con vật quanh nhà
+@shot(14, 1.0)
+def s_animals_row(n, a, d):
+    c = ''
+    for k, (kd, x) in enumerate([('chuot', 130), ('heo', 330), ('chon', 540), ('qua', 740), ('dieu', 840), ('co', 1000)]):
+        if k >= 4: continue
+        c += G(n, f'an{k}', animal(kd, x, 1040, 1.05))
+        pop(n, f'an{k}', a + .2 + k * d * .15, .4, 40)
+    c += G(n, 'an4', animal('dieu', 360, 600, .9)) + G(n, 'an5', animal('co', 860, 1040, .85))
+    pop(n, 'an4', a + d * .6, .4, -40); pop(n, 'an5', a + d * .75, .4, 40)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 15 cảm xúc: vui buồn giận ghét
+@shot(15, 1.0)
+def s_feelings(n, a, d):
+    c = ''
+    for k, (kd, x, y) in enumerate([('vui', 290, 520), ('buon', 790, 520), ('gian', 290, 860), ('ghet', 790, 860)]):
+        c += G(n, f'em{k}', emo(x, y, kd, 100)); pop(n, f'em{k}', a + .2 + k * d * .2, .4, 30)
+    c += plaque(n, 540, 1050, 'tên lạ tai', .9, 'pq', 460, 130, 60)
+    pop(n, 'pq', a + d * .8, .4, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'dark'
+# 16 tên ở nhà
+@shot(16, 1.0)
+def s_home_name(n, a, d):
+    c = house(n, 760, 1040, 1.75, 0, True) + plaque(n, 760, 380, 'TÊN Ở NHÀ', .95, 'pq', 400, 130, 56) + U('kid', 250, 1040, 1.6)
+    pop(n, 'pq', a + .3, .5, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 17 tên khai sinh một đằng, tên ở nhà một nẻo
+@shot(17, 1.0)
+def s_two_names(n, a, d):
+    paper = '<g transform="translate(290,700)"><rect x="-190" y="-250" width="380" height="500" rx="10" fill="#f6ecc8" stroke="#8a5a34" stroke-width="7"/><path d="M-130 -170 h260 M-130 -110 h260 M-130 -50 h200 M-130 10 h240" stroke="#8a5a34" stroke-width="7" opacity=".5"/><circle cx="90" cy="150" r="52" fill="none" stroke="#c0392b" stroke-width="9"/></g>' + txt(290, 380, 'KHAI SINH', 54, '#8a3a1a')
+    c = G(n, 'pa', paper) + plaque(n, 800, 700, 'Tép', 1.2, 'pq', 360, 160, 90) + txt(800, 540, 'Ở NHÀ', 54, '#ffd24a') + U('kid', 800, 1040, 1.2)
+    pop(n, 'pa', a + .3, .5, 40); pop(n, 'pq', a + d * .5, .5, 40)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 18 Củ Tỏi
+@shot(18, 1.0)
+def s_cu_toi(n, a, d):
+    toi = '<g transform="translate(790,700)"><path d="M0 -150 Q-14 -120 -10 -100 M0 -150 Q14 -120 10 -100" stroke="#cfc8b0" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-110 20 Q-120 -90 0 -110 Q120 -90 110 20 Q80 120 0 120 Q-80 120 -110 20Z" fill="#fbf6ea" stroke="#8a7a60" stroke-width="7"/><path d="M-30 -100 Q-60 10 -30 118 M30 -100 Q60 10 30 118" stroke="#d8cfb4" stroke-width="5" fill="none"/></g>'
+    c = U('kid', 300, 1040, 1.7) + G(n, 'tt', toi) + plaque(n, 790, 480, 'Củ Tỏi', .9, 'pq', 360, 130, 64) + G(n, 'gh', U('ghostF', 640, 960, .6, ' opacity=".6"'))
+    js(f"tl.to('#s{n}_gh',{{x:420,opacity:0,duration:{d*.6:.2f},ease:'power1.in'}},{a+d*.3:.2f});")
+    pop(n, 'tt', a + .3, .5, 40)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 19 tên mang ước mơ của cha mẹ
+@shot(19, 1.0)
+def s_dreams(n, a, d):
+    c = U('ba', 230, 1040, 1.5) + U('manW', 540, 1040, 1.5) + U('kid', 870, 1040, 1.4)
+    for k, x in enumerate((230, 540)):
+        c += G(n, f'b{k}', f'<g transform="translate({x},720) scale(1.5)"><use href="#bubbleS" x="0" y="0"/></g>' + f'<path d="M{x} 640 l12 28 l30 4 l-22 20 l6 30 l-26 -16 l-26 16 l6 -30 l-22 -20 l30 -4z" fill="#ffd24a" stroke="#8a5a14" stroke-width="4"/>')
+        pop(n, f'b{k}', a + .3 + k * d * .25, .4, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 20 đi học bị trêu
+@shot(20, 1.0)
+def s_school_tease(n, a, d):
+    c = U('kid', 200, 1040, 1.6) + U('kid', 700, 1040, 1.5) + U('kid', 920, 1040, 1.5)
+    c += plaque(n, 200, 620, 'Chuột', .6, 'pq', 300, 130, 70)
+    cam(n, a, d, 'hold', '540 800'); return c, 'yard'
+# 21 Hai nỗi lo ấy, nỗi lo nào cũng có cái lý
+@shot(21, 1.0)
+def s_scale2(n, a, d):
+    c = '<rect x="526" y="560" width="28" height="480" fill="#8a5a30" stroke="#2a1008" stroke-width="5"/><rect x="400" y="1030" width="280" height="30" rx="8" fill="#6a3a1c" stroke="#2a1008" stroke-width="5"/>'
+    bm = '<rect x="140" y="548" width="800" height="24" rx="12" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>'
+    for x in (200, 880): bm += f'<path d="M{x} 570 L{x-90} 760 M{x} 570 L{x+90} 760" stroke="#5a3a0c" stroke-width="5"/><path d="M{x-120} 760 Q{x} 840 {x+120} 760Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>'
+    bm += U('ghostF', 200, 760, .3, ' opacity=".8"') + U('kid', 880, 760, .4)
+    c += G(n, 'bm', bm) + '<circle cx="540" cy="560" r="26" fill="url(#gGold)" stroke="#5a3a0c" stroke-width="5"/>'
+    js(f"tl.fromTo('#s{n}_bm',{{rotation:-6,svgOrigin:'540 560'}},{{rotation:6,svgOrigin:'540 560',duration:{max(.8,d*.45):.2f},yoyo:true,repeat:2,ease:'sine.inOut'}},{a+.2:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'dark'
+# 22 lo cho đứa trẻ yên ổn lúc còn bé
+@shot(22, 1.0)
+def s_baby_sleep(n, a, d):
+    c = bed(n, 540, 1010, 0) + ''.join(f'<text class="s{n}_z" x="{x}" y="{y}" font-size="{sz}" font-weight="900" fill="#cfe0ff" font-family="Noto Sans,sans-serif" opacity="0">z</text>' for x, y, sz in [(400, 780, 60), (440, 720, 80)])
+    js(f"tl.fromTo('.s{n}_z',{{opacity:0,y:30}},{{opacity:.85,y:-30,duration:1.3,stagger:.4,repeat:{max(1,int(d/1.8))},ease:'sine.out'}},{a+.2:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'inn'
+# 23 lo cho đứa trẻ tự tin lúc lớn lên
+@shot(23, 1.0)
+def s_confident(n, a, d):
+    c = U('kid', 540, 1040, 2.0) + '<circle cx="860" cy="360" r="120" fill="url(#gSun)"/><circle cx="860" cy="360" r="50" fill="#fffbe6"/>'
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 25 ông ôm bé: lòng thương con
+@shot(25, 1.0)
+def s_hug(n, a, d):
+    c = U('manO', 400, 1040, 1.7) + U('kid', 700, 1040, 1.5) + G(n, 'ht', U('heart', 540, 560, 1.4))
+    js(f"tl.from('#s{n}_ht',{{scale:.2,opacity:0,svgOrigin:'540 520',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});tl.to('#s{n}_ht',{{scale:1.12,svgOrigin:'540 520',duration:.5,yoyo:true,repeat:{max(1,int(d/.5))}}},{a+1.0:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+# 26 Bạn có tên ở nhà không?
+@shot(26, 1.0)
+def s_ask_home(n, a, d):
+    c = house(n, 540, 1040, 1.7, 0, True) + plaque(n, 540, 400, '?', 1.0, 'pq', 220, 160, 110)
+    pop(n, 'pq', a + .3, .5, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'vill'
+# 27 Tên ấy có nghĩa là gì?
+@shot(27, 1.0)
+def s_ask_meaning(n, a, d):
+    c = U('kid', 400, 1040, 1.6) + G(n, 'bb', '<g transform="translate(760,780) scale(2.4)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(760, 700, '?', 150, '#d63a2a'))
+    js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'700 800',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+
+@shot(24, 1.0)
+def s_scale_q(n, a, d):
+    c = '<rect x="526" y="560" width="28" height="480" fill="#8a5a30" stroke="#2a1008" stroke-width="5"/><rect x="400" y="1030" width="280" height="30" rx="8" fill="#6a3a1c" stroke="#2a1008" stroke-width="5"/>'
+    bm = '<rect x="140" y="548" width="800" height="24" rx="12" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>'
+    for x in (200, 880): bm += f'<path d="M{x} 570 L{x-90} 760 M{x} 570 L{x+90} 760" stroke="#5a3a0c" stroke-width="5"/><path d="M{x-120} 760 Q{x} 840 {x+120} 760Z" fill="url(#gBrass)" stroke="#5a3a0c" stroke-width="5"/>' + txt(x, 700, '?', 130, '#fff3d6')
+    c += G(n, 'bm', bm) + '<circle cx="540" cy="560" r="26" fill="url(#gGold)" stroke="#5a3a0c" stroke-width="5"/>'
+    js(f"tl.fromTo('#s{n}_bm',{{rotation:-7,svgOrigin:'540 560'}},{{rotation:7,svgOrigin:'540 560',duration:{max(.8,d*.45):.2f},yoyo:true,repeat:{2},ease:'sine.inOut'}},{a+.2:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'dark'
+@shot(28, 1.0)
+def s_end_comment(n, a, d):
+    c = U('manO', 540, 1040, 1.3)
+    c += f'<g id="s{n}_bb"><rect x="190" y="500" width="700" height="190" rx="50" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><polygon points="500,688 560,688 520,760" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><rect x="496" y="682" width="70" height="14" fill="#fff3d6"/>'
+    c += '<text x="540" y="615" text-anchor="middle" font-size="86" font-weight="900" fill="#4a1814" font-family="Noto Sans,sans-serif">Bình luận nhé!</text></g>'
+    js(f"tl.from('#s{n}_bb',{{scale:.5,opacity:0,svgOrigin:'540 740',duration:.5,ease:'back.out(2)'}},{a+.4:.2f});")
+    cam(n, a, d, 'in', '540 800'); return c, 'yard_night'
+
+PLAN = [(0, 1.0, 's_vill_night', 0), (1, 1.0, 's_whistle_wave', 0), (2, 1.0, 's_windows_light', 0), (3, 1.0, 's_q_shiver', 0), (4, 1.0, 's_warn_kid', 0),
+ (5, 1.0, 's_four_boxes', 0), (6, 1.0, 's_fear1', 0), (7, 1.0, 's_ghosts_night', 0), (8, 1.0, 's_call_in', 0), (9, 1.0, 's_sick', 0),
+ (10, 1.0, 's_fear2', 0), (11, 1.0, 's_snake_come', 0), (12, 1.0, 's_low_roof', 0), (13, 1.0, 's_fear3', 0), (14, 1.0, 's_signal', 0),
+ (15, 1.0, 's_no_phone', 0), (15, 1.2, 's_alert', 0), (16, 1.0, 's_fear4', 0), (17, 1.0, 's_quiet_far', 0),
+ (18, 1.2, 's_wall_cross', 0), (18, 1.0, 's_baby_wake', 0), (19, 1.0, 's_dont_noise', 0), (20, 1.0, 's_ghost_warn', 0), (21, 1.0, 's_generations', 0),
+ (22, 1.0, 's_couplet', 0), (23, 1.0, 's_two_houses', 0), (24, 1.0, 's_scale', 0), (25, 1.0, 's_final_wave', 0), (26, 1.0, 's_ask_house', 0),
+ (27, 1.0, 's_ask_elders', 0), (28, 1.0, 's_end_comment', 0)]
+def peeled(f): return f
+
+
+PLAN = [(0,1.0,'s_name_yard',0),(1,1.0,'s_chuot_q',0),(2,1.0,'s_parents_surprise',0),(3,1.0,'s_why_q',0),(4,1.0,'s_plaque_row',0),(5,1.0,'s_names_a',0),(6,1.0,'s_names_b',0),(7,1.0,'s_easy',0),
+ (8,1.0,'s_ghost_peek',0),(9,1.0,'s_pretty_sign',0),(10,1.0,'s_ugly_curtain',0),(11,1.0,'s_peace',0),(12,1.0,'s_kinds',0),(13,1.0,'s_zodiac',0),(14,1.0,'s_animals_row',0),(15,1.0,'s_feelings',0),
+ (16,1.0,'s_home_name',0),(17,1.0,'s_two_names',0),(18,1.0,'s_cu_toi',0),(19,1.0,'s_dreams',0),(20,1.0,'s_school_tease',0),(21,1.0,'s_scale2',0),(22,1.0,'s_baby_sleep',0),(23,1.0,'s_confident',0),
+ (24,1.0,'s_scale_q',0),(25,1.0,'s_hug',0),(26,1.0,'s_ask_home',0),(27,1.0,'s_ask_meaning',0),(28,1.0,'s_end_comment',0)]
+def peeled(f): return f
+_FN = {f.__name__: (f, dy) for r, w, f, dy in SCENES}
+SCENES = []
+for r, w, nm, pl in PLAN:
+    f, dy = _FN[nm]
+    SCENES.append((r, w, peeled(f) if pl else f, dy))
+
+BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda n: '<rect x="-300" y="-300" width="1680" height="2600" fill="#93b858"/>', 'dusk': lambda n: bg_field(n, 'dusk'),
+       'street': bg_street, 'yard': bg_yard, 'yard_night': lambda n: bg_yard(n, True), 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
+
+
+# ---------- diễn xuất ----------
+# tên cảnh -> {chỉ số người: [(giây tương đối so với đầu cảnh, hành động, ...)]}
+MOODS = {
+ 's_name_yard': {0: [(.1, 'talk', 4), (2.6, 'nod', 2)], 1: [(.3, 'smile')], 2: [(.5, 'smile'), (2.8, 'surprise')]},
+ 's_parents_surprise': {0: [(.3, 'surprise')], 1: [(.5, 'surprise')], 2: [(1.5, 'talk', 4)]},
+ 's_why_q': {0: [(.4, 'think')]},
+ 's_easy': {0: [(.3, 'nod', 3)], 1: [(.5, 'smile')], 2: [(.8, 'smile'), (1.5, 'hop', 2)]},
+ 's_peace': {0: [(.3, 'smile')], 1: [(.5, 'nod', 3)], 2: [(.8, 'hop', 2)]},
+ 's_home_name': {0: [(.4, 'hop', 2), (2.0, 'wave', 3)]},
+ 's_two_names': {0: [(.6, 'smile')]},
+ 's_cu_toi': {0: [(.4, 'smile'), (1.8, 'hop', 2)]},
+ 's_dreams': {0: [(.4, 'smile')], 1: [(.6, 'smile')], 2: [(1.0, 'hop', 2)]},
+ 's_school_tease': {0: [(.6, 'sad')], 1: [(.4, 'talk', 4)], 2: [(.8, 'talk', 4)]},
+ 's_confident': {0: [(.5, 'smile'), (1.2, 'hop', 2), (2.2, 'wave', 3)]},
+ 's_hug': {0: [(.3, 'smile'), (1.0, 'nod', 2)], 1: [(.5, 'smile')]},
+ 's_ask_meaning': {0: [(.3, 'think')]},
+ 's_end_comment': {0: [(.1, 'walkin', -500, 1.0), (1.2, 'talk', 4), (1.4, 'wave', 3)]},
+}
+def _leg(uid, side, ang, t, dur=.17):
+    js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
+def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
+    P = _PCACHE[_KIND[uid]]; sx, sy = P['sh'][0 if side == 'L' else 1]
+    js(f"tl.to('#{uid}_a{side}',{{rotation:{ang},svgOrigin:'{sx} {sy}',duration:{dur},ease:'{ease}'}},{t:.2f});")
+def _head(uid, ang, t, dur=.5, y=0):
+    P = _PCACHE[_KIND[uid]]
+    js(f"tl.to('#{uid}_h',{{rotation:{ang},y:{y},svgOrigin:'0 {P['neck']}',duration:{dur},ease:'power2.inOut'}},{t:.2f});")
+def _mouth(uid, kind, t):
+    for k in ('m', 'ms', 'mf', 'mo'): js(f"tl.set('#{uid}_{k}',{{opacity:{1 if k == kind else 0}}},{t:.2f});")
+def _brow(uid, y, t, dur=.3): js(f"tl.to('#{uid}_b',{{y:{y},duration:{dur}}},{t:.2f});")
+def _torso(uid, t, **kw):
+    props = ','.join(f"{k}:{v}" for k, v in kw.items() if k != 'dur')
+    js(f"tl.to('#{uid}_t',{{{props},svgOrigin:'0 -6',duration:{kw.get('dur', .5)},ease:'power2.inOut'}},{t:.2f});")
+_KIND = {}
+def act(n, a, d, name):
+    mood = MOODS.get(name, {})
+    for k, (uid, kind, x, y, s) in enumerate(PEOPLE):
+        _KIND[uid] = kind; P = _PCACHE[kind]
+        # nhịp thở, đầu lắc nhẹ, chớp mắt
+        T1 = 1.5 + .17 * k; T2 = 2.0 + .23 * k
+        js(f"tl.fromTo('#{uid}_t',{{scaleY:.992}},{{scaleY:1.012,svgOrigin:'0 -6',duration:{T1:.2f},yoyo:true,repeat:{int(d / T1) + 1},ease:'sine.inOut'}},{a:.2f});")
+        js(f"tl.fromTo('#{uid}_h',{{rotation:-1.6}},{{rotation:1.6,svgOrigin:'0 {P['neck']}',duration:{T2:.2f},yoyo:true,repeat:{int(d / T2) + 1},ease:'sine.inOut'}},{a + .1 * k:.2f});")
+        t = a + .8 + .55 * k
+        while t < a + d - .2:
+            js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.07,yoyo:true,repeat:1}},{t:.2f});"); t += 3.1 + .35 * (k % 3)
+        for cue in mood.get(k, []):
+            ti = a + cue[0]; kindc = cue[1]
+            if ti > a + d - .15: continue
+            toward_left = x > 540   # furnace ở giữa: người bên phải đưa tay trái ra
+            if kindc == 'smile': _mouth(uid, 'ms', ti); _brow(uid, -3, ti)
+            elif kindc == 'sad': _mouth(uid, 'mf', ti); _head(uid, 6, ti, .7, 6); _torso(uid, ti, scaleY=.985, dur=.7)
+            elif kindc == 'surprise':
+                _mouth(uid, 'mo', ti); _brow(uid, -7, ti, .15); _head(uid, -5, ti, .25, -4); _torso(uid, ti, y=-10, dur=.2); _torso(uid, ti + .25, y=0, dur=.4)
+                _arm(uid, 'L', 26, ti, .25); _arm(uid, 'R', -26, ti, .25)
+            elif kindc == 'think': _head(uid, 8, ti, .6); _brow(uid, -4, ti); _mouth(uid, 'm', ti); _arm(uid, 'R' if x < 540 else 'L', (-22 if x < 540 else 22), ti, .6)
+            elif kindc == 'offer':
+                side, ang = ('L', 62) if toward_left else ('R', -62)
+                _arm(uid, side, ang, ti, .55); _head(uid, 0, ti, .4, 4)
+                if len(cue) > 2: _arm(uid, side, 0, ti + cue[2], .6)
+            elif kindc == 'bow':
+                for j in range(max(1, int(cue[2]) if len(cue) > 2 else 2)):
+                    tj = ti + j * 1.5
+                    _head(uid, 0, tj, .5, 16); _torso(uid, tj, scaleY=.96, dur=.5); _head(uid, 0, tj + .7, .6, 0); _torso(uid, tj + .7, scaleY=1, dur=.6)
+                _arm(uid, 'L', -14, ti, .5); _arm(uid, 'R', 14, ti, .5)
+            elif kindc == 'no':
+                for j in range(3): _head(uid, 9 if j % 2 == 0 else -9, ti + j * .45, .22)
+                _head(uid, 0, ti + 1.4, .3); _arm(uid, 'L', 24, ti, .3); _arm(uid, 'R', -24, ti, .3)
+            elif kindc == 'hop':
+                for j in range(int(cue[2]) if len(cue) > 2 else 3): _torso(uid, ti + j * .5, y=-14, dur=.2); _torso(uid, ti + j * .5 + .2, y=0, dur=.25)
+                _mouth(uid, 'ms', ti); _arm(uid, 'L', 30, ti, .3); _arm(uid, 'R', -30, ti, .3)
+            elif kindc == 'nod':
+                for j in range(int(cue[2]) if len(cue) > 2 else 2): _head(uid, 0, ti + j * .8, .25, 10); _head(uid, 0, ti + j * .8 + .3, .3, 0)
+            elif kindc == 'wave':
+                _arm(uid, 'R', -125, ti, .45); _mouth(uid, 'ms', ti)
+                for j in range(int(cue[2]) if len(cue) > 2 else 3): _arm(uid, 'R', -150, ti + .5 + j * .5, .25); _arm(uid, 'R', -105, ti + .75 + j * .5, .25)
+            elif kindc == 'talk':
+                for j in range(int(cue[2]) if len(cue) > 2 else 4): _mouth(uid, 'mo', ti + j * .42); _mouth(uid, 'm', ti + j * .42 + .2)
+            elif kindc == 'sob':
+                for j in range(int(cue[2]) if len(cue) > 2 else 4): _torso(uid, ti + j * .5, y=4, dur=.2); _torso(uid, ti + j * .5 + .2, y=0, dur=.3)
+                _mouth(uid, 'mf', ti); _head(uid, 7, ti, .6, 8)
+            elif kindc in ('walkin', 'walkto'):
+                dx, dur = cue[2], cue[3]
+                if kindc == 'walkin':
+                    js(f"tl.from('#{uid}',{{x:{dx},duration:{dur},ease:'none'}},{ti:.2f});")
+                    js(f"tl.from('#{uid}_s',{{scale:{SCALES[uid] * .94:.3f},svgOrigin:'0 0',duration:{dur},ease:'none'}},{ti:.2f});")
+                else: js(f"tl.to('#{uid}',{{x:'+={dx}',duration:{dur},ease:'none'}},{ti:.2f});")
+                for j in range(max(1, int(dur / .34))):
+                    tj = ti + j * .34
+                    _torso(uid, tj, y=-9, dur=.17); _torso(uid, tj + .17, y=0, dur=.17)
+                    _arm(uid, 'L', 24 if j % 2 == 0 else -24, tj, .17, 'none'); _arm(uid, 'R', -24 if j % 2 == 0 else 24, tj, .17, 'none')
+                    _leg(uid, 'L', 22 if j % 2 == 0 else -22, tj); _leg(uid, 'R', -22 if j % 2 == 0 else 22, tj)
+                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3); _leg(uid, 'L', 0, ti + dur, .2); _leg(uid, 'R', 0, ti + dur, .2)
+            elif kindc == 'lie': pass
+    if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
+    elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
+
+# ---------- ghép ----------
+def build():
+    # chia cảnh
+    byrow = {}
+    for r, w, f, dy in SCENES: byrow.setdefault(r, []).append((w, f, dy))
+    plan = []
+    for r in range(N):
+        shots = byrow.get(r, [])
+        if not shots: raise SystemExit(f'thiếu cảnh cho câu {r+1}')
+        a0, b0 = REG[r], REG[r + 1]
+        tw = sum(x[0] for x in shots); t = a0
+        for w, f, dy in shots:
+            dd = (b0 - a0) * w / tw
+            plan.append((r, round(t, 2), round(dd, 2), f, dy)); t += dd
+    htmls = []
+    for k, (r, a, d, f, dy) in enumerate(plan):
+        n = k + 1
+        PEOPLE.clear(); content, bgk = f(n, a, d)
+        act(n, a, d, getattr(f, '__name__', '').removesuffix('_p'))
+        content += ''.join(f'<circle class="s{n}_mt" cx="{rnd.randint(60,1020)}" cy="{rnd.randint(520,1000)}" r="{rnd.choice([2,3,4,5])}" fill="#ffe9a8" opacity=".{rnd.randint(2,5)}"/>' for _ in range(14))
+        js(f"tl.to('.s{n}_mt',{{y:-300,x:'+=26',duration:{d+.4:.2f},ease:'none',stagger:.05}},{max(0,a-.2):.2f});")
+        js(f"if(document.getElementById('s{n}_far'))tl.fromTo('#s{n}_far',{{x:14}},{{x:-24,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});if(document.getElementById('s{n}_near'))tl.fromTo('#s{n}_near',{{x:-8}},{{x:10,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});")
+        if f'id="s{n}_gh"' in content: js(f"tl.to('#s{n}_gh',{{y:-14,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});")
+        bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
+        if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
+        sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
+        if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
+        htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
+    <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
+  </div>''')
+        fi = 0 if a == 0 else .14
+        js(f"tl.fromTo('#s{n}',{{opacity:{0 if a>0 else 1}}},{{opacity:1,duration:{fi:.2f}}},{sA:.2f});tl.to('#s{n}',{{opacity:0,duration:.14}},{a+d:.2f});" if a + d < TOTAL - .05 else f"tl.fromTo('#s{n}',{{opacity:0}},{{opacity:1,duration:.14}},{sA:.2f});")
+    return htmls, plan
+
+BRK = set('là thì nên bị khỏi ra và cho để còn nhưng vì với khi rồi chứ mà sang từ trong ở'.split())
+def chunks(words):
+    out = []; cur = []
+    clen = lambda c: sum(len(x[0]) for x in c) + len(c) - 1
+    for w in words:
+        if cur and clen(cur + [w]) > 16: out.append(cur); cur = []
+        cur.append(w)
+        if re.search(r'[.,?!]$', w[0]): out.append(cur); cur = []
+    if cur: out.append(cur)
+    m = []
+    for c in out:
+        if m and len(c) == 1 and clen(m[-1] + c) <= 18: m[-1] += c
+        else: m.append(c)
+    if len(m) > 1 and len(m[0]) == 1 and clen(m[0] + m[1]) <= 18: m[1] = m[0] + m[1]; m = m[1:]
+    return m
+
+htmls, plan = build()
+CH = chunks(WORDS)
+cap_html = ''.join('<div class="chunk" id="ck%d">%s</div>' % (ci, ''.join('<span class="w" id="w%d_%d">%s</span>' % (ci, wi, w[0]) for wi, w in enumerate(ch))) for ci, ch in enumerate(CH))
+cap_js = []
+for ci, ch in enumerate(CH):
+    a0 = ch[0][1]; b0 = max(ch[-1][2] + .15, a0 + .55)
+    if ci + 1 < len(CH): b0 = min(b0, CH[ci + 1][0][1] - .03)
+    cap_js.append(f"tl.set('#ck{ci}',{{opacity:1}},{a0:.2f});tl.fromTo('#ck{ci}',{{y:26}},{{y:0,duration:.16,ease:'power3.out'}},{a0:.2f});tl.set('#ck{ci}',{{opacity:0}},{b0:.2f});")
+    for wi, w in enumerate(ch):
+        cap_js.append(f"tl.to('#w{ci}_{wi}',{{color:'#ffd24a',scale:1.1,duration:.09,ease:'power2.out'}},{w[1]:.2f});tl.to('#w{ci}_{wi}',{{color:'#fff8e6',scale:1,duration:.16}},{max(w[2]-.02,w[1]+.1):.2f});")
+
+doc = f'''<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<style>
+  :root{{--ground:#2a0c08;--ink:#fff8e6;--gold:#ffd24a}}
+  *{{margin:0;padding:0;box-sizing:border-box}}
+  html,body{{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}}
+  #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans",sans-serif}}
+  .scene{{position:absolute;inset:0;overflow:hidden}}
+  .scene svg{{position:absolute;inset:0;width:1080px;height:1920px}}
+  #vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(30,8,4,0) 48%,rgba(30,8,4,.5) 100%)}}
+  #grain{{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}}
+  #title{{position:absolute;left:100px;right:100px;top:380px;text-align:center;font-family:"Noto Sans",sans-serif;font-weight:900;color:#fff3d6;text-shadow:-5px -5px 0 #2a0c08,5px -5px 0 #2a0c08,-5px 5px 0 #2a0c08,5px 5px 0 #2a0c08,0 10px 24px rgba(0,0,0,.6)}}
+  #title .t1{{font-size:78px;line-height:1.2}}#title .t2{{font-size:84px;line-height:1.15;color:#ffd24a}}
+  #warm{{position:absolute;inset:0;pointer-events:none;background:rgba(255,170,70,.05)}}
+  #caps{{position:absolute;left:120px;right:300px;top:1100px;height:200px}}
+  .chunk{{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0;font-weight:800;font-size:64px;line-height:1.24;color:var(--ink)}}
+  .w{{display:inline-block;margin:0 .16em;color:#d9ceb4;text-shadow:-4px -4px 0 #140604,4px -4px 0 #140604,-4px 4px 0 #140604,4px 4px 0 #140604,0 6px 14px rgba(0,0,0,.75)}}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute"><defs>{DEFS}</defs></svg>
+  <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="102.4" data-track-index="9" data-volume="1"></audio>
+  <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
+{chr(10).join(htmls)}
+  <div id="warm"></div><div id="vig"></div><div id="grain"></div>
+  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Tên con là "Chuột"?!</div><div class="t2">Thương con mà đặt tên xấu</div></div>
+  <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>
+</div>
+<script>
+const tl=gsap.timeline({{paused:true}});
+{chr(10).join(JS)}
+{chr(10).join(cap_js)}
+tl.fromTo('#title',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.5,ease:'power3.out'}},.05);tl.to('#title',{{opacity:0,y:-20,duration:.5}},2.1);
+window.__timelines=window.__timelines||{{}};window.__timelines['main']=tl;tl.seek(0);
+</script>
+</body>
+</html>
+'''
+open(os.path.join(HERE, 'index.html'), 'w').write(doc)
+json.dump({'total': TOTAL, 'lead': LEAD, 'plan': [(r, a, d, f.__name__) for r, a, d, f, dy in plan], 'rows': list(zip(RS, RE))}, open(os.path.join(HERE, 'timing.json'), 'w'), ensure_ascii=False)
+print('ok', len(plan), 'cảnh', TOTAL, 's', file=sys.stderr)

@@ -87,14 +87,14 @@ def s_windows_light(n, a, d):
 # 3 Vì sao một tiếng huýt lại khiến người ta rùng mình đến vậy?
 @shot(3, 1.0)
 def s_q_shiver(n, a, d):
-    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(700, 520, '?', 300, '#ffd24a'))
-    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'700 450',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
+    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(720, 420, '?', 280, '#ffd24a'))
+    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'720 340',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 4 Nhiều nhà Việt vẫn dặn con cháu, ban đêm đừng huýt sáo.
 @shot(4, 1.0)
 def s_warn_kid(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 520)
-    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 520',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
+    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 400)
+    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 400',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 5 Nghe thì nhỏ, mà lời dặn ấy gói đến bốn nỗi sợ.
 @shot(5, 1.0)
@@ -130,7 +130,7 @@ def s_call_in(n, a, d):
 # 9 Họ tin rằng khi ấy trong nhà sẽ có người đau ốm, làm ăn khó khăn.
 @shot(9, 1.0)
 def s_sick(n, a, d):
-    c = bed(n, 540, 1010, 0) + U('kid', 180, 1040, 1.5) + U('manW', 900, 1040, 1.4) + G(n, 'gh', U('ghostF', 540, 760, 1.0, ' opacity=".5"'))
+    c = bed(n, 540, 1010, 0) + U('kid', 180, 1040, 1.5) + U('ba', 900, 1040, 1.4) + G(n, 'gh', U('ghostF', 540, 760, 1.0, ' opacity=".5"'))
     js(f"tl.to('#s{n}_gh',{{y:-30,duration:1.3,yoyo:true,repeat:{max(1,int(d/1.3))},ease:'sine.inOut'}},{a:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 10 Nỗi sợ thứ hai là sợ rắn.
@@ -207,20 +207,20 @@ def s_wall_cross(n, a, d):
 # 18b đứa trẻ tỉnh giấc, nhà xưa chỉ ngăn nhau bằng một lớp vách
 @shot(18, 1.0)
 def s_baby_wake(n, a, d):
-    c = '<rect x="528" y="360" width="24" height="680" fill="#7a6048" stroke="#1a0e08" stroke-width="3"/>' + U('kid', 300, 1040, 1.7) + U('manW', 800, 1040, 1.4)
+    c = '<rect x="528" y="360" width="24" height="680" fill="#7a6048" stroke="#1a0e08" stroke-width="3"/>' + U('kid', 300, 1040, 1.7) + U('ba', 800, 1040, 1.4)
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 19 Dặn con "đừng làm ồn" thì đứa nhỏ nào cũng quên.
 @shot(19, 1.0)
 def s_dont_noise(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(430,640) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(430, 560, '!', 130, '#d63a2a'))
+    c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
+    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(500, 520, '!', 130, '#d63a2a'))
     js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard'
 # 20 Dặn "coi chừng gọi ma vào nhà" thì đứa nhỏ nào cũng nhớ.
 @shot(20, 1.0)
 def s_ghost_warn(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(430,640) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 430, 640, .42, ' opacity=".8"'))
+    c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
+    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 500, 600, .42, ' opacity=".8"'))
     js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 21 Có lẽ vì vậy mà lời dặn này sống lâu đến thế.
@@ -228,7 +228,7 @@ def s_ghost_warn(n, a, d):
 def s_generations(n, a, d):
     c = U('manO', 200, 1040, 1.3) + U('manW', 540, 1040, 1.3) + U('kid', 880, 1040, 1.5)
     for k, x in enumerate((200, 540, 880)):
-        c += G(n, f'b{k}', f'<g transform="translate({x},640) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 640, .3, ' opacity=".8"'))
+        c += G(n, f'b{k}', f'<g transform="translate({x},500) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 500, .3, ' opacity=".8"'))
         pop(n, f'b{k}', a + .3 + k * d * .25, .4, 30)
     cam(n, a, d, 'in', '540 800'); return c, 'yard'
 # 22 "có thờ có thiêng, có kiêng có cử"

@@ -26,6 +26,8 @@ MOODS = {
  's_ask_elders': {0: [(.1, 'walkin', -500, 1.2), (1.5, 'talk', 4)]},
  's_end_comment': {0: [(.1, 'walkin', -500, 1.0), (1.2, 'talk', 4), (1.4, 'wave', 3)]},
 }
+def _leg(uid, side, ang, t, dur=.17):
+    js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
 def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
     P = _PCACHE[_KIND[uid]]; sx, sy = P['sh'][0 if side == 'L' else 1]
     js(f"tl.to('#{uid}_a{side}',{{rotation:{ang},svgOrigin:'{sx} {sy}',duration:{dur},ease:'{ease}'}},{t:.2f});")
@@ -93,7 +95,8 @@ def act(n, a, d, name):
                     tj = ti + j * .34
                     _torso(uid, tj, y=-9, dur=.17); _torso(uid, tj + .17, y=0, dur=.17)
                     _arm(uid, 'L', 24 if j % 2 == 0 else -24, tj, .17, 'none'); _arm(uid, 'R', -24 if j % 2 == 0 else 24, tj, .17, 'none')
-                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3)
+                    _leg(uid, 'L', 22 if j % 2 == 0 else -22, tj); _leg(uid, 'R', -22 if j % 2 == 0 else 22, tj)
+                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3); _leg(uid, 'L', 0, ti + dur, .2); _leg(uid, 'R', 0, ti + dur, .2)
             elif kindc == 'lie': pass
     if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])

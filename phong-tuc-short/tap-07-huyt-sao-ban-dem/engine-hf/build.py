@@ -494,6 +494,63 @@ def slider(n, a, d, q=False):
     js(f"tl.fromTo('#s{n}_kn',{{x:-300}},{{keyframes:[{{x:-300,duration:0}},{{x:240,duration:{d*.3:.2f}}},{{x:-100,duration:{d*.3:.2f}}},{{x:{0 if q else 60},duration:{d*.3:.2f}}}],ease:'sine.inOut'}},{a:.2f});")
     if q: c += txt(540, 780, '?', 220)
     return c
+
+# ===== bộ nhân vật mới (đầu to, mắt biểu cảm, trang phục Việt), cử động được =====
+_src = open(os.path.join(HERE, 'sheet2_src.py')).read().split('B=700')[0]
+_ns = {}
+exec(_src, _ns)
+OLc = _ns['OL']
+_gdefs = _ns['defs']().replace('<defs>', '').replace('</defs>', '')
+DEFS += _gdefs
+PKINDS = ('manO', 'manW', 'kid', 'ba')
+_CS = {
+ 'manO': dict(fill='url(#g_ong)', cuff='#e8dcc0', pants='#e8e2d6', hb='ong_b', hf='ong_f', sc=1.0, sandal='#3a2a22', tired=True, beard=True),
+ 'ba': dict(fill='url(#g_ba)', cuff='#a8794e', pants='#2a2420', hb='ba_b', hf='ba_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
+ 'manW': dict(fill='url(#g_bo)', cuff='#a0c0d8', pants='#2a2a38', hb='bo_b', hf='bo_f', sc=1.0, sandal='#3a2a22', tired=False, beard=False),
+ 'kid': dict(fill='url(#g_be)', cuff='#fbe0d6', pants='#6a5a60', hb='be_b', hf='be_f', sc=.78, sandal='#3a2a22', tired=False, beard=False),
+}
+for _k, _v in _CS.items():
+    _PCACHE[_k] = dict(neck=-282, eyeY=-366, sh=((-60, -248), (60, -248)))
+def _acc(kind):
+    if kind == 'manO':
+        return '<path d="M-30 -262 Q10 -200 46 -90" stroke="%s" stroke-width="3.5" fill="none"/>' % OLc + ''.join(f'<circle cx="{i*14-26}" cy="{-238+i*34}" r="5" fill="#e8c860" stroke="{OLc}" stroke-width="2.5"/>' for i in range(4))
+    if kind == 'ba':
+        return f'<path d="M-44 -262 Q0 -214 44 -262 L34 -120 Q0 -98 -34 -120Z" fill="#c8503a" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/><path d="M-26 -176 h52" stroke="#f2c864" stroke-width="4"/>'
+    if kind == 'manW':
+        return '<path d="M0 -262 L0 -90" stroke="#264a64" stroke-width="3.5"/>' + ''.join(f'<circle cx="9" cy="{-232+i*38}" r="5" fill="#f0e8d0" stroke="{OLc}" stroke-width="2.5"/>' for i in range(4))
+    return '<path d="M-40 -246 Q0 -216 40 -246" stroke="#fbe0d6" stroke-width="10" fill="none" stroke-linecap="round"/>'
+def _legsvg(cx, c):
+    return (f'<rect x="{cx-17}" y="-110" width="34" height="96" rx="12" fill="{c["pants"]}" stroke="{OLc}" stroke-width="4"/>'
+            f'<path d="M{cx-24} -12 Q{cx} -30 {cx+26} -12 L{cx+28} 2 L{cx-26} 2Z" fill="{c["sandal"]}" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/>')
+def person(i, x, y, s):
+    _PCNT[0] += 1; uid = f'pp{_PCNT[0]}'; c = _CS[i]
+    PEOPLE.append((uid, i, x, y, s))
+    ey = -366
+    hb = _ns[c['hb']](0, -376); hf = _ns[c['hf']](0, -376)
+    beard = _ns['ong_beard'](0, -376) if c['beard'] else ''
+    ears = ''.join(f'<ellipse cx="{sg*100}" cy="-366" rx="14" ry="20" fill="url(#g_face)" stroke="{OLc}" stroke-width="4"/>' for sg in (-1, 1))
+    headc = f'<ellipse cx="0" cy="-376" rx="104" ry="96" fill="url(#g_face)" stroke="{OLc}" stroke-width="4.5"/>'
+    eyes = _ns['eye'](-36, ey, 'tired' if c['tired'] else 'n') + _ns['eye'](36, ey, 'tired' if c['tired'] else 'n')
+    bc = '#bdb8ae' if c['tired'] else OLc
+    brows = f'<path d="M-54 {ey-26} Q-36 {ey-36} -16 {ey-28} M54 {ey-26} Q36 {ey-36} 16 {ey-28}" stroke="{bc}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    nose = f'<path d="M-4 {ey+16} Q0 {ey+22} 4 {ey+16}" stroke="#c99a7a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-62" cy="{ey+28}" rx="20" ry="12" fill="#f58f84" opacity=".5"/><ellipse cx="62" cy="{ey+28}" rx="20" ry="12" fill="#f58f84" opacity=".5"/>'
+    my = ey + 40
+    m0 = f'<path d="M-14 {my} Q0 {my+9} 14 {my}" stroke="{OLc}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    alt = (f'<g id="{uid}_ms" opacity="0"><path d="M-20 {my-6} Q0 {my+26} 20 {my-6}Z" fill="#d4584e" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/></g>'
+           f'<g id="{uid}_mf" opacity="0"><path d="M-14 {my+8} Q0 {my-2} 14 {my+8}" stroke="{OLc}" stroke-width="5" fill="none" stroke-linecap="round"/></g>'
+           f'<g id="{uid}_mo" opacity="0"><ellipse cx="0" cy="{my+4}" rx="11" ry="15" fill="#8a2a22" stroke="{OLc}" stroke-width="4"/><ellipse cx="0" cy="{my+10}" rx="6" ry="5" fill="#d4584e"/></g>')
+    head = hb + ears + headc + beard + hf + nose + f'<g id="{uid}_e">{eyes}</g><g id="{uid}_b">{brows}</g><g id="{uid}_m">{m0}</g>' + alt
+    arms = ''
+    for sg, side in ((-1, 'L'), (1, 'R')):
+        arms += (f'<g id="{uid}_a{side}"><path d="M{sg*60} -248 Q{sg*96} -200 {sg*90} -128 L{sg*58} -128 Q{sg*62} -200 {sg*50} -236Z" fill="{c["fill"]}" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/>'
+                 f'<rect x="{sg*74-17}" y="-136" width="34" height="14" rx="6" fill="{c["cuff"]}" stroke="{OLc}" stroke-width="3.5"/>'
+                 f'<ellipse cx="{sg*74}" cy="-108" rx="17" ry="19" fill="url(#g_face)" stroke="{OLc}" stroke-width="4"/></g>')
+    bodyp = (f'<rect x="-18" y="-282" width="36" height="34" fill="#f1d2b4" stroke="{OLc}" stroke-width="4"/>'
+             f'<path d="M-66 -250 Q-80 -150 -66 -84 Q0 -68 66 -84 Q80 -150 66 -250 Q0 -272 -66 -250Z" fill="{c["fill"]}" stroke="{OLc}" stroke-width="4.5" stroke-linejoin="round"/>' + _acc(i))
+    sc = s * .76 * c['sc']
+    return (f'<g id="{uid}" transform="translate({x},{y}) scale({sc})"><ellipse cx="0" cy="4" rx="96" ry="14" fill="#3a2410" opacity=".22"/>'
+            f'<g id="{uid}_lL">{_legsvg(-30, c)}</g><g id="{uid}_lR">{_legsvg(30, c)}</g>'
+            f'<g id="{uid}_t">{bodyp}{arms}<g id="{uid}_h">{head}</g></g></g>')
 # ===== cảnh tập 9: huýt sáo ban đêm =====
 def bg_vill(n):
     out = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gNight)"/>'
@@ -583,14 +640,14 @@ def s_windows_light(n, a, d):
 # 3 Vì sao một tiếng huýt lại khiến người ta rùng mình đến vậy?
 @shot(3, 1.0)
 def s_q_shiver(n, a, d):
-    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(700, 520, '?', 300, '#ffd24a'))
-    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'700 450',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
+    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(720, 420, '?', 280, '#ffd24a'))
+    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'720 340',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 4 Nhiều nhà Việt vẫn dặn con cháu, ban đêm đừng huýt sáo.
 @shot(4, 1.0)
 def s_warn_kid(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 520)
-    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 520',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
+    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 400)
+    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 400',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 5 Nghe thì nhỏ, mà lời dặn ấy gói đến bốn nỗi sợ.
 @shot(5, 1.0)
@@ -626,7 +683,7 @@ def s_call_in(n, a, d):
 # 9 Họ tin rằng khi ấy trong nhà sẽ có người đau ốm, làm ăn khó khăn.
 @shot(9, 1.0)
 def s_sick(n, a, d):
-    c = bed(n, 540, 1010, 0) + U('kid', 180, 1040, 1.5) + U('manW', 900, 1040, 1.4) + G(n, 'gh', U('ghostF', 540, 760, 1.0, ' opacity=".5"'))
+    c = bed(n, 540, 1010, 0) + U('kid', 180, 1040, 1.5) + U('ba', 900, 1040, 1.4) + G(n, 'gh', U('ghostF', 540, 760, 1.0, ' opacity=".5"'))
     js(f"tl.to('#s{n}_gh',{{y:-30,duration:1.3,yoyo:true,repeat:{max(1,int(d/1.3))},ease:'sine.inOut'}},{a:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 10 Nỗi sợ thứ hai là sợ rắn.
@@ -703,20 +760,20 @@ def s_wall_cross(n, a, d):
 # 18b đứa trẻ tỉnh giấc, nhà xưa chỉ ngăn nhau bằng một lớp vách
 @shot(18, 1.0)
 def s_baby_wake(n, a, d):
-    c = '<rect x="528" y="360" width="24" height="680" fill="#7a6048" stroke="#1a0e08" stroke-width="3"/>' + U('kid', 300, 1040, 1.7) + U('manW', 800, 1040, 1.4)
+    c = '<rect x="528" y="360" width="24" height="680" fill="#7a6048" stroke="#1a0e08" stroke-width="3"/>' + U('kid', 300, 1040, 1.7) + U('ba', 800, 1040, 1.4)
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 19 Dặn con "đừng làm ồn" thì đứa nhỏ nào cũng quên.
 @shot(19, 1.0)
 def s_dont_noise(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(430,640) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(430, 560, '!', 130, '#d63a2a'))
+    c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
+    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(500, 520, '!', 130, '#d63a2a'))
     js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard'
 # 20 Dặn "coi chừng gọi ma vào nhà" thì đứa nhỏ nào cũng nhớ.
 @shot(20, 1.0)
 def s_ghost_warn(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(430,640) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 430, 640, .42, ' opacity=".8"'))
+    c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
+    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 500, 600, .42, ' opacity=".8"'))
     js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 21 Có lẽ vì vậy mà lời dặn này sống lâu đến thế.
@@ -724,7 +781,7 @@ def s_ghost_warn(n, a, d):
 def s_generations(n, a, d):
     c = U('manO', 200, 1040, 1.3) + U('manW', 540, 1040, 1.3) + U('kid', 880, 1040, 1.5)
     for k, x in enumerate((200, 540, 880)):
-        c += G(n, f'b{k}', f'<g transform="translate({x},640) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 640, .3, ' opacity=".8"'))
+        c += G(n, f'b{k}', f'<g transform="translate({x},500) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 500, .3, ' opacity=".8"'))
         pop(n, f'b{k}', a + .3 + k * d * .25, .4, 30)
     cam(n, a, d, 'in', '540 800'); return c, 'yard'
 # 22 "có thờ có thiêng, có kiêng có cử"
@@ -811,6 +868,8 @@ MOODS = {
  's_ask_elders': {0: [(.1, 'walkin', -500, 1.2), (1.5, 'talk', 4)]},
  's_end_comment': {0: [(.1, 'walkin', -500, 1.0), (1.2, 'talk', 4), (1.4, 'wave', 3)]},
 }
+def _leg(uid, side, ang, t, dur=.17):
+    js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
 def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
     P = _PCACHE[_KIND[uid]]; sx, sy = P['sh'][0 if side == 'L' else 1]
     js(f"tl.to('#{uid}_a{side}',{{rotation:{ang},svgOrigin:'{sx} {sy}',duration:{dur},ease:'{ease}'}},{t:.2f});")
@@ -878,7 +937,8 @@ def act(n, a, d, name):
                     tj = ti + j * .34
                     _torso(uid, tj, y=-9, dur=.17); _torso(uid, tj + .17, y=0, dur=.17)
                     _arm(uid, 'L', 24 if j % 2 == 0 else -24, tj, .17, 'none'); _arm(uid, 'R', -24 if j % 2 == 0 else 24, tj, .17, 'none')
-                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3)
+                    _leg(uid, 'L', 22 if j % 2 == 0 else -22, tj); _leg(uid, 'R', -22 if j % 2 == 0 else 22, tj)
+                _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3); _leg(uid, 'L', 0, ti + dur, .2); _leg(uid, 'R', 0, ti + dur, .2)
             elif kindc == 'lie': pass
     if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])

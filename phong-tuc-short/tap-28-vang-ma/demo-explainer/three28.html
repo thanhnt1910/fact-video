@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tập 28 · dựng 3D</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+// Demo Tập 28 hướng B "Chiếc xe hơi giấy" (câu 1–7): dựng 3D thật bằng Three.js.
+// Hai bối cảnh: phố đêm trước tiệm đồ mã, và sân khấu giấy thu nhỏ nơi "chuyện kể" diễn ra.
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, Easing, noise2D, createRng, withAlpha } from "/core/runtime/motion.js";
+import { getProceduralGrainTexture } from "/core/runtime/physical-world.js";
+
+const DUR = 28.3, LEAD = 0.5, LIMIT = 27.6;
+const BOUNDS = [0, 6.4, 8.65, 11.45, 14.55, 19.1, 24.0, 28.3];
+const ease = Easing.easeOutCubic;
+const prog = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const sm = (x) => x * x * (3 - 2 * x);
+const FONT = "'DejaVu Serif', Georgia, serif";
+
+// ---------- phụ đề từ mốc từ ----------
+const asr = await (await fetch("./asr.json")).json();
+const FIX = { 14.46: "bèn", 20.82: "trần", 22.06: "cõi" };
+const cues = []; let buf = [];
+const flush = () => { if (!buf.length) return; cues.push({ start: buf[0][0] + LEAD - 0.04, end: buf[buf.length - 1][1] + LEAD + 0.12, text: buf.map((w) => w[2]).join(" ") }); buf = []; };
+for (const w of asr) { if (FIX[w[0]]) w[2] = FIX[w[0]]; if (w[0] + LEAD > LIMIT) break; buf.push(w); if (buf.length >= 6 || /[.?!,]$/.test(w[2])) flush(); }
+flush();
+for (let i = 0; i < cues.length - 1; i++) cues[i].end = Math.min(cues[i].end, cues[i + 1].start);
+
+const st = new ExplainerStage({ id: "tap28-3d", title: "Chiếc xe hơi giấy · 3D", duration: DUR, fps: 30, bg: "#120f1e" });
+const c = st.ctx, W = st.W, H = st.H;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 200);
+
+// ---------- chất liệu ----------
+const paperBump = getProceduralGrainTexture("paper", 61);
+paperBump.wrapS = paperBump.wrapT = THREE.RepeatWrapping;
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.82, metalness: 0.02, bumpMap: paperBump, bumpScale: 0.012, ...o });
+const mat = {
+  red: M("#c9342a"), redD: M("#8f241d"), wheel: M("#15120f", { roughness: 0.9 }), hub: M("#cfc7b0"),
+  glass: M("#9fc6d8", { roughness: 0.2, transparent: true, opacity: 0.78, emissive: "#203848", emissiveIntensity: 0.5 }),
+  wood: M("#5a3a24"), woodD: M("#3a2417"), plaster: M("#d8c3a0", { roughness: 0.95 }), tile: M("#7a3f2c", { roughness: 0.9 }),
+  ground: M("#2d2620", { roughness: 1 }), skin: M("#e6b88f"), dark: M("#14110f"), white: M("#efe6d2"), cream: M("#f1e3c6"),
+  blue: M("#2c3f66"), green: M("#3f6a52"), gold: new THREE.MeshStandardMaterial({ color: "#e0a93a", roughness: 0.35, metalness: 0.7 }),
+  flame: new THREE.MeshBasicMaterial({ color: "#ffb347" }), flameIn: new THREE.MeshBasicMaterial({ color: "#fff0b0" }),
+  lantern: new THREE.MeshStandardMaterial({ color: "#d4301f", emissive: "#ff4a22", emissiveIntensity: 1.6, roughness: 0.6 }),
+  sheet: M("#f3e9cf", { side: THREE.DoubleSide }),
+};
+const box = (w, h, d, m, x = 0, y = 0, z = 0, g) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g && g.add(o); return o; };
+const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, g, seg = 20) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g && g.add(o); return o; };
+const ball = (r, m, x = 0, y = 0, z = 0, g) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m); o.position.set(x, y, z); o.castShadow = true; g && g.add(o); return o; };
+
+// ================== BỐI CẢNH 1: PHỐ ĐÊM ==================
+const street = new THREE.Group(); scene.add(street);
+{
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), mat.ground); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; street.add(ground);
+  // vỉa gạch
+  for (let i = 0; i < 14; i++) box(1.5, 0.03, 0.7, M(i % 2 ? "#3a3027" : "#332a22"), -9 + i * 1.5, 0.015, -3.2, street);
+  // tiệm đồ mã
+  const shop = new THREE.Group(); shop.position.set(0, 0, -6.5); street.add(shop);
+  box(11, 4.2, 4.6, mat.plaster, 0, 2.1, 0, shop);
+  box(11.6, 0.35, 5.2, mat.woodD, 0, 4.25, 0.2, shop);
+  for (const s of [-1, 1]) { const r = box(6.6, 0.22, 5.8, mat.tile, s * 2.9, 5.0, 0.2, shop); r.rotation.z = -s * 0.42; r.position.y = 5.05; }
+  box(0.5, 0.5, 5.2, mat.tile, 0, 5.75, 0.2, shop);
+  // mặt tiền: hai cột, cửa tối, kệ đồ mã
+  for (const x of [-4.2, -1.5, 1.5, 4.2]) cyl(0.2, 0.2, 4.0, mat.wood, x, 2.0, 2.45, shop);
+  box(2.6, 3.0, 0.1, M("#120d0a"), -2.85, 1.5, 2.3, shop);
+  box(2.6, 3.0, 0.1, M("#120d0a"), 2.85, 1.5, 2.3, shop);
+  box(3.0, 3.0, 0.1, M("#241812"), 0, 1.5, 2.35, shop);
+  for (let i = 0; i < 4; i++) { box(0.5, 0.5 + (i % 2) * 0.3, 0.5, [mat.red, mat.cream, mat.gold, mat.redD][i], -3.7 + i * 0.6, 0.8 + (i % 2) * 0.15, 2.4, shop); }
+  // biển hiệu
+  const sc = document.createElement("canvas"); sc.width = 1024; sc.height = 256;
+  const sg = sc.getContext("2d"); sg.fillStyle = "#4a2c1b"; sg.fillRect(0, 0, 1024, 256);
+  sg.strokeStyle = "#d9a441"; sg.lineWidth = 10; sg.strokeRect(14, 14, 996, 228);
+  sg.fillStyle = "#f0cf86"; sg.font = `bold 120px ${FONT}`; sg.textAlign = "center"; sg.textBaseline = "middle"; sg.fillText("TIỆM ĐỒ MÃ", 512, 134);
+  const stex = new THREE.CanvasTexture(sc); stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = 4;
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.05, 0.14), [mat.woodD, mat.woodD, mat.woodD, mat.woodD, new THREE.MeshStandardMaterial({ map: stex, roughness: 0.7 }), mat.woodD]);
+  sign.position.set(0, 3.55, 2.6); sign.castShadow = true; shop.add(sign);
+  // đèn lồng
+  for (const x of [-4.4, 4.4]) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 14), mat.lantern); l.scale.y = 1.25; l.position.set(x, 3.3, 3.0); shop.add(l); cyl(0.1, 0.1, 0.2, mat.gold, x, 3.9, 3.0, shop); }
+}
+// ánh sáng phố
+const moon = new THREE.DirectionalLight("#8fa6ff", 1.1); moon.position.set(-8, 12, 9); moon.castShadow = true; moon.shadow.mapSize.set(1536, 1536);
+Object.assign(moon.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 }); moon.shadow.bias = -0.0004; moon.shadow.normalBias = 0.03;
+street.add(moon, moon.target);
+const hemiS = new THREE.HemisphereLight("#6a6fa8", "#2a1f18", 0.55); street.add(hemiS);
+const lampL = new THREE.PointLight("#ff6a3a", 60, 16, 2); lampL.position.set(-4.4, 3.4, -3.2); street.add(lampL);
+const lampR = new THREE.PointLight("#ff6a3a", 60, 16, 2); lampR.position.set(4.4, 3.4, -3.2); street.add(lampR);
+const moonBall = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 16), new THREE.MeshBasicMaterial({ color: "#f3efd8", fog: false })); moonBall.position.set(-14, 17, -40); street.add(moonBall);
+
+// xe hơi giấy
+const car = new THREE.Group(); street.add(car);
+let headLight;
+{
+  const prof = new THREE.Shape();
+  prof.moveTo(-2.1, 0.32); prof.lineTo(2.1, 0.32); prof.lineTo(2.15, 0.72); prof.lineTo(1.4, 0.9); prof.lineTo(0.7, 1.0); prof.lineTo(0.35, 1.5);
+  prof.lineTo(-0.9, 1.52); prof.lineTo(-1.35, 1.0); prof.lineTo(-2.1, 0.95); prof.lineTo(-2.15, 0.6); prof.lineTo(-2.1, 0.32);
+  const bodyG = new THREE.ExtrudeGeometry(prof, { depth: 1.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3 });
+  bodyG.translate(0, 0, -0.85);
+  const body = new THREE.Mesh(bodyG, mat.red); body.castShadow = body.receiveShadow = true; car.add(body);
+  const win = new THREE.Shape();
+  win.moveTo(-0.75, 1.02); win.lineTo(0.62, 1.02); win.lineTo(0.3, 1.43); win.lineTo(-0.82, 1.45); win.lineTo(-0.75, 1.02);
+  const winG = new THREE.ExtrudeGeometry(win, { depth: 1.86, bevelEnabled: false }); winG.translate(0, 0, -0.93);
+  car.add(new THREE.Mesh(winG, mat.glass));
+  box(0.05, 0.62, 1.8, mat.redD, -0.02, 0.62, 0, car);
+  for (const x of [-1.35, 1.35]) for (const z of [-0.9, 0.9]) {
+    const w = cyl(0.42, 0.42, 0.26, mat.wheel, x, 0.42, z * 0.98, car, 28); w.rotation.x = Math.PI / 2;
+    const h = cyl(0.2, 0.2, 0.28, mat.hub, x, 0.42, z * 0.99, car, 20); h.rotation.x = Math.PI / 2;
+  }
+  box(0.06, 0.08, 1.8, mat.redD, 2.12, 0.42, 0, car);
+  for (const z of [-0.6, 0.6]) { const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshBasicMaterial({ color: "#ffe2a0" })); hl.position.set(2.18, 0.66, z); car.add(hl); }
+  for (const z of [-0.6, 0.6]) box(0.06, 0.16, 0.3, M("#ff3a2a", { emissive: "#c01810", emissiveIntensity: 0.8 }), -2.17, 0.66, z, car);
+  headLight = new THREE.PointLight("#ffd38a", 9, 6, 2); headLight.position.set(2.7, 0.8, 0); car.add(headLight);
+}
+
+// tay cầm que diêm
+const arm = new THREE.Group(); street.add(arm);
+const flameG = new THREE.Group(); let matchLight;
+{
+  const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 2.6, 6, 16), M("#2b3f66")); sleeve.rotation.z = Math.PI / 2; sleeve.position.x = 1.7; sleeve.castShadow = true; arm.add(sleeve);
+  ball(0.22, mat.skin, 0.1, 0, 0, arm);
+  const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.18, 4, 8), mat.skin); thumb.position.set(-0.05, 0.1, 0.17); thumb.rotation.z = 1.0; arm.add(thumb);
+  const stick = cyl(0.025, 0.025, 0.6, M("#c8a060"), -0.3, 0.04, 0.0, arm, 8); stick.rotation.z = Math.PI / 2;
+  ball(0.05, M("#b8221a"), -0.62, 0.04, 0, arm);
+  const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 14), mat.flame); f1.position.set(0, 0, 0); flameG.add(f1);
+  const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.18, 12), mat.flameIn); f2.position.set(0, -0.04, 0); flameG.add(f2);
+  flameG.position.set(-0.7, 0.2, 0); arm.add(flameG);
+  matchLight = new THREE.PointLight("#ffa23a", 5, 5, 2); matchLight.position.set(-0.7, 0.25, 0); arm.add(matchLight);
+}
+
+// ================== BỐI CẢNH 2: SÂN KHẤU GIẤY ==================
+const SX = 40;
+const stage3 = new THREE.Group(); scene.add(stage3); stage3.position.x = SX;
+const figs = {};
+function person(robe, o = {}) {
+  const g = new THREE.Group();
+  const body = cyl(0.27, 0.43, 1.0, M(robe), 0, 0.5, 0, g); body.scale.z = 0.85;
+  cyl(0.45, 0.45, 0.12, M(o.sash || "#c9a24a"), 0, 0.3, 0, g).scale.z = 0.85;
+  const head = ball(0.21, mat.skin, 0, 1.22, 0, g);
+  cyl(0.22, 0.24, 0.16, mat.dark, 0, 1.4, 0, g);
+  if (o.beard) { const b = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 14), mat.white); b.rotation.x = Math.PI; b.position.set(0, 0.95, 0.16); b.castShadow = true; g.add(b); }
+  for (const s of [-1, 1]) { const a = cyl(0.07, 0.07, 0.55, M(robe), s * 0.36, 0.65, 0.04, g, 10); a.rotation.z = s * 0.25; }
+  g.userData.head = head;
+  return g;
+}
+{
+  // sàn, tường nền, khung sân khấu
+  const floor = box(15, 0.2, 7, M("#6b4a2e"), 0, -0.1, 0, stage3); floor.receiveShadow = true;
+  const wallTex = (() => { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 512; const g = cv.getContext("2d");
+    g.fillStyle = "#e9d6ab"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "rgba(150,90,40,.35)"; g.lineWidth = 6;
+    for (let y = 30; y < 512; y += 64) { g.beginPath(); for (let x = 0; x <= 512; x += 16) g.lineTo(x, y + Math.sin(x * 0.05 + y) * 8); g.stroke(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.6); return t; })();
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(15, 7), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 })); back.position.set(0, 3.4, -3.3); back.receiveShadow = true; stage3.add(back);
+  for (const s of [-1, 1]) { box(0.7, 7.4, 0.7, mat.woodD, s * 5.6, 3.5, 3.0, stage3); const cu = box(1.6, 6.8, 0.15, M("#a32a22"), s * 4.6, 3.6, 2.9, stage3); cu.rotation.z = -s * 0.06; }
+  box(12.2, 0.8, 0.8, mat.woodD, 0, 7.0, 3.0, stage3);
+  const spot = new THREE.SpotLight("#ffd6a0", 220, 24, 0.7, 0.55, 1.6); spot.position.set(-2, 8.5, 7); spot.target.position.set(0, 1.0, 0); spot.castShadow = true; spot.shadow.mapSize.set(1536, 1536); spot.shadow.bias = -0.0004; stage3.add(spot, spot.target);
+  const fillS = new THREE.PointLight("#ff8a4a", 26, 14, 2); fillS.position.set(3.5, 1.2, 2.5); stage3.add(fillS); figs.fillS = fillS;
+  stage3.add(new THREE.HemisphereLight("#d9c0a0", "#3a2a1c", 0.45));
+  // D: bàn giấy và ông thợ
+  const stall = new THREE.Group(); stage3.add(stall); figs.stall = stall;
+  box(3.6, 0.14, 1.3, mat.wood, 0, 0.95, 0.4, stall); for (const x of [-1.6, 1.6]) for (const z of [-0.1, 0.9]) box(0.14, 0.95, 0.14, mat.woodD, x, 0.48, z, stall);
+  const old = person("#2c3f66", { beard: true }); old.position.set(0, 0, -0.5); old.scale.setScalar(1.35); stall.add(old); figs.old = old;
+  figs.stacks = [];
+  [[-1.3, M("#f3e9cf")], [-0.65, mat.red], [0, mat.gold], [0.65, M("#f3e9cf")], [1.3, mat.redD]].forEach(([x, m], i) => {
+    const g = new THREE.Group(); g.position.set(x, 1.02, 0.45); stall.add(g);
+    for (let k = 0; k < 9; k++) { const s = box(0.5, 0.07, 0.4, k % 2 ? m : mat.sheet, 0, 0.04 + k * 0.075, 0, g); s.rotation.y = (k % 3 - 1) * 0.06; }
+    figs.stacks.push(g);
+  });
+  // E–F: quan tài, người nằm, người nhà, lò hóa vàng
+  const wake = new THREE.Group(); stage3.add(wake); figs.wake = wake;
+  box(3.2, 0.9, 1.4, mat.wood, 0, 0.45, 0, wake); box(3.35, 0.1, 1.55, mat.woodD, 0, 0.93, 0, wake);
+  const lid = box(1.5, 0.12, 1.5, mat.woodD, 0.95, 1.05, 0.02, wake); lid.rotation.z = 0.05; figs.lid = lid;
+  const lying = new THREE.Group(); lying.position.set(0.15, 0.95, 0); wake.add(lying); figs.lying = lying;
+  { const tor = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.75, 6, 16), M("#d9d2bd")); tor.rotation.z = Math.PI / 2; tor.position.x = -0.55; tor.castShadow = true; lying.add(tor);
+    ball(0.23, mat.skin, -1.18, 0, 0, lying); cyl(0.24, 0.26, 0.16, mat.dark, -1.18, 0.2, 0, lying); }
+  const m1 = person("#e8e2d0", { sash: "#e8e2d0" }); m1.position.set(-2.2, 0, 1.3); m1.rotation.y = 0.5; wake.add(m1); figs.m1 = m1;
+  const m2 = person("#e8e2d0", { sash: "#e8e2d0" }); m2.position.set(2.3, 0, 1.3); m2.rotation.y = -0.5; wake.add(m2); figs.m2 = m2;
+  const brazier = cyl(0.32, 0.22, 0.34, M("#1a1510"), 1.7, 0.17, 1.6, wake);
+  const bf = new THREE.Group(); bf.position.set(1.7, 0.4, 1.6); wake.add(bf); figs.bf = bf;
+  const bf1 = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 14), mat.flame); bf.add(bf1); const bf2 = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 12), mat.flameIn); bf2.position.y = -0.05; bf.add(bf2);
+  const bl = new THREE.PointLight("#ff8a3a", 14, 7, 2); bl.position.set(1.7, 0.9, 1.7); wake.add(bl); figs.bl = bl;
+  // giấy và đồng tiền
+  figs.sheets = []; figs.coins = [];
+  for (let i = 0; i < 16; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.24), mat.sheet); p.castShadow = true; wake.add(p); figs.sheets.push(p);
+    const cn = cyl(0.13, 0.13, 0.035, mat.gold, 0, 0, 0, wake, 18); cn.rotation.x = Math.PI / 2; figs.coins.push(cn); }
+}
+const hs = (n, o) => { n.visible = o; };
+
+// ---------- máy quay ----------
+const L = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const camKeys = [
+  [0.0, [-1.5, 1.7, 11.5], [0.3, 1.5, 0]],
+  [6.4, [1.5, 2.0, 11.0], [0.8, 1.6, 0]],
+  [8.65, [3.0, 1.7, 8.0], [2.0, 1.1, 0.4]],
+  [11.45, [3.2, 1.6, 7.2], [2.2, 1.0, 0.5]],
+  [11.46, [SX, 2.2, 10.0], [SX, 1.5, 0]],
+  [14.55, [SX + 0.3, 2.1, 9.2], [SX, 1.4, 0]],
+  [19.1, [SX - 0.4, 2.3, 11.5], [SX, 1.2, 0]],
+  [24.0, [SX + 0.4, 2.2, 9.5], [SX, 1.5, 0]],
+  [28.3, [SX, 3.4, 13.5], [SX, 1.6, 0]],
+];
+function camAt(t) {
+  let i = 0; while (i < camKeys.length - 2 && t >= camKeys[i + 1][0]) i++;
+  const a = camKeys[i], b = camKeys[i + 1];
+  const k = b[0] - a[0] < 0.05 ? 1 : sm(prog(t, a[0], b[0]));
+  return { pos: L(a[1], b[1], k), look: L(a[2], b[2], k) };
+}
+
+// ---------- hoạt cảnh theo thời gian ----------
+function update(t) {
+  const inStreet = t < 11.45;
+  hs(street, inStreet); hs(stage3, !inStreet);
+  scene.background = new THREE.Color(inStreet ? "#17122a" : "#241810");
+  scene.fog = inStreet ? new THREE.FogExp2("#17122a", 0.028) : new THREE.FogExp2("#241810", 0.018);
+  const fl = 1 + noise2D(t * 8, 3, 5) * 0.12;
+  if (inStreet) {
+    // xe vào khung (0–1.4 s)
+    const p = sm(prog(t, 0, 1.6)); car.position.set(lerp(-9, 0, p), 0, 0); car.rotation.z = (1 - p) * 0.0;
+    car.children.forEach(() => {});
+    lampL.intensity = 60 * fl; lampR.intensity = 60 * (1 + noise2D(t * 8, 9, 5) * 0.12);
+    headLight.intensity = 9 * fl;
+    // tay và que diêm
+    const a = sm(prog(t, 6.4, 8.4));
+    arm.visible = t >= 6.4;
+    arm.position.set(lerp(6.2, 3.35, a) + Math.sin(t * 5) * 0.01 * (t > 8.4), lerp(1.1, 0.95, a), lerp(0.6, 0.75, a));
+    flameG.scale.set(1, 1 * (1 + noise2D(t * 11, 1, 3) * 0.22), 1);
+    flameG.rotation.z = noise2D(t * 7, 5, 3) * 0.12; matchLight.intensity = 5 * fl;
+  } else {
+    figs.fillS.intensity = 26 * fl;
+    // D
+    figs.stall.visible = t < 14.55; figs.wake.visible = t >= 14.55;
+    figs.stacks.forEach((g, i) => { const k = ease(prog(t, 11.7 + i * 0.14, 12.3 + i * 0.14)); g.scale.y = Math.max(0.001, k); });
+    figs.old.rotation.z = Math.sin(t * 2.2) * 0.02;
+    // E–F
+    const up = ease(prog(t, 19.3, 20.2));
+    figs.lying.rotation.z = -up * Math.PI / 2;
+    figs.m1.rotation.z = up * 0.18; figs.m2.rotation.z = -up * 0.18;
+    figs.m1.position.x = -2.2 - up * 0.25; figs.m2.position.x = 2.3 + up * 0.25;
+    figs.bf.scale.y = 1 + noise2D(t * 10, 2, 6) * 0.22; figs.bl.intensity = 14 * fl;
+    const sheetT0 = 16.6;
+    figs.sheets.forEach((s, i) => {
+      const t1 = (t < 19.1 ? sheetT0 : 19.5) + (i % 8) * 0.19 + (i >= 8 ? 0.1 : 0);
+      const u = prog(t, t1, t1 + 1.7);
+      s.visible = t >= 14.55 && u > 0 && u < 1 && !(t >= 19.1 && u > 0.45);
+      const ph = i * 1.7;
+      s.position.set(1.7 + Math.sin(u * 5 + ph) * 0.35 + (i - 8) * 0.04 * u, 0.5 + u * 2.5, 1.6 + Math.cos(u * 4 + ph) * 0.2);
+      s.rotation.set(u * 4 + ph, u * 3, u * 2); s.scale.setScalar(Math.min(1, u * 6) * (1 - u * 0.4));
+    });
+    figs.coins.forEach((cn, i) => {
+      const t1 = 19.9 + (i % 8) * 0.16 + (i >= 8 ? 0.08 : 0), u = prog(t, t1, t1 + 2.0);
+      cn.visible = u > 0 && u < 1 && t >= 19.1;
+      const ang = u * 7 + i;
+      cn.position.set(1.7 - u * 1.4 + Math.sin(ang) * 0.25, 0.7 + u * 3.0, 1.5 + Math.cos(ang) * 0.25);
+      cn.rotation.set(Math.PI / 2 + Math.sin(ang) * 0.6, ang, 0); cn.scale.setScalar(Math.min(1, u * 8) * (1 - Math.pow(u, 3) * 0.6));
+    });
+  }
+}
+
+// ---------- lớp 2D ----------
+function overlay(t) {
+  // dấu hỏi (câu 3)
+  if (t >= 8.9 && t < 11.45) {
+    const b = ease(prog(t, 8.9, 9.5)), out = 1 - prog(t, 11.1, 11.45);
+    const bounce = Math.sin(clamp((t - 8.9) / 0.9, 0, 1) * Math.PI) * -26;
+    c.save(); c.globalAlpha = out;
+    const s = 0.5 + b * 0.5;
+    const g = c.createRadialGradient(540, 470 + bounce, 20, 540, 470 + bounce, 260 * s);
+    g.addColorStop(0, "rgba(255,210,122,.55)"); g.addColorStop(1, "rgba(255,210,122,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(540, 470 + bounce, 260 * s, 0, 6.2832); c.fill();
+    c.restore();
+    st.drawText("?", 540, 470 + bounce, { size: 380 * s, weight: 900, color: "#ffd27a", align: "center", baseline: "middle", family: FONT, alpha: out, shadowBlur: 30, shadowColor: "rgba(255,150,60,.8)", role: "label" });
+  }
+  // con dấu (câu 7)
+  if (t >= 24.3) {
+    const s = prog(t, 24.3, 24.75), pop = s < 1 ? 2.6 - 1.6 * ease(s) : 1;
+    const out = 1 - prog(t, 27.45, 28.15);
+    c.save(); c.globalAlpha = clamp(s * 4, 0, 1) * out; c.translate(540, 520); c.rotate(-0.2); c.scale(pop, pop);
+    c.fillStyle = "rgba(170,35,28,.18)"; c.fillRect(-310, -92, 620, 184);
+    c.lineWidth = 12; c.strokeStyle = "#c9342a"; c.strokeRect(-310, -92, 620, 184); c.restore();
+    st.drawText("CHUYỆN KỂ", 540, 520, { size: 92, weight: 900, color: "#e0463a", align: "center", baseline: "middle", family: FONT, alpha: clamp(s * 4, 0, 1) * out, maxWidth: 560, role: "label" });
+    if (t > 25.9) st.drawText("KHÔNG PHẢI SỬ", 540, 1150, { size: 56, weight: 800, color: "#f3e9cf", align: "center", baseline: "middle", family: FONT, alpha: ease(prog(t, 25.9, 26.3)) * out, strokeColor: "#14110f", strokeWidth: 10, role: "label" });
+  }
+  // cắt cảnh: tối nhanh khi chuyển phố -> sân khấu, và tối dần cuối video
+  const dip = Math.max(0, 1 - Math.abs(t - 11.45) / 0.3);
+  const endFade = prog(t, 27.6, 28.3);
+  const a = Math.max(dip * 0.95, endFade);
+  if (a > 0) { c.fillStyle = `rgba(8,6,12,${a})`; c.fillRect(0, 0, W, H); }
+  // tối viền nhẹ
+  const g = c.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.45, H * 0.78);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+function caption(t) {
+  const cue = cues.find((q) => t >= q.start && t < q.end); if (!cue) return;
+  const a = Math.min(ease((t - cue.start) / 0.14), clamp((cue.end - t) / 0.1, 0, 1));
+  const size = 48, y = 1480;
+  c.save(); c.font = `700 ${size}px ${FONT}`; const w = Math.min(st.safe.w - 20, c.measureText(cue.text).width + 70); c.restore();
+  c.save(); c.globalAlpha = a; c.beginPath(); c.roundRect(W / 2 - w / 2, y - size, w, size * 1.9, 26);
+  c.fillStyle = "rgba(20,14,10,.82)"; c.fill(); c.lineWidth = 3; c.strokeStyle = "rgba(224,169,58,.8)"; c.stroke(); c.restore();
+  st.drawText(cue.text, W / 2, y, { size, weight: 700, color: "#f6ecd4", align: "center", baseline: "middle", family: FONT, alpha: a, maxWidth: w - 40, role: "caption" });
+}
+
+st.start((t) => {
+  update(t);
+  const k = camAt(t);
+  camera.position.set(...k.pos); camera.lookAt(...k.look);
+  // rung nhẹ cho đỡ cứng
+  camera.position.x += noise2D(t * 0.8, 1, 2) * 0.03; camera.position.y += noise2D(2, t * 0.8, 3) * 0.02;
+  renderer.render(scene, camera);
+  c.drawImage(renderer.domElement, 0, 0, W, H);
+  overlay(t); caption(t);
+});
+window.DUR = DUR;
+window.EXPLAINER_META = { id: "tap28-3d", title: "Chiếc xe hơi giấy · 3D", duration: DUR };
+</script>
+</body>
+</html>

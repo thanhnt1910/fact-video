@@ -269,7 +269,7 @@ def bg_yard(n, night=False):
     out += f'<path d="M-80 700 L120 600 L960 600 L1160 700Z" fill="{roof}" stroke="{edge}" stroke-width="6"/>'
     for k in range(14): out += f'<path d="M{-40+k*88} 612 L{-60+k*88} 696" stroke="{edge}" stroke-width="3" opacity=".4"/>'
     for x in (150, 780): out += f'<rect x="{x}" y="760" width="150" height="150" fill="{"#ffd488" if night else "#4a2a18"}" opacity="{".5" if night else ".85"}" stroke="{edge}" stroke-width="5"/><path d="M{x+75} 760 v150 M{x} 835 h150" stroke="{edge}" stroke-width="4"/>'
-    out += f'<rect x="450" y="780" width="180" height="260" fill="#3a1e10" stroke="{edge}" stroke-width="6"/><path d="M540 780 v260" stroke="{edge}" stroke-width="4"/><circle cx="520" cy="920" r="8" fill="#ffd24a"/><circle cx="560" cy="920" r="8" fill="#ffd24a"/>'
+    out += f'<rect x="450" y="710" width="180" height="330" fill="#3a1e10" stroke="{edge}" stroke-width="6"/><path d="M540 780 v260" stroke="{edge}" stroke-width="4"/><circle cx="520" cy="920" r="8" fill="#ffd24a"/><circle cx="560" cy="920" r="8" fill="#ffd24a"/>'
     out += '</g>'
     gr = '#4a3a34' if night else '#c9a574'; ln = '#2e221e' if night else '#9a7a50'
     near = f'<rect x="-300" y="1040" width="1680" height="1100" fill="{gr}"/><rect x="-300" y="1040" width="1680" height="20" fill="{ln}"/>'

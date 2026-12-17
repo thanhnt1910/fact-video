@@ -89,7 +89,9 @@ def act(n, a, d, name):
                 _mouth(uid, 'mf', ti); _head(uid, 7, ti, .6, 8)
             elif kindc in ('walkin', 'walkto'):
                 dx, dur = cue[2], cue[3]
-                if kindc == 'walkin': js(f"tl.from('#{uid}',{{x:{dx},duration:{dur},ease:'none'}},{ti:.2f});")
+                if kindc == 'walkin':
+                    js(f"tl.from('#{uid}',{{x:{dx},y:-30,duration:{dur},ease:'none'}},{ti:.2f});")
+                    js(f"tl.from('#{uid}_s',{{scale:{SCALES[uid] * .78:.3f},svgOrigin:'0 0',duration:{dur},ease:'none'}},{ti:.2f});")
                 else: js(f"tl.to('#{uid}',{{x:'+={dx}',duration:{dur},ease:'none'}},{ti:.2f});")
                 for j in range(max(1, int(dur / .34))):
                     tj = ti + j * .34

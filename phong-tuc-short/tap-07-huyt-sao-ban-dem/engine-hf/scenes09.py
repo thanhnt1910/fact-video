@@ -19,12 +19,12 @@ def bg_inn(n):
 BGS_NEW = {'vill': bg_vill, 'inn': bg_inn}
 
 def house(n, x, y, s, k, lit=False):
-    o = f'<polygon points="{x-170*s},{y-150*s} {x},{y-290*s} {x+170*s},{y-150*s}" fill="#4a3624" stroke="#1a0e08" stroke-width="5"/>'
-    o += f'<rect x="{x-130*s}" y="{y-150*s}" width="{260*s}" height="{150*s}" fill="#7a6048" stroke="#1a0e08" stroke-width="5"/>'
-    for j in range(5): o += f'<path d="M{x-130*s+j*65*s} {y-150*s} V{y}" stroke="#5a4430" stroke-width="3" opacity=".7"/>'
-    o += f'<rect x="{x-92*s}" y="{y-104*s}" width="{54*s}" height="{104*s}" fill="#2a1a10" stroke="#1a0e08" stroke-width="4"/>'
-    o += f'<circle id="s{n}_wg{k}" cx="{x+60*s}" cy="{y-84*s}" r="{110*s}" fill="url(#gGlow)" opacity="{.9 if lit else 0}"/>'
-    o += f'<rect id="s{n}_wn{k}" x="{x+30*s}" y="{y-112*s}" width="{62*s}" height="{54*s}" fill="#ffd488" stroke="#1a0e08" stroke-width="4" opacity="{.95 if lit else .1}"/>'
+    o = f'<polygon points="{x-170*s},{y-220*s} {x},{y-340*s} {x+170*s},{y-220*s}" fill="#4a3624" stroke="#1a0e08" stroke-width="5"/>'
+    o += f'<rect x="{x-130*s}" y="{y-220*s}" width="{260*s}" height="{220*s}" fill="#7a6048" stroke="#1a0e08" stroke-width="5"/>'
+    for j in range(5): o += f'<path d="M{x-130*s+j*65*s} {y-220*s} V{y}" stroke="#5a4430" stroke-width="3" opacity=".7"/>'
+    o += f'<rect x="{x-92*s}" y="{y-190*s}" width="{54*s}" height="{190*s}" fill="#2a1a10" stroke="#1a0e08" stroke-width="4"/>'
+    o += f'<circle id="s{n}_wg{k}" cx="{x+60*s}" cy="{y-140*s}" r="{110*s}" fill="url(#gGlow)" opacity="{.9 if lit else 0}"/>'
+    o += f'<rect id="s{n}_wn{k}" x="{x+30*s}" y="{y-170*s}" width="{62*s}" height="{58*s}" fill="#ffd488" stroke="#1a0e08" stroke-width="4" opacity="{.95 if lit else .1}"/>'
     return o
 def light(n, k, t): js(f"tl.to('#s{n}_wn{k}',{{opacity:.95,duration:.15}},{t:.2f});tl.to('#s{n}_wg{k}',{{opacity:.9,duration:.25}},{t:.2f});")
 def rings(n, x, y, a, d, col='#bfe0ff', cnt=3, cls='rg', R=120, sw=8):
@@ -87,14 +87,14 @@ def s_windows_light(n, a, d):
 # 3 Vì sao một tiếng huýt lại khiến người ta rùng mình đến vậy?
 @shot(3, 1.0)
 def s_q_shiver(n, a, d):
-    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(720, 420, '?', 280, '#ffd24a'))
-    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'720 340',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
+    c = bed(n, 290, 1010, 0) + U('manO', 720, 1040, 1.5) + G(n, 'q', txt(720, 640, '?', 280, '#ffd24a'))
+    js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'720 560',duration:.5,ease:'back.out(2.5)'}},{a+.4:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 4 Nhiều nhà Việt vẫn dặn con cháu, ban đêm đừng huýt sáo.
 @shot(4, 1.0)
 def s_warn_kid(n, a, d):
-    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 400)
-    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 400',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
+    c = U('manO', 230, 1040, 1.45) + U('kid', 840, 1040, 1.6) + mouthsign(n, 540, 560)
+    js(f"tl.from('#s{n}_ms',{{scale:.3,opacity:0,svgOrigin:'540 560',duration:.5,ease:'back.out(2)'}},{a+.9:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 5 Nghe thì nhỏ, mà lời dặn ấy gói đến bốn nỗi sợ.
 @shot(5, 1.0)
@@ -121,8 +121,8 @@ def s_ghosts_night(n, a, d):
 # 8 Tiếng huýt nghe như tiếng gọi, và gọi thì chúng sẽ vào nhà.
 @shot(8, 1.0)
 def s_call_in(n, a, d):
-    c = house(n, 790, 1040, 1.25, 0) + U('manO', 200, 1040, 1.4)
-    c += rings(n, 255, 720, a + .3, d * .7, '#bfe0ff', 3, 'rg', 90, 8)
+    c = house(n, 770, 1040, 1.75, 0) + U('manO', 200, 1040, 1.5)
+    c += rings(n, 255, 820, a + .3, d * .7, '#bfe0ff', 3, 'rg', 90, 8)
     c += G(n, 'gh', U('ghostF', 470, 930, .85, ' opacity=".65"'))
     js(f"tl.fromTo('#s{n}_gh',{{x:0,opacity:.65}},{{x:230,opacity:0,duration:{d*.45:.2f},ease:'power1.in'}},{a+d*.45:.2f});")
     light(n, 0, a + d * .8)
@@ -142,8 +142,8 @@ def s_fear2(n, a, d):
 # 11 Có người cho rằng tiếng huýt giống tiếng gọi rắn, huýt đêm là mời rắn vào nhà.
 @shot(11, 1.0)
 def s_snake_come(n, a, d):
-    c = house(n, 800, 1040, 1.2, 0) + U('manO', 170, 1040, 1.4) + snake(n, 280, 1000, .7)
-    c += rings(n, 225, 720, a + .3, d * .5, '#bfe0ff', 3, 'rg', 90, 8)
+    c = house(n, 770, 1040, 1.75, 0) + U('manO', 170, 1040, 1.5) + snake(n, 280, 1000, .7)
+    c += rings(n, 225, 820, a + .3, d * .5, '#bfe0ff', 3, 'rg', 90, 8)
     js(f"tl.fromTo('#s{n}_sn',{{x:0,opacity:0}},{{x:300,opacity:1,duration:{d*.7:.2f},ease:'sine.inOut'}},{a+d*.3:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'vill'
 # 12 Nhà quê xưa mái thấp, vách mỏng, nghe tới đó ai chẳng rợn.
@@ -162,7 +162,7 @@ def s_fear3(n, a, d):
 # 14 Người ta kể rằng huýt sáo giữa đêm là mật hiệu của kẻ trộm.
 @shot(14, 1.0)
 def s_signal(n, a, d):
-    c = house(n, 560, 1040, 1.0, 0) + G(n, 't1', thief(140, 1040, 1.5)) + G(n, 't2', thief(960, 1040, 1.5))
+    c = house(n, 560, 1040, 1.0, 0) + G(n, 't1', thief(140, 1040, 1.1)) + G(n, 't2', thief(960, 1040, 1.1))
     c += rings(n, 190, 760, a + .3, d * .7, '#bfe0ff', 3, 'rg', 80, 8)
     js(f"tl.from('#s{n}_t1',{{x:-300,duration:.6}},{a:.2f});tl.from('#s{n}_t2',{{x:300,duration:.6}},{a+.2:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'vill'
@@ -213,22 +213,22 @@ def s_baby_wake(n, a, d):
 @shot(19, 1.0)
 def s_dont_noise(n, a, d):
     c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(500, 520, '!', 130, '#d63a2a'))
-    js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
+    c += G(n, 'bb', '<g transform="translate(480,780) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(480, 700, '!', 130, '#d63a2a'))
+    js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'480 780',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard'
 # 20 Dặn "coi chừng gọi ma vào nhà" thì đứa nhỏ nào cũng nhớ.
 @shot(20, 1.0)
 def s_ghost_warn(n, a, d):
     c = U('ba', 230, 1040, 1.45) + U('kid', 830, 1040, 1.6)
-    c += G(n, 'bb', '<g transform="translate(500,600) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 500, 600, .42, ' opacity=".8"'))
-    js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'430 600',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
+    c += G(n, 'bb', '<g transform="translate(480,780) scale(2)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', 480, 765, .42, ' opacity=".8"'))
+    js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'480 780',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'hold', '540 800'); return c, 'yard_night'
 # 21 Có lẽ vì vậy mà lời dặn này sống lâu đến thế.
 @shot(21, 1.0)
 def s_generations(n, a, d):
     c = U('manO', 200, 1040, 1.3) + U('manW', 540, 1040, 1.3) + U('kid', 880, 1040, 1.5)
     for k, x in enumerate((200, 540, 880)):
-        c += G(n, f'b{k}', f'<g transform="translate({x},500) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 500, .3, ' opacity=".8"'))
+        c += G(n, f'b{k}', f'<g transform="translate({x},690) scale(1.4)"><use href="#bubbleS" x="0" y="0"/></g>' + U('ghostF', x, 690, .3, ' opacity=".8"'))
         pop(n, f'b{k}', a + .3 + k * d * .25, .4, 30)
     cam(n, a, d, 'in', '540 800'); return c, 'yard'
 # 22 "có thờ có thiêng, có kiêng có cử"
@@ -261,22 +261,22 @@ def s_final_wave(n, a, d):
 # 26 Nhà bạn có kiêng huýt sáo ban đêm không?
 @shot(26, 1.0)
 def s_ask_house(n, a, d):
-    c = house(n, 540, 1040, 1.9, 0, True) + G(n, 'q', txt(540, 420, '?', 300, '#ffd24a'))
+    c = house(n, 540, 1040, 1.6, 0, True) + G(n, 'q', txt(540, 420, '?', 300, '#ffd24a'))
     js(f"tl.from('#s{n}_q',{{scale:.2,opacity:0,svgOrigin:'540 360',duration:.5,ease:'back.out(2.5)'}},{a+.3:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'vill'
 # 27 Ông bà bạn dặn thế nào?
 @shot(27, 1.0)
 def s_ask_elders(n, a, d):
-    c = U('manO', 380, 1040, 1.55) + G(n, 'bb', '<g transform="translate(760,720) scale(2.4)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(760, 640, '?', 150, '#d63a2a'))
+    c = U('manO', 380, 1040, 1.55) + G(n, 'bb', '<g transform="translate(760,820) scale(2.4)"><use href="#bubbleS" x="0" y="0"/></g>' + txt(760, 740, '?', 150, '#d63a2a'))
     js(f"tl.from('#s{n}_bb',{{scale:.4,opacity:0,svgOrigin:'700 760',duration:.4,ease:'back.out(2)'}},{a+.3:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'inn'
 # 28 Bình luận cho mình biết.
 @shot(28, 1.0)
 def s_end_comment(n, a, d):
     c = U('manO', 540, 1040, 1.3)
-    c += f'<g id="s{n}_bb"><rect x="190" y="360" width="700" height="190" rx="50" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><polygon points="500,548 560,548 520,620" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><rect x="496" y="542" width="70" height="14" fill="#fff3d6"/>'
-    c += '<text x="540" y="475" text-anchor="middle" font-size="86" font-weight="900" fill="#4a1814" font-family="Noto Sans,sans-serif">Bình luận nhé!</text></g>'
-    js(f"tl.from('#s{n}_bb',{{scale:.5,opacity:0,svgOrigin:'540 600',duration:.5,ease:'back.out(2)'}},{a+.4:.2f});")
+    c += f'<g id="s{n}_bb"><rect x="190" y="500" width="700" height="190" rx="50" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><polygon points="500,688 560,688 520,760" fill="#fff3d6" stroke="#6b3a1c" stroke-width="8"/><rect x="496" y="682" width="70" height="14" fill="#fff3d6"/>'
+    c += '<text x="540" y="615" text-anchor="middle" font-size="86" font-weight="900" fill="#4a1814" font-family="Noto Sans,sans-serif">Bình luận nhé!</text></g>'
+    js(f"tl.from('#s{n}_bb',{{scale:.5,opacity:0,svgOrigin:'540 740',duration:.5,ease:'back.out(2)'}},{a+.4:.2f});")
     cam(n, a, d, 'in', '540 800'); return c, 'yard_night'
 
 PLAN = [(0, 1.0, 's_vill_night', 0), (1, 1.0, 's_whistle_wave', 0), (2, 1.0, 's_windows_light', 0), (3, 1.0, 's_q_shiver', 0), (4, 1.0, 's_warn_kid', 0),

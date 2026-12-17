@@ -6,6 +6,7 @@ exec(_src, _ns)
 OLc = _ns['OL']
 _gdefs = _ns['defs']().replace('<defs>', '').replace('</defs>', '')
 DEFS += _gdefs
+SCALES = {}
 PKINDS = ('manO', 'manW', 'kid', 'ba')
 _CS = {
  'manO': dict(fill='url(#g_ong)', cuff='#e8dcc0', pants='#e8e2d6', hb='ong_b', hf='ong_f', sc=1.0, sandal='#3a2a22', tired=True, beard=True),
@@ -28,7 +29,7 @@ def _legsvg(cx, c):
             f'<path d="M{cx-24} -12 Q{cx} -30 {cx+26} -12 L{cx+28} 2 L{cx-26} 2Z" fill="{c["sandal"]}" stroke="{OLc}" stroke-width="4" stroke-linejoin="round"/>')
 def person(i, x, y, s):
     _PCNT[0] += 1; uid = f'pp{_PCNT[0]}'; c = _CS[i]
-    PEOPLE.append((uid, i, x, y, s))
+    PEOPLE.append((uid, i, x, y + 30, s))
     ey = -366
     hb = _ns[c['hb']](0, -376); hf = _ns[c['hf']](0, -376)
     beard = _ns['ong_beard'](0, -376) if c['beard'] else ''
@@ -51,7 +52,7 @@ def person(i, x, y, s):
                  f'<ellipse cx="{sg*74}" cy="-108" rx="17" ry="19" fill="url(#g_face)" stroke="{OLc}" stroke-width="4"/></g>')
     bodyp = (f'<rect x="-18" y="-282" width="36" height="34" fill="#f1d2b4" stroke="{OLc}" stroke-width="4"/>'
              f'<path d="M-66 -250 Q-80 -150 -66 -84 Q0 -68 66 -84 Q80 -150 66 -250 Q0 -272 -66 -250Z" fill="{c["fill"]}" stroke="{OLc}" stroke-width="4.5" stroke-linejoin="round"/>' + _acc(i))
-    sc = s * .76 * c['sc']
-    return (f'<g id="{uid}" transform="translate({x},{y}) scale({sc})"><ellipse cx="0" cy="4" rx="96" ry="14" fill="#3a2410" opacity=".22"/>'
+    sc = s * .46 * c['sc']; SCALES[uid] = sc
+    return (f'<g id="{uid}" transform="translate({x},{y + 30})"><g id="{uid}_s" transform="scale({sc})"><ellipse cx="0" cy="4" rx="96" ry="14" fill="#3a2410" opacity=".22"/>'
             f'<g id="{uid}_lL">{_legsvg(-30, c)}</g><g id="{uid}_lR">{_legsvg(30, c)}</g>'
-            f'<g id="{uid}_t">{bodyp}{arms}<g id="{uid}_h">{head}</g></g></g>')
+            f'<g id="{uid}_t">{bodyp}{arms}<g id="{uid}_h">{head}</g></g></g></g>')

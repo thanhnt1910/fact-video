@@ -803,6 +803,110 @@ def s_end_comment(n, a, d):
 
 PLAN = [(i, 1.0, f, 0) for i, f in enumerate(['s_two_ways','s_ba_banana','s_me_bag','s_kid_ask','s_ngu_hanh','s_chuoi_hand','s_buoi_vang','s_picture','s_me_south','s_chui','s_cam_quyt','s_ba_oh','s_each_place','s_kid_ask2','s_me_read','s_sentence','s_map_words','s_kid_laugh','s_wish','s_ba_move','s_each_house','s_together','s_last_fruit','s_full','s_ask','s_end_comment'])]
 def peeled(f): return f
+
+# ===== bản dựng lại: người đi, mang quả, đặt lên mâm đúng lúc lời kể =====
+def bag(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-60 0 Q-70 -90 -34 -120 L34 -120 Q70 -90 60 0Z" fill="#b8905a" stroke="#3a2410" stroke-width="6" stroke-linejoin="round"/>'
+            '<path d="M-34 -120 Q0 -92 34 -120" fill="#8a6a3a" stroke="#3a2410" stroke-width="5"/><path d="M-30 -112 Q0 -140 30 -112" stroke="#d8b878" stroke-width="6" fill="none"/></g>')
+def carry(n, tag, a, t, dx, dur):   # quả đi cùng người
+    js(f"tl.from('#s{n}_{tag}',{{x:{dx},duration:{dur},ease:'none'}},{a+t:.2f});")
+def moveto(n, tag, a, t, dx, dy, dur=.6, rot=0):
+    js(f"tl.to('#s{n}_{tag}',{{x:{dx},y:{dy},rotation:{rot},svgOrigin:'540 900',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
+def flyfrom(n, tag, a, t, fx, fy, dur=.7):
+    js(f"tl.from('#s{n}_{tag}',{{x:{fx},y:{fy},opacity:0,duration:{dur},ease:'power2.out'}},{a+t:.2f});")
+def appear(n, tag, a, t):
+    js(f"tl.set('#s{n}_{tag}',{{opacity:0}},{a:.2f});tl.set('#s{n}_{tag}',{{opacity:1}},{a+t:.2f});")
+
+@shot(0)
+def s_two_ways(n, a, d):
+    c = U('ba', 170, 1040, 1.5) + U('me', 910, 1040, 1.5) + G(n, 'tb', table(540, 950, 360)) + G(n, 'bn', fruit('chuoi', 170, 985, .6)) + G(n, 'bag', bag(910, 1000, .9)) + G(n, 'bu', fruit('buoi', 170, 985, .5))
+    carry(n, 'bn', a, .2, -450, 1.8); moveto(n, 'bn', a, 2.6, 370, -75, .7)
+    carry(n, 'bag', a, .6, 450, 1.8)
+    appear(n, 'bu', a, 5.0); moveto(n, 'bu', a, 5.4, 370, -150, .7)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(1)
+def s_ba_banana(n, a, d):
+    c = U('ba', 150, 1040, 1.6) + G(n, 'tb', table(540, 950, 560)) + G(n, 'ch', fruit('chuoi', 540, 910, 1.5)) + G(n, 'bu', fruit('buoi', 540, 770, 1.3)) + plaque(n, 540, 520, 'CHUỐI Ở DƯỚI', 1.0, 'pq', 620, 140, 66)
+    flyfrom(n, 'ch', a, .3, -330, 80, .8); flyfrom(n, 'bu', a, d * .5, -330, 220, .8); pop(n, 'pq', a + .6, .4, 30)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(2)
+def s_me_bag(n, a, d):
+    ks = ['mangcau', 'sung', 'dua', 'dudu', 'xoai']; xs = [480, 560, 640, 720, 800]
+    c = U('ba', 110, 1040, 1.5) + U('me', 960, 1040, 1.6) + G(n, 'tb', table(540, 950, 640)) + fruit('chuoi', 330, 915, .8) + fruit('buoi', 330, 850, .7) + G(n, 'bag', bag(960, 1000, 1.0))
+    for i, k in enumerate(ks):
+        c += G(n, f'f{i}', fruit(k, xs[i], 900, .62)); flyfrom(n, f'f{i}', a, 1.2 + i * .8, 960 - xs[i], 90, .7)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(3)
+def s_kid_ask(n, a, d):
+    c = U('ba', 160, 1040, 1.5) + U('kid', 540, 1040, 1.7) + U('me', 920, 1040, 1.5) + G(n, 'q', txt(540, 560, '?', 280, '#ffd24a'))
+    pop(n, 'q', a + 1.8, .5, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(5)
+def s_chuoi_hand(n, a, d):
+    c = '<circle cx="540" cy="860" r="380" fill="url(#gGlow)" opacity=".5"/>' + U('ba', 150, 1040, 1.5) + G(n, 'tb', table(540, 950, 620)) + G(n, 'ch', fruit('chuoi', 540, 920, 1.7)) + G(n, 'a', fruit('mangcau', 440, 810, .8)) + G(n, 'b', fruit('buoi', 540, 790, .9)) + G(n, 'c', fruit('quyt', 650, 820, .9)) + plaque(n, 540, 500, 'BÌNH AN, ĐÙM BỌC', 1.0, 'pq', 760, 140, 64)
+    for i, tg in enumerate('abc'): flyfrom(n, tg, a, .6 + i * 1.3, -250, 180, .7)
+    pop(n, 'pq', a + .3, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(6)
+def s_buoi_vang(n, a, d):
+    c = '<circle cx="540" cy="800" r="360" fill="url(#gGlow)" opacity=".7"/>' + U('ba', 140, 1040, 1.5) + G(n, 'tb', table(540, 950, 560)) + G(n, 'bu', fruit('buoi', 540, 800, 2.4)) + plaque(n, 540, 470, 'VÀNG LÀ HÀNH THỔ', 1.0, 'pq', 760, 140, 64)
+    flyfrom(n, 'bu', a, .4, -380, 120, .9); pop(n, 'pq', a + 1.2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(7)
+def s_picture(n, a, d):
+    c = U('kid', 300, 1040, 1.7) + U('ba', 800, 1040, 1.5) + G(n, 'tb', table(540, 950, 340)) + pl_fruits(n, 'fr', 540, 910, [('chuoi', 0, 6, .8), ('buoi', 0, -50, .7), ('quyt', -70, -10, .6), ('mangcau', 70, -10, .6)], 1.0)
+    cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(8)
+def s_me_south(n, a, d):
+    c = U('kid', 110, 1040, 1.7) + U('ba', 980, 1040, 1.5) + U('me', 720, 1040, 1.6) + G(n, 'tb', table(400, 950, 340)) + G(n, 'ch', fruit('chuoi', 400, 910, .9)) + G(n, 'bu', fruit('buoi', 400, 840, .8)) + plaque(n, 540, 470, 'MIỀN NAM', 1.0, 'pq', 520, 140, 80)
+    moveto(n, 'ch', a, 2.2, 290, 80, .7); pop(n, 'pq', a + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(9)
+def s_chui(n, a, d):
+    c = U('me', 880, 1040, 1.5) + U('kid', 160, 1040, 1.6) + G(n, 'ch', fruit('chuoi', 540, 760, 1.8)) + plaque(n, 540, 470, 'CHÚI NHỦI', 1.0, 'pq', 560, 150, 84)
+    js(f"tl.to('#s{n}_ch',{{y:240,rotation:70,svgOrigin:'540 760',duration:{d*.5:.2f},ease:'power2.in'}},{a+.6:.2f});")
+    pop(n, 'pq', a + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(10)
+def s_cam_quyt(n, a, d):
+    c = U('me', 540, 1040, 1.7) + G(n, 'f1', fruit('quyt', 330, 800, 2.4)) + G(n, 'f2', fruit('cam', 760, 800, 2.4)) + plaque(n, 540, 470, 'QUÝT LÀM CAM CHỊU', 1.0, 'pq', 860, 140, 66)
+    js(f"tl.to('#s{n}_f1',{{x:140,duration:.5,ease:'power2.in'}},{a+d*.5:.2f});tl.to('#s{n}_f2',{{rotation:12,y:20,duration:.6}},{a+d*.55:.2f});")
+    pop(n, 'pq', a + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(11)
+def s_ba_oh(n, a, d):
+    c = U('ba', 540, 1040, 1.8) + U('kid', 180, 1040, 1.6) + U('me', 900, 1040, 1.5) + G(n, 'q', txt(540, 520, '!', 280, '#ffd24a'))
+    pop(n, 'q', a + .3, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(12)
+def s_each_place(n, a, d):
+    c = U('ba', 90, 1040, 1.4) + U('me', 990, 1040, 1.4) + G(n, 'tb', table(540, 960, 1000)) + pl_fruits(n, 'A', 290, 920, NORTH, 1.0) + pl_fruits(n, 'B', 790, 930, SOUTH5, .95) + plaque(n, 290, 520, 'BẮC', 1.0, 'pq1', 260, 130, 70) + plaque(n, 790, 520, 'NAM', 1.0, 'pq2', 260, 130, 70)
+    pop(n, 'A', a + .3, .5, 40); pop(n, 'B', a + d * .5, .5, 40); pop(n, 'pq1', a + .4, .4, 30); pop(n, 'pq2', a + d * .5 + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(13)
+def s_kid_ask2(n, a, d):
+    c = U('kid', 330, 1040, 1.8) + U('me', 830, 1040, 1.5) + G(n, 'tb', table(580, 950, 300)) + pl_fruits(n, 'B', 580, 930, SOUTH5, .6) + G(n, 'q', txt(330, 600, '?', 240, '#ffd24a'))
+    pop(n, 'q', a + 1.4, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(19)
+def s_ba_move(n, a, d):
+    c = U('ba', 340, 1040, 1.5) + U('me', 930, 1040, 1.5) + G(n, 'tb', table(540, 950, 360)) + G(n, 'ch', fruit('chuoi', 540, 910, 1.0)) + G(n, 'su', fruit('sung', 540, 800, 1.0))
+    moveto(n, 'ch', a, 2.0, 110, 0, .8); pop(n, 'su', a + d * .6, .5, -60); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(20)
+def s_each_house(n, a, d):
+    c = ''
+    for i, x in enumerate((200, 540, 880)):
+        c += house(n, x, 900, .8, i, True) + G(n, f'p{i}', fruit(['chuoi', 'xoai', 'buoi'][i], x, 960, .5))
+        pop(n, f'p{i}', a + .3 + i * d * .2, .4, 40)
+    c += U('ba', 120, 1040, 1.1) + U('kid', 960, 1040, 1.2) + plaque(n, 540, 470, 'MỖI NHÀ MỘT KHÁC', 1.0, 'pq', 820, 140, 66)
+    pop(n, 'pq', a + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(21)
+def s_together(n, a, d):
+    c = U('ba', 150, 1040, 1.5) + U('kid', 380, 1040, 1.7) + U('me', 930, 1040, 1.5) + G(n, 'tb', table(650, 950, 320)) + pl_fruits(n, 'fr', 650, 910, [('chuoi', 0, 6, .7), ('buoi', 0, -50, .6)], 1.0) + G(n, 'q1', fruit('quyt', 600, 890, .5)) + G(n, 's1', fruit('sung', 710, 890, .5))
+    flyfrom(n, 'q1', a, .5, -430, 90, .7); flyfrom(n, 's1', a, 1.6, 220, 90, .7); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(22)
+def s_last_fruit(n, a, d):
+    c = U('kid', 450, 1040, 1.9) + G(n, 'tb', table(720, 950, 440)) + pl_fruits(n, 'fr', 720, 910, [('chuoi', 0, 6, .9), ('buoi', 0, -50, .8), ('dudu', -110, -10, .7), ('mangcau', 110, -10, .7)], 1.0) + G(n, 'lf', fruit('xoai', 450, 940, .8))
+    carry(n, 'lf', a, .2, -450, 1.6); moveto(n, 'lf', a, 2.6, 270, -150, .8); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(23)
+def s_full(n, a, d):
+    c = '<circle cx="540" cy="780" r="420" fill="url(#gGlow)" opacity=".7"/>' + U('ba', 110, 1040, 1.3) + U('kid', 300, 1040, 1.5) + U('me', 970, 1040, 1.3) + G(n, 'tb', table(640, 950, 600)) + pl_fruits(n, 'fr', 640, 885, [('chuoi', 0, 20, .9), ('buoi', 0, -45, .8), ('mangcau', -130, -10, .7), ('sung', -70, 0, .7), ('dua', 130, -10, .7), ('dudu', 75, -20, .7), ('xoai', 0, -110, .75)], 1.2)
+    pop(n, 'fr', a + .2, .6, 40); cam(n, a, d, 'in', '540 800'); return c, 'yard'
+@shot(24)
+def s_ask(n, a, d):
+    c = U('kid', 190, 1040, 1.6) + pl_fruits(n, 'fr', 600, 900, [('chuoi', 0, 20, 1.0), ('buoi', 0, -40, .9), ('mangcau', -130, 0, .9), ('sung', 130, 0, .9)], 1.2) + plaque(n, 540, 500, 'MÂM QUẢ NHÀ BẠN?', 1.0, 'pq', 860, 160, 70) + G(n, 'q', txt(880, 760, '?', 220, '#ffd24a'))
+    pop(n, 'pq', a + .3, .4, 30); pop(n, 'q', a + d * .5, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'yard'
 _FN = {f.__name__: (f, dy) for r, w, f, dy in SCENES}
 SCENES = []
 for r, w, nm, pl in PLAN:
@@ -816,20 +920,29 @@ BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda 
 # ---------- diễn xuất ----------
 # tên cảnh -> {chỉ số người: [(giây tương đối so với đầu cảnh, hành động, ...)]}
 MOODS = {
- 's_two_ways': {0: [(.4, 'talk', 3), (2.5, 'offer', 2)], 1: [(.6, 'no')]},
- 's_me_bag': {0: [(.3, 'smile'), (1.0, 'offer', 2)]},
- 's_kid_ask': {0: [(.3, 'think')], 1: [(.4, 'talk', 3)], 2: [(.5, 'think')]},
- 's_ngu_hanh': {0: [(.3, 'talk', 5)]},
- 's_picture': {0: [(.4, 'nod', 2)], 1: [(.5, 'smile')]},
- 's_me_south': {0: [(.4, 'think')], 1: [(.4, 'think')], 2: [(.3, 'talk', 6)]},
+ 's_two_ways': {0: [(.2, 'walkin', -280, 1.8), (2.5, 'offer', 1.0), (5.3, 'offer', 1.0)], 1: [(.6, 'walkin', 1360, 1.8), (6.0, 'think'), (8.0, 'no')]},
+ 's_ba_banana': {0: [(.2, 'offer', 1.0), (2.2, 'offer', 1.0)]},
+ 's_me_bag': {0: [(.5, 'smile'), (3.0, 'nod', 2)], 1: [(.4, 'offer', 5.0), (1.0, 'talk', 3)]},
+ 's_kid_ask': {0: [(.3, 'think')], 1: [(.1, 'walkin', -420, 1.4), (1.8, 'talk', 3)], 2: [(.5, 'think')]},
+ 's_ngu_hanh': {0: [(.3, 'talk', 6), (1.2, 'offer', 1.5), (4.5, 'offer', 1.5)]},
+ 's_chuoi_hand': {0: [(.4, 'offer', 1.0), (1.7, 'offer', 1.0), (3.0, 'offer', 1.0)]},
+ 's_buoi_vang': {0: [(.3, 'offer', 1.5), (2.5, 'smile')]},
+ 's_picture': {0: [(.1, 'walkin', 0, 1.3), (2.0, 'nod', 2)], 1: [(.5, 'smile')]},
+ 's_me_south': {0: [(.4, 'think')], 1: [(.4, 'think')], 2: [(.3, 'talk', 3), (1.7, 'offer', 1.2)]},
+ 's_chui': {0: [(.3, 'talk', 5)], 1: [(.6, 'think')]},
+ 's_cam_quyt': {0: [(.2, 'talk', 3), (1.5, 'no')]},
  's_ba_oh': {0: [(.3, 'surprise'), (1.5, 'smile')], 1: [(.6, 'smile')], 2: [(.5, 'smile')]},
- 's_kid_ask2': {0: [(.3, 'talk', 3)], 1: [(.8, 'think')]},
- 's_me_read': {0: [(.3, 'talk', 8)]},
+ 's_each_place': {0: [(.5, 'offer', 1.2), (1.8, 'talk', 3)], 1: [(1.9, 'offer', 1.2), (2.2, 'talk', 3)]},
+ 's_kid_ask2': {0: [(.1, 'walkin', 0, 1.1), (1.5, 'talk', 3)], 1: [(.8, 'think')]},
+ 's_me_read': {0: [(.3, 'talk', 8), (.5, 'offer', 1.0), (2.3, 'offer', 1.0), (4.1, 'offer', 1.0), (5.9, 'offer', 1.0)]},
  's_kid_laugh': {0: [(.3, 'hop', 3)], 1: [(.5, 'smile')], 2: [(.5, 'smile')]},
  's_wish': {0: [(.3, 'talk', 5)], 1: [(.5, 'nod', 2)], 2: [(.8, 'nod', 2)]},
- 's_ba_move': {0: [(.4, 'nod', 2), (1.2, 'offer', 1.5)], 1: [(.6, 'smile')]},
- 's_together': {0: [(.3, 'smile')], 1: [(.5, 'hop', 2)], 2: [(.7, 'smile')]},
- 's_last_fruit': {0: [(.3, 'hop', 2)]},
+ 's_ba_move': {0: [(.1, 'walkin', -60, 1.4), (1.7, 'offer', 1.5)], 1: [(.6, 'smile')]},
+ 's_each_house': {0: [(.2, 'walkto', 420, 3.2)], 1: [(.2, 'walkto', -420, 3.2)]},
+ 's_together': {0: [(.3, 'offer', 1.0)], 1: [(.5, 'hop', 2)], 2: [(1.4, 'offer', 1.0)]},
+ 's_last_fruit': {0: [(.2, 'walkin', 0, 1.6), (2.0, 'hop', 2)]},
+ 's_full': {0: [(.4, 'smile')], 1: [(.5, 'hop', 2)], 2: [(.7, 'smile')]},
+ 's_ask': {0: [(.3, 'think'), (1.5, 'smile')]},
  's_end_comment': {0: [(.3, 'talk', 4), (.6, 'wave', 3)]},
 }
 def _leg(uid, side, ang, t, dur=.17):

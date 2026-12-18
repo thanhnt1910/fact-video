@@ -18,4 +18,4 @@ Quê bạn có chuyện đi đêm nào được kể lại không? Bình luận 
 **3 câu bình luận gài tương tác:**
 1. Đi đêm mà thấy mình lạc, bạn sẽ chọn gì làm mốc, ánh đèn hay cây to?
 2. Nhà bạn còn ai dặn nắm ngón cái khi đi đêm không?
-3. Mất điện mà ngồi hiên nghe bà kể chuyện, ai từng rụt cổ như bé giơ tay nào.
+3. Tối ngồi hiên nghe bà kể chuyện ma, ai từng rụt cổ như bé giơ tay nào.

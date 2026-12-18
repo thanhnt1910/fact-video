@@ -59,7 +59,7 @@ cricket = lambda t0, d, g: [put(sf, np.sin(2 * np.pi * 4300 * np.arange(int(SR *
 cricket(0.6, TOTAL - 2, .03)
 for r, a, d, name in T['plan']:
     if name == 's_thap_den': put(sf, hiss(.8), a + 1.2, .25)
-    if name == 's_dien_co': put(sf, thud(120, .25), a + .4, .35); put(sf, clink(1800, .5), a + .45, .2)
+    if name == 's_anh_den': put(sf, hiss(.8), a + .4, .25); put(sf, clink(1800, .5), a + 1.2, .2)
     if name == 's_may_che': put(sf, whoosh(1.2), a + .2, .3)
     if name in ('s_nuoc_tieu',):
         for k in range(3): put(sf, pop_(), a + d * .3 + k * .35, .25)

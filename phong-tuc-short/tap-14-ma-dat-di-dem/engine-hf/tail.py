@@ -25,7 +25,7 @@ MOODS = {
  's_chi_ke_lai': {0: [(.3, 'smile'), (1.2, 'talk', 3), (D(9) * .55, 'no')], 1: [(.6, 'nod', 2)]},
  's_nam_ngon_cai': {0: [(.1, 'walkto', 780, D(10) * .9)]},
  's_me_ve': {0: [(.4, 'think')], 1: [(.5, 'smile')], 2: [(.2, 'walkin', 1400, 1.6), (2.0, 'smile'), (2.6, 'talk', 4), (3.6, 'offer', 1.2)]},
- 's_nghien_cuu': {0: [(.3, 'walkto', 590, D(12) * .8)], 1: [(.5, 'talk', 3), (1.5, 'offer', 1.0)]},
+ 's_nghien_cuu': {0: [(.3, 'walkto', 690, D(12) * .8)]},
  's_thay_nang': {0: [(.2, 'walkto', 770, D(13) * .85)]},
  's_may_che': {0: [(.3, 'walkto', 1000, D(14) * .5)], 1: [(D(14) * .6, 'walkin', -300, D(14) * .3)]},
  's_dem_toi_mo': {0: [(.4, 'think'), (D(15) * .5, 'no')]},
@@ -33,9 +33,9 @@ MOODS = {
  's_ma_dua': {0: [(.3, 'talk', 8), (D(17) * .35, 'offer', 1.2)], 1: [(.8, 'nod', 2)], 2: [(1.0, 'think')]},
  's_dung_lai': {0: [(.3, 'talk', 3), (D(18) * .4, 'offer', 1.0)], 1: [(.1, 'walkin', -300, D(18) * .3), (D(18) * .42, 'surprise')]},
  's_chon_moc': {0: [(.3, 'nod', 2), (D(19) * .4, 'walkto', 380, D(19) * .45)]},
- 's_dinh_vi': {0: [(.3, 'offer', 1.0)], 1: [(.2, 'walkin', 1400, D(20) * .7)]},
- 's_den_pin': {0: [(.3, 'offer', 1.0), (D(21) * .35, 'nod', 2)], 1: [(D(21) * .45, 'smile')]},
- 's_dien_co': {0: [(.8, 'smile')], 1: [(.6, 'surprise'), (1.4, 'hop', 2)]},
+ 's_xep_da': {0: [(.3, 'offer', 1.0), (D(20) * .5, 'nod', 2)], 1: [(.3, 'talk', 4), (D(20) * .4, 'offer', 1.2)]},
+ 's_den_bao': {0: [(.3, 'offer', 1.0), (D(21) * .35, 'nod', 2)], 1: [(D(21) * .45, 'smile')]},
+ 's_anh_den': {0: [(.8, 'smile')], 1: [(.9, 'surprise'), (1.8, 'smile')]},
  's_vao_nha': {0: [(.3, 'walkto', 370, D(23) * .7)], 1: [(.3, 'walkto', 370, D(23) * .7), (D(23) * .3, 'smile')]},
  's_que_ban': {0: [(.3, 'talk', 4), (1.5, 'think')], 1: [(.8, 'smile')]},
  's_binh_luan': {0: [(.3, 'talk', 3), (.5, 'wave', 3)], 1: [(.5, 'wave', 3)]},
@@ -114,7 +114,7 @@ def act(n, a, d, name):
                     _leg(uid, 'L', 22 if j % 2 == 0 else -22, tj); _leg(uid, 'R', -22 if j % 2 == 0 else 22, tj)
                 _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3); _leg(uid, 'L', 0, ti + dur, .2); _leg(uid, 'R', 0, ti + dur, .2)
             elif kindc == 'shrink': _head(uid, 0, ti, .4, 14); _torso(uid, ti, scaleY=.965, dur=.4); _mouth(uid, 'mf', ti)
-            elif kindc == 'nose': _head(uid, -12, ti, .3, 2); _mouth(uid, 'mf', ti); _brow(uid, 3, ti)
+            elif kindc == 'nose': _head(uid, -8, ti, .3, 2); _mouth(uid, 'mf', ti); _brow(uid, 3, ti); _arm(uid, 'R', 150, ti, .35)
             elif kindc == 'lie': pass
     if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])

@@ -241,8 +241,7 @@ def bg_hien(n):
     out += f'<path d="M-80 640 L120 510 L960 510 L1160 640Z" fill="#241a16" stroke="{edge}" stroke-width="6"/>'
     out += f'<circle id="s{n}_wg0" cx="195" cy="810" r="190" fill="url(#gGlow)" opacity="0"/><rect id="s{n}_wn0" x="120" y="740" width="150" height="150" fill="#ffd488" stroke="{edge}" stroke-width="5" opacity=".08"/><path d="M195 740 v150 M120 815 h150" stroke="{edge}" stroke-width="5"/>'
     out += f'<rect x="700" y="690" width="170" height="350" fill="#3a1e10" stroke="{edge}" stroke-width="6"/><rect id="s{n}_dg" x="712" y="702" width="146" height="338" fill="#ffd488" opacity="0"/><path d="M785 760 v280" stroke="{edge}" stroke-width="4"/><circle cx="762" cy="920" r="8" fill="#ffd24a"/><circle cx="808" cy="920" r="8" fill="#ffd24a"/>'
-    out += f'<path d="M540 520 V610" stroke="{edge}" stroke-width="4"/><circle cx="540" cy="640" r="30" fill="#cfcfa0" stroke="{edge}" stroke-width="5" opacity=".55"/>'
-    out += f'<path d="M1000 640 V1040" stroke="{edge}" stroke-width="12"/><rect x="960" y="620" width="80" height="26" rx="8" fill="#2a2a2a" stroke="{edge}" stroke-width="4"/><circle id="s{n}_lpg" cx="1000" cy="660" r="210" fill="url(#gGlow)" opacity="0"/><ellipse id="s{n}_lpb" cx="1000" cy="650" rx="26" ry="14" fill="#fff3b0" opacity=".15"/>'
+    out += f'<path d="M540 520 V580" stroke="{edge}" stroke-width="4"/><ellipse cx="540" cy="624" rx="34" ry="44" fill="#8a3a2a" stroke="{edge}" stroke-width="5" opacity=".7"/><rect x="526" y="576" width="28" height="10" fill="#6a4a1a"/>'
     out += ''.join(f'<circle class="s{n}_ffo" cx="{r.randint(60,1020)}" cy="{r.randint(560,980)}" r="5" fill="#d8ff7a" opacity=".6"/>' for _ in range(10))
     out += '</g>'
     near = '<rect x="-300" y="1040" width="1680" height="300" fill="#4a3426"/><rect x="-300" y="1032" width="1680" height="14" fill="#6a4a34"/>'
@@ -371,7 +370,7 @@ def s_ma_dat(n, a, d):
     pop(n, 'pq', a + .5, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_m'
 @shot(2)
 def s_hien_toi(n, a, d):
-    c = U('ba', 330, 1040, 1.5) + U('kid', 650, 1040, 1.7) + bench(n, 490, 1040, 560) + plaque(n, 540, 420, 'MẤT ĐIỆN', 1.0, 'pq', 560, 150, 88)
+    c = U('ba', 330, 1040, 1.5) + U('kid', 650, 1040, 1.7) + bench(n, 490, 1040, 560) + plaque(n, 540, 420, 'MẸ VỀ MUỘN', 1.0, 'pq', 700, 150, 84)
     pop(n, 'pq', a + .6, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(3)
 def s_thap_den(n, a, d):
@@ -403,10 +402,10 @@ def s_nuoc_tieu(n, a, d):
     pop(n, 'ar', a + d * .6, .4, 0); pop(n, 'sun', a + d * .66, .5, 20); pop(n, 'pq', a + d * .45, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(8)
 def s_bit_mui(n, a, d):
-    f = facexy('kid', 540, 1040, 2.0)
-    c = lit(n) + U('kid', 540, 1040, 2.0) + G(n, 'hd', f'<ellipse cx="545" cy="{f["ny"]+8:.0f}" rx="40" ry="26" fill="{SKIN}" stroke="#3a1a0c" stroke-width="5"/><path d="M528 {f["ny"]-6:.0f} q-10 -14 -2 -26 M556 {f["ny"]-16:.0f} q-8 -16 2 -26" stroke="#3a1a0c" stroke-width="4" fill="none"/>')
+    c = lit(n) + U('kid', 540, 1040, 2.0) + G(n, 'hd', '<path d="M592 905 L640 842 L556 818" stroke="#3a1a0c" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M592 905 L640 842 L556 818" stroke="#ef7d70" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="540" cy="814" rx="28" ry="19" fill="#f0c9a0" stroke="#3a1a0c" stroke-width="5"/><path d="M520 808 q18 -8 36 0" stroke="#3a1a0c" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
+
     c += U('ba', 140, 1040, 1.3) + G(n, 'st', '<path d="M780 700 q-24 -34 0 -64 t0 -64 M850 720 q-24 -34 0 -64 t0 -64 M920 700 q-24 -34 0 -64 t0 -64" stroke="#9ac040" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/>') + G(n, 'ew', txt(540, 420, 'ÔI!', 170, '#ffd24a'))
-    appear(n, 'hd', a, .4); pop(n, 'st', a + .3, .4, 20); pop(n, 'ew', a + .5, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
+    appear(n, 'hd', a, .55); pop(n, 'st', a + .3, .4, 20); pop(n, 'ew', a + .5, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(9)
 def s_chi_ke_lai(n, a, d):
     c = lit(n) + U('ba', 330, 1040, 1.5) + U('kid', 760, 1040, 1.7) + bench(n, 540, 1040, 700) + plaque(n, 540, 430, 'CHỈ KỂ LẠI, ĐỪNG LÀM THEO', 1.0, 'pq', 960, 130, 50)
@@ -421,14 +420,12 @@ def s_me_ve(n, a, d):
     carry(n, 'bg', a, .2, 500, 1.6); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(12)
 def s_nghien_cuu(n, a, d):
-    c = G(n, 'sat', satellite(880, 330, 1.0)) + pline(n, 'ln', 'M130 1078 L720 1078', '#ffd24a', 12) + U('manW', 130, 1040, 1.5) + gps(n, 'gp', 150, 690, 1.0) + U('manO', 900, 1040, 1.5) + plaque(n, 400, 470, 'ĐI BỘ NHIỀU GIỜ', 1.0, 'pq', 700, 130, 62)
-    sd = d * .8; slide(n, 'gp', a, .3, 590, sd); drawline(n, 'ln', a, .3, sd)
-    js(f"tl.fromTo('#s{n}_gp',{{opacity:.7}},{{opacity:1,duration:.4,yoyo:true,repeat:{int(d/.4)+1}}},{a:.2f});")
-    pop(n, 'sat', a + .2, .5, -30); pop(n, 'pq', a + .6, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_d'
+    c = pline(n, 'ln', 'M130 1078 L820 1078', '#ffd24a', 12) + U('manW', 130, 1040, 1.5) + plaque(n, 540, 470, 'ĐI BỘ NHIỀU GIỜ, ĐO LẠI ĐƯỜNG ĐI', 1.0, 'pq', 980, 130, 46)
+    sd = d * .8; drawline(n, 'ln', a, .3, sd); pop(n, 'pq', a + .6, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_d'
 @shot(13)
 def s_thay_nang(n, a, d):
-    c = pline(n, 'ln', 'M130 1078 L900 1078', '#ffd24a', 12) + U('manW', 130, 1040, 1.5) + gps(n, 'gp', 150, 690, 1.0) + plaque(n, 540, 520, 'THẤY MẶT TRỜI, MẶT TRĂNG', 1.0, 'pq', 960, 130, 54) + G(n, 'ok', txt(780, 650, 'ĐI THẲNG', 64, '#fff3d6'))
-    sd = d * .85; slide(n, 'gp', a, .2, 770, sd); drawline(n, 'ln', a, .2, sd); pop(n, 'pq', a + .5, .4, 30); pop(n, 'ok', a + d * .6, .4, 20); cam(n, a, d, 'in', '540 800'); return c, 'dong_d'
+    c = pline(n, 'ln', 'M130 1078 L900 1078', '#ffd24a', 12) + U('manW', 130, 1040, 1.5) + plaque(n, 540, 520, 'THẤY TRỜI TRĂNG', 1.0, 'pq', 760, 130, 60) + G(n, 'ok', txt(700, 660, 'ĐI THẲNG', 72, '#fff3d6'))
+    sd = d * .85; drawline(n, 'ln', a, .2, sd); pop(n, 'pq', a + .5, .4, 30); pop(n, 'ok', a + d * .6, .4, 20); cam(n, a, d, 'in', '540 800'); return c, 'dong_d'
 @shot(14)
 def s_may_che(n, a, d):
     c = f'<rect id="s{n}_ov" x="-100" y="-100" width="1300" height="2200" fill="#202a44" opacity="0"/>' + G(n, 'cl', cloud_g(840, 330, 1.7) + cloud_g(560, 300, 1.3) + cloud_g(220, 340, 1.4))
@@ -460,27 +457,26 @@ def s_chon_moc(n, a, d):
     c = palm(n, 'pm', 130, 520, 1.0) + house(n, 860, 1000, .8, 0, True) + pline(n, 'ln', 'M330 1030 L700 1030', '#ffd24a', 10) + U('kid', 240, 1040, 1.7) + plaque(n, 540, 400, 'CHỌN MỘT MỐC, ĐI THẲNG', 1.0, 'pq', 960, 130, 54)
     drawline(n, 'ln', a, d * .45, d * .4); pop(n, 'pq', a + d * .3, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_n'
 @shot(20)
-def s_dinh_vi(n, a, d):
-    f = facexy('kid', 400, 1040, 1.7)
-    c = U('kid', 400, 1040, 1.7) + G(n, 'ph', phone(468, 930, 1.0)) + rings(n, 480, 930, a + .3, d, '#8fe0ff', 3, 'rg', 60, 6) + U('me', 800, 1040, 1.6) + plaque(n, 540, 450, 'ĐỊNH VỊ, GỌI NGƯỜI NHÀ', 1.0, 'pq', 960, 130, 52)
-    pop(n, 'ph', a + .3, .4, 30); pop(n, 'pq', a + d * .4, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_n'
+def s_xep_da(n, a, d):
+    stones = ''.join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9a968a" stroke="#3a3a34" stroke-width="5"/>' for cx, cy, rx, ry in ((560, 1050, 44, 26), (630, 1050, 38, 24), (596, 1018, 34, 22)))
+    rib = '<path d="M150 760 q20 -10 40 0 l-8 70 q-12 10 -24 0Z" fill="#d63a2a" stroke="#6a1a10" stroke-width="4"/>'
+    c = palm(n, 'pm', 120, 520, 1.0) + G(n, 'rib', rib) + U('kid', 400, 1040, 1.7) + G(n, 'sto', stones) + U('me', 860, 1040, 1.6) + plaque(n, 540, 400, 'XẾP ĐÁ, BUỘC DẤU LÊN CÂY', 1.0, 'pq', 960, 130, 52)
+    pop(n, 'sto', a + d * .3, .5, 30); pop(n, 'rib', a + d * .55, .4, 20); pop(n, 'pq', a + d * .25, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'dong_n'
 @shot(21)
-def s_den_pin(n, a, d):
-    c = lit(n) + U('ba', 330, 1040, 1.5) + U('kid', 700, 1040, 1.7) + bench(n, 520, 1040, 640) + flashlight(n, 'fl', 390, 960, 1.0)
-    c += G(n, 'bm', '<polygon points="720,930 560,1010 560,1290 720,1000" fill="url(#gBeam)" opacity="0"/>')
-    moveto(n, 'fl', a, d * .35, 280, 40, .9); js(f"tl.to('#s{n}_bm',{{opacity:.5,duration:.4}},{a+d*.35+.9:.2f});")
-    cam(n, a, d, 'in', '540 800'); return c, 'hien'
+def s_den_bao(n, a, d):
+    c = lit(n) + U('ba', 330, 1040, 1.5) + U('kid', 700, 1040, 1.7) + bench(n, 520, 1040, 640) + G(n, 'lamp', oillamp(n, 400, 960, 1.2)) + plaque(n, 540, 330, 'ĐÈN BÃO CỦA BÀ', 1.0, 'pq', 760, 130, 60)
+    appear(n, 'fl', a, 0); js(f"tl.set('#s{n}_gl',{{opacity:.9}},{a:.2f});")
+    moveto(n, 'lamp', a, d * .3, 0, -260, .9); pop(n, 'pq', a + d * .5, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(22)
-def s_dien_co(n, a, d):
-    c = f'<rect id="s{n}_fl2" x="-100" y="-100" width="1300" height="2200" fill="#fff3b0" opacity="0"/>' + U('ba', 330, 1040, 1.5) + U('kid', 700, 1040, 1.7) + bench(n, 520, 1040, 640) + plaque(n, 540, 440, 'CÓ ĐIỆN RỒI!', 1.0, 'pq', 700, 150, 82)
+def s_anh_den(n, a, d):
+    c = f'<rect id="s{n}_dk" x="-100" y="-100" width="1300" height="2200" fill="#050a20" opacity=".5"/>' + G(n, 'lamp', oillamp(n, 540, 700, 2.0)) + U('ba', 330, 1040, 1.5) + U('kid', 700, 1040, 1.7) + bench(n, 520, 1040, 640) + plaque(n, 540, 330, 'ÁNH ĐÈN LÀ MỐC', 1.0, 'pq', 760, 140, 66)
     t = a + .4
-    js(f"tl.to('#s{n}_wn0',{{opacity:.95,duration:.15}},{t:.2f});tl.to('#s{n}_wg0',{{opacity:.9,duration:.25}},{t:.2f});tl.to('#s{n}_lpg',{{opacity:.9,duration:.25}},{t:.2f});tl.to('#s{n}_lpb',{{opacity:1,duration:.15}},{t:.2f});tl.to('#s{n}_dg',{{opacity:.7,duration:.2}},{t:.2f});")
-    js(f"tl.fromTo('#s{n}_fl2',{{opacity:0}},{{opacity:.45,duration:.12,yoyo:true,repeat:1}},{t:.2f});")
-    pop(n, 'pq', a + .6, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
+    js(f"tl.fromTo('#s{n}_gl',{{opacity:0,scale:.5,svgOrigin:'540 640'}},{{opacity:1,scale:1.6,svgOrigin:'540 640',duration:1.0}},{t:.2f});tl.to('#s{n}_dk',{{opacity:0,duration:1.0}},{t:.2f});")
+    appear(n, 'fl', a, .4); pop(n, 'pq', a + .8, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(23)
 def s_vao_nha(n, a, d):
-    c = lit(n) + G(n, 'lamp', '<circle cx="540" cy="570" r="90" fill="#ffd24a" opacity=".9" stroke="#c0801a" stroke-width="6"/><path d="M510 630 h60 M515 650 h50" stroke="#8a5a1a" stroke-width="8" stroke-linecap="round"/>') + plaque(n, 540, 380, 'MỐC ĐỂ NHÌN', 1.0, 'pq', 760, 140, 66) + U('ba', 280, 1040, 1.5) + U('kid', 430, 1040, 1.7)
-    js(f"tl.to('#s{n}_dg',{{opacity:.85,duration:.8}},{a+d*.5:.2f});")
+    c = lit(n) + G(n, 'lamp', oillamp(n, 540, 650, 1.6)) + plaque(n, 540, 380, 'MỐC ĐỂ NHÌN', 1.0, 'pq', 760, 140, 66) + U('ba', 280, 1040, 1.5) + U('kid', 430, 1040, 1.7)
+    js(f"tl.to('#s{n}_dg',{{opacity:.85,duration:.8}},{a+d*.5:.2f});"); appear(n, 'fl', a, 0); js(f"tl.set('#s{n}_gl',{{opacity:.9}},{a:.2f});")
     pop(n, 'lamp', a + d * .3, .5, 30); pop(n, 'pq', a + d * .35, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 @shot(24)
 def s_que_ban(n, a, d):
@@ -491,7 +487,7 @@ def s_binh_luan(n, a, d):
     c = lit(n) + U('kid', 380, 1040, 1.9) + U('ba', 800, 1040, 1.4) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 520, 'BÌNH LUẬN', 100, '#c0301a') + '<circle cx="380" cy="425" r="9" fill="#6a4a2a"/><circle cx="420" cy="425" r="9" fill="#6a4a2a"/><circle cx="460" cy="425" r="9" fill="#6a4a2a"/>')
     pop(n, 'cm', a + .2, .4, 30); cam(n, a, d, 'in', '540 800'); return c, 'hien'
 
-_names = ['s_walk_night', 's_ma_dat', 's_hien_toi', 's_thap_den', 's_dat_mieng', 's_cam_duoc', 's_be_hoi_1', 's_nuoc_tieu', 's_bit_mui', 's_chi_ke_lai', 's_nam_ngon_cai', 's_me_ve', 's_nghien_cuu', 's_thay_nang', 's_may_che', 's_dem_toi_mo', 's_be_hoi_2', 's_ma_dua', 's_dung_lai', 's_chon_moc', 's_dinh_vi', 's_den_pin', 's_dien_co', 's_vao_nha', 's_que_ban', 's_binh_luan']
+_names = ['s_walk_night', 's_ma_dat', 's_hien_toi', 's_thap_den', 's_dat_mieng', 's_cam_duoc', 's_be_hoi_1', 's_nuoc_tieu', 's_bit_mui', 's_chi_ke_lai', 's_nam_ngon_cai', 's_me_ve', 's_nghien_cuu', 's_thay_nang', 's_may_che', 's_dem_toi_mo', 's_be_hoi_2', 's_ma_dua', 's_dung_lai', 's_chon_moc', 's_xep_da', 's_den_bao', 's_anh_den', 's_vao_nha', 's_que_ban', 's_binh_luan']
 PLAN = [(i, 1.0, f, 0) for i, f in enumerate(_names)]
 PLAN[0] = (0, .55, 's_walk_night', 0)
 PLAN.insert(1, (0, .45, 's_in_bush', 0))

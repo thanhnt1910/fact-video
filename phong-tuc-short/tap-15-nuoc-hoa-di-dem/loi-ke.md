@@ -65,3 +65,5 @@ Bình luận cho mình biết.
 | Mùi bay xa, chó sủa, bóng tối làm người ta thấy hình | suy luận thường nghiệm của người kể | không phải dữ kiện tra nguồn |
 
 Đã bỏ: câu "chưa có bằng chứng khoa học" của kịch bản gốc (quy tắc kênh), phần "âm dương, ô uế" vì không có nguồn và nghe như khẳng định có thật.
+
+Ghi chú bản 2 (18/12/2026): dựng lại với bốn nền mới (sân chiều tà, trong nhà có cửa, bàn thờ, bếp, bờ ao có cây đa, cổng làng), không dùng lại hiên và đường làng của tập 11 đến 14. Chó thu về cỡ nhỏ. Đã chụp kiểm mọi cảnh ở nhiều thời điểm. Chưa nghe giọng, chưa xem chuyển động.

@@ -141,6 +141,7 @@ def build():
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
         if bgk == 'yard': garden_anim(n, a, d)
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
+        if bgk in ('san', 'nha_cua', 'nha_tho', 'nha_bep', 'ao', 'cong'): bg_anim(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
         sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)

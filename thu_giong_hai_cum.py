@@ -24,7 +24,11 @@ NX_TONE = {"nx_hook": "This paragraph: low, curious and a little conspiratorial,
            "nx_wry": "This paragraph: a light, wry joke, quicker and playful, a tiny pause before the punchline, delivered with a smile.",
            "nx_ask": "This paragraph: a clear, rising, inviting question with brighter pitch, a pause before the answer-seeking part.",
            "nx_bright": "This paragraph: brisk, bright and clear explanation, medium-high pitch, lively pace, stress on the contrasts between land and water.",
-           "nx_warm": "This paragraph: warm, soft and slow, gentle chest voice, a heartfelt wish for the new year, longer pauses, a lingering last line."}
+           "nx_warm": "This paragraph: warm, soft and slow, gentle chest voice, a heartfelt wish for the new year, longer pauses, a lingering last line.",
+           "nx_vui_hook": "This paragraph: cheerful, bouncy and eager like telling a fun secret to a friend, clearly faster than normal pace, bright high-energy pitch, a smile in the voice, no long pauses, ending on a lively curious question.",
+           "nx_vui": "This paragraph: upbeat, lively and chatty, quick bright pace (about 15 percent faster than a calm narrator), smiling voice, animated intonation with plenty of pitch movement, only tiny breaths between sentences, never slow, never sleepy.",
+           "nx_vui_wry": "This paragraph: playful and quick, amused and teasing, fast bright pace, a smile on every sentence, a light bounce on the punchline.",
+           "nx_vui_ask": "This paragraph: cheerful, energetic and inviting, brisk pace, bright rising pitch on the question, a friendly smile in the last line."}
 CONFIG_VERSION = "v3-2026-11-01-C"   # đổi khi đổi cách tổng hợp; nằm trong mã hash để nhận ra file âm thanh cũ
 import os as _os
 for _n in ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 17)] + ["GEMINI_API_KEYS"]:   # tên secret -> 4 ký tự cuối (không in khóa)

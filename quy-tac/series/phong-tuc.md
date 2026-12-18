@@ -131,3 +131,9 @@ Video về phong thủy nhà ở, đồ vật quanh nhà theo đúng bốn phầ
 
 ## Kiểm video sau khi dựng (chủ kênh dặn 17/12/2026)
 Mỗi video dựng xong phải chạy `python3 phim_ban_do/kiem_video_nep_xua.py <thư mục dựng> <video.mp4>` TRƯỚC khi render lại hoặc gửi. Bộ kiểm bắt: nhiều cảnh hiện cùng lúc, chữ chồng nhau, chữ đè vùng phụ đề hoặc tràn khung, giọng bị cắt hoặc video im tiếng ở cuối, từ nghe lệch lời kể. Có LỖI thì sửa rồi dựng lại, không gửi. Cảnh báo lệch từ do bộ nhận dạng nghe, người không nghe được giọng thì ghi rõ trong bản gửi là chưa nghe. Ngoài ra xem toàn bộ ảnh chụp từng cảnh (`snapshot --at`) và ghi kết quả vào `bo-dang-bai.md` mục ghi chú.
+
+## Giọng, ngoại cảnh và nhân vật từ tập 13 (chủ kênh dặn 18/12/2026)
+- **Giọng vui vẻ, hoạt bát.** Giọng kể kiểu chậm, trầm, ấm bị chê là buồn ngủ. Tập mới dùng các tone `nx_vui_hook`, `nx_vui`, `nx_vui_wry`, `nx_vui_ask` (định nghĩa trong `thu_giong_hai_cum.py`): nhanh hơn, tươi, nhiều lên xuống giọng, nghỉ ngắn giữa các câu. Không dùng `nx_warm`, `nx_epic`, `nx_hook` cũ cho video mới.
+- **Hình phải khớp lời và người phải làm việc.** Mỗi câu có hành động thật của người trong cảnh (đi vào, mang quả, đặt lên mâm, nhấc ra) chứ không đứng yên cạnh bảng chữ. Khi tween người đi vào bằng `walkin`, tọa độ bắt đầu là tọa độ tuyệt đối; vật mang theo là nhóm không có `transform` nên dùng độ lệch tương đối.
+- **Có ngoại cảnh sinh động.** Nền sân dùng `bg_garden` (cây chuối, dừa, tre, bụi, đèn lồng đung đưa, gà đi lại, chậu quất, chậu đào, cánh hoa rơi), không để nửa dưới khung trống.
+- **Mỗi nhân vật một dáng riêng.** Bà tóc bạc búi, khăn nâu; mẹ tóc dài, dải đỏ, áo xanh ngọc; không dùng chung một khung đầu đổi mỗi màu áo.

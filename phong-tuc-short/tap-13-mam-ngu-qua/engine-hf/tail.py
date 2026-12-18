@@ -5,7 +5,7 @@ for r, w, nm, pl in PLAN:
     SCENES.append((r, w, peeled(f) if pl else f, dy))
 
 BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda n: '<rect x="-300" y="-300" width="1680" height="2600" fill="#93b858"/>', 'dusk': lambda n: bg_field(n, 'dusk'),
-       'street': bg_street, 'yard': bg_yard, 'yard_night': lambda n: bg_yard(n, True), 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
+       'street': bg_street, 'yard': bg_garden, 'yard_night': lambda n: bg_yard(n, True), 'room': bg_room, 'earth': bg_earth, 'night': bg_night, 'dark': bg_dark}
 
 
 # ---------- diễn xuất ----------
@@ -137,6 +137,7 @@ def build():
         js(f"if(document.getElementById('s{n}_far'))tl.fromTo('#s{n}_far',{{x:14}},{{x:-24,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});if(document.getElementById('s{n}_near'))tl.fromTo('#s{n}_near',{{x:-8}},{{x:10,duration:{d+.3:.2f},ease:'none'}},{max(0,a-.1):.2f});")
         if f'id="s{n}_gh"' in content: js(f"tl.to('#s{n}_gh',{{y:-14,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});")
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
+        if bgk == 'yard': garden_anim(n, a, d)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
         sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)

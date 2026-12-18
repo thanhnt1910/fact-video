@@ -4,14 +4,30 @@ _src = open(os.path.join(HERE, 'sheet2_src.py')).read().split('B=700')[0]
 _ns = {}
 exec(_src, _ns)
 OLc = _ns['OL']
+OLx = OLc
+def _me_b(x, y):
+    return (f'<path d="M{x-96} {y-30} Q{x-132} {y+90} {x-84} {y+190} Q{x-70} {y+120} {x-62} {y+40}Z" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5"/>'
+            f'<path d="M{x+96} {y-30} Q{x+132} {y+90} {x+84} {y+190} Q{x+70} {y+120} {x+62} {y+40}Z" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5"/>'
+            f'<ellipse cx="{x}" cy="{y-8}" rx="108" ry="102" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5"/>')
+def _me_f(x, y):
+    return (f'<path d="M{x-104} {y-10} Q{x-112} {y-122} {x} {y-120} Q{x+112} {y-122} {x+104} {y-10} Q{x+90} {y-70} {x+26} {y-84} Q{x-30} {y-66} {x-60} {y-30} Q{x-84} {y-40} {x-104} {y-10}Z" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5"/>'
+            f'<path d="M{x-70} {y-98} Q{x-10} {y-116} {x+50} {y-98}" stroke="#7a6a60" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'
+            f'<path d="M{x-106} {y-64} Q{x} {y-132} {x+106} {y-64}" stroke="#e0453a" stroke-width="12" fill="none" stroke-linecap="round"/>')
+def _ba2_b(x, y):
+    return (f'<circle cx="{x+60}" cy="{y-96}" r="40" fill="#cfcac2" stroke="{OLx}" stroke-width="4.5"/><ellipse cx="{x}" cy="{y-8}" rx="108" ry="102" fill="#cfcac2" stroke="{OLx}" stroke-width="4.5"/>')
+def _ba2_f(x, y):
+    return (f'<path d="M{x-100} {y-20} Q{x-104} {y-104} {x} {y-110} Q{x+104} {y-104} {x+100} {y-20} Q{x+84} {y-62} {x} {y-68} Q{x-84} {y-62} {x-100} {y-20}Z" fill="#cfcac2" stroke="{OLx}" stroke-width="4.5"/>'
+            f'<path d="M{x-92} {y-44} Q{x} {y-120} {x+92} {y-44} Q{x} {y-84} {x-92} {y-44}Z" fill="#4a2a1e" stroke="{OLx}" stroke-width="4.5" stroke-linejoin="round"/>')
+_ns['me_b'] = _me_b; _ns['me_f'] = _me_f; _ns['ba2_b'] = _ba2_b; _ns['ba2_f'] = _ba2_f
+
 _gdefs = _ns['defs']().replace('<defs>', '').replace('</defs>', '')
 DEFS += _gdefs
 SCALES = {}
 PKINDS = ('manO', 'manW', 'kid', 'ba', 'me')
 _CS = {
  'manO': dict(fill='url(#g_ong)', cuff='#e8dcc0', pants='#e8e2d6', hb='ong_b', hf='ong_f', sc=1.0, sandal='#3a2a22', tired=True, beard=True),
- 'ba': dict(fill='url(#g_ba)', cuff='#a8794e', pants='#2a2420', hb='ba_b', hf='ba_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
- 'me': dict(fill='#3f8f86', cuff='#e8dcc0', pants='#2a2a38', hb='ba_b', hf='ba_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
+ 'ba': dict(fill='url(#g_ba)', cuff='#a8794e', pants='#2a2420', hb='ba2_b', hf='ba2_f', sc=.94, sandal='#2a2420', tired=True, beard=False),
+ 'me': dict(fill='#3f8f86', cuff='#e8dcc0', pants='#2a2a38', hb='me_b', hf='me_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
  'manW': dict(fill='url(#g_bo)', cuff='#a0c0d8', pants='#2a2a38', hb='bo_b', hf='bo_f', sc=1.0, sandal='#3a2a22', tired=False, beard=False),
  'kid': dict(fill='url(#g_be)', cuff='#fbe0d6', pants='#6a5a60', hb='be_b', hf='be_f', sc=.78, sandal='#3a2a22', tired=False, beard=False),
 }

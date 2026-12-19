@@ -15,11 +15,13 @@
    [khóa] GEMINI_API_KEY_15: …Snsg
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
+   [gemini] gemini-3.8-flash-tts báo: HTTP 503: {"error":{"message":"gemini-3.8-flash-tts is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.","code":"service_unavailable"}}
+   [gemini] gemini-3.8-flash-tts bận/giới hạn, đợi 15s…
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2587001 (8 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2588001 (8 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
 [báo cáo giọng] 0/8 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   8 đoạn không có nhật ký (tạo trước khi có nhật ký): 2587001…2587008
+   8 đoạn không có nhật ký (tạo trước khi có nhật ký): 2588001…2588008

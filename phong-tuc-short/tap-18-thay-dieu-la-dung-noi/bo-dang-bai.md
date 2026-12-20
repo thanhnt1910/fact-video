@@ -7,3 +7,7 @@
 **Hashtag:** #NepXua #PhongTucViet #KienKy #VaoRung #TinNguongDanGian
 
 **Gợi ý bình luận:** Nhà bạn ông bà dặn gì khi đi rừng, ra biển?
+
+**Gợi ý sản phẩm (Shopee, link do chủ kênh gắn; ghi rõ có link tiếp thị liên kết):**
+- Đèn pin đội đầu: đi rừng, đi đêm rảnh tay, thấy rõ đường.
+- Còi cứu hộ đeo cổ: đi nhóm, báo hiệu khi lạc, không cần hô to.

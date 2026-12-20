@@ -7,3 +7,7 @@
 **Hashtag:** #NepXua #PhongTucViet #KienKy #NuaDem #DungVoiDa #TinNguongDanGian
 
 **Gợi ý bình luận:** Nhà bạn có lời dặn nào khi nghe gọi tên lúc nửa đêm?
+
+**Gợi ý sản phẩm (Shopee, link do chủ kênh gắn; ghi rõ có link tiếp thị liên kết):**
+- Đèn ngủ ánh vàng: nửa đêm nghe gọi vẫn có chút sáng dịu để nhìn quanh.
+- Rèm chắn sáng, nút bịt tai chống ồn: ngủ sâu hơn, bớt nghe nhầm tiếng.

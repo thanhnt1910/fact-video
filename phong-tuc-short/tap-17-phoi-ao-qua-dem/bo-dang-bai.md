@@ -7,3 +7,7 @@
 **Hashtag:** #NepXua #PhongTucViet #KienKy #PhoiQuanAo #TinNguongDanGian
 
 **Gợi ý bình luận:** Nhà bạn ông bà dặn gì khi phơi quần áo?
+
+**Gợi ý sản phẩm (Shopee, link do chủ kênh gắn; ghi rõ có link tiếp thị liên kết):**
+- Giá phơi đồ có mái che: phơi ngoài trời ít bị sương, mưa.
+- Túi hút ẩm tủ quần áo: giữ đồ khô, bớt ẩm mốc.

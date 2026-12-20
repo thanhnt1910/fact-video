@@ -11,3 +11,7 @@
 **Câu mời bình luận:** nhà bạn có lời dặn đi đêm nào nghe lạ không?
 
 **Nguồn:** xem bảng trong `loi-ke.md` (nguồn yếu, đã nêu).
+
+**Gợi ý sản phẩm (Shopee, link do chủ kênh gắn; ghi rõ có link tiếp thị liên kết):**
+- Chai chiết nước hoa 5-10 ml: mang theo nhỏ gọn, dùng vừa đủ.
+- Hộp đựng nước hoa du lịch: giữ chai khỏi vỡ, tránh nóng.

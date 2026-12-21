@@ -38,6 +38,7 @@ MOODS = {
  's_que_ban': {0: [(.2, 'shake', 3), (3.2, 'shrink')], 1: [(.5, 'think'), (2.0, 'cup', 1.8)]},
  's_binh_luan': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
 }
+SITS = {'s_hook': [0], 's_bua_com': [0, 1, 2], 's_dat_dua': [0, 1], 's_be_hoi': [0, 1], 's_loc_yen': [0, 1], 's_kho_giu': [0, 1], 's_ngoi_yen': [0, 1, 2], 's_be_rung': [0, 1], 's_nuoc_canh': [0, 1], 's_le_doi': [0, 1], 's_lo_de': [0, 1], 's_doi_dien': [0, 1], 's_lam_an': [0, 1], 's_thieu_tin': [0, 1], 's_mat_tin': [0, 1], 's_long_chua': [0, 1], 's_long_yen': [0, 1], 's_chu_ngoi': [0, 1], 's_be_ngay': [0], 's_gap_thit': [0, 1], 's_com_am': [0, 1, 2, 3], 's_niem_tin': [0, 1, 2], 's_que_ban': [0, 1]}
 SPECIFIC = {'shake', 'hug', 'hugarms', 'open', 'pat', 'point', 'stop', 'press', 'pull', 'shiver', 'cup', 'whisper', 'peek', 'yawn', 'beckon', 'rock', 'sleepy', 'breathe'}
 def _leg(uid, side, ang, t, dur=.17):
     js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
@@ -66,6 +67,8 @@ def act(n, a, d, name):
         while t < a + d - .2:
             js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.07,yoyo:true,repeat:1}},{t:.2f});"); t += 3.1 + .35 * (k % 3)
         _rnd = _random.Random(sum(map(ord, name)) * 7 + k)
+        if k in SITS.get(name, []):
+            js(f"tl.set('#{uid}',{{y:'+={50 * s:.0f}'}},{a:.2f});tl.set('#{uid}_lL',{{scaleY:.5,svgOrigin:'-30 -110'}},{a:.2f});tl.set('#{uid}_lR',{{scaleY:.5,svgOrigin:'30 -110'}},{a:.2f});")
         _cues = []
         for c in mood.get(k, []):
             if c[1] == 'hug': _cues += [(c[0], 'walkto', c[2], c[3]), (c[0] + c[3], 'hugarms')]
@@ -213,7 +216,7 @@ def act(n, a, d, name):
             elif kindc == 'shake':
                 tj = ti; j = 0
                 while tj < min(ti + cue[2], a + d - .1):
-                    _leg(uid, 'L', 15 if j % 2 == 0 else -3, tj, .1); _leg(uid, 'R', -3 if j % 2 == 0 else 15, tj, .1); _torso(uid, tj, y=(-3 if j % 2 == 0 else 0), dur=.1)
+                    _leg(uid, 'L', 22 if j % 2 == 0 else -4, tj, .1); _leg(uid, 'R', -4 if j % 2 == 0 else 22, tj, .1); _torso(uid, tj, y=(-6 if j % 2 == 0 else 0), dur=.1)
                     tj += .2; j += 1
                 _leg(uid, 'L', 0, tj, .15); _leg(uid, 'R', 0, tj, .15); _torso(uid, tj, y=0, dur=.15)
             elif kindc == 'lie': pass

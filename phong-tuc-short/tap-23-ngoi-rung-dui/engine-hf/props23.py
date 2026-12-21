@@ -38,3 +38,8 @@ def shaky(n, key, a, d, amp=7, per=.07):
 
 def plaque(n, x, y, text, s=1.0, tag='pq', w=300, h=130, size=68):
     return G(n, tag, txt(x, y, text, min(size, 52), '#fff3d6'))
+
+def stool(x, s=1.0):
+    y = 1040 - 54 * s
+    return (f'<g><path d="M{x-70*s} {y+16*s} L{x-88*s} 1040 M{x+70*s} {y+16*s} L{x+88*s} 1040" stroke="#4a2410" stroke-width="{13*s:.0f}" stroke-linecap="round"/>'
+            f'<rect x="{x-100*s}" y="{y}" width="{200*s}" height="{24*s}" rx="{10*s}" fill="#b8763a" stroke="#4a2410" stroke-width="{7*s:.0f}"/></g>')

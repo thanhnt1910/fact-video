@@ -45,3 +45,5 @@ Câu 9 đến 17: rung đùi làm ghế bàn rung, nhìn lơ đễnh, người �
 
 ## Ghi chú kiểm
 - Bộ kiểm kiem_video_nep_xua.py: 0 LỖI, 38 cảnh báo nhận dạng giọng (ví dụ "rung" nghe ra "dung"), chủ kênh nghe lại. Đã xem ảnh tĩnh từng cảnh và giây 1, 2 (không chồng chữ, không lỗi tỉ lệ). Chưa xem chuyển động khi phát và chưa nghe giọng.
+
+Sửa 21/12 tối: nhân vật ngồi trên ghế đẩu khi câu kể nói ngồi (trước vẽ đứng).

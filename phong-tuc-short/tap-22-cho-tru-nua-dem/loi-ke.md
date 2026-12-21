@@ -48,3 +48,5 @@ Bộ kiểm 0 lỗi, 21 cảnh báo nhận dạng giọng (tru nghe ra chu, vong
 
 ## Bản dựng lại 21/12/2026 (thêm chuyển động)
 Chủ kênh chê bản đầu: chó đứng im, người ít cử động. Bản này: chó ngẩng đầu khi tru, sủa nhảy, nghe xoay đầu, ngủ thở, vẫy đuôi; mọi nhân vật có cử chỉ tay, đầu liên tục và đi lại ở nhiều cảnh; bóng ma, dấu hỏi đung đưa; máy quay đổi kiểu. Mới kiểm bằng ảnh tĩnh, chưa xem chuyển động.
+
+Lần dựng thứ hai (21/12, chiều): thêm hành động riêng theo câu kể (bé run rồi chui vào lòng bà, bà vỗ lưng, bé thì thào, ông kéo then, bé ngáp rồi ngủ, bà đưa nôi hát ru). Mới kiểm ảnh tĩnh.

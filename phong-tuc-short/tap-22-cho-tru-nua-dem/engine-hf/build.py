@@ -1256,6 +1256,7 @@ MOODS = {
  's_que_ban': {},
  's_binh_luan': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
 }
+SPECIFIC = {'hug', 'hugarms', 'open', 'pat', 'point', 'stop', 'press', 'pull', 'shiver', 'cup', 'whisper', 'peek', 'yawn', 'beckon', 'rock', 'sleepy', 'breathe'}
 def _leg(uid, side, ang, t, dur=.17):
     js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
 def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
@@ -1270,6 +1271,23 @@ def _brow(uid, y, t, dur=.3): js(f"tl.to('#{uid}_b',{{y:{y},duration:{dur}}},{t:
 def _torso(uid, t, **kw):
     props = ','.join(f"{k}:{v}" for k, v in kw.items() if k != 'dur')
     js(f"tl.to('#{uid}_t',{{{props},svgOrigin:'0 -6',duration:{kw.get('dur', .5)},ease:'power2.inOut'}},{t:.2f});")
+MOODS.update({
+ 's_be_tinh': {0: [(.2, 'surprise'), (.8, 'shiver', 6), (1.7, 'hug', 230, 1.3)], 1: [(.4, 'surprise'), (1.2, 'open'), (2.6, 'pat', 2)]},
+ 's_ba_vo': {0: [(.2, 'pat', 5), (3.8, 'smile')], 1: [(.2, 'hugarms'), (1.2, 'shiver', 3), (2.3, 'nod', 2), (3.6, 'smile')]},
+ 's_be_hoi': {0: [(.2, 'whisper', 6), (3.4, 'peek', 1.0)], 1: [(.3, 'cup', 2.2), (2.8, 'think')]},
+ 's_be_hoi2': {0: [(.1, 'hug', 110, .8), (1.2, 'peek', 2.0), (3.4, 'talk', 4)], 1: [(.4, 'cup', 1.8), (2.6, 'surprise'), (3.6, 'pat', 2)]},
+ 's_lac_dau': {0: [(.2, 'no'), (1.6, 'stop'), (3.8, 'press', 3)], 1: [(.5, 'shrink'), (1.8, 'nod', 2), (3.8, 'breathe', 2)]},
+ 's_o_yen': {0: [(.2, 'press', 3), (3.4, 'smile')], 1: [(.3, 'pat', 3), (3.2, 'nod', 2)], 2: [(.2, 'breathe', 2), (4.0, 'smile')]},
+ 's_doi_thuong': {0: [(.3, 'talk', 3), (1.2, 'point', 'up', 3.2), (4.6, 'offer', 1.4)], 1: [(.4, 'think'), (2.2, 'peek', 1.6), (3.6, 'surprise'), (4.6, 'nod', 2)]},
+ 's_bao_dong': {0: [(.2, 'cup', 2.0), (2.4, 'peek', 1.4), (3.6, 'surprise')], 1: [(.5, 'surprise'), (1.3, 'point', 'L', 2.2), (3.8, 'stop')]},
+ 's_kiem_then': {0: [(.3, 'walkto', 110, 1.0), (1.6, 'pull', 2)], 1: [(.5, 'walkto', -130, 1.1), (1.8, 'peek', 2.0)]},
+ 's_khoa_ky': {0: [(.2, 'pull', 3), (3.2, 'nod', 2)], 1: [(.3, 'peek', 1.4), (1.8, 'yawn'), (3.6, 'smile')]},
+ 's_giu_nha': {0: [(.2, 'beckon', 2), (1.6, 'talk', 3), (3.0, 'pat', 3)], 1: [(.3, 'walkto', 90, .8), (1.3, 'nod', 3), (3.4, 'hop', 2)]},
+ 's_be_di': {0: [(.0, 'beckon', 1), (.6, 'walkto', 110, 1.2), (2.2, 'point', 'R', 2.4)], 1: [(.0, 'nod', 2), (.6, 'walkto', 110, 1.2), (2.2, 'peek', 2.4)]},
+ 's_keo_then': {0: [(.2, 'pull', 3), (3.2, 'beckon', 2)], 1: [(.5, 'peek', 1.6), (2.2, 'yawn'), (4.2, 'nod', 2)]},
+ 's_be_ngu': {0: [(.2, 'hug', 160, 1.0), (1.6, 'sleepy')], 1: [(.1, 'rock', 4)]},
+ 's_niem_tin': {0: [(.3, 'smile'), (1.0, 'open'), (3.5, 'nod', 3)], 1: [(.5, 'pat', 3), (3.6, 'smile')], 2: [(.4, 'hop', 3), (2.4, 'point', 'R', 2.2), (4.8, 'wave', 3)]},
+})
 _KIND = {}
 def act(n, a, d, name):
     mood = MOODS.get(name, {})
@@ -1283,17 +1301,28 @@ def act(n, a, d, name):
         while t < a + d - .2:
             js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.07,yoyo:true,repeat:1}},{t:.2f});"); t += 3.1 + .35 * (k % 3)
         _rnd = _random.Random(sum(map(ord, name)) * 7 + k)
-        _walks = any(c[1] in ('walkin', 'walkto') for c in mood.get(k, []))
+        _cues = []
+        for c in mood.get(k, []):
+            if c[1] == 'hug': _cues += [(c[0], 'walkto', c[2], c[3]), (c[0] + c[3], 'hugarms')]
+            else: _cues.append(c)
+        _spec = any(c[1] in SPECIFIC for c in _cues)
+        _walks = any(c[1] in ('walkin', 'walkto') for c in _cues)
+        _oth = [p for j, p in enumerate(PEOPLE) if j != k]
+        _px = min(_oth, key=lambda p: abs(p[2] - x))[2] if _oth else (0 if x > 540 else 1080)
+        sg = 1 if _px > x else -1
+        def TWD(a, tow=True):
+            q = sg if tow else -sg
+            return ('R', -a) if q > 0 else ('L', a)
         if not _walks:
             TW = 2.6 + .4 * k
             js(f"tl.fromTo('#{uid}',{{x:'-=9'}},{{x:'+=9',duration:{TW:.2f},yoyo:true,repeat:{int(d / TW) + 1},ease:'sine.inOut'}},{a:.2f});")
         tg = a + .7 + .45 * k
-        while tg < a + d - 1.0:
+        while tg < a + d - 1.0 and not _spec:
             sd, an = ('L', _rnd.choice([20, 30, 40])) if _rnd.random() < .5 else ('R', -_rnd.choice([20, 30, 40]))
             _arm(uid, sd, an, tg, .4); _arm(uid, sd, 0, tg + .6, .5)
             if _rnd.random() < .5: _head(uid, _rnd.choice([-7, 7]), tg, .4); _head(uid, 0, tg + .7, .5)
             tg += 1.5 + _rnd.random() * .7
-        for cue in mood.get(k, []):
+        for cue in _cues:
             ti = a + cue[0]; kindc = cue[1]
             if ti > a + d - .15: continue
             toward_left = x > 540   # furnace ở giữa: người bên phải đưa tay trái ra
@@ -1342,6 +1371,80 @@ def act(n, a, d, name):
                 _arm(uid, 'L', 0, ti + dur, .3); _arm(uid, 'R', 0, ti + dur, .3); _leg(uid, 'L', 0, ti + dur, .2); _leg(uid, 'R', 0, ti + dur, .2)
             elif kindc == 'shrink': _head(uid, 0, ti, .4, 14); _torso(uid, ti, scaleY=.965, dur=.4); _mouth(uid, 'mf', ti)
             elif kindc == 'nose': _head(uid, -8, ti, .3, 2); _mouth(uid, 'mf', ti); _brow(uid, 3, ti); _arm(uid, 'R', 150, ti, .35)
+            elif kindc == 'hugarms':
+                s1, a1 = TWD(78); s2, a2 = TWD(52, False); _arm(uid, s1, a1, ti, .5); _arm(uid, s2, -a2 if False else (a1 * .6), ti, .5)
+                _head(uid, 0, ti, .5, 8); _mouth(uid, 'ms', ti)
+            elif kindc == 'open':
+                s1, a1 = TWD(72); _arm(uid, s1, a1, ti, .5); s2, a2 = TWD(40, False); _arm(uid, s2, -a2, ti, .5); _mouth(uid, 'ms', ti)
+            elif kindc == 'pat':
+                s1, a1 = TWD(60); _arm(uid, s1, a1, ti, .4)
+                for j in range(int(cue[2]) if len(cue) > 2 else 4):
+                    _arm(uid, s1, a1 * 1.3, ti + .4 + j * .7, .3); _arm(uid, s1, a1 * .85, ti + .7 + j * .7, .35)
+                    _torso(uid, ti + .4 + j * .7, y=-3, dur=.3); _torso(uid, ti + .7 + j * .7, y=0, dur=.35)
+                _arm(uid, s1, 0, ti + .5 + (int(cue[2]) if len(cue) > 2 else 4) * .7, .5); _mouth(uid, 'ms', ti)
+            elif kindc == 'point':
+                dr = cue[2] if len(cue) > 2 else 'up'
+                if dr == 'R': s1, a1 = 'R', -98
+                elif dr == 'L': s1, a1 = 'L', 98
+                else: s1, a1 = ('R', -135) if x < 540 else ('L', 135)
+                _arm(uid, s1, a1, ti, .4); _head(uid, 6 if a1 < 0 else -6, ti, .4); _arm(uid, s1, 0, ti + (cue[3] if len(cue) > 3 else 1.6), .5); _head(uid, 0, ti + 1.7, .4)
+            elif kindc == 'stop':
+                s1, a1 = TWD(105); _arm(uid, s1, a1, ti, .35)
+                for j in range(3): _head(uid, 8 if j % 2 == 0 else -8, ti + .2 + j * .45, .22)
+                _head(uid, 0, ti + 1.5, .3); _arm(uid, s1, 0, ti + 1.8, .5)
+            elif kindc == 'press':
+                for j in range(int(cue[2]) if len(cue) > 2 else 3):
+                    tj = ti + j * 1.0
+                    _arm(uid, 'L', 48, tj, .4); _arm(uid, 'R', -48, tj, .4); _arm(uid, 'L', 82, tj + .45, .45); _arm(uid, 'R', -82, tj + .45, .45)
+                    _torso(uid, tj + .45, scaleY=.985, dur=.4); _torso(uid, tj, scaleY=1, dur=.4); _head(uid, 0, tj + .45, .4, 4); _head(uid, 0, tj, .3, 0)
+                _arm(uid, 'L', 0, ti + (int(cue[2]) if len(cue) > 2 else 3) * 1.0 + .3, .5); _arm(uid, 'R', 0, ti + (int(cue[2]) if len(cue) > 2 else 3) * 1.0 + .3, .5)
+            elif kindc == 'pull':
+                s1, a1 = ('R', -88) if x < 540 else ('L', 88)
+                _arm(uid, s1, a1, ti, .35); _head(uid, 0, ti, .3, 6)
+                for j in range(int(cue[2]) if len(cue) > 2 else 3):
+                    tj = ti + .45 + j * .8
+                    _arm(uid, s1, a1 * .62, tj, .3); _torso(uid, tj, y=3, scaleY=.975, dur=.3); _arm(uid, s1, a1, tj + .4, .3); _torso(uid, tj + .4, y=0, scaleY=1, dur=.3)
+                _arm(uid, s1, 0, ti + .5 + (int(cue[2]) if len(cue) > 2 else 3) * .8, .5)
+            elif kindc == 'shiver':
+                for j in range(int(cue[2]) if len(cue) > 2 else 8):
+                    _torso(uid, ti + j * .13, x=(4 if j % 2 == 0 else -4), dur=.06); _head(uid, 3 if j % 2 == 0 else -3, ti + j * .13, .06)
+                _torso(uid, ti + (int(cue[2]) if len(cue) > 2 else 8) * .13, x=0, dur=.1); _mouth(uid, 'mf', ti); _arm(uid, 'L', 30, ti, .3); _arm(uid, 'R', -30, ti, .3)
+            elif kindc == 'cup':
+                s1, a1 = ('R', 152) if x < 540 else ('L', -152)
+                _arm(uid, s1, a1, ti, .4); _head(uid, 9 if x < 540 else -9, ti, .4); _brow(uid, -3, ti)
+                _arm(uid, s1, 0, ti + (cue[2] if len(cue) > 2 else 2.0), .5); _head(uid, 0, ti + (cue[2] if len(cue) > 2 else 2.0), .4)
+            elif kindc == 'whisper':
+                s1, a1 = ('R', 150) if x < 540 else ('L', -150)
+                _arm(uid, s1, a1, ti, .35); _head(uid, 8 * sg * (1 if x < 540 else -1) * -1, ti, .35)
+                for j in range(int(cue[2]) if len(cue) > 2 else 4): _mouth(uid, 'mo', ti + .3 + j * .4); _mouth(uid, 'm', ti + .5 + j * .4)
+                _arm(uid, s1, 0, ti + .6 + (int(cue[2]) if len(cue) > 2 else 4) * .4, .5); _head(uid, 0, ti + .6 + (int(cue[2]) if len(cue) > 2 else 4) * .4, .4)
+            elif kindc == 'peek':
+                _head(uid, 10 * sg * -1, ti, .5, 3); _torso(uid, ti, x=10 * sg, dur=.5); _brow(uid, -5, ti)
+                _head(uid, 0, ti + (cue[2] if len(cue) > 2 else 2.0), .5); _torso(uid, ti + (cue[2] if len(cue) > 2 else 2.0), x=0, dur=.5)
+            elif kindc == 'yawn':
+                s1, a1 = ('R', 150) if x < 540 else ('L', -150)
+                _mouth(uid, 'mo', ti); _arm(uid, s1, a1, ti, .5); _head(uid, -6, ti, .5, -2); _torso(uid, ti, scaleY=1.03, dur=.6)
+                _mouth(uid, 'm', ti + 1.3); _arm(uid, s1, 0, ti + 1.3, .5); _head(uid, 0, ti + 1.3, .5); _torso(uid, ti + 1.3, scaleY=1, dur=.5)
+            elif kindc == 'beckon':
+                s1, a1 = TWD(118); _arm(uid, s1, a1, ti, .4); _mouth(uid, 'ms', ti)
+                for j in range(int(cue[2]) if len(cue) > 2 else 3): _arm(uid, s1, a1 * 1.22, ti + .5 + j * .5, .22); _arm(uid, s1, a1 * .9, ti + .72 + j * .5, .22)
+                _arm(uid, s1, 0, ti + .6 + (int(cue[2]) if len(cue) > 2 else 3) * .5, .5)
+            elif kindc == 'rock':
+                for j in range(int(cue[2]) if len(cue) > 2 else 4):
+                    tj = ti + j * 1.2
+                    _torso(uid, tj, x=12, dur=.6); _head(uid, 4, tj, .6); _torso(uid, tj + .6, x=-12, dur=.6); _head(uid, -4, tj + .6, .6)
+                _torso(uid, ti + (int(cue[2]) if len(cue) > 2 else 4) * 1.2, x=0, dur=.4)
+                s1, a1 = TWD(58); _arm(uid, s1, a1, ti, .4)
+                for j in range(int((cue[2] if len(cue) > 2 else 4) * 1.2 / .6)): _arm(uid, s1, a1 * (1.25 if j % 2 == 0 else .85), ti + .4 + j * .6, .3)
+                for j in range(int(cue[2]) if len(cue) > 2 else 4): _mouth(uid, 'mo', ti + j * 1.2 + .2); _mouth(uid, 'ms', ti + j * 1.2 + .8)
+            elif kindc == 'sleepy':
+                _head(uid, 16 * (1 if x < 540 else -1), ti, .9, 10); _torso(uid, ti, scaleY=.97, dur=.9); _mouth(uid, 'ms', ti)
+                js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.3}},{ti + .3:.2f});")
+            elif kindc == 'breathe':
+                for j in range(int(cue[2]) if len(cue) > 2 else 2):
+                    tj = ti + j * 2.0
+                    _arm(uid, 'L', 22, tj, .9); _arm(uid, 'R', -22, tj, .9); _torso(uid, tj, scaleY=1.04, dur=.9); _head(uid, 0, tj, .9, -3)
+                    _arm(uid, 'L', 4, tj + 1.0, .9); _arm(uid, 'R', -4, tj + 1.0, .9); _torso(uid, tj + 1.0, scaleY=.99, dur=.9); _head(uid, 0, tj + 1.0, .9, 2)
             elif kindc == 'lie': pass
     if PEOPLE and not mood and os.environ.get('NX_LIST'): print('NOMOOD', name, [(p[1], p[2]) for p in PEOPLE])
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])

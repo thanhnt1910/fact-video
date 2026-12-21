@@ -23,7 +23,7 @@ Hướng B: kể gốc gác quan niệm (Có chép / Dân gian tin / Lý giải 
 17. Thước Lỗ Ban là gì, vì sao thợ xưa dùng?
 18. Vì sao nhà xưa có bình phong, cổng và ngưỡng cửa cao?
 ## Nhóm 4. Tuổi mệnh
-19. Mười hai con giáp từ đâu ra, vì sao Việt có mèo thay thỏ?
+19. Mười hai con giáp từ đâu ra, vì sao Việt có mèo thay thỏ? (đã làm rồi bỏ 21/12/2026, chủ kênh không dùng bản này)
 20. Ngũ hành là gì, mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao?
 21. Can Chi và sáu mươi năm một vòng
 22. Tuổi mụ và tuổi tây khác nhau thế nào?

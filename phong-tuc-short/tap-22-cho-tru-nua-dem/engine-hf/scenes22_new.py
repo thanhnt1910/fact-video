@@ -1,13 +1,13 @@
 # ---------- cảnh tập 22 ----------
 def _beat(n, key, a, org, d, lo=.9, hi=1.12, per=.7):
     js(f"tl.fromTo('#s{n}_{key}',{{scale:{lo},transformOrigin:'{org}'}},{{scale:{hi},transformOrigin:'{org}',duration:{per},yoyo:true,repeat:{max(1,int(d/per))},ease:'sine.inOut'}},{a+.5:.2f});")
-def _fin(n, a, d): cam(n, a, d, 'in', '540 800')
+def _fin(n, a, d): cam(n, a, d, ['in', 'panR', 'out', 'panL', 'rise'][n % 5], '540 800')
 def _sl(n, a, d, key='sl'):
     js(f"tl.fromTo('#s{n}_{key}',{{opacity:.2,scale:.9,transformOrigin:'50% 50%'}},{{opacity:1,scale:1.1,transformOrigin:'50% 50%',duration:.45,yoyo:true,repeat:{max(1,int(d/.45))},ease:'sine.inOut'}},{a+.4:.2f});")
 @shot(0)
 def s_tru(n, a, d):
-    c = G(n, 'dg', dogx(600, 1040, 2.6, False, False, 14)) + G(n, 'sl', soundlines(300, 640, 1.5)) + title(n, 'NỬA ĐÊM CHÓ TRU', '#cfe0ff', 300, 92)
-    pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); _fin(n, a, d); return c, 'sandem22'
+    c = dgG(n, 'dg', 600, 1040, 2.6, False, False, 14) + G(n, 'sl', soundlines(300, 640, 1.5)) + title(n, 'NỬA ĐÊM CHÓ TRU', '#cfe0ff', 300, 92)
+    pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); dog_anim(n, 'dg', a, d, 'howl'); _fin(n, a, d); return c, 'sandem22'
 @shot(1)
 def s_be_tinh(n, a, d):
     c = U('kid', 300, 1040, 1.9) + U('ba', 820, 1040, 1.5) + G(n, 'sl', soundlines(780, 420, .8)) + G(n, 'q', txt(300, 560, '!', 220, '#ff5a4a')) + title(n, 'BÉ GIẬT MÌNH TỈNH', '#cfe0ff', 300, 84)
@@ -22,16 +22,16 @@ def s_be_hoi(n, a, d):
     pop(n, 'q', a + .8, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'ngu22'
 @shot(4)
 def s_nhin_thay(n, a, d):
-    c = G(n, 'dg', dogx(300, 1040, 2.1, True)) + G(n, 'g1', ghost(740, 880, 1.4)) + G(n, 'g2', ghost(940, 780, 1.0)) + title(n, 'CHÓ THẤY THỨ NGƯỜI KHÔNG THẤY', '#cfe0ff', 300, 50)
-    js(f"tl.fromTo('#s{n}_g1,#s{n}_g2',{{opacity:0}},{{opacity:.85,duration:.8,stagger:.3}},{a+1.0:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'sandem22'
+    c = dgG(n, 'dg', 300, 1040, 2.1, True) + G(n, 'g1', ghost(740, 880, 1.4)) + G(n, 'g2', ghost(940, 780, 1.0)) + title(n, 'CHÓ THẤY THỨ NGƯỜI KHÔNG THẤY', '#cfe0ff', 300, 50)
+    js(f"tl.fromTo('#s{n}_g1,#s{n}_g2',{{opacity:0}},{{opacity:.85,duration:.8,stagger:.3}},{a+1.0:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); dog_anim(n, 'dg', a, d, 'listen'); sway(n, 'g1', a, d, 5, 1.1, '50% 100%'); sway(n, 'g2', a, d, 6, 1.4, '50% 100%'); bob(n, 'g1', a, d, 26, 1.3); bob(n, 'g2', a, d, 20, 1.7); _fin(n, a, d); return c, 'sandem22'
 @shot(5)
 def s_sua_duoi(n, a, d):
-    c = G(n, 'dg', dogx(330, 1040, 2.2, True)) + G(n, 'sl', soundlines(640, 700, 1.3)) + G(n, 'g1', ghost(800, 880, 1.4)) + title(n, 'SỦA LIÊN HỒI ĐỂ ĐUỔI', '#cfe0ff', 300, 78)
-    js(f"tl.fromTo('#s{n}_g1',{{x:0,opacity:.9}},{{x:420,opacity:0,duration:2.0,ease:'power1.in'}},{a+1.8:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); _fin(n, a, d); return c, 'sandem22'
+    c = dgG(n, 'dg', 330, 1040, 2.2, True) + G(n, 'sl', soundlines(640, 700, 1.3)) + G(n, 'g1', ghost(800, 880, 1.4)) + title(n, 'SỦA LIÊN HỒI ĐỂ ĐUỔI', '#cfe0ff', 300, 78)
+    js(f"tl.fromTo('#s{n}_g1',{{x:0,opacity:.9}},{{x:420,opacity:0,duration:2.0,ease:'power1.in'}},{a+1.8:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); dog_anim(n, 'dg', a, d, 'bark'); bob(n, 'g1', a, 1.8, 18, .6); _fin(n, a, d); return c, 'sandem22'
 @shot(6)
 def s_cho_muc(n, a, d):
-    c = G(n, 'dg', dogx(560, 1040, 2.4, False, True)) + G(n, 'sh', shield(560, 690, .8)) + plaque(n, 540, 430, 'CHÓ MỰC, TRÁNH BỊ VONG THEO', 1.0, 'pl', 1000, 120, 44) + title(n, 'CHÓ MỰC GIỮ NHÀ', '#ffd24a', 300, 88)
-    pop(n, 'dg', a + .3, .5, 30); pop(n, 'sh', a + 1.4, .4, 30); pop(n, 'pl', a + 1.0, .5, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien22'
+    c = dgG(n, 'dg', 560, 1040, 2.4, False, True) + G(n, 'sh', shield(560, 690, .8)) + plaque(n, 540, 430, 'CHÓ MỰC, TRÁNH BỊ VONG THEO', 1.0, 'pl', 1000, 120, 44) + title(n, 'CHÓ MỰC GIỮ NHÀ', '#ffd24a', 300, 88)
+    pop(n, 'dg', a + .3, .5, 30); pop(n, 'sh', a + 1.4, .4, 30); pop(n, 'pl', a + 1.0, .5, 30); pop(n, 'pq', a + .3, .4, 30); dog_anim(n, 'dg', a, d, 'wag'); _beat(n, 'sh', a, '560 690', d, .94, 1.08, .6); _fin(n, a, d); return c, 'hien22'
 @shot(7)
 def s_be_hoi2(n, a, d):
     c = U('kid', 330, 1040, 1.9) + U('ba', 850, 1040, 1.5) + G(n, 'q', txt(540, 640, '?', 230, '#ffd24a')) + title(n, 'MÌNH CÓ NÊN RA XEM?', '#ffd24a', 300, 80)
@@ -50,16 +50,16 @@ def s_doi_thuong(n, a, d):
     pop(n, 'bl', a + .9, .5, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'ngu22'
 @shot(11)
 def s_tai_tinh(n, a, d):
-    c = G(n, 'dg', dogx(360, 1040, 2.2, True)) + G(n, 'ta', tai(600, 700, 1.3)) + G(n, 'sl', soundlines(900, 760, 1.0)) + title(n, 'TAI CHÓ RẤT THÍNH', '#cfe0ff', 300, 90)
-    pop(n, 'dg', a + .3, .5, 30); pop(n, 'ta', a + 1.0, .4, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); _fin(n, a, d); return c, 'rao22'
+    c = dgG(n, 'dg', 360, 1040, 2.2, True) + G(n, 'ta', tai(600, 700, 1.3)) + G(n, 'sl', soundlines(900, 760, 1.0)) + title(n, 'TAI CHÓ RẤT THÍNH', '#cfe0ff', 300, 90)
+    pop(n, 'dg', a + .3, .5, 30); pop(n, 'ta', a + 1.0, .4, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); dog_anim(n, 'dg', a, d, 'listen'); sway(n, 'ta', a, d, 8, .5, '50% 100%'); _fin(n, a, d); return c, 'rao22'
 @shot(12)
 def s_nguoi_la(n, a, d):
-    c = G(n, 'dg', dogx(260, 1040, 1.6, True)) + G(n, 'ng', nguoila(700, 1040, 1.5)) + G(n, 'mo', meo_den(920, 1040, 1.0)) + title(n, 'NGƯỜI LẠ, CON VẬT LẠ', '#cfe0ff', 300, 78)
-    js(f"tl.fromTo('#s{n}_ng',{{x:120,opacity:0}},{{x:0,opacity:1,duration:.8,ease:'power2.out'}},{a+.8:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'mo', a + 1.6, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'rao22'
+    c = dgG(n, 'dg', 260, 1040, 1.6, True) + G(n, 'ng', nguoila(700, 1040, 1.5)) + G(n, 'mo', meo_den(920, 1040, 1.0)) + title(n, 'NGƯỜI LẠ, CON VẬT LẠ', '#cfe0ff', 300, 78)
+    js(f"tl.fromTo('#s{n}_ng',{{x:120,opacity:0}},{{x:0,opacity:1,duration:.8,ease:'power2.out'}},{a+.8:.2f});"); pop(n, 'dg', a + .3, .5, 30); pop(n, 'mo', a + 1.6, .4, 30); pop(n, 'pq', a + .3, .4, 30); dog_anim(n, 'dg', a, d, 'bark'); sway(n, 'ng', a + 1.5, d, 3, 1.5, '50% 100%'); _fin(n, a, d); return c, 'rao22'
 @shot(13)
 def s_bao_dong(n, a, d):
     c = U('manO', 220, 1040, 1.45) + U('ba', 860, 1040, 1.5) + G(n, 'wn', warn(540, 640, 1.2)) + G(n, 'sl', soundlines(540, 640, 1.9)) + title(n, 'TIẾNG BÁO ĐỘNG CHO CẢ NHÀ', '#ffd24a', 300, 56)
-    pop(n, 'wn', a + .5, .4, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); _fin(n, a, d); return c, 'ngu22'
+    pop(n, 'wn', a + .5, .4, 30); pop(n, 'pq', a + .3, .4, 30); _sl(n, a, d); sway(n, 'wn', a, d, 7, .22, '50% 100%'); _fin(n, a, d); return c, 'ngu22'
 @shot(14)
 def s_kiem_then(n, a, d):
     c = U('manO', 140, 1040, 1.5) + U('kid', 940, 1040, 1.7) + G(n, 'bt', then_cai(540, 700, 'open')) + title(n, 'KIỂM TRA THEN CỬA', '#ffd24a', 300, 84)
@@ -75,27 +75,27 @@ def s_giu_nha(n, a, d):
 @shot(17)
 def s_be_di(n, a, d):
     c = U('manO', 130, 1040, 1.5) + U('kid', 400, 1040, 1.8) + G(n, 'dp', den_pin(520, 860, -14)) + title(n, 'THEO ÔNG KIỂM CỬA', '#ffd24a', 300, 86)
-    pop(n, 'dp', a + .5, .4, 20); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien22'
+    js(f"tl.to('#s{n}_dp',{{x:110,duration:1.2,ease:'none'}},{a+.6:.2f});"); pop(n, 'dp', a + .5, .4, 20); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien22'
 @shot(18)
 def s_keo_then(n, a, d):
     c = U('manO', 140, 1040, 1.5) + U('kid', 940, 1040, 1.7) + G(n, 'bt', then_cai(540, 700, 'open')) + bubble(n, 540, 470, 900, 140, 'Xong rồi, về ngủ thôi!', 54, '#6a3a1a', 'bb') + G(n, 'tk', tick(540, 860, .6)) + title(n, 'KÉO THEN CÀI CHẮC', '#ffd24a', 300, 84)
     js(f"tl.to('#s{n}_bt',{{x:130,duration:.7,ease:'power2.inOut'}},{a+.8:.2f});"); pop(n, 'bb', a + 1.6, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien22'
 @shot(19)
 def s_cho_nam(n, a, d):
-    c = G(n, 'dg', dogx(540, 1040, 2.3)) + G(n, 'hr', heart(540, 560, .8)) + G(n, 'zz', zzz(700, 640, 1.0)) + title(n, 'CHÓ NGUÔI, ĐÊM YÊN', '#cfe0ff', 300, 88)
-    _beat(n, 'hr', a, '540 560', d); pop(n, 'dg', a + .3, .5, 30); pop(n, 'hr', a + 1.0, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'sandem22'
+    c = dgG(n, 'dg', 540, 1040, 2.3) + G(n, 'hr', heart(540, 560, .8)) + G(n, 'zz', zzz(700, 640, 1.0)) + title(n, 'CHÓ NGUÔI, ĐÊM YÊN', '#cfe0ff', 300, 88)
+    _beat(n, 'hr', a, '540 560', d); pop(n, 'dg', a + .3, .5, 30); pop(n, 'hr', a + 1.0, .4, 30); pop(n, 'pq', a + .3, .4, 30); dog_anim(n, 'dg', a, d, 'sleep'); bob(n, 'zz', a, d, 18, 1.3); _fin(n, a, d); return c, 'sandem22'
 @shot(20)
 def s_be_ngu(n, a, d):
     c = U('kid', 330, 1040, 1.9) + U('ba', 800, 1040, 1.5) + G(n, 'zz', zzz(240, 620, 1.0)) + G(n, 'nt', notes(760, 700, 1.0)) + title(n, 'BÀ HÁT RU, BÉ NGỦ', '#ffd24a', 300, 84)
-    js(f"tl.fromTo('#s{n}_nt',{{y:40,opacity:0}},{{y:-60,opacity:1,duration:1.4,repeat:{max(1,int(d/1.4))},ease:'sine.inOut'}},{a+.6:.2f});"); pop(n, 'zz', a + 1.0, .4, 20); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'ngu22'
+    js(f"tl.fromTo('#s{n}_nt',{{y:40,opacity:0}},{{y:-60,opacity:1,duration:1.4,repeat:{max(1,int(d/1.4))},ease:'sine.inOut'}},{a+.6:.2f});"); pop(n, 'zz', a + 1.0, .4, 20); pop(n, 'pq', a + .3, .4, 30); bob(n, 'zz', a, d, 16, 1.2); _fin(n, a, d); return c, 'ngu22'
 @shot(21)
 def s_niem_tin(n, a, d):
-    c = U('manO', 130, 1040, 1.4) + U('ba', 380, 1040, 1.4) + U('kid', 640, 1040, 1.6) + G(n, 'dg', dogx(850, 1040, 1.1, True)) + G(n, 'hr', heart(540, 640, 1.0)) + title(n, 'NIỀM TIN VÀ SỰ CẨN THẬN', '#ffd24a', 300, 58)
-    _beat(n, 'hr', a, '540 640', d, .9, 1.12, .6); pop(n, 'hr', a + .5, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'sandem22'
+    c = U('manO', 130, 1040, 1.4) + U('ba', 380, 1040, 1.4) + U('kid', 640, 1040, 1.6) + dgG(n, 'dg', 850, 1040, 1.1, True) + G(n, 'hr', heart(540, 640, 1.0)) + title(n, 'NIỀM TIN VÀ SỰ CẨN THẬN', '#ffd24a', 300, 58)
+    _beat(n, 'hr', a, '540 640', d, .9, 1.12, .6); pop(n, 'hr', a + .5, .4, 30); pop(n, 'pq', a + .3, .4, 30); dog_anim(n, 'dg', a, d, 'wag'); _fin(n, a, d); return c, 'sandem22'
 @shot(22)
 def s_que_ban(n, a, d):
-    c = G(n, 'dg', dogx(300, 1040, 1.8, False, False, 10)) + G(n, 'sl', soundlines(150, 760, 1.0)) + plaque(n, 540, 470, 'NGHE CHÓ TRU ĐÊM, ÔNG BÀ DẶN GÌ?', 1.0, 'pq', 920, 140, 38) + G(n, 'q', txt(700, 800, '?', 190, '#ffd24a'))
-    pop(n, 'pq', a + .3, .4, 30); pop(n, 'q', a + d * .5, .4, 30); _sl(n, a, d); _fin(n, a, d); return c, 'sandem22'
+    c = dgG(n, 'dg', 300, 1040, 1.8, False, False, 10) + G(n, 'sl', soundlines(150, 760, 1.0)) + plaque(n, 540, 470, 'NGHE CHÓ TRU ĐÊM, ÔNG BÀ DẶN GÌ?', 1.0, 'pq', 920, 140, 38) + G(n, 'q', txt(700, 800, '?', 190, '#ffd24a'))
+    pop(n, 'pq', a + .3, .4, 30); pop(n, 'q', a + d * .5, .4, 30); _sl(n, a, d); dog_anim(n, 'dg', a, d, 'howl'); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'sandem22'
 @shot(23)
 def s_binh_luan(n, a, d):
     c = U('kid', 300, 1040, 1.9) + U('ba', 800, 1040, 1.5) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 530, 'BÌNH LUẬN', 120, '#c0301a'))

@@ -1,3 +1,4 @@
+import random as _random
 _FN = {f.__name__: (f, dy) for r, w, f, dy in SCENES}
 SCENES = []
 for r, w, nm, pl in PLAN:
@@ -13,27 +14,27 @@ BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda 
 D = lambda r: round(REG[r + 1] - REG[r], 2)
 MOODS = {
  's_tru': {},
- 's_be_tinh': {0: [(.5, 'surprise'), (1.6, 'shrink')], 1: [(.5, 'talk', 3), (1.4, 'offer', 1.0)]},
- 's_ba_vo': {0: [(.3, 'talk', 3), (1.0, 'nod', 2)], 1: [(.8, 'smile')]},
+ 's_be_tinh': {0: [(.5, 'surprise'), (1.8, 'walkto', 250, 1.1)], 1: [(.5, 'talk', 3), (1.4, 'offer', 1.4)]},
+ 's_ba_vo': {0: [(.3, 'talk', 4), (.8, 'offer', 1.6)], 1: [(.8, 'smile'), (1.5, 'nod', 2)]},
  's_be_hoi': {0: [(.3, 'talk', 3), (1.4, 'think')], 1: [(.8, 'nod', 2)]},
  's_nhin_thay': {},
  's_sua_duoi': {},
  's_cho_muc': {},
  's_be_hoi2': {0: [(.3, 'talk', 3), (1.4, 'think')], 1: [(.8, 'nod', 2)]},
  's_lac_dau': {0: [(.3, 'talk', 3), (1.2, 'no')], 1: [(.8, 'nod', 2)]},
- 's_o_yen': {0: [(.4, 'nod', 2)], 1: [(.4, 'talk', 3)], 2: [(.8, 'smile')]},
+ 's_o_yen': {0: [(.4, 'nod', 2), (2.0, 'smile')], 1: [(.4, 'talk', 4), (1.6, 'offer', 1.4)], 2: [(.8, 'smile'), (2.0, 'nod', 2)]},
  's_doi_thuong': {0: [(.3, 'talk', 3), (1.4, 'smile')], 1: [(.9, 'nod', 2)]},
  's_tai_tinh': {},
  's_nguoi_la': {},
- 's_bao_dong': {0: [(.5, 'surprise'), (1.6, 'talk', 3)], 1: [(.5, 'surprise'), (1.4, 'nod', 2)]},
- 's_kiem_then': {0: [(.4, 'talk', 3), (1.4, 'offer', 1.0)], 1: [(.8, 'nod', 2)]},
- 's_khoa_ky': {0: [(.3, 'talk', 3), (1.4, 'nod', 2)], 1: [(.8, 'smile')]},
- 's_giu_nha': {0: [(.3, 'talk', 3), (1.4, 'nod', 2)], 1: [(.8, 'smile')]},
- 's_be_di': {0: [(.3, 'talk', 3), (1.0, 'nod', 2)], 1: [(.5, 'nod', 2), (1.6, 'smile')]},
- 's_keo_then': {0: [(.4, 'talk', 3), (1.6, 'smile')], 1: [(.8, 'nod', 2)]},
+ 's_bao_dong': {0: [(.5, 'surprise'), (1.6, 'talk', 3), (3.0, 'nod', 2)], 1: [(.5, 'surprise'), (1.4, 'talk', 3)]},
+ 's_kiem_then': {0: [(.4, 'walkto', 110, 1.3), (2.0, 'talk', 3)], 1: [(.5, 'walkto', -130, 1.1), (2.2, 'nod', 2)]},
+ 's_khoa_ky': {0: [(.3, 'talk', 3), (1.4, 'nod', 2)], 1: [(.8, 'smile'), (1.8, 'hop', 2)]},
+ 's_giu_nha': {0: [(.3, 'talk', 4), (1.4, 'offer', 1.4)], 1: [(.8, 'smile'), (1.6, 'nod', 3), (3.0, 'hop', 2)]},
+ 's_be_di': {0: [(.4, 'talk', 3), (.6, 'walkto', 110, 1.2)], 1: [(.6, 'walkto', 110, 1.2), (2.2, 'nod', 2)]},
+ 's_keo_then': {0: [(.4, 'talk', 3), (.8, 'offer', 1.0), (2.2, 'smile')], 1: [(.8, 'hop', 2), (2.4, 'wave', 2)]},
  's_cho_nam': {},
- 's_be_ngu': {0: [(.8, 'smile')], 1: [(.3, 'talk', 4)]},
- 's_niem_tin': {0: [(.3, 'smile')], 1: [(.5, 'smile')], 2: [(.8, 'smile'), (1.2, 'hop')]},
+ 's_be_ngu': {0: [(.8, 'smile'), (1.6, 'nod', 3)], 1: [(.3, 'talk', 6), (2.0, 'offer', 2.5)]},
+ 's_niem_tin': {0: [(.3, 'smile'), (1.6, 'wave', 2)], 1: [(.5, 'smile'), (1.4, 'nod', 2)], 2: [(.8, 'smile'), (1.2, 'hop', 3)]},
  's_que_ban': {},
  's_binh_luan': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
 }
@@ -63,6 +64,17 @@ def act(n, a, d, name):
         t = a + .8 + .55 * k
         while t < a + d - .2:
             js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.07,yoyo:true,repeat:1}},{t:.2f});"); t += 3.1 + .35 * (k % 3)
+        _rnd = _random.Random(sum(map(ord, name)) * 7 + k)
+        _walks = any(c[1] in ('walkin', 'walkto') for c in mood.get(k, []))
+        if not _walks:
+            TW = 2.6 + .4 * k
+            js(f"tl.fromTo('#{uid}',{{x:'-=9'}},{{x:'+=9',duration:{TW:.2f},yoyo:true,repeat:{int(d / TW) + 1},ease:'sine.inOut'}},{a:.2f});")
+        tg = a + .7 + .45 * k
+        while tg < a + d - 1.0:
+            sd, an = ('L', _rnd.choice([20, 30, 40])) if _rnd.random() < .5 else ('R', -_rnd.choice([20, 30, 40]))
+            _arm(uid, sd, an, tg, .4); _arm(uid, sd, 0, tg + .6, .5)
+            if _rnd.random() < .5: _head(uid, _rnd.choice([-7, 7]), tg, .4); _head(uid, 0, tg + .7, .5)
+            tg += 1.5 + _rnd.random() * .7
         for cue in mood.get(k, []):
             ti = a + cue[0]; kindc = cue[1]
             if ti > a + d - .15: continue

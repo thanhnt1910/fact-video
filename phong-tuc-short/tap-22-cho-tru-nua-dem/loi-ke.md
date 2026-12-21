@@ -44,3 +44,7 @@ Mọi so sánh phong tục nước ngoài, câu "một sợ chó khóc nửa đ�
 
 ## Ghi chú kiểm
 Bộ kiểm 0 lỗi, 21 cảnh báo nhận dạng giọng (tru nghe ra chu, vong nghe ra vòng...), chưa nghe lại bằng tai. Đã xem ảnh chụp cả 24 cảnh và giây 1, 2; đã sửa chồng lấn ở cảnh chó mực, ghi chú cuối và con mèo bị cắt mép. Chưa xem chuyển động. Con chó vẽ chung kiểu với các tập trước, tư thế tru là xoay nghiêng cả con.
+
+
+## Bản dựng lại 21/12/2026 (thêm chuyển động)
+Chủ kênh chê bản đầu: chó đứng im, người ít cử động. Bản này: chó ngẩng đầu khi tru, sủa nhảy, nghe xoay đầu, ngủ thở, vẫy đuôi; mọi nhân vật có cử chỉ tay, đầu liên tục và đi lại ở nhiều cảnh; bóng ma, dấu hỏi đung đưa; máy quay đổi kiểu. Mới kiểm bằng ảnh tĩnh, chưa xem chuyển động.

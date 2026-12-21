@@ -1,82 +1,82 @@
 [
  {
-  "n": 2597001,
+  "n": 2598001,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui_hook",
-  "text": "Bà bê rổ trứng bước ra cửa, vấp ngay chân bé đang ngồi trên bậc cửa, trứng văng tung tóe. Bé ngẩn ra, bà thở dài, bao lần ông bà đã dặn, đừng ngồi ngay ngưỡng cửa. Bé phụng phịu, ngồi một chút thôi mà, vì sao cứ phải kiêng?",
-  "tts": "Bà bê rổ trứng bước ra cửa, vấp ngay chân bé đang ngồi trên bậc cửa, trứng văng tung tóe. Bé ngẩn ra, bà thở dài, bao lần ông bà đã dặn, đừng ngồi ngay ngưỡng cửa. Bé phụng phịu, ngồi một chút thôi mà, vì sao cứ phải kiêng?",
-  "hien": "Bà bê rổ trứng bước ra cửa, vấp ngay chân bé đang ngồi trên bậc cửa, trứng văng tung tóe. Bé ngẩn ra, bà thở dài, bao lần ông bà đã dặn, đừng ngồi ngay ngưỡng cửa. Bé phụng phịu, ngồi một chút thôi mà, vì sao cứ phải kiêng?",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Bé cầm chiếc kéo, chĩa lưỡi nhọn đưa thẳng cho bà đang khâu áo. Bà giật mình gạt tay bé ra, đặt xuống bàn đã, ai lại đưa kéo như thế. Bé tủi thân, con chỉ định giúp bà thôi mà.",
+  "tts": "Bé cầm chiếc kéo, chĩa lưỡi nhọn đưa thẳng cho bà đang khâu áo. Bà giật mình gạt tay bé ra, đặt xuống bàn đã, ai lại đưa kéo như thế. Bé tủi thân, con chỉ định giúp bà thôi mà.",
+  "hien": "Bé cầm chiếc kéo, chĩa lưỡi nhọn đưa thẳng cho bà đang khâu áo. Bà giật mình gạt tay bé ra, đặt xuống bàn đã, ai lại đưa kéo như thế. Bé tủi thân, con chỉ định giúp bà thôi mà.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597002,
+  "n": 2598002,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui",
-  "text": "Ông cười hiền, kéo bé ngồi cạnh, kể cho nghe. Ông bảo, ngưỡng cửa là ranh giới giữa trong nhà và ngoài ngõ. Người xưa coi cửa chính là nơi đón khách, đón khí vào nhà. Ngồi chắn ngay lối ấy, người xưa tin là cản lộc, khách vào cũng ngại.",
-  "tts": "Ông cười hiền, kéo bé ngồi cạnh, kể cho nghe. Ông bảo, ngưỡng cửa là ranh giới giữa trong nhà và ngoài ngõ. Người xưa coi cửa chính là nơi đón khách, đón khí vào nhà. Ngồi chắn ngay lối ấy, người xưa tin là cản lộc, khách vào cũng ngại.",
-  "hien": "Ông cười hiền, kéo bé ngồi cạnh, kể cho nghe. Ông bảo, ngưỡng cửa là ranh giới giữa trong nhà và ngoài ngõ. Người xưa coi cửa chính là nơi đón khách, đón khí vào nhà. Ngồi chắn ngay lối ấy, người xưa tin là cản lộc, khách vào cũng ngại.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Ông cười hiền, bảo, bà không giận con đâu, chỉ là ông bà dặn thế từ xưa. Bé hỏi, dặn gì ạ? Ông bảo, dao kéo không nên trao tận tay nhau, cứ đặt xuống cho người kia tự cầm. Người xưa cho rằng dao kéo mang tính xung khắc, đưa tận tay dễ sinh bất hòa.",
+  "tts": "Ông cười hiền, bảo, bà không giận con đâu, chỉ là ông bà dặn thế từ xưa. Bé hỏi, dặn gì ạ? Ông bảo, dao kéo không nên trao tận tay nhau, cứ đặt xuống cho người kia tự cầm. Người xưa cho rằng dao kéo mang tính xung khắc, đưa tận tay dễ sinh bất hòa.",
+  "hien": "Ông cười hiền, bảo, bà không giận con đâu, chỉ là ông bà dặn thế từ xưa. Bé hỏi, dặn gì ạ? Ông bảo, dao kéo không nên trao tận tay nhau, cứ đặt xuống cho người kia tự cầm. Người xưa cho rằng dao kéo mang tính xung khắc, đưa tận tay dễ sinh bất hòa.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597003,
+  "n": 2598003,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui",
-  "text": "Bé gãi đầu, nghe hơi lạ, nhưng bà vấp thật rồi còn gì. Ông gật, ngoài chuyện tin hay không, còn những lẽ rất đời thường. Cửa là chỗ cả nhà đi lại, ai bê rổ, ai gánh nước cũng phải qua. Ngồi chắn đúng chỗ ấy, người ta dễ vấp, dễ ngã, đồ đạc dễ đổ vỡ.",
-  "tts": "Bé gãi đầu, nghe hơi lạ, nhưng bà vấp thật rồi còn gì. Ông gật, ngoài chuyện tin hay không, còn những lẽ rất đời thường. Cửa là chỗ cả nhà đi lại, ai bê rổ, ai gánh nước cũng phải qua. Ngồi chắn đúng chỗ ấy, người ta dễ vấp, dễ ngã, đồ đạc dễ đổ vỡ.",
-  "hien": "Bé gãi đầu, nghe hơi lạ, nhưng bà vấp thật rồi còn gì. Ông gật, ngoài chuyện tin hay không, còn những lẽ rất đời thường. Cửa là chỗ cả nhà đi lại, ai bê rổ, ai gánh nước cũng phải qua. Ngồi chắn đúng chỗ ấy, người ta dễ vấp, dễ ngã, đồ đạc dễ đổ vỡ.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Vì thế, ngày Tết người ta còn tránh cả việc tặng dao kéo, sợ mất lòng nhau. Bé hỏi, vậy là mê tín hả ông? Ông bảo, tin hay không tùy mỗi người, nhưng cách làm ấy có lý rất thật. Dao kéo sắc lắm, trao tận tay mà bên kia chưa kịp nắm, lưỡi dễ cứa vào tay.",
+  "tts": "Vì thế, ngày Tết người ta còn tránh cả việc tặng dao kéo, sợ mất lòng nhau. Bé hỏi, vậy là mê tín hả ông? Ông bảo, tin hay không tùy mỗi người, nhưng cách làm ấy có lý rất thật. Dao kéo sắc lắm, trao tận tay mà bên kia chưa kịp nắm, lưỡi dễ cứa vào tay.",
+  "hien": "Vì thế, ngày Tết người ta còn tránh cả việc tặng dao kéo, sợ mất lòng nhau. Bé hỏi, vậy là mê tín hả ông? Ông bảo, tin hay không tùy mỗi người, nhưng cách làm ấy có lý rất thật. Dao kéo sắc lắm, trao tận tay mà bên kia chưa kịp nắm, lưỡi dễ cứa vào tay.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597004,
+  "n": 2598004,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui",
-  "text": "Ngưỡng cửa còn là nơi gió lùa, ngồi lâu dễ nhiễm lạnh. Hóa ra lời dặn ấy vừa giữ lộc theo quan niệm, vừa giữ an toàn cho cả nhà. Bé hỏi, vậy muốn ngồi chơi thì ngồi ở đâu ạ? Ông chỉ ra hiên, bảo, ngồi chếch sang bên, cách lối đi một bước chân.",
-  "tts": "Ngưỡng cửa còn là nơi gió lùa, ngồi lâu dễ nhiễm lạnh. Hóa ra lời dặn ấy vừa giữ lộc theo quan niệm, vừa giữ an toàn cho cả nhà. Bé hỏi, vậy muốn ngồi chơi thì ngồi ở đâu ạ? Ông chỉ ra hiên, bảo, ngồi chếch sang bên, cách lối đi một bước chân.",
-  "hien": "Ngưỡng cửa còn là nơi gió lùa, ngồi lâu dễ nhiễm lạnh. Hóa ra lời dặn ấy vừa giữ lộc theo quan niệm, vừa giữ an toàn cho cả nhà. Bé hỏi, vậy muốn ngồi chơi thì ngồi ở đâu ạ? Ông chỉ ra hiên, bảo, ngồi chếch sang bên, cách lối đi một bước chân.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Đặt xuống bàn thì người nhận có thời gian nhìn cho rõ, cầm cho chắc. Hóa ra lời dặn xưa cũng là cách giữ an toàn cho nhau. Bé hỏi, vậy giúp bà thì làm sao ạ? Ông bảo, đặt kéo xuống bàn, khép lưỡi lại, để cán quay về phía bà.",
+  "tts": "Đặt xuống bàn thì người nhận có thời gian nhìn cho rõ, cầm cho chắc. Hóa ra lời dặn xưa cũng là cách giữ an toàn cho nhau. Bé hỏi, vậy giúp bà thì làm sao ạ? Ông bảo, đặt kéo xuống bàn, khép lưỡi lại, để cán quay về phía bà.",
+  "hien": "Đặt xuống bàn thì người nhận có thời gian nhìn cho rõ, cầm cho chắc. Hóa ra lời dặn xưa cũng là cách giữ an toàn cho nhau. Bé hỏi, vậy giúp bà thì làm sao ạ? Ông bảo, đặt kéo xuống bàn, khép lưỡi lại, để cán quay về phía bà.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597005,
+  "n": 2598005,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui_wry",
-  "text": "Có thể kê ghế nhỏ, hoặc trải chiếu ở góc hiên, vừa mát vừa thoáng. Miễn là lối ra vào luôn để trống, ai đi qua cũng thong thả. Bé xách ghế nhỏ ra góc hiên, bà quét lại sạch chỗ trứng vỡ.",
-  "tts": "Có thể kê ghế nhỏ, hoặc trải chiếu ở góc hiên, vừa mát vừa thoáng. Miễn là lối ra vào luôn để trống, ai đi qua cũng thong thả. Bé xách ghế nhỏ ra góc hiên, bà quét lại sạch chỗ trứng vỡ.",
-  "hien": "Có thể kê ghế nhỏ, hoặc trải chiếu ở góc hiên, vừa mát vừa thoáng. Miễn là lối ra vào luôn để trống, ai đi qua cũng thong thả. Bé xách ghế nhỏ ra góc hiên, bà quét lại sạch chỗ trứng vỡ.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Bà cần thì tự nhấc lên, không ai vội, không ai đứt tay. Bé đặt kéo xuống bàn, khép lưỡi lại, cán quay về phía bà. Bà nhấc kéo lên khâu tiếp, nhìn bé mỉm cười.",
+  "tts": "Bà cần thì tự nhấc lên, không ai vội, không ai đứt tay. Bé đặt kéo xuống bàn, khép lưỡi lại, cán quay về phía bà. Bà nhấc kéo lên khâu tiếp, nhìn bé mỉm cười.",
+  "hien": "Bà cần thì tự nhấc lên, không ai vội, không ai đứt tay. Bé đặt kéo xuống bàn, khép lưỡi lại, cán quay về phía bà. Bà nhấc kéo lên khâu tiếp, nhìn bé mỉm cười.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597006,
+  "n": 2598006,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui",
-  "text": "Bà lại bê rổ ra cửa, bước một mạch, không vấp ai nữa. Bác hàng xóm ghé chơi, bước vào nhà thật dễ dàng, còn khen nhà thoáng. Bé ngồi chơi ở góc hiên, cười thích thú, hóa ra ngồi chỗ nào cũng vui.",
-  "tts": "Bà lại bê rổ ra cửa, bước một mạch, không vấp ai nữa. Bác hàng xóm ghé chơi, bước vào nhà thật dễ dàng, còn khen nhà thoáng. Bé ngồi chơi ở góc hiên, cười thích thú, hóa ra ngồi chỗ nào cũng vui.",
-  "hien": "Bà lại bê rổ ra cửa, bước một mạch, không vấp ai nữa. Bác hàng xóm ghé chơi, bước vào nhà thật dễ dàng, còn khen nhà thoáng. Bé ngồi chơi ở góc hiên, cười thích thú, hóa ra ngồi chỗ nào cũng vui.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Bà bảo, con làm thế là chu đáo lắm, bà thương. Bé cười tươi, rồi xếp cả kim chỉ gọn gàng vào rổ khâu. Cả nhà nhìn rổ khâu ngăn nắp, ai cũng khen bé biết ý.",
+  "tts": "Bà bảo, con làm thế là chu đáo lắm, bà thương. Bé cười tươi, rồi xếp cả kim chỉ gọn gàng vào rổ khâu. Cả nhà nhìn rổ khâu ngăn nắp, ai cũng khen bé biết ý.",
+  "hien": "Bà bảo, con làm thế là chu đáo lắm, bà thương. Bé cười tươi, rồi xếp cả kim chỉ gọn gàng vào rổ khâu. Cả nhà nhìn rổ khâu ngăn nắp, ai cũng khen bé biết ý.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597007,
+  "n": 2598007,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui",
-  "text": "Lời dặn kiêng ngồi ngưỡng cửa là quan niệm giữ lộc, cũng là cách giữ lối đi cho cả nhà.",
-  "tts": "Lời dặn kiêng ngồi ngưỡng cửa là quan niệm giữ lộc, cũng là cách giữ lối đi cho cả nhà.",
-  "hien": "Lời dặn kiêng ngồi ngưỡng cửa là quan niệm giữ lộc, cũng là cách giữ lối đi cho cả nhà.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Lời dặn đưa dao kéo là quan niệm tránh xung khắc, cũng là cách giữ an toàn cho nhau.",
+  "tts": "Lời dặn đưa dao kéo là quan niệm tránh xung khắc, cũng là cách giữ an toàn cho nhau.",
+  "hien": "Lời dặn đưa dao kéo là quan niệm tránh xung khắc, cũng là cách giữ an toàn cho nhau.",
+  "doan": "DAO KÉO"
  },
  {
-  "n": 2597008,
+  "n": 2598008,
   "chuong": 110,
   "nhip": "story",
   "tone": "nx_vui_ask",
-  "text": "Nhà bạn ông bà có dặn không ngồi ngưỡng cửa không? Bình luận cho mình biết.",
-  "tts": "Nhà bạn ông bà có dặn không ngồi ngưỡng cửa không? Bình luận cho mình biết.",
-  "hien": "Nhà bạn ông bà có dặn không ngồi ngưỡng cửa không? Bình luận cho mình biết.",
-  "doan": "NGƯỠNG CỬA"
+  "text": "Nhà bạn ông bà có dặn không đưa dao kéo tận tay không? Bình luận cho mình biết.",
+  "tts": "Nhà bạn ông bà có dặn không đưa dao kéo tận tay không? Bình luận cho mình biết.",
+  "hien": "Nhà bạn ông bà có dặn không đưa dao kéo tận tay không? Bình luận cho mình biết.",
+  "doan": "DAO KÉO"
  }
 ]

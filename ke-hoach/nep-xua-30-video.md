@@ -11,7 +11,7 @@ Hướng B: kể gốc gác quan niệm (Có chép / Dân gian tin / Lý giải 
 ## Nhóm 2. Kiêng kỵ đời sống
 7. Vì sao kiêng huýt sáo ban đêm?
 8. Vì sao kiêng cắt móng tay, cắt tóc vào một số ngày?
-9. Vì sao kiêng đưa dao kéo cho nhau?
+9. Vì sao kiêng đưa dao kéo cho nhau? (làm ở tập 25, 21/12/2026)
 10. Vì sao người xưa đặt tên con xấu cho dễ nuôi?
 11. Vì sao kiêng nằm quay chân ra cửa?
 12. Vì sao kiêng đi đường gặp người đầu tiên đầu năm là người này?

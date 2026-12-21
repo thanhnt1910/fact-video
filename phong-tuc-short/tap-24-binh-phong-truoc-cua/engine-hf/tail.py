@@ -13,24 +13,26 @@ BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda 
 # tên cảnh -> {chỉ số người: [(giây tương đối so với đầu cảnh, hành động, ...)]}
 D = lambda r: round(REG[r + 1] - REG[r], 2)
 MOODS = {
- 's_gio': {0: [(.3, 'surprise'), (.9, 'walkto', -150, 1.0), (2.4, 'hop', 2)]},
- 's_nhat_giay': {0: [(.2, 'bow', 2), (3.6, 'surprise')], 1: [(.3, 'peek', 2.0), (2.6, 'think')]},
- 's_binh_phong': {0: [(.3, 'talk', 2), (1.0, 'point', 'R', 2.0), (3.2, 'nod', 2)], 1: [(.5, 'surprise'), (2.0, 'peek', 1.6)]},
+ 's_bua': {1: [(.2, 'point', 'up', 2.4), (3.0, 'shake', 1.0)], 0: [(.2, 'walkto', 230, 1.0), (1.4, 'stop'), (3.0, 'talk', 2)]},
+ 's_gio_old': {0: [(.3, 'surprise'), (.9, 'walkto', -150, 1.0), (2.4, 'hop', 2)]},
+ 's_ngo_ngac': {1: [(.3, 'think'), (2.0, 'offer', 1.4)], 0: [(.3, 'surprise'), (1.6, 'stop'), (3.2, 'talk', 2)]},
+ 's_nhat_giay_old': {0: [(.2, 'bow', 2), (3.6, 'surprise')], 1: [(.3, 'peek', 2.0), (2.6, 'think')]},
+ 's_binh_phong': {0: [(.3, 'talk', 2), (1.0, 'point', 'R', 2.0), (3.2, 'nod', 2)], 1: [(.5, 'think'), (2.0, 'shrink')]},
  's_be_hoi': {0: [(.2, 'surprise'), (1.0, 'point', 'R', 1.8), (3.0, 'talk', 3)], 1: [(.5, 'cup', 2.0), (2.6, 'offer', 1.4)]},
  's_don_khi': {0: [(.3, 'talk', 3), (1.0, 'point', 'R', 2.4), (3.6, 'nod', 2)], 1: [(.5, 'peek', 2.0), (2.8, 'surprise')]},
  's_xoc_thang': {0: [(.3, 'stop'), (2.0, 'no')], 1: [(.5, 'surprise'), (1.8, 'think')]},
  's_phong_ngu': {0: [(.3, 'point', 'R', 2.0), (2.6, 'talk', 3)], 1: [(.6, 'peek', 1.6), (2.4, 'surprise'), (3.8, 'nod', 2)]},
- 's_cho_dat': {0: [(.3, 'talk', 2), (.9, 'point', 'L', 1.8), (2.8, 'point', 'R', 2.0), (5.0, 'nod', 2)]},
+ 's_cho_dat': {0: [(.3, 'nose'), (1.4, 'no'), (3.0, 'think')], 1: [(.5, 'talk', 3), (2.2, 'cup', 1.2)]},
  's_le_doi': {0: [(.3, 'talk', 2), (1.0, 'point', 'up', 2.4), (3.8, 'offer', 1.2)], 1: [(.5, 'think'), (2.2, 'surprise')]},
  's_chan_gio': {0: [(.3, 'stop'), (2.4, 'nod', 2)], 1: [(.6, 'surprise'), (2.2, 'smile'), (3.6, 'breathe', 1)]},
  's_rieng_tu': {0: [(.2, 'peek', 2.4), (3.0, 'shrink')], 1: [(.4, 'breathe', 2), (3.4, 'smile')]},
  's_re_buoc': {0: [(.2, 'walkto', -430, 2.4), (2.8, 'bow', 1)], 1: [(.5, 'offer', 1.6), (3.0, 'nod', 2)]},
- 's_tom_lai': {0: [(.3, 'point', 'R', 1.4), (2.4, 'nod', 2)], 1: [(.6, 'nod', 2), (2.6, 'smile')], 2: [(.5, 'hop', 2), (3.0, 'smile')]},
+ 's_tom_lai': {0: [(.3, 'point', 'R', 1.6), (2.4, 'think')], 1: [(.5, 'nod', 2), (2.6, 'smile')]},
  's_nha_nay': {0: [(.3, 'talk', 2), (1.0, 'point', 'up', 2.2), (3.6, 'nod', 2)], 1: [(.5, 'think'), (2.2, 'surprise')]},
  's_tam_che': {0: [(.4, 'point', 'R', 1.6), (2.2, 'nod', 2)], 1: [(.6, 'point', 'L', 1.6), (3.0, 'nod', 2)]},
  's_cau_thang': {0: [(.3, 'point', 'L', 2.0), (2.4, 'offer', 1.6)]},
  's_dung_chan': {0: [(.3, 'no'), (1.2, 'point', 'L', 1.6), (3.0, 'point', 'R', 1.6)]},
- 's_dat_chau': {0: [(.3, 'walkto', 120, 1.2), (2.0, 'offer', 1.4), (3.6, 'hop', 2)], 1: [(.6, 'point', 'L', 1.8), (3.0, 'nod', 2)]},
+ 's_dat_chau': {0: [(.3, 'walkto', 120, 1.2), (2.0, 'offer', 1.4), (3.6, 'hop', 2)], 1: [(.6, 'pull', 2), (3.0, 'nod', 2)]},
  's_giay_yen': {0: [(.2, 'breathe', 2), (2.6, 'smile')]},
  's_hoc_bai': {0: [(.2, 'think'), (1.6, 'nod', 3)], 1: [(.1, 'walkto', -220, 3.0), (3.2, 'smile')]},
  's_am_cung': {0: [(.3, 'smile'), (1.4, 'nod', 2)], 1: [(.5, 'smile'), (1.8, 'pat', 2)], 2: [(.2, 'smile'), (1.2, 'hop', 2)], 3: [(.4, 'hop', 3)]},
@@ -321,7 +323,7 @@ doc = f'''<!doctype html>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>
-  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Vì sao có bình phong</div><div class="t2">Chắn trước cửa để làm gì?</div></div>
+  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Đập hay giữ bức tường?</div><div class="t2">Ông chạy ra giữ tay chú</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>
 </div>
 <script>

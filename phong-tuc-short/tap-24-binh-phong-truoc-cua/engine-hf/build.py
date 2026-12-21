@@ -5,27 +5,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASR = sys.argv[1] if len(sys.argv) > 1 else ''
 LEAD = 0.5
 ROWS = [
- "Gió ào qua cửa chính, hất tung cả chồng giấy trên bàn.",
- "Bé giật mình nhặt giấy, ngó ra ngõ, thấy người qua đường nhìn thẳng vào nhà.",
- "Ông cười, thế nên nhà xưa mới dựng bình phong chắn trước cửa.",
- "Bé hỏi, bình phong để làm gì hả ông?",
+ "Chú Ba vừa giơ búa định đập bức tường nhỏ trước cửa, ông đã chạy ra giữ tay lại.",
+ "Chú ngơ ngác, tường này chắn lối vào, đập đi cho rộng sân thì có gì sai?",
+ "Ông nói, khoan đã, nhà xưa dựng nó không phải để cho đẹp.",
+ "Bé hỏi, vậy nó để làm gì hả ông?",
  "Ông bảo, theo phong thủy truyền thống, cửa chính là nơi đón khí vào nhà.",
  "Khí mà xộc thẳng vào rồi tuột ra, người xưa tin là khó tụ lại, nên cần một tấm chắn.",
- "Cửa phòng ngủ mà chiếu thẳng vào cửa lớn, người xưa cho là bị xung, cũng phải chắn bằng bình phong.",
- "Vì vậy mới có tấm chắn ngay sau cửa, hay bức tường nhỏ dựng trước sân.",
- "Rồi ông dịu giọng, ngoài chuyện khí, còn một lẽ rất đời thường.",
+ "Cửa phòng ngủ mà chiếu thẳng ra cửa lớn, người xưa cho là bị xung, cũng phải chắn bằng bình phong.",
+ "Chú Ba gãi đầu, nghe huyền bí quá, tôi không tin chuyện khí.",
+ "Ông cười, không tin cũng được, vì còn một lẽ rất đời thường.",
  "Bình phong chắn gió lùa thẳng vào nhà, đỡ bụi bay, đỡ lạnh.",
- "Bình phong cũng che mắt người ngoài, nhà có chỗ riêng tư kín đáo.",
+ "Bình phong còn che mắt người ngoài, nhà có chỗ riêng tư kín đáo.",
  "Người vào nhà phải rẽ một bước, kịp chỉnh lại tà áo, chào hỏi cho phải phép.",
- "Hóa ra tấm chắn nhỏ, giữ được cả gió, cả riêng tư, cả lễ nghĩa.",
- "Nhà bây giờ không có sân rộng, vẫn có cách giữ ý ấy.",
- "Có thể dùng bức tường thấp, tấm che, hay chậu cây đặt khuất lối nhìn thẳng.",
- "Cầu thang đối diện cửa chính, thì đặt tủ trang trí hoặc cây cảnh lớn ở giữa.",
+ "Chú Ba vẫn băn khoăn, sân chật quá, tôi còn cần chỗ để xe.",
+ "Ông gật, không cần giữ nguyên bức tường, chỉ cần giữ cái ý của nó.",
+ "Có thể thay bằng tấm che thấp, hay chậu cây đặt khuất lối nhìn thẳng.",
+ "Cầu thang mà đối diện cửa chính, thì đặt tủ trang trí hoặc cây cảnh lớn ở giữa.",
  "Chỉ cần đừng chắn mất lối đi, mất ánh sáng, bước ra vào vẫn thoải mái.",
- "Ông và bé bê chậu cây đặt cạnh cửa, rồi lùi lại ngắm.",
- "Gió không còn lùa thẳng, giấy trên bàn nằm yên.",
+ "Chú Ba hạ búa xuống, rồi cùng ông bê chậu cây đặt cạnh cửa.",
+ "Gió không còn lùa thẳng vào nhà, giấy trên bàn nằm yên.",
  "Người qua ngõ không còn nhìn thẳng vào nhà, bé ngồi học bài thật thoải mái.",
- "Cả nhà thấy gọn gàng, ấm cúng hơn hẳn.",
+ "Sân vẫn rộng, mà nhà cũng gọn gàng, ấm cúng hơn hẳn.",
  "Lời dặn ấy vừa là quan niệm về khí vào nhà, vừa là cách giữ riêng tư và lễ nghĩa.",
  "Nhà bạn có bình phong hay chậu cây chắn cửa không?",
  "Bình luận cho mình biết."
@@ -1231,6 +1231,12 @@ def plaque(n, x, y, text, s=1.0, tag='pq', w=300, h=130, size=68):
     return G(n, tag, txt(x, y, text, min(size, 52), '#fff3d6'))
 def shaky(n, key, a, d, amp=7, per=.07):
     js(f"tl.fromTo('#s{n}_{key}',{{x:-{amp}}},{{x:{amp},duration:{per},yoyo:true,repeat:{max(1, int(d / per))},ease:'none'}},{a:.2f});")
+
+def bua(x, y, s=1.0):
+    return f'<g transform="translate({x},{y}) scale({s})"><rect x="-8" y="-10" width="16" height="130" rx="6" fill="#8a5a2a" stroke="#3a2010" stroke-width="5"/><rect x="-50" y="-44" width="100" height="44" rx="8" fill="#6a6a78" stroke="#2a2a38" stroke-width="6"/></g>'
+def xe(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><circle cx="-110" cy="-50" r="50" fill="#2a2a32" stroke="#0a0a10" stroke-width="6"/><circle cx="110" cy="-50" r="50" fill="#2a2a32" stroke="#0a0a10" stroke-width="6"/><circle cx="-110" cy="-50" r="20" fill="#aab"/><circle cx="110" cy="-50" r="20" fill="#aab"/>'
+            '<path d="M-110 -50 L-40 -140 H60 L110 -50" fill="none" stroke="#c8301a" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><rect x="-60" y="-160" width="110" height="26" rx="12" fill="#3a2a22"/><path d="M80 -140 L96 -200 h40" stroke="#444" stroke-width="10" fill="none" stroke-linecap="round"/></g>')
 # ---------- cảnh tập 24 ----------
 def _beat(n, key, a, org, d, lo=.9, hi=1.12, per=.7):
     js(f"tl.fromTo('#s{n}_{key}',{{scale:{lo},transformOrigin:'{org}'}},{{scale:{hi},transformOrigin:'{org}',duration:{per},yoyo:true,repeat:{max(1,int(d/per))},ease:'sine.inOut'}},{a+.5:.2f});")
@@ -1238,20 +1244,22 @@ def _fin(n, a, d): cam(n, a, d, ['in', 'panR', 'out', 'panL', 'rise'][n % 5], '5
 def _ph(n, text, col='#ff9a6a'): return G(n, 'ph', txt(540, 215, text, 40, col))
 G_Y = '#ffd24a'; G_W = '#fff3d6'; G_G = '#8ae08a'; G_R = '#ff7a6a'
 @shot(0)
-def s_gio(n, a, d):
-    c = U('kid', 640, 1040, 1.8) + desk(250, 1040, 1.0) + papers_fly(n, 'pf', 250, 880, 5) + windlines(n, 'wl', 860, 560) + title(n, 'GIÓ LÙA THẲNG VÀO NHÀ', G_Y, 300, 70)
-    pop(n, 'pq', a + .3, .4, 30); wind_anim(n, 'wl', a, d, -520, .9); papers_anim(n, 'pf', a + .4, d - .4, -520, 1.4); _fin(n, a, d); return c, 'nha24'
+def s_bua(n, a, d):
+    c = G(n, 'tw', tuong_thap(540, 1000, 1.3, 380)) + U('manO', 120, 1040, 1.5) + U('manW', 900, 1040, 1.6) + G(n, 'bu', bua(790, 700, 1.0)) + title(n, 'ĐỊNH ĐẬP TƯỜNG TRƯỚC CỬA', G_Y, 300, 54)
+    pop(n, 'tw', a + .1, .3, 40); pop(n, 'pq', a + .3, .4, 30)
+    js(f"tl.fromTo('#s{n}_bu',{{rotation:-30,svgOrigin:'790 800'}},{{rotation:25,svgOrigin:'790 800',duration:.45,yoyo:true,repeat:{max(1,int(d/.45))},ease:'sine.inOut'}},{a+.3:.2f});")
+    _fin(n, a, d); return c, 'hien24'
 @shot(1)
-def s_nhat_giay(n, a, d):
-    c = U('kid', 300, 1040, 1.8) + U('manW', 860, 1040, 1.6) + G(n, 'pp', paper(430, 1000, .9, 20) + paper(520, 1015, .9, -30)) + G(n, 'ey', eye_ic(700, 690, 1.0)) + title(n, 'NGƯỜI NGOÀI NHÌN THẲNG VÀO', G_Y, 300, 58)
-    pop(n, 'ey', a + 1.8, .4, 30); pop(n, 'pq', a + .3, .4, 30); _beat(n, 'ey', a + 1.0, '50% 50%', d, .95, 1.1, .6); _fin(n, a, d); return c, 'nha24'
+def s_ngo_ngac(n, a, d):
+    c = G(n, 'tw', tuong_thap(540, 1000, 1.3, 380)) + U('manO', 200, 1040, 1.5) + U('manW', 880, 1040, 1.6) + G(n, 'q', txt(880, 560, '?', 200, G_Y)) + title(n, 'ĐẬP ĐI CHO RỘNG SÂN?', G_Y, 300, 76)
+    pop(n, 'q', a + .8, .4, 30); pop(n, 'pq', a + .3, .4, 30); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'hien24'
 @shot(2)
 def s_binh_phong(n, a, d):
-    c = G(n, 'bp', binh_phong(540, 1000, 1.15)) + U('manO', 130, 1040, 1.5) + U('kid', 950, 1040, 1.6) + _ph(n, 'NGUYÊN NHÂN') + title(n, 'BÌNH PHONG CHẮN TRƯỚC CỬA', G_Y, 300, 52)
-    pop(n, 'bp', a + .5, .5, 50); pop(n, 'pq', a + .3, .4, 30); pop(n, 'ph', a + .2, .3, 20); _fin(n, a, d); return c, 'hien24'
+    c = G(n, 'tw', tuong_thap(540, 1000, 1.3, 380)) + U('manO', 200, 1040, 1.6) + U('manW', 880, 1040, 1.6) + _ph(n, 'NGUYÊN NHÂN') + title(n, 'KHOAN ĐÃ, KHÔNG PHẢI ĐỂ ĐẸP', G_Y, 300, 54)
+    pop(n, 'pq', a + .3, .4, 30); pop(n, 'ph', a + .2, .3, 20); _fin(n, a, d); return c, 'hien24'
 @shot(3)
 def s_be_hoi(n, a, d):
-    c = U('kid', 300, 1040, 1.9) + U('manO', 830, 1040, 1.5) + G(n, 'q', txt(300, 560, '?', 230, G_Y)) + title(n, 'BÌNH PHONG ĐỂ LÀM GÌ?', G_Y, 300, 76)
+    c = U('kid', 300, 1040, 1.9) + U('manO', 830, 1040, 1.5) + G(n, 'q', txt(300, 560, '?', 230, G_Y)) + title(n, 'TƯỜNG NÀY ĐỂ LÀM GÌ?', G_Y, 300, 76)
     pop(n, 'q', a + .6, .4, 30); pop(n, 'pq', a + .3, .4, 30); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'hien24'
 @shot(4)
 def s_don_khi(n, a, d):
@@ -1269,11 +1277,11 @@ def s_phong_ngu(n, a, d):
     pop(n, 'd1', a + .3, .4, 30); pop(n, 'd2', a + .5, .4, 30); pop(n, 'ar', a + 1.0, .4, 20); pop(n, 'xm', a + 1.8, .4, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'nha24'
 @shot(7)
 def s_cho_dat(n, a, d):
-    c = U('manO', 540, 1040, 1.4) + G(n, 'nh', binh_phong(230, 1000, .85)) + G(n, 'tw', tuong_thap(800, 830, 1.0, 340)) + title(n, 'SAU CỬA, TRƯỚC SÂN', G_Y, 300, 80)
-    pop(n, 'nh', a + .5, .4, 40); pop(n, 'tw', a + 1.6, .4, 40); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien24'
+    c = U('manW', 700, 1040, 1.7) + U('manO', 200, 1040, 1.5) + G(n, 'q', txt(700, 560, '?', 200, G_Y)) + title(n, 'TÔI KHÔNG TIN CHUYỆN KHÍ', G_R, 300, 58)
+    pop(n, 'q', a + .8, .4, 30); pop(n, 'pq', a + .3, .4, 30); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'hien24'
 @shot(8)
 def s_le_doi(n, a, d):
-    c = U('manO', 250, 1040, 1.5) + U('kid', 830, 1040, 1.7) + G(n, 'bl', bulb(540, 600, 1.1)) + _ph(n, 'GIẢI THÍCH', '#8ae08a') + title(n, 'NGOÀI KHÍ, CÒN LẼ ĐỜI THƯỜNG', G_Y, 300, 56)
+    c = U('manO', 250, 1040, 1.5) + U('kid', 830, 1040, 1.7) + G(n, 'bl', bulb(540, 600, 1.1)) + _ph(n, 'GIẢI THÍCH', '#8ae08a') + title(n, 'KHÔNG TIN CŨNG ĐƯỢC, CÒN LẼ ĐỜI', G_Y, 300, 50)
     pop(n, 'bl', a + 1.2, .5, 30); pop(n, 'pq', a + .3, .4, 30); pop(n, 'ph', a + .2, .3, 20); _beat(n, 'bl', a + .8, '50% 50%', d, .92, 1.12, .6); _fin(n, a, d); return c, 'nha24'
 @shot(9)
 def s_chan_gio(n, a, d):
@@ -1289,11 +1297,11 @@ def s_re_buoc(n, a, d):
     pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien24'
 @shot(12)
 def s_tom_lai(n, a, d):
-    c = U('manO', 150, 1040, 1.4) + U('ba', 540, 1040, 1.4) + U('kid', 930, 1040, 1.6) + G(n, 'wi', windlines(0, 'x', 150, 540).replace(f'class="s0_xw"', f'class="s{n}_wiw"')) + G(n, 'ey', eye_ic(540, 600, .8) + xmark(540, 600, 70)) + G(n, 'hr', heart(870, 600, .8)) + title(n, 'GIỮ GIÓ, RIÊNG TƯ, LỄ NGHĨA', G_Y, 300, 56)
-    pop(n, 'wi', a + .6, .4, 30); pop(n, 'ey', a + 1.4, .4, 30); pop(n, 'hr', a + 2.2, .4, 30); pop(n, 'pq', a + .3, .4, 30); _beat(n, 'hr', a + 2.2, '50% 50%', d, .9, 1.12, .8); _fin(n, a, d); return c, 'nha24'
+    c = U('manW', 220, 1040, 1.6) + U('manO', 900, 1040, 1.5) + G(n, 'xe', xe(600, 1040, 1.1)) + title(n, 'SÂN CHẬT, CÒN CHỖ ĐỂ XE', G_Y, 300, 62)
+    pop(n, 'xe', a + .4, .4, 40); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'hien24'
 @shot(13)
 def s_nha_nay(n, a, d):
-    c = U('me', 260, 1040, 1.55) + U('manW', 840, 1040, 1.6) + G(n, 'bl', bulb(540, 620, 1.0)) + _ph(n, 'GIẢI PHÁP', '#6ac8ff') + title(n, 'NHÀ NHỎ VẪN GIỮ Ý ẤY', G_Y, 300, 76)
+    c = U('me', 260, 1040, 1.55) + U('manW', 840, 1040, 1.6) + G(n, 'bl', bulb(540, 620, 1.0)) + _ph(n, 'GIẢI PHÁP', '#6ac8ff') + title(n, 'GIỮ CÁI Ý, KHÔNG GIỮ TƯỜNG', G_Y, 300, 58)
     pop(n, 'bl', a + 1.0, .5, 30); pop(n, 'pq', a + .3, .4, 30); pop(n, 'ph', a + .2, .3, 20); _beat(n, 'bl', a + .8, '50% 50%', d, .92, 1.12, .6); _fin(n, a, d); return c, 'phong24'
 @shot(14)
 def s_tam_che(n, a, d):
@@ -1309,7 +1317,7 @@ def s_dung_chan(n, a, d):
     pop(n, 'bp', a + .5, .4, 40); pop(n, 'cc', a + 2.0, .4, 40); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'phong24'
 @shot(17)
 def s_dat_chau(n, a, d):
-    c = U('kid', 280, 1040, 1.7) + U('manO', 880, 1040, 1.5) + G(n, 'cc', chau_cay(400, 930, .9)) + _ph(n, 'KẾT QUẢ', '#8ae08a') + title(n, 'ĐẶT CHẬU CÂY CẠNH CỬA', G_Y, 300, 62)
+    c = U('manW', 280, 1040, 1.6) + U('manO', 880, 1040, 1.5) + G(n, 'cc', chau_cay(400, 930, .9)) + G(n, 'bu', bua(150, 1000, .8)) + _ph(n, 'KẾT QUẢ', '#8ae08a') + title(n, 'ĐẶT CHẬU CÂY CẠNH CỬA', G_Y, 300, 62)
     js(f"tl.to('#s{n}_cc',{{x:280,duration:1.8,ease:'sine.inOut'}},{a + .8:.2f});"); pop(n, 'cc', a + .4, .4, 30); pop(n, 'pq', a + .3, .4, 30); pop(n, 'ph', a + .2, .3, 20); _fin(n, a, d); return c, 'phong24'
 @shot(18)
 def s_giay_yen(n, a, d):
@@ -1321,7 +1329,7 @@ def s_hoc_bai(n, a, d):
     pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'phong24'
 @shot(20)
 def s_am_cung(n, a, d):
-    c = U('manO', 140, 1040, 1.3) + U('ba', 400, 1040, 1.3) + U('manW', 670, 1040, 1.35) + U('kid', 930, 1040, 1.5) + G(n, 'hr', heart(540, 560, .8)) + title(n, 'GỌN GÀNG, ẤM CÚNG', G_Y, 300, 84)
+    c = U('manO', 140, 1040, 1.3) + U('ba', 400, 1040, 1.3) + U('manW', 670, 1040, 1.35) + U('kid', 930, 1040, 1.5) + G(n, 'hr', heart(540, 560, .8)) + title(n, 'SÂN RỘNG, NHÀ ẤM CÚNG', G_Y, 300, 72)
     pop(n, 'hr', a + .8, .4, 30); pop(n, 'pq', a + .3, .4, 30); _beat(n, 'hr', a, '50% 50%', d, .9, 1.12, .8); _fin(n, a, d); return c, 'nha24'
 @shot(21)
 def s_niem_tin(n, a, d):
@@ -1336,7 +1344,7 @@ def s_binh_luan(n, a, d):
     c = U('kid', 300, 1040, 1.9) + U('ba', 800, 1040, 1.5) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 530, 'BÌNH LUẬN', 120, '#c8301a'))
     pop(n, 'cm', a + .2, .4, 30); _fin(n, a, d); return c, 'phong24'
 
-_names = ['s_gio','s_nhat_giay','s_binh_phong','s_be_hoi','s_don_khi','s_xoc_thang','s_phong_ngu','s_cho_dat','s_le_doi','s_chan_gio','s_rieng_tu','s_re_buoc','s_tom_lai','s_nha_nay','s_tam_che','s_cau_thang','s_dung_chan','s_dat_chau','s_giay_yen','s_hoc_bai','s_am_cung','s_niem_tin','s_que_ban','s_binh_luan']
+_names = ['s_bua','s_ngo_ngac','s_binh_phong','s_be_hoi','s_don_khi','s_xoc_thang','s_phong_ngu','s_cho_dat','s_le_doi','s_chan_gio','s_rieng_tu','s_re_buoc','s_tom_lai','s_nha_nay','s_tam_che','s_cau_thang','s_dung_chan','s_dat_chau','s_giay_yen','s_hoc_bai','s_am_cung','s_niem_tin','s_que_ban','s_binh_luan']
 PLAN = [(i, 1.0, f, 0) for i, f in enumerate(_names)]
 import random as _random
 _FN = {f.__name__: (f, dy) for r, w, f, dy in SCENES}
@@ -1353,24 +1361,26 @@ BGS = {**BGS_NEW, 'dawn': lambda n: bg_field(n, 'dawn'), 'dawn_nofield': lambda 
 # tên cảnh -> {chỉ số người: [(giây tương đối so với đầu cảnh, hành động, ...)]}
 D = lambda r: round(REG[r + 1] - REG[r], 2)
 MOODS = {
- 's_gio': {0: [(.3, 'surprise'), (.9, 'walkto', -150, 1.0), (2.4, 'hop', 2)]},
- 's_nhat_giay': {0: [(.2, 'bow', 2), (3.6, 'surprise')], 1: [(.3, 'peek', 2.0), (2.6, 'think')]},
- 's_binh_phong': {0: [(.3, 'talk', 2), (1.0, 'point', 'R', 2.0), (3.2, 'nod', 2)], 1: [(.5, 'surprise'), (2.0, 'peek', 1.6)]},
+ 's_bua': {1: [(.2, 'point', 'up', 2.4), (3.0, 'shake', 1.0)], 0: [(.2, 'walkto', 230, 1.0), (1.4, 'stop'), (3.0, 'talk', 2)]},
+ 's_gio_old': {0: [(.3, 'surprise'), (.9, 'walkto', -150, 1.0), (2.4, 'hop', 2)]},
+ 's_ngo_ngac': {1: [(.3, 'think'), (2.0, 'offer', 1.4)], 0: [(.3, 'surprise'), (1.6, 'stop'), (3.2, 'talk', 2)]},
+ 's_nhat_giay_old': {0: [(.2, 'bow', 2), (3.6, 'surprise')], 1: [(.3, 'peek', 2.0), (2.6, 'think')]},
+ 's_binh_phong': {0: [(.3, 'talk', 2), (1.0, 'point', 'R', 2.0), (3.2, 'nod', 2)], 1: [(.5, 'think'), (2.0, 'shrink')]},
  's_be_hoi': {0: [(.2, 'surprise'), (1.0, 'point', 'R', 1.8), (3.0, 'talk', 3)], 1: [(.5, 'cup', 2.0), (2.6, 'offer', 1.4)]},
  's_don_khi': {0: [(.3, 'talk', 3), (1.0, 'point', 'R', 2.4), (3.6, 'nod', 2)], 1: [(.5, 'peek', 2.0), (2.8, 'surprise')]},
  's_xoc_thang': {0: [(.3, 'stop'), (2.0, 'no')], 1: [(.5, 'surprise'), (1.8, 'think')]},
  's_phong_ngu': {0: [(.3, 'point', 'R', 2.0), (2.6, 'talk', 3)], 1: [(.6, 'peek', 1.6), (2.4, 'surprise'), (3.8, 'nod', 2)]},
- 's_cho_dat': {0: [(.3, 'talk', 2), (.9, 'point', 'L', 1.8), (2.8, 'point', 'R', 2.0), (5.0, 'nod', 2)]},
+ 's_cho_dat': {0: [(.3, 'nose'), (1.4, 'no'), (3.0, 'think')], 1: [(.5, 'talk', 3), (2.2, 'cup', 1.2)]},
  's_le_doi': {0: [(.3, 'talk', 2), (1.0, 'point', 'up', 2.4), (3.8, 'offer', 1.2)], 1: [(.5, 'think'), (2.2, 'surprise')]},
  's_chan_gio': {0: [(.3, 'stop'), (2.4, 'nod', 2)], 1: [(.6, 'surprise'), (2.2, 'smile'), (3.6, 'breathe', 1)]},
  's_rieng_tu': {0: [(.2, 'peek', 2.4), (3.0, 'shrink')], 1: [(.4, 'breathe', 2), (3.4, 'smile')]},
  's_re_buoc': {0: [(.2, 'walkto', -430, 2.4), (2.8, 'bow', 1)], 1: [(.5, 'offer', 1.6), (3.0, 'nod', 2)]},
- 's_tom_lai': {0: [(.3, 'point', 'R', 1.4), (2.4, 'nod', 2)], 1: [(.6, 'nod', 2), (2.6, 'smile')], 2: [(.5, 'hop', 2), (3.0, 'smile')]},
+ 's_tom_lai': {0: [(.3, 'point', 'R', 1.6), (2.4, 'think')], 1: [(.5, 'nod', 2), (2.6, 'smile')]},
  's_nha_nay': {0: [(.3, 'talk', 2), (1.0, 'point', 'up', 2.2), (3.6, 'nod', 2)], 1: [(.5, 'think'), (2.2, 'surprise')]},
  's_tam_che': {0: [(.4, 'point', 'R', 1.6), (2.2, 'nod', 2)], 1: [(.6, 'point', 'L', 1.6), (3.0, 'nod', 2)]},
  's_cau_thang': {0: [(.3, 'point', 'L', 2.0), (2.4, 'offer', 1.6)]},
  's_dung_chan': {0: [(.3, 'no'), (1.2, 'point', 'L', 1.6), (3.0, 'point', 'R', 1.6)]},
- 's_dat_chau': {0: [(.3, 'walkto', 120, 1.2), (2.0, 'offer', 1.4), (3.6, 'hop', 2)], 1: [(.6, 'point', 'L', 1.8), (3.0, 'nod', 2)]},
+ 's_dat_chau': {0: [(.3, 'walkto', 120, 1.2), (2.0, 'offer', 1.4), (3.6, 'hop', 2)], 1: [(.6, 'pull', 2), (3.0, 'nod', 2)]},
  's_giay_yen': {0: [(.2, 'breathe', 2), (2.6, 'smile')]},
  's_hoc_bai': {0: [(.2, 'think'), (1.6, 'nod', 3)], 1: [(.1, 'walkto', -220, 3.0), (3.2, 'smile')]},
  's_am_cung': {0: [(.3, 'smile'), (1.4, 'nod', 2)], 1: [(.5, 'smile'), (1.8, 'pat', 2)], 2: [(.2, 'smile'), (1.2, 'hop', 2)], 3: [(.4, 'hop', 3)]},
@@ -1661,7 +1671,7 @@ doc = f'''<!doctype html>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>
-  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Vì sao có bình phong</div><div class="t2">Chắn trước cửa để làm gì?</div></div>
+  <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Đập hay giữ bức tường?</div><div class="t2">Ông chạy ra giữ tay chú</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>
 </div>
 <script>

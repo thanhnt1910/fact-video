@@ -47,3 +47,9 @@ def plaque(n, x, y, text, s=1.0, tag='pq', w=300, h=130, size=68):
     return G(n, tag, txt(x, y, text, min(size, 52), '#fff3d6'))
 def shaky(n, key, a, d, amp=7, per=.07):
     js(f"tl.fromTo('#s{n}_{key}',{{x:-{amp}}},{{x:{amp},duration:{per},yoyo:true,repeat:{max(1, int(d / per))},ease:'none'}},{a:.2f});")
+
+def bua(x, y, s=1.0):
+    return f'<g transform="translate({x},{y}) scale({s})"><rect x="-8" y="-10" width="16" height="130" rx="6" fill="#8a5a2a" stroke="#3a2010" stroke-width="5"/><rect x="-50" y="-44" width="100" height="44" rx="8" fill="#6a6a78" stroke="#2a2a38" stroke-width="6"/></g>'
+def xe(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><circle cx="-110" cy="-50" r="50" fill="#2a2a32" stroke="#0a0a10" stroke-width="6"/><circle cx="110" cy="-50" r="50" fill="#2a2a32" stroke="#0a0a10" stroke-width="6"/><circle cx="-110" cy="-50" r="20" fill="#aab"/><circle cx="110" cy="-50" r="20" fill="#aab"/>'
+            '<path d="M-110 -50 L-40 -140 H60 L110 -50" fill="none" stroke="#c8301a" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><rect x="-60" y="-160" width="110" height="26" rx="12" fill="#3a2a22"/><path d="M80 -140 L96 -200 h40" stroke="#444" stroke-width="10" fill="none" stroke-linecap="round"/></g>')

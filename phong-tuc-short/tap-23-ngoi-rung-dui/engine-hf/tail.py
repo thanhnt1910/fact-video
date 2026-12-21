@@ -40,7 +40,10 @@ MOODS = {
 }
 SITS = {'s_hook': [0], 's_bua_com': [0, 1, 2], 's_dat_dua': [0, 1], 's_be_hoi': [0, 1], 's_loc_yen': [0, 1], 's_kho_giu': [0, 1], 's_ngoi_yen': [0, 1, 2], 's_be_rung': [0, 1], 's_nuoc_canh': [0, 1], 's_le_doi': [0, 1], 's_lo_de': [0, 1], 's_doi_dien': [0, 1], 's_lam_an': [0, 1], 's_thieu_tin': [0, 1], 's_mat_tin': [0, 1], 's_long_chua': [0, 1], 's_long_yen': [0, 1], 's_chu_ngoi': [0, 1], 's_be_ngay': [0], 's_gap_thit': [0, 1], 's_com_am': [0, 1, 2, 3], 's_niem_tin': [0, 1, 2], 's_que_ban': [0, 1]}
 SPECIFIC = {'shake', 'hug', 'hugarms', 'open', 'pat', 'point', 'stop', 'press', 'pull', 'shiver', 'cup', 'whisper', 'peek', 'yawn', 'beckon', 'rock', 'sleepy', 'breathe'}
+_SITTING = set()
 def _leg(uid, side, ang, t, dur=.17):
+    if uid in _SITTING:
+        js(f"tl.to('#{uid}_sit{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -64',duration:{dur},ease:'none'}},{t:.2f});"); return
     js(f"tl.to('#{uid}_l{side}',{{rotation:{ang},svgOrigin:'{-30 if side == 'L' else 30} -110',duration:{dur},ease:'none'}},{t:.2f});")
 def _arm(uid, side, ang, t, dur=.5, ease='power2.inOut'):
     P = _PCACHE[_KIND[uid]]; sx, sy = P['sh'][0 if side == 'L' else 1]
@@ -68,7 +71,8 @@ def act(n, a, d, name):
             js(f"tl.to('#{uid}_e',{{scaleY:.08,svgOrigin:'0 {P['eyeY']}',duration:.07,yoyo:true,repeat:1}},{t:.2f});"); t += 3.1 + .35 * (k % 3)
         _rnd = _random.Random(sum(map(ord, name)) * 7 + k)
         if k in SITS.get(name, []):
-            js(f"tl.set('#{uid}',{{y:'+={50 * s:.0f}'}},{a:.2f});tl.set('#{uid}_lL',{{scaleY:.5,svgOrigin:'-30 -110'}},{a:.2f});tl.set('#{uid}_lR',{{scaleY:.5,svgOrigin:'30 -110'}},{a:.2f});")
+            _SITTING.add(uid)
+            js(f"tl.set('#{uid}_lL,#{uid}_lR',{{opacity:0}},{a:.2f});tl.set('#{uid}_stool,#{uid}_sit',{{opacity:1}},{a:.2f});")
         _cues = []
         for c in mood.get(k, []):
             if c[1] == 'hug': _cues += [(c[0], 'walkto', c[2], c[3]), (c[0] + c[3], 'hugarms')]

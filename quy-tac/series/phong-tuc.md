@@ -146,4 +146,4 @@ Mỗi video dựng xong phải chạy `python3 phim_ban_do/kiem_video_nep_xua.py
 
 **Không dùng nhãn gỗ (chủ kênh dặn 21/12/2026):** nhãn gỗ `plaque` che người và đồ vật. Câu nhấn trong cảnh chỉ là chữ có viền, đặt ở chỗ trống (dưới tiêu đề hoặc dưới chân người), không vẽ khung. Hàm `plaque` trong engine nay chỉ vẽ chữ. Trước: bảng gỗ che đầu người (tập 21, cảnh Giữ làm vốn). Sau: chữ thường, không che hình.
 
-**Tư thế khớp lời (chủ kênh chê tập 23, 21/12/2026):** câu kể nói "ngồi" thì người phải ngồi, không đứng. Cảnh có người ngồi dùng ghế đẩu (`stool` trong `props23.py`) và danh sách `SITS` trong `tail.py` (người hạ thấp 50 đơn vị, chân gập ngắn một nửa). Trước: chú "ngồi rung đùi" nhưng vẽ đứng. Sau: ngồi trên ghế đẩu, chân rung.
+**Tư thế khớp lời (chủ kênh chê tập 23, 21/12/2026):** câu kể nói "ngồi" thì người phải ngồi thật, không đứng trước ghế. Tư thế ngồi: người ngồi trên ghế đẩu, đùi chìa ra trước, cẳng chân gập xuống, cẳng chân rung được khi rung đùi (nhóm `_stool`, `_sit` trong `newchars.py`, danh sách `SITS` trong `tail.py`). Trước: chú "ngồi rung đùi" nhưng vẽ đứng, rồi vẽ đứng trước băng ghế. Sau: ngồi trên ghế đẩu, thấy đùi và cẳng chân.

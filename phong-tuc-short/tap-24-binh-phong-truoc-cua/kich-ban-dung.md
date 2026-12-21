@@ -1,0 +1,5 @@
+# Kịch bản dựng tập 24
+
+Nền mới: phòng có cửa sổ và bàn học (nha24), sân trước nhà có lối đá (hien24), ngõ nhỏ (ngo24), nhà phố hiện đại có cửa và tủ (phong24). 24 cảnh, 102,2 s. Mã dựng trong engine-hf/.
+
+Hành động riêng mỗi cảnh: gió thổi giấy bay, bé nhặt giấy, chú nhìn qua, mũi tên khí cong rồi xuyên thẳng, cửa đối cửa bị gạch, bụi rơi sau bình phong, chú rẽ qua bình phong và cúi chào, bé và ông bê chậu cây rồi đặt cạnh cửa, bé ngồi học trên ghế đẩu (tư thế ngồi thật), chậu cây đung đưa. Không dùng nhãn gỗ, chỉ chữ. Có chữ NGUYÊN NHÂN, GIẢI THÍCH, GIẢI PHÁP, KẾT QUẢ.

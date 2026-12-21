@@ -64,9 +64,8 @@ def mouthsign(n, x, y, r=130):
 def slash(n, x, y, r, tag='sl'): return G(n, tag, f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#d63a2a" stroke-width="26"/><path d="M{x-r*.7} {y-r*.7} L{x+r*.7} {y+r*.7}" stroke="#d63a2a" stroke-width="26" stroke-linecap="round"/>')
 
 def plaque(n, x, y, text, s=1.0, tag='pq', w=300, h=130, size=68):
-    return G(n, tag, f'<g transform="translate({x},{y}) scale({s})"><path d="M-60 -{h/2} L-40 -{h/2+60} M60 -{h/2} L40 -{h/2+60}" stroke="#5a3a1c" stroke-width="6" fill="none"/>'
-             f'<rect x="{-w/2}" y="{-h/2}" width="{w}" height="{h}" rx="16" fill="url(#gWood)" stroke="#2a1008" stroke-width="7"/><rect x="{-w/2+10}" y="{-h/2+10}" width="{w-20}" height="{h-20}" rx="10" fill="none" stroke="#e8c88a" stroke-width="3" opacity=".6"/>'
-             f'<text x="0" y="{size*.34:.0f}" text-anchor="middle" font-size="{size}" font-weight="900" fill="#fff3d6" stroke="#2a1008" stroke-width="{max(3,size//14)}" paint-order="stroke" font-family="Noto Sans,sans-serif">{text}</text></g>')
+    # chủ kênh 21/12: bỏ nhãn gỗ, chỉ dùng chữ
+    return G(n, tag, txt(x, y, text, size, '#fff3d6'))
 
 def baby(x, y, s=1.0):
     return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="40" rx="88" ry="110" fill="#f6ecc8" stroke="#a8683a" stroke-width="5"/>'
@@ -563,7 +562,7 @@ def s_tien_goi(n, a, d):
     js(f"tl.fromTo('#s{n}_cn',{{y:-260,opacity:0}},{{y:200,opacity:1,duration:1.1,ease:'power1.in'}},{a+.8:.2f});tl.to('#s{n}_cn',{{opacity:0,duration:.2}},{a+1.9:.2f});tl.fromTo('#s{n}_cn',{{y:-260,opacity:0}},{{y:200,opacity:1,duration:1.1,ease:'power1.in'}},{a+2.6:.2f});tl.to('#s{n}_cn',{{opacity:0,duration:.2}},{a+3.7:.2f});"); _beat(n, 'vi', a, '540 800', d, .96, 1.06, .5); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'phong21'
 @shot(7)
 def s_von_dau(n, a, d):
-    c = U('ba', 250, 1040, 1.5) + U('kid', 830, 1040, 1.7) + G(n, 'nt', tien(540, 700, 1.7, -4)) + G(n, 'hr', heart(540, 480, .7)) + plaque(n, 540, 920, 'MONG CẢ NĂM ĐỦ ĐẦY', 1.0, 'pl', 900, 120, 52) + title(n, 'GIỮ LÀM VỐN', '#ffd24a', 300, 96)
+    c = U('ba', 250, 1040, 1.5) + U('kid', 830, 1040, 1.7) + G(n, 'nt', tien(540, 700, 1.7, -4)) + G(n, 'hr', heart(540, 480, .7)) + plaque(n, 540, 1480, 'MONG CẢ NĂM ĐỦ ĐẦY', 1.0, 'pl', 900, 120, 52) + title(n, 'GIỮ LÀM VỐN', '#ffd24a', 300, 96)
     pop(n, 'nt', a + .4, .5, 30); pop(n, 'hr', a + 1.4, .4, 30); pop(n, 'pl', a + 2.0, .5, 30); pop(n, 'pq', a + .3, .4, 30); _fin(n, a, d); return c, 'tet21'
 @shot(8)
 def s_gat_gu(n, a, d):

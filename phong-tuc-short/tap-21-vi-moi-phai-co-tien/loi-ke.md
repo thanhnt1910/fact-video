@@ -43,3 +43,5 @@ Mọi so sánh phong tục nước ngoài (nguồn tìm thấy có kể tục t�
 
 ## Ghi chú kiểm
 Bộ kiểm 0 lỗi, 28 cảnh báo nhận dạng giọng (trống nghe ra chống, bà nghe ra ba...), chưa nghe lại bằng tai. Đã xem ảnh chụp các cảnh và giây 1, 2; đã sửa ví che đầu nhân vật ở sáu cảnh và đồng hồ che chữ. Chưa xem chuyển động.
+
+Sửa 21/12 chiều: bỏ nhãn gỗ che người, thay bằng chữ có viền ở chỗ trống.

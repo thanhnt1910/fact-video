@@ -1,0 +1,39 @@
+{
+ "tap": "phong-tuc-short/tap-26-xem-tuoi-cuoi-hoi",
+ "che_do": "DRAFT",
+ "tieu_de": "Vì sao cưới hỏi nhà nào cũng xem tuổi?",
+ "dung_luong_MB": 13.1,
+ "buoc1_start": {
+  "video_id": "1146841568188736",
+  "loi": null
+ },
+ "buoc2_upload": {
+  "success": true,
+  "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+ },
+ "buoc3_finish": {
+  "success": true,
+  "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+  "post_id": "122137053993460812"
+ },
+ "trang_thai": {
+  "status": {
+   "video_status": "processing",
+   "processing_progress": 0,
+   "uploading_phase": {
+    "status": "complete",
+    "bytes_transferred": 13140411
+   },
+   "processing_phase": {
+    "status": "in_progress"
+   },
+   "publishing_phase": {
+    "status": "not_started"
+   },
+   "copyright_check_status": {
+    "status": "in_progress"
+   }
+  },
+  "id": "1146841568188736"
+ }
+}

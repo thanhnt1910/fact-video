@@ -42,7 +42,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 29. Cái chổi rơm: sao bà chọn từng cọng rơm nếp **ĐÃ DỰNG (tập 57 cái chổi rơm của bà, chờ duyệt video)**
 30. Cây rơm giữa sân: mưa mấy ngày mà bên trong vẫn khô **ĐÃ DỰNG (tập 58 cây rơm giữa sân, chờ duyệt video)**
 31. Quạt nan: gió từ tay bà (để dành mùa nóng) **ĐÃ DỰNG (tập 59 gió từ tay bà, chờ duyệt video)**
-32. Cối xay thóc: cối nặng sao gạo không nát
+32. Cối xay thóc: cối nặng sao gạo không nát **ĐÃ DỰNG (tập 60 cối xay thóc, chờ duyệt video)**
 33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn
 34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm
 

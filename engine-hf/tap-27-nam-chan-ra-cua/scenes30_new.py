@@ -9,6 +9,10 @@ def _flip(n, key, a, t, cx, cy, dur=.9):
     js(f"tl.to('#s{n}_{key}',{{scaleX:-1,svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
 def _rot(n, key, a, t, deg, cx, cy, dur=.8):
     js(f"tl.to('#s{n}_{key}',{{rotation:{deg},svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
+def WK(n, key, inner): return G(n, key, G(n, key + 'b', inner))
+def _walk(n, key, a, t, dx, dur):
+    _mv(n, key, a, t, dx, 0, dur, 0, 'power1.inOut')
+    js(f"tl.to('#s{n}_{key}b',{{y:-16,rotation:2,svgOrigin:'540 1000',duration:.22,yoyo:true,repeat:{max(1,int(dur/.22))},ease:'sine.inOut'}},{a+t:.2f});")
 ZOOM_ON = True
 ZS = 1.1
 def _ty(y): return round(1040 + (y - 1500) / ZS) if ZOOM_ON else y
@@ -44,7 +48,7 @@ def s3b(n, a, d):
 def s4a(n, a, d):
     c = G(n, 'bn', be_nam(560, 1010, 1.0, True)) + G(n, 'am', ac_mong(380, 560, 1.5)) + G(n, 'mo', _monster(1250, 940, 1.3)) + G(n, 'fl', '<rect x="-300" y="-300" width="1700" height="2500" fill="#fff"/>')
     js(f"gsap.set('#s{n}_fl',{{opacity:0}});tl.to('#s{n}_fl',{{opacity:.8,duration:.06,yoyo:true,repeat:3,ease:'none'}},{a+1.3:.2f});tl.to('#s{n}_mo',{{x:-640,duration:1.6,ease:'power2.out'}},{a+.9:.2f});")
-    _p(n, 'am', a, .5, -30); _rot(n, 'bn', a, 1.0, 2, 560, 1010, .3); _fin(n, a, d); return c, 'dem29'
+    _p(n, 'am', a, .5, -30); _rot(n, 'bn', a, 1.0, 2, 560, 1010, .3); _mv(n, 'bn', a, 1.3, 0, -90, .14, 0, 'power2.out'); _mv(n, 'bn', a, 1.45, 0, 0, .3, 0, 'bounce.out'); _fin(n, a, d); return c, 'dem29'
 @shot(4, .8)
 def s4b(n, a, d):
     c = G(n, 'bn', be_nam(540, 1040, 1.7, True)) + _tt(n, 'GIẤC NGỦ KHÔNG YÊN', '#ff7a6a', 58) + G(n, 'sw', '<path d="M150 760 q-14 26 0 40 q14 -14 0 -40Z M230 700 q-14 26 0 40 q14 -14 0 -40Z" fill="#8ad0ff"/>')
@@ -113,6 +117,10 @@ def s23a(n, a, d):
     c = U('bin', 300, Y, 1.9) + U('ba', 800, Y, 1.5) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 530, 'BÌNH LUẬN', 120, '#c8301a'))
     _p(n, 'cm', a, .2); _fin(n, a, d); return c, 'hien29'
 
+@shot(0, .8)
+def s0_(n, a, d):
+    c = G(n, 'pl', _roomplan(n)) + G(n, 'sb', '<path d="M1000 590 L430 470 L430 990 L1000 870Z" fill="#ffe27a" opacity=".38"/>') + G(n, 'bd', _bedtop(300, 665)) + G(n, 'zz', zzz(300, 600, 1.2)) + _tt(n, 'NHÌN TỪ TRÊN XUỐNG', '#2a6ab8', 54)
+    js(f"tl.fromTo('#s{n}_sb',{{opacity:.15}},{{opacity:.5,duration:.8,yoyo:true,repeat:{max(1,int(d/.8))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'pl', a, .1, 0); _p(n, 'bd', a, .4, 30); _p(n, 'zz', a, .9, 20); bob(n, 'zz', a, d, 14, 1.0); _p(n, 'pq', a, .3); _fin(n, a, d, 'in'); return c, 'plan29'
 @shot(0, 1.0)
 def s0a(n, a, d):
     c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'zz', zzz(200, 640, 1.0)) + _tt(n, 'TRƯA NẮNG, BÉ NGỦ TRƯA')
@@ -125,7 +133,7 @@ def s0b(n, a, d):
 
 @shot(1, 1.0)
 def s1a(n, a, d):
-    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 120, Y, 1.5)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + WK(n, 'bw', U('ba', -260, Y, 1.5)); _walk(n, 'bw', a, .1, 380, min(1.6, d - .3)); _fin(n, a, d, 'panR')
     return c, 'ph29'
 
 @shot(1, 1.2)
@@ -163,12 +171,12 @@ def s10a(n, a, d):
 
 @shot(10, 1.2)
 def s10b(n, a, d):
-    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 960, Y - 4, 1.3) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + WK(n, 'og', U('manO', 960, Y - 4, 1.3)) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _walk(n, 'og', a, .3, -300, 2.0); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(11, 1.0)
 def s11a(n, a, d):
-    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
-    _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'og', U('manO', 720, Y - 4, 1.3)) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
+    _rot(n, 'og', a, .6, -22, 720, 1040, .35); _rot(n, 'og', a, 1.1, -92, 720, 1040, .45); _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(13, 1.2)
 def s13a(n, a, d):
@@ -177,8 +185,8 @@ def s13a(n, a, d):
 
 @shot(13, 1.0)
 def s13b(n, a, d):
-    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 990, Y - 4, 1.3) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + WK(n, 'og', U('manO', 990, Y - 4, 1.3)) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _walk(n, 'og', a, .2, -700, 2.4); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(14, 1.0)
 def s14a(n, a, d):
@@ -186,8 +194,8 @@ def s14a(n, a, d):
 
 @shot(15, 1.0)
 def s15a(n, a, d):
-    c = G(n, 'rm', rem_cua(190, 700, 1.0, .35)) + U('ba', 600, Y, 1.6)
-    js(f"tl.to('#s{n}_rm',{{scaleX:1.5,svgOrigin:'130 700',duration:1.2,ease:'power1.inOut'}},{a+.5:.2f});"); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'rm', rem_cua(190, 700, 1.0, .35)) + WK(n, 'bw', U('ba', 1000, Y, 1.6))
+    js(f"tl.to('#s{n}_rm',{{scaleX:1.5,svgOrigin:'130 700',duration:1.2,ease:'power1.inOut'}},{a+1.0:.2f});"); _walk(n, 'bw', a, .0, -400, 1.0); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(15, 1.0)
 def s15b(n, a, d):

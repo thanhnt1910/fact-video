@@ -248,7 +248,16 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
-EXEMPT = {'s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
+EXEMPT = {'s0_','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
+from popw import POPW
+def popwords(n, a, d, name, ex):
+    o = ''
+    for i, (t0, text, col, rot, py) in enumerate(POPW.get(name.removesuffix('_p'), [])):
+        t0 = min(t0, max(.3, d - .5)); y = py if py else (640 if ex else 330); sz = 120 if len(text) < 11 else 100
+        rays = ''.join(f'<path d="M540 {y-40} L{540+int(560*__import__("math").cos(k*.5236))} {y-40+int(300*__import__("math").sin(k*.5236))}" stroke="#fff" stroke-width="10" opacity=".28" stroke-linecap="round"/>' for k in range(12))
+        o += f'<g transform="rotate({rot} 540 {y})"><g id="s{n}_pw{i}">{rays}{txt(540, y, text, sz, col)}</g></g>'
+        js(f"gsap.set('#s{n}_pw{i}',{{opacity:0}});tl.fromTo('#s{n}_pw{i}',{{scale:.2,opacity:0,svgOrigin:'540 {y}'}},{{scale:1,opacity:1,duration:.34,ease:'back.out(3)'}},{a+t0:.2f});tl.to('#s{n}_pw{i}',{{scale:1.07,svgOrigin:'540 {y}',duration:.3,yoyo:true,repeat:{max(1,int((d-t0)/.3))},ease:'sine.inOut'}},{a+t0+.4:.2f});")
+    return o
 def build():
     SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
     # chia cảnh
@@ -269,6 +278,7 @@ def build():
         _ex = getattr(f, '__name__', '') in EXEMPT
         globals()['ZOOM_ON'] = not _ex
         PEOPLE.clear(); content, bgk = f(n, a, d)
+        content += popwords(n, a, d, getattr(f, '__name__', ''), _ex)
         act(n, a, d, getattr(f, '__name__', '').removesuffix('_p'))
         content += ''.join(f'<circle class="s{n}_mt" cx="{rnd.randint(60,1020)}" cy="{rnd.randint(520,1000)}" r="{rnd.choice([2,3,4,5])}" fill="#ffe9a8" opacity=".{rnd.randint(2,5)}"/>' for _ in range(14))
         js(f"tl.to('.s{n}_mt',{{y:-300,x:'+=26',duration:{d+.4:.2f},ease:'none',stagger:.05}},{max(0,a-.2):.2f});")

@@ -56,6 +56,9 @@ def hiss(d=1.0):
 def pop_(d=.12):
     t = np.arange(int(SR * d)) / SR; return np.sin(2 * np.pi * (500 + 900 * np.exp(-t * 30)) * t) * np.exp(-t * 30)
 cricket = lambda t0, d, g: [put(sf, np.sin(2 * np.pi * 4300 * np.arange(int(SR * .05)) / SR) * np.hanning(int(SR * .05)), t0 + k * .12, g) for k in range(int(d / .12)) if (k % 6) < 3]
+from popw import POPW
+for r, a, d, name in T['plan']:
+    for _t in POPW.get(name, []): put(sf, pop_(), a + min(_t[0], max(.3, d - .5)), .3)
 for r, a, d, name in T['plan']:
     if name in ('s_ba_vo', 's_be_di', 's_giu_nha'): put(sf, pop_(), a + .5, .25)
     if name in ('s_tru', 's_nhin_thay', 's_bao_dong'): put(sf, whoosh(1.0), a + .4, .2)

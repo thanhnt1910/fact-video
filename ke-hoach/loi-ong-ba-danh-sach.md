@@ -20,7 +20,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 11. Lũy tre quanh làng: vì sao ông bà trồng tre
 12. Mái hiên rộng, sân gạch: nhà xưa che nắng che mưa thế nào
 13. Giếng làng: chuyện gánh nước buổi sớm và lời dặn giữ sạch giếng
-14. Cổng làng đóng giờ nào, vì sao tiếng mõ vang chiều
+14. Cổng làng đóng giờ nào, vì sao tiếng mõ vang chiều (tập 33 tiếng mõ làng, lời kể chờ duyệt)
 
 ## Nhóm 4. Bếp và vườn
 15. Vì sao muối dưa, muối cà vào cuối năm

@@ -29,7 +29,7 @@ Mấy năm sau, hàng cau cao vút, thân thon, lá chỉ xòe ở tít trên ng
 Gió cứ luồn qua hàng cau mà vào nhà, nắng vẫn xuống đủ cho sân thóc.
 Còn bụi chuối lá to, mọc sát nhau, đứng sau nhà như một bức tường xanh.
 Nhà xưa hay quay mặt về hướng nam, nên trước mặt là gió mát mùa hè, sau lưng là gió lạnh mùa đông.
-Bin gật gù, vậy là cau mở cửa đón gió, còn chuối đóng cửa chắn gió.
+Bin gật gù. Vậy là cau mở cửa đón gió, còn chuối đóng cửa chắn gió.
 Đất sau nhà lại ẩm, nước rửa rau đổ ra đó, nên chuối càng tốt.
 Nhưng nhà bạn quay hướng khác thì phải xem gió thổi từ đâu đã.
 Cái hay trong lời dặn là nhìn nắng, nhìn gió, rồi mới chọn chỗ đặt cây.

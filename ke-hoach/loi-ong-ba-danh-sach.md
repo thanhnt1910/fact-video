@@ -29,7 +29,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
 
 ## Nhóm 5. Đồ dùng ngày xưa (thêm 23/12/2026)
-19. Áo tơi lá: lá hở mà sao mưa không lọt
+19. Áo tơi lá: lá hở mà sao mưa không lọt **ĐÃ DỰNG (tập 44 áo tơi lá, chờ duyệt video)**
 20. Đèn dầu: vì sao phải úp cái ống thủy tinh
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

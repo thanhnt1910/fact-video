@@ -1444,7 +1444,7 @@ def _monster(x, y, s=1.0):
             '<ellipse cx="-50" cy="-170" rx="22" ry="30" fill="#ffe46a"/><ellipse cx="50" cy="-170" rx="22" ry="30" fill="#ffe46a"/><circle cx="-46" cy="-166" r="9" fill="#1a1a3a"/><circle cx="54" cy="-166" r="9" fill="#1a1a3a"/><path d="M-60 -70 Q0 -130 60 -70" stroke="#ffe46a" stroke-width="8" fill="none" stroke-linecap="round"/></g>')
 def _roomplan(n):
     o = '<rect x="120" y="320" width="840" height="820" rx="8" fill="#e8c88a" stroke="#5a3a1a" stroke-width="16"/>' + ''.join(f'<path d="M136 {340+k*82} H944" stroke="#c8a864" stroke-width="3"/>' for k in range(10))
-    o += '<rect x="946" y="600" width="34" height="260" fill="#efe3c6"/><path d="M946 600 H1000 M946 860 H1000" stroke="#5a3a1a" stroke-width="10"/>' + txt(1010, 570, 'CỬA', 34, '#5a3a1a')
+    o += '<rect x="946" y="600" width="34" height="260" fill="#efe3c6"/><path d="M946 600 H1000 M946 860 H1000" stroke="#5a3a1a" stroke-width="10"/>' + txt(880, 585, 'CỬA', 34, '#5a3a1a')
     o += '<rect x="170" y="360" width="150" height="110" rx="10" fill="#cdb890" stroke="#6a4020" stroke-width="7"/><circle cx="800" cy="960" r="60" fill="#cdb890" stroke="#6a4020" stroke-width="7"/>'
     return o
 def _bedtop(x, y):

@@ -271,7 +271,7 @@ def build():
             if newrow:
                 dr = [1, -1, 0, 0][n % 4]; vy = [0, 0, 1, 0][n % 4]; zs = [1, 1, 1, 1.35][n % 4]
                 js(f"tl.fromTo('#s{n}',{{opacity:0,x:{dr*260},y:{vy*300},scale:{zs}}},{{opacity:1,x:0,y:0,scale:1,duration:.3,ease:'power3.out'}},{st:.2f});")
-                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.9}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
+                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.45}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
             else:
                 js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:.2,ease:'power2.out'}},{st:.2f});")
         if a + d < TOTAL - .05: js(f"tl.set('#s{n}',{{opacity:0}},{a+d+.02:.2f});")

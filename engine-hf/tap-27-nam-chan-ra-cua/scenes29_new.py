@@ -36,10 +36,10 @@ def s1c(n, a, d):
 # ----- câu 2 -----
 @shot(2, 1.0)
 def s2a(n, a, d):
-    c = U('kid', 300, Y, 1.9) + U('ba', 820, Y, 1.5) + G(n, 'q', txt(300, 520, '?', 190, '#ffd24a')); _p(n, 'q', a, .8); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'ph29'
+    c = U('bin', 300, Y, 1.9) + U('ba', 820, Y, 1.5) + G(n, 'q', txt(300, 520, '?', 190, '#ffd24a')); _p(n, 'q', a, .8); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'ph29'
 @shot(2, .8)
 def s2b(n, a, d):
-    c = U('kid', 540, Y, 2.5) + G(n, 'q', txt(540, 330, '?', 170, '#ffd24a')); _p(n, 'q', a, .4); _fin(n, a, d, 'in'); return c, 'goc29'
+    c = U('bin', 540, Y, 2.5) + G(n, 'q', txt(540, 330, '?', 170, '#ffd24a')); _p(n, 'q', a, .4); _fin(n, a, d, 'in'); return c, 'goc29'
 # ----- câu 3 -----
 @shot(3, 1.2)
 def s3a(n, a, d):
@@ -47,18 +47,18 @@ def s3a(n, a, d):
     _p(n, 'tb', a, .5); _p(n, 'ic', a, 1.0); _p(n, 'xm', a, 1.8); _fin(n, a, d); return c, 'goc29'
 @shot(3, .8)
 def s3b(n, a, d):
-    c = U('ba', 800, Y, 1.7) + U('kid', 260, Y, 1.7) + _tt(n, 'ÔNG BÀ DẶN RỒI', '#ffd24a', 66); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
+    c = U('ba', 800, Y, 1.7) + U('bin', 260, Y, 1.7) + _tt(n, 'ÔNG BÀ DẶN RỒI', '#ffd24a', 66); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
 # ----- câu 4 -----
 @shot(4, 1.2)
 def s4a(n, a, d):
     c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y, 1.0, True)) + G(n, 'am', ac_mong(330, 560, 1.15)); _p(n, 'ph', a, .2, 30); _p(n, 'am', a, .8, -30); _rot(n, 'bn', a, 1.0, -3, 400, 912, .3); js(f"tl.to('#s{n}_bn',{{rotation:3,svgOrigin:'400 912',duration:.35,yoyo:true,repeat:{max(1,int(d/.35))},ease:'sine.inOut'}},{a+1.3:.2f});"); _fin(n, a, d); return c, 'ph29'
 @shot(4, .8)
 def s4b(n, a, d):
-    c = U('kid', 540, Y, 2.1) + G(n, 'am', ac_mong(540, 480, 1.0)) + _tt(n, 'GIẤC NGỦ KHÔNG YÊN', '#ff7a6a', 58); _p(n, 'am', a, .3, -30); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 540, Y, 2.1) + G(n, 'am', ac_mong(540, 480, 1.0)) + _tt(n, 'GIẤC NGỦ KHÔNG YÊN', '#ff7a6a', 58); _p(n, 'am', a, .3, -30); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
 # ----- câu 5 -----
 @shot(5, 1.0)
 def s5a(n, a, d):
-    c = U('ba', 800, Y, 1.7) + U('kid', 260, Y, 1.7) + G(n, 'bl', bulb(800, 600, 1.1)); _p(n, 'bl', a, 1.0); _beat(n, 'bl', a + .6, d); _fin(n, a, d); return c, 'goc29'
+    c = U('ba', 800, Y, 1.7) + U('bin', 260, Y, 1.7) + G(n, 'bl', bulb(800, 600, 1.1)); _p(n, 'bl', a, 1.0); _beat(n, 'bl', a + .6, d); _fin(n, a, d); return c, 'goc29'
 @shot(5, 1.0)
 def s5b(n, a, d):
     c = G(n, 'h1', nha_nho(220, 900, 1.2)) + G(n, 'h2', nha_nho(540, 900, 1.2, '#f6e8d0')) + G(n, 'h3', nha_nho(860, 900, 1.2, '#eadcc0')) + G(n, 'q', txt(540, 560, '?', 200, '#ffd24a')) + _tt(n, 'TIN HAY KHÔNG TÙY MỖI NHÀ', '#ffd24a', 50)
@@ -88,11 +88,11 @@ def s8a(n, a, d):
     _p(n, 'ft', a, .2, 30); _p(n, 'pq', a, .3); js(f"tl.to('#s{n}_ft',{{x:8,duration:.07,yoyo:true,repeat:{max(2,int(d/.07)-2)},ease:'none'}},{a+.5:.2f});"); _fin(n, a, d, 'in'); return c, 'cua29'
 @shot(8, 1.0)
 def s8b(n, a, d):
-    c = U('kid', 540, Y, 2.1) + _tt(n, 'TỈNH DẬY MỎI VÀ NHỨC', '#ffd24a', 56); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 540, Y, 2.1) + _tt(n, 'TỈNH DẬY MỎI VÀ NHỨC', '#ffd24a', 56); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
 # ----- câu 9 -----
 @shot(9, 1.0)
 def s9a(n, a, d):
-    c = U('ba', 200, Y, 1.5) + U('kid', 880, Y, 1.5) + _tt(n, 'CÒN NỮA, BÀ BẢO', '#ffd24a', 66); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
+    c = U('ba', 200, Y, 1.5) + U('bin', 880, Y, 1.5) + _tt(n, 'CÒN NỮA, BÀ BẢO', '#ffd24a', 66); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
 @shot(9, 1.2)
 def s9b(n, a, d):
     c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'ln', '<path d="M1010 1130 Q760 1110 560 1160 Q420 1190 140 1180" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1150 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + _tt(n, 'NGƯỜI ĐI QUA DỄ VẤP', '#ff7a6a', 56)
@@ -111,14 +111,14 @@ def s11a(n, a, d):
     _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 @shot(11, 1.2)
 def s11b(n, a, d):
-    c = U('kid', 300, Y, 1.9) + U('manO', 800, Y, 1.7) + G(n, 'ex', txt(300, 470, 'ÁI!', 150, '#ff5a4a')) + G(n, 'ex2', txt(800, 330, 'ỐI!', 140, '#ff9a3a')); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .6); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 300, Y, 1.9) + U('manO', 800, Y, 1.7) + G(n, 'ex', txt(300, 470, 'ÁI!', 150, '#ff5a4a')) + G(n, 'ex2', txt(800, 330, 'ỐI!', 140, '#ff9a3a')); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .6); _fin(n, a, d); return c, 'goc29'
 # ----- câu 12 -----
 @shot(12, 1.0)
 def s12a(n, a, d):
-    c = U('kid', 330, Y, 1.9) + G(n, 'tb', '<ellipse cx="760" cy="620" rx="260" ry="200" fill="#fff6dc" stroke="#6a4020" stroke-width="8"/><circle cx="520" cy="860" r="26" fill="#fff6dc" stroke="#6a4020" stroke-width="7"/><circle cx="460" cy="920" r="14" fill="#fff6dc" stroke="#6a4020" stroke-width="6"/>') + G(n, 'ic', chan(760, 650, .85, True)); _p(n, 'tb', a, .4); _p(n, 'ic', a, .9); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 330, Y, 1.9) + G(n, 'tb', '<ellipse cx="760" cy="620" rx="260" ry="200" fill="#fff6dc" stroke="#6a4020" stroke-width="8"/><circle cx="520" cy="860" r="26" fill="#fff6dc" stroke="#6a4020" stroke-width="7"/><circle cx="460" cy="920" r="14" fill="#fff6dc" stroke="#6a4020" stroke-width="6"/>') + G(n, 'ic', chan(760, 650, .85, True)); _p(n, 'tb', a, .4); _p(n, 'ic', a, .9); _fin(n, a, d); return c, 'goc29'
 @shot(12, 1.0)
 def s12b(n, a, d):
-    c = U('kid', 540, Y, 2.2) + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 54); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 540, Y, 2.2) + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 54); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'goc29'
 # ----- câu 13 -----
 @shot(13, 1.2)
 def s13a(n, a, d):
@@ -148,7 +148,7 @@ def s15b(n, a, d):
 # ----- câu 16 -----
 @shot(16, 1.0)
 def s16a(n, a, d):
-    c = U('kid', 300, Y, 1.9) + U('ba', 820, Y, 1.5) + G(n, 'q', txt(300, 520, '?', 190, '#ffd24a')); _p(n, 'q', a, .6); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'goc29'
+    c = U('bin', 300, Y, 1.9) + U('ba', 820, Y, 1.5) + G(n, 'q', txt(300, 520, '?', 190, '#ffd24a')); _p(n, 'q', a, .6); bob(n, 'q', a, d, 14, .8); _fin(n, a, d); return c, 'goc29'
 @shot(16, 1.0)
 def s16b(n, a, d):
     c = U('ba', 540, Y, 2.0) + G(n, 'bl', bulb(540, 520, 1.0)); _p(n, 'bl', a, .6); _fin(n, a, d, 'in'); return c, 'goc29'
@@ -185,7 +185,7 @@ def s19a(n, a, d):
     js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});tl.to('#s{n}_bn',{{y:-6,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'goc29'
 @shot(19, 1.0)
 def s19b(n, a, d):
-    c = U('kid', 540, Y, 2.3) + G(n, 'zz', zzz(780, 600, 1.1)); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d, 'in'); return c, 'goc29'
+    c = U('bin', 540, Y, 2.3) + G(n, 'zz', zzz(780, 600, 1.1)); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d, 'in'); return c, 'goc29'
 # ----- câu 20 -----
 @shot(20, 1.2)
 def s20a(n, a, d):
@@ -201,7 +201,7 @@ def s21a(n, a, d):
     _p(n, 'i1', a, .3); _p(n, 'i2', a, 1.2); _p(n, 'i3', a, 2.2); _p(n, 'pq', a, .3); _fin(n, a, d, 'in'); return c, 'goc29'
 @shot(21, 1.0)
 def s21b(n, a, d):
-    c = U('ba', 200, Y, 1.4) + U('kid', 480, Y, 1.4) + U('manO', 880, Y, 1.4) + G(n, 'sh', shield(680, 620, .9)) + G(n, 'hr', heart(680, 820, .6)) + _tt(n, 'ẤM CHÂN, YÊN GIẤC, AN TOÀN', '#8ae08a', 46)
+    c = U('ba', 200, Y, 1.4) + U('bin', 480, Y, 1.4) + U('manO', 880, Y, 1.4) + G(n, 'sh', shield(680, 620, .9)) + G(n, 'hr', heart(680, 820, .6)) + _tt(n, 'ẤM CHÂN, YÊN GIẤC, AN TOÀN', '#8ae08a', 46)
     _p(n, 'sh', a, .5); _p(n, 'hr', a, 1.1); _p(n, 'pq', a, .3); _beat(n, 'hr', a + 1.0, d, .9, 1.12, .8); _fin(n, a, d); return c, 'goc29'
 # ----- câu 22 -----
 @shot(22, 1.0)
@@ -211,7 +211,7 @@ def s22a(n, a, d):
 # ----- câu 23 -----
 @shot(23, 1.0)
 def s23a(n, a, d):
-    c = U('kid', 300, Y, 1.9) + U('ba', 800, Y, 1.5) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 530, 'BÌNH LUẬN', 120, '#c8301a'))
+    c = U('bin', 300, Y, 1.9) + U('ba', 800, Y, 1.5) + G(n, 'cm', '<rect x="150" y="360" width="780" height="260" rx="40" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9"/><path d="M300 620 l-40 80 l110 -80Z" fill="#fff3d6" stroke="#6a4a2a" stroke-width="9" stroke-linejoin="round"/>' + txt(540, 530, 'BÌNH LUẬN', 120, '#c8301a'))
     _p(n, 'cm', a, .2); _fin(n, a, d); return c, 'goc29'
 
 _names = [f.__name__ for r, w, f, dy in SCENES if f.__name__.startswith('s') and f.__name__[1].isdigit()]

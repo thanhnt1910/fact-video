@@ -18,17 +18,24 @@ def _ba2_b(x, y):
 def _ba2_f(x, y):
     return (f'<path d="M{x-100} {y-20} Q{x-104} {y-104} {x} {y-110} Q{x+104} {y-104} {x+100} {y-20} Q{x+84} {y-62} {x} {y-68} Q{x-84} {y-62} {x-100} {y-20}Z" fill="#cfcac2" stroke="{OLx}" stroke-width="4.5"/>'
             f'<path d="M{x-92} {y-44} Q{x} {y-120} {x+92} {y-44} Q{x} {y-84} {x-92} {y-44}Z" fill="#4a2a1e" stroke="{OLx}" stroke-width="4.5" stroke-linejoin="round"/>')
+def _bin_b(x, y):
+    return f'<ellipse cx="{x}" cy="{y-8}" rx="104" ry="98" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5"/>'
+def _bin_f(x, y):
+    return (f'<path d="M{x-102} {y-4} Q{x-112} {y-118} {x} {y-116} Q{x+112} {y-118} {x+102} {y-4} Q{x+90} {y-52} {x+50} {y-58} L{x+30} {y-74} L{x+6} {y-56} L{x-18} {y-76} L{x-40} {y-56} Q{x-86} {y-52} {x-102} {y-4}Z" fill="url(#g_hair)" stroke="{OLx}" stroke-width="4.5" stroke-linejoin="round"/>'
+            f'<path d="M{x+4} {y-118} q10 -30 34 -34" stroke="{OLx}" stroke-width="5" fill="none" stroke-linecap="round"/>')
+_ns['bin_b'] = _bin_b; _ns['bin_f'] = _bin_f
 _ns['me_b'] = _me_b; _ns['me_f'] = _me_f; _ns['ba2_b'] = _ba2_b; _ns['ba2_f'] = _ba2_f
 
 _gdefs = _ns['defs']().replace('<defs>', '').replace('</defs>', '')
 DEFS += _gdefs
 SCALES = {}
-PKINDS = ('manO', 'manW', 'kid', 'ba', 'me')
+PKINDS = ('manO', 'manW', 'kid', 'bin', 'ba', 'me')
 _CS = {
  'manO': dict(fill='url(#g_ong)', cuff='#e8dcc0', pants='#e8e2d6', hb='ong_b', hf='ong_f', sc=1.0, sandal='#3a2a22', tired=True, beard=True),
  'ba': dict(fill='url(#g_ba)', cuff='#a8794e', pants='#2a2420', hb='ba2_b', hf='ba2_f', sc=.94, sandal='#2a2420', tired=True, beard=False),
  'me': dict(fill='#3f8f86', cuff='#e8dcc0', pants='#2a2a38', hb='me_b', hf='me_f', sc=1.0, sandal='#2a2420', tired=False, beard=False),
  'manW': dict(fill='url(#g_bo)', cuff='#a0c0d8', pants='#2a2a38', hb='bo_b', hf='bo_f', sc=1.0, sandal='#3a2a22', tired=False, beard=False),
+ 'bin': dict(fill='#4a8ad8', cuff='#cfe2f8', pants='#5a4a40', hb='bin_b', hf='bin_f', sc=.78, sandal='#3a2a22', tired=False, beard=False),
  'kid': dict(fill='url(#g_be)', cuff='#fbe0d6', pants='#6a5a60', hb='be_b', hf='be_f', sc=.78, sandal='#3a2a22', tired=False, beard=False),
 }
 for _k, _v in _CS.items():

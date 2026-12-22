@@ -16,12 +16,12 @@
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
    [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h10m46s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h4m18s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2638001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2640001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
 [báo cáo giọng] 0/5 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   5 đoạn không có nhật ký (tạo trước khi có nhật ký): 2638001…2638005
+   5 đoạn không có nhật ký (tạo trước khi có nhật ký): 2640001…2640005

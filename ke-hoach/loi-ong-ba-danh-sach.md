@@ -4,7 +4,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 
 ## Nhóm 1. Xem trời, xem vật (dự báo thời tiết xưa)
 1. Kiến tha trứng lên cao, vội thu thóc (ĐÃ DỰNG, tập 29)
-2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm
+2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm **ĐÃ DỰNG (tập 36 chuồn chuồn bay thấp, chờ duyệt video)**
 3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa
 4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
 5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân

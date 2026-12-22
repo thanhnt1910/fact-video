@@ -7,7 +7,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm **ĐÃ DỰNG (tập 36 chuồn chuồn bay thấp, chờ duyệt video)**
 3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa **ĐÃ DỰNG (tập 42 đêm đầy sao, chờ duyệt video)**
 4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
-5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân
+5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân **ĐÃ DỰNG (tập 43 rét nàng bân, chờ duyệt video)**
 
 ## Nhóm 2. Giữ của nhà (gạo, lửa, nước)
 6. Vì sao ủ lửa bằng tro, trấu trước khi đi ngủ (ĐÃ DỰNG, tập 30, chờ duyệt video)

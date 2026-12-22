@@ -45,9 +45,14 @@ def _decor(n, r):
     rug = '<ellipse cx="560" cy="1210" rx="330" ry="46" fill="#a8382a" stroke="#5a1a10" stroke-width="6"/><ellipse cx="560" cy="1210" rx="250" ry="30" fill="none" stroke="#f2c864" stroke-width="5" stroke-dasharray="18 14"/>'
     shoes = '<g transform="translate(120,1170)"><ellipse cx="0" cy="0" rx="36" ry="14" fill="#6a4a2a" stroke="#2a1408" stroke-width="4"/><ellipse cx="70" cy="6" rx="36" ry="14" fill="#6a4a2a" stroke="#2a1408" stroke-width="4"/></g>'
     bas = '<g transform="translate(930,1170)"><path d="M-60 -60 Q0 -110 60 -60 L48 0 H-48Z" fill="#c8963a" stroke="#6a4a14" stroke-width="5"/><path d="M-50 -34 H50 M-44 -16 H44" stroke="#8a6a24" stroke-width="4"/></g>'
-    chk = f'<g class="s{n}_chk" transform="translate(-120,1130) scale(.9)">{_CHK}</g>'
-    return rug + shoes + bas + chk
+    chk = f'<g class="s{n}_chk" transform="translate(-120,1130) scale(-.9,.9)">{_CHK}</g>'
+    chicks = ''.join(f'<g class="s{n}_chc" transform="translate({-260-k*95},{1150+k*6}) scale(-.4,.4)"><g class="s{n}_chh">{_CHK}</g></g>' for k in range(3))
+    cat = (f'<g transform="translate(760,1225)"><ellipse cx="0" cy="-26" rx="42" ry="24" fill="#e8a24a" stroke="#5a3410" stroke-width="5"/><circle cx="-40" cy="-50" r="20" fill="#e8a24a" stroke="#5a3410" stroke-width="5"/>'
+           '<path d="M-54 -66 l4 -20 l12 14Z M-34 -68 l8 -18 l8 18Z" fill="#e8a24a" stroke="#5a3410" stroke-width="4"/><circle cx="-46" cy="-52" r="3" fill="#2a1408"/><circle cx="-33" cy="-52" r="3" fill="#2a1408"/>'
+           f'<path class="s{n}_tail" d="M40 -30 Q80 -50 70 -86" stroke="#e8a24a" stroke-width="12" fill="none" stroke-linecap="round"/></g>')
+    return rug + shoes + bas + chk + chicks + cat
 def decor_anim(n, a, d):
+    js(f"if(document.querySelector('.s{n}_chc'))tl.to('.s{n}_chc',{{x:1300,duration:{max(d,3)+1:.2f},ease:'none'}},{a+.15:.2f});if(document.querySelector('.s{n}_chc'))tl.to('.s{n}_chh',{{y:-20,duration:.18,yoyo:true,repeat:{int(max(d,3)/.18)},ease:'sine.inOut',stagger:.05}},{a:.2f});if(document.querySelector('.s{n}_tail'))tl.to('.s{n}_tail',{{rotation:22,svgOrigin:'800 1195',duration:.7,yoyo:true,repeat:{int(max(d,3)/.7)},ease:'sine.inOut'}},{a:.2f});")
     js(f"if(document.querySelector('.s{n}_chk'))tl.to('.s{n}_chk',{{x:1300,duration:{max(d,3)+1:.2f},ease:'none'}},{a:.2f});")
 
 def _walldecor(n):

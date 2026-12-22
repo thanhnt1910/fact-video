@@ -58,6 +58,9 @@ MOODS.update({
  's19b': {0: [(.3, 'sleepy'), (1.5, 'breathe', 3)]},
  's22a': {0: [(.3, 'point', 'up', 2.0), (2.4, 'smile')], 1: [(.4, 'wave', 2), (2.0, 'smile')]},
  's23a': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
+ 's13c': {0: [(.2, 'smile'), (.9, 'nod', 2)]},
+ 's15c': {0: [(.2, 'smile'), (1.0, 'nod', 2)]},
+ 's18c': {0: [(.2, 'smile'), (.9, 'nod', 2)]},
 })
 SPECIFIC = {'shake', 'hug', 'hugarms', 'open', 'pat', 'point', 'stop', 'press', 'pull', 'shiver', 'cup', 'whisper', 'peek', 'yawn', 'beckon', 'rock', 'sleepy', 'breathe'}
 _SITTING = set()
@@ -248,7 +251,7 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
-EXEMPT = {'s0_','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
+EXEMPT = {'s0_','s13c','s15c','s18c','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
 from popw import POPW
 def popwords(n, a, d, name, ex):
     o = ''

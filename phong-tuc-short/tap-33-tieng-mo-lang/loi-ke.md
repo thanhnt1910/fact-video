@@ -1,4 +1,4 @@
-# Tập 33: Tiếng mõ làng (gửi gộp cổng A, B, C, chờ duyệt, 22/12/2026)
+# Tập 33: Tiếng mõ làng (chủ kênh duyệt 22/12/2026)
 
 ## Kịch bản tập 33, 23 câu
 Mục 14 trong `ke-hoach/loi-ong-ba-danh-sach.md`. Một câu hỏi: sao gõ mấy tiếng mà cả xóm chạy tới? Một đồ vật: cái mõ tre. Một lý: cả làng thuộc chung một quy ước tiếng gõ.

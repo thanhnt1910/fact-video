@@ -1,0 +1,40 @@
+{
+ "tap": "phong-tuc-short/tap-29-kien-tha-trung",
+ "che_do": "SCHEDULED",
+ "tieu_de": "Trời đang nắng, sao bà bắt thu thóc ngay?",
+ "dung_luong_MB": 37.2,
+ "buoc1_start": {
+  "video_id": "1178732831309049",
+  "loi": null
+ },
+ "buoc2_upload": {
+  "success": true,
+  "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+ },
+ "gio_hen": "2026-12-23T12:00:00+07:00",
+ "buoc3_finish": {
+  "success": true,
+  "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+  "post_id": "122137294563460812"
+ },
+ "trang_thai": {
+  "status": {
+   "video_status": "processing",
+   "processing_progress": 0,
+   "uploading_phase": {
+    "status": "complete",
+    "bytes_transferred": 37182321
+   },
+   "processing_phase": {
+    "status": "in_progress"
+   },
+   "publishing_phase": {
+    "status": "not_started"
+   },
+   "copyright_check_status": {
+    "status": "in_progress"
+   }
+  },
+  "id": "1178732831309049"
+ }
+}

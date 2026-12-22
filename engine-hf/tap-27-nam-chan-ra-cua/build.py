@@ -956,7 +956,7 @@ def _floor(n, c, line, y0=1040):
 def bg_nha24(n):
     r = _rd.Random(n * 7 + 3)
 def _wall_floor(n, c1, c2, f1, f2, gid):
-    o = f'<g id="s{n}_far">' + _grad(n, gid, c1, c2) + f'<rect x="-300" y="-300" width="1680" height="1340" fill="url(#{gid}{n})"/>'
+    o = f'<g id="s{n}_far">' + _grad(n, gid, c1, c2) + f'<rect x="-300" y="-800" width="1680" height="1840" fill="url(#{gid}{n})"/>'
     return o, _floor(n, f1, f2)
 def bg_ph29(n):
     r = _rd.Random(n * 7 + 17)
@@ -966,8 +966,8 @@ def bg_ph29(n):
     o += f'<circle cx="980" cy="470" r="90" fill="#fff6b0" opacity=".9"/><path d="M826 820 q60 -120 130 -40 q40 -90 114 -30 V1040 H826Z" fill="#7ab45a" opacity=".85"/>'
     o += f'<g clip-path="url(#dc{n})"><g class="s{n}_cl"><ellipse cx="900" cy="380" rx="60" ry="22" fill="#fff" opacity=".85"/><ellipse cx="940" cy="366" rx="40" ry="20" fill="#fff" opacity=".85"/></g><g class="s{n}_pass"><g transform="translate(1100,1030) scale(.62)"><use href="#figN"/></g></g><g class="s{n}_brd"><path d="M880 340 q12 -14 24 0 q12 -14 24 0" stroke="#3a2a1a" stroke-width="4" fill="none"/></g></g>'
     o += f'<g transform="translate(560,330)"><rect x="-44" y="0" width="88" height="170" rx="12" fill="#8a5a30" stroke="#4a2a10" stroke-width="6"/><circle cx="0" cy="40" r="26" fill="#fff6dc" stroke="#4a2a10" stroke-width="4"/><path d="M0 40 V22 M0 40 L13 46" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/></g><g class="s{n}_pend"><path d="M560 400 V470" stroke="#4a2a10" stroke-width="4"/><circle cx="560" cy="478" r="12" fill="#e0b848" stroke="#4a2a10" stroke-width="4"/></g>'
-    o += f'<circle cx="540" cy="100" r="240" fill="url(#gGlow)" class="s{n}_fl" opacity=".3"/></g>'
-    near = fl + '<path d="M826 1040 L520 1180 L860 1260 L1080 1060Z" fill="#fff3b0" opacity=".28"/>' + _fireflies(n, r, 1060, 1500, 4)
+    o += f'<circle cx="540" cy="100" r="240" fill="url(#gGlow)" class="s{n}_fl" opacity=".3"/>{_walldecor(n)}</g>'
+    near = fl + _decor(n, r) + '<path d="M826 1040 L520 1180 L860 1260 L1080 1060Z" fill="#fff3b0" opacity=".28"/>' + _fireflies(n, r, 1060, 1500, 4)
     defs = f'<defs><clipPath id="dc{n}"><rect x="826" y="276" width="244" height="764"/></clipPath><linearGradient id="gOut{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
     return defs + o + f'<g id="s{n}_near">{near}</g>'
 def bg_cua29(n):
@@ -990,11 +990,13 @@ def bg_goc29(n):
     r = _rd.Random(n * 3 + 29)
     o, fl = _wall_floor(n, '#f4dcb8', '#dcb07c', '#a8784a', '#4a2c14', 'gg')
     o += '<path d="M700 -300 V1040" stroke="#b8905c" stroke-width="10"/><rect x="760" y="300" width="230" height="300" rx="8" fill="#fff6dc" stroke="#6a4020" stroke-width="10"/><path d="M790 560 q50 -150 100 -30 q30 -100 70 0" fill="none" stroke="#4a8a6a" stroke-width="8"/>'
-    o += f'<circle cx="200" cy="260" r="260" fill="url(#gGlow)" class="s{n}_fl" opacity=".45"/></g>'
-    return o + f'<g id="s{n}_near">{fl}{_fireflies(n, r, 1060, 1500, 5)}</g>'
+    o += f'<circle cx="200" cy="260" r="260" fill="url(#gGlow)" class="s{n}_fl" opacity=".45"/>{_walldecor(n)}</g>'
+    return o + f'<g id="s{n}_near">{fl}{_decor(n, r)}{_fireflies(n, r, 1060, 1500, 5)}</g>'
 BGS_NEW.update({'ph29': bg_ph29, 'cua29': bg_cua29, 'bep29': bg_bep29, 'goc29': bg_goc29})
 
 def amb29(n, a, d, k):
+    decor_anim(n, a, d)
+    js(f"if(document.querySelector('.s{n}_lan'))tl.fromTo('.s{n}_lan',{{rotation:-5}},{{rotation:5,svgOrigin:function(i,t){{return t.getAttribute('data-x')+' -254';}},duration:2.0,yoyo:true,repeat:{max(1,int(d/2.0))+1},ease:'sine.inOut',stagger:.4}},{a:.2f});")
     if k not in ('ph29', 'cua29', 'pho29', 'hien29'): return
     if k in ('pho29', 'hien29'):
         js(f"if(document.querySelector('.s{n}_cl'))tl.fromTo('.s{n}_cl',{{x:0}},{{x:-120,duration:{d+.6:.2f},ease:'none'}},{a:.2f});"); return
@@ -1006,13 +1008,13 @@ def amb29(n, a, d, k):
 # ----- nền mới cho tập 27 (đa dạng bối cảnh) -----
 def bg_dem29(n):
     r = _rd.Random(n * 11 + 1)
-    o = _grad(n, 'dm', '#2c2c6a', '#0e0e34') + f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="1340" fill="url(#dm{n})"/>'
+    o = _grad(n, 'dm', '#2c2c6a', '#0e0e34') + f'<g id="s{n}_far"><rect x="-300" y="-800" width="1680" height="1840" fill="url(#dm{n})"/>'
     o += ''.join(f'<circle class="s{n}_ffo" cx="{r.randint(20,1060)}" cy="{r.randint(40,760)}" r="{r.choice([2,3,4])}" fill="#fff6c8"/>' for _ in range(26))
     o += f'<circle cx="840" cy="250" r="140" fill="url(#gGlow)" opacity=".5"/><circle cx="840" cy="250" r="86" fill="#fff3b8"/><circle cx="870" cy="232" r="86" fill="#2a2a66" opacity=".0"/></g>'
     return o + f'<g id="s{n}_near">{_floor(n, "#241c40", "#120e28")}</g>'
 def bg_pho29(n):
     r = _rd.Random(n * 13 + 2)
-    o = _grad(n, 'ps', '#bfe8ff', '#fff3b8') + f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="1340" fill="url(#ps{n})"/><circle cx="880" cy="280" r="100" fill="#fff6b0" opacity=".9"/>'
+    o = _grad(n, 'ps', '#bfe8ff', '#fff3b8') + f'<g id="s{n}_far"><rect x="-300" y="-800" width="1680" height="1840" fill="url(#ps{n})"/><circle cx="880" cy="280" r="100" fill="#fff6b0" opacity=".9"/>'
     o += f'<g class="s{n}_cl"><ellipse cx="260" cy="260" rx="110" ry="36" fill="#fff" opacity=".9"/><ellipse cx="330" cy="236" rx="70" ry="32" fill="#fff" opacity=".9"/></g>'
     o += '<path d="M-100 820 q200 -190 420 -40 q220 -170 440 -20 q200 -110 420 40 V1040 H-100Z" fill="#8cc468" opacity=".9"/>'
     o += ''.join(f'<g transform="translate({x},960)"><rect x="-10" y="-120" width="20" height="120" fill="#7a4a24"/><circle cx="0" cy="-150" r="64" fill="#5a9a44" stroke="#2a5a22" stroke-width="5"/></g>' for x in (370, 700))
@@ -1025,25 +1027,46 @@ def bg_hien29(n):
     o += f'<g class="s{n}_cl"><ellipse cx="380" cy="470" rx="90" ry="28" fill="#fff" opacity=".85"/></g>'
     o += '<rect x="60" y="250" width="120" height="800" fill="#7a4a24" stroke="#4a2a10" stroke-width="6"/><rect x="900" y="250" width="120" height="800" fill="#7a4a24" stroke="#4a2a10" stroke-width="6"/><rect x="40" y="230" width="1000" height="60" rx="10" fill="#6a3c1c" stroke="#3a1c08" stroke-width="6"/></g>'
     defs = f'<defs><linearGradient id="gHn{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
-    return defs + o + f'<g id="s{n}_near">{fl}</g>'
+    return defs + o + f'<g id="s{n}_near">{fl}{_decor(n, None)}</g>'
 def bg_ky29(n):
     r = _rd.Random(n * 17 + 4)
     o, fl = _wall_floor(n, '#e8d2a8', '#bfa070', '#a88858', '#5a4428', 'ky')
     o += '<rect x="70" y="360" width="250" height="300" rx="8" fill="#e4dcc0" stroke="#7a5a34" stroke-width="12"/><path d="M195 360 V660 M70 510 H320" stroke="#7a5a34" stroke-width="7"/>'
-    o += '<rect x="800" y="250" width="270" height="790" fill="#7a5a34"/><rect x="826" y="276" width="244" height="764" fill="#e8e0c0"/></g>'
+    o += '<rect x="800" y="250" width="270" height="790" fill="#7a5a34"/><rect x="826" y="276" width="244" height="764" fill="#e8e0c0"/>' + _walldecor(n) + '</g>'
     vig = f'<defs><radialGradient id="vg{n}" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".65"/></radialGradient></defs>'
     return vig + o + f'<g id="s{n}_near">{fl}</g><rect x="-300" y="-300" width="1680" height="2540" fill="url(#vg{n})"/>'
 def bg_chieu29(n):
     r = _rd.Random(n * 19 + 6)
     o, fl = _wall_floor(n, '#fbd096', '#e8905a', '#a8703e', '#4a2a14', 'ch')
     o += '<rect x="70" y="330" width="260" height="320" rx="8" fill="url(#gSs%d)" stroke="#7a4a24" stroke-width="12"/><path d="M200 330 V650 M70 490 H330" stroke="#7a4a24" stroke-width="7"/><circle cx="200" cy="560" r="60" fill="#ffd070" opacity=".9"/>' % n
-    o += f'<circle cx="200" cy="480" r="300" fill="url(#gGlow)" class="s{n}_fl" opacity=".5"/></g>'
+    o += f'<circle cx="200" cy="480" r="300" fill="url(#gGlow)" class="s{n}_fl" opacity=".5"/>{_walldecor(n)}</g>'
     defs = f'<defs><linearGradient id="gSs{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset="1" stop-color="#ffd890"/></linearGradient></defs>'
-    return defs + o + f'<g id="s{n}_near">{fl}{_fireflies(n, r, 1060, 1500, 5)}</g>'
+    return defs + o + f'<g id="s{n}_near">{fl}{_decor(n, r)}{_fireflies(n, r, 1060, 1500, 5)}</g>'
 def bg_plan29(n):
     o = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2540" fill="#efe3c6"/>' + ''.join(f'<path d="M{k*90-90} -300 V2300" stroke="#d8c8a0" stroke-width="2"/><path d="M-300 {k*90} H1400" stroke="#d8c8a0" stroke-width="2"/>' for k in range(0, 24)) + '</g>'
     return o + f'<g id="s{n}_near"></g>'
 BGS_NEW.update({'dem29': bg_dem29, 'pho29': bg_pho29, 'hien29': bg_hien29, 'ky29': bg_ky29, 'chieu29': bg_chieu29, 'plan29': bg_plan29})
+
+_CHK = '<g><ellipse cx="0" cy="-34" rx="34" ry="26" fill="#c8602a" stroke="#5a2a10" stroke-width="5"/><circle cx="-30" cy="-64" r="17" fill="#c8602a" stroke="#5a2a10" stroke-width="5"/><path d="M-46 -64 l-16 6 l16 6Z" fill="#f0b020"/><path d="M-32 -82 q4 -12 10 0" stroke="#d02a1a" stroke-width="6" fill="none"/><circle cx="-34" cy="-66" r="3" fill="#2a1408"/><path d="M-6 -40 q-10 20 -30 14" fill="#a8481a" stroke="#5a2a10" stroke-width="3"/><path d="M-10 -6 v10 M10 -6 v10" stroke="#e0a020" stroke-width="5"/></g>'
+def _decor(n, r):
+    rug = '<ellipse cx="560" cy="1210" rx="330" ry="46" fill="#a8382a" stroke="#5a1a10" stroke-width="6"/><ellipse cx="560" cy="1210" rx="250" ry="30" fill="none" stroke="#f2c864" stroke-width="5" stroke-dasharray="18 14"/>'
+    shoes = '<g transform="translate(120,1170)"><ellipse cx="0" cy="0" rx="36" ry="14" fill="#6a4a2a" stroke="#2a1408" stroke-width="4"/><ellipse cx="70" cy="6" rx="36" ry="14" fill="#6a4a2a" stroke="#2a1408" stroke-width="4"/></g>'
+    bas = '<g transform="translate(930,1170)"><path d="M-60 -60 Q0 -110 60 -60 L48 0 H-48Z" fill="#c8963a" stroke="#6a4a14" stroke-width="5"/><path d="M-50 -34 H50 M-44 -16 H44" stroke="#8a6a24" stroke-width="4"/></g>'
+    chk = f'<g class="s{n}_chk" transform="translate(-120,1130) scale(.9)">{_CHK}</g>'
+    return rug + shoes + bas + chk
+def decor_anim(n, a, d):
+    js(f"if(document.querySelector('.s{n}_chk'))tl.to('.s{n}_chk',{{x:1300,duration:{max(d,3)+1:.2f},ease:'none'}},{a:.2f});")
+
+def _walldecor(n):
+    o = '<rect x="-300" y="-340" width="1680" height="86" fill="#7a4a24" stroke="#4a2a10" stroke-width="6"/><path d="M-300 -296 H1380" stroke="#5a3418" stroke-width="5"/>'
+    o += ''.join(f'<path d="M{x} -254 L{x+60} -200" stroke="#6a3c1c" stroke-width="10"/><path d="M{x} -254 L{x-60} -200" stroke="#6a3c1c" stroke-width="10"/>' for x in (180, 540, 900))
+    for x in (330, 760):
+        o += f'<g class="s{n}_lan" data-x="{x}"><path d="M{x} -254 V-150" stroke="#3a1c08" stroke-width="5"/><ellipse cx="{x}" cy="-104" rx="42" ry="54" fill="#d8382a" stroke="#7a1a10" stroke-width="6"/><path d="M{x-30} -104 H{x+30}" stroke="#f2c864" stroke-width="4"/><rect x="{x-14}" y="-160" width="28" height="12" fill="#f2c864"/><path d="M{x} -50 v36" stroke="#f2c864" stroke-width="6"/></g>'
+    for x in (110, 970):
+        o += f'<g class="s{n}_lan" data-x="{x}"><path d="M{x} -254 V60" stroke="#3a1c08" stroke-width="4"/>' + ''.join(f'<path d="M{x} {-200+k*52} q-26 16 -8 44 q14 -6 8 -44Z" fill="#d8382a" stroke="#7a1a10" stroke-width="3"/><path d="M{x} {-200+k*52} q26 16 8 44 q-14 -6 -8 -44Z" fill="#e8a020" stroke="#7a4a10" stroke-width="3"/>' for k in range(5)) + '</g>'
+    o += '<rect x="400" y="130" width="280" height="14" rx="4" fill="#7a4a24" stroke="#4a2a10" stroke-width="4"/><path d="M430 144 v20 M650 144 v20" stroke="#4a2a10" stroke-width="5"/>'
+    o += ''.join(f'<path d="M{x-24} 130 q-8 -36 6 -52 h36 q14 16 6 52Z" fill="{c}" stroke="#4a2a10" stroke-width="4"/>' for x, c in ((460, '#b8603a'), (540, '#8a9a4a'), (620, '#c89a3a')))
+    return o
 def bg_anim20(n, a, d, k):
     js(f"if(document.querySelector('.s{n}_sw'))tl.fromTo('.s{n}_sw',{{rotation:-2.4}},{{rotation:2.4,svgOrigin:function(i,t){{return t.getAttribute('data-x')+' 100';}},duration:2.2,yoyo:true,repeat:{max(1,int(d/2.2))+1},ease:'sine.inOut',stagger:.3}},{a:.2f});")
     js(f"if(document.querySelector('.s{n}_fl'))tl.fromTo('.s{n}_fl',{{opacity:.5}},{{opacity:1,duration:.35,yoyo:true,repeat:{max(1,int(d/.35))+1},ease:'sine.inOut'}},{a:.2f});")
@@ -1436,7 +1459,10 @@ def _flip(n, key, a, t, cx, cy, dur=.9):
     js(f"tl.to('#s{n}_{key}',{{scaleX:-1,svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
 def _rot(n, key, a, t, deg, cx, cy, dur=.8):
     js(f"tl.to('#s{n}_{key}',{{rotation:{deg},svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
-def _tt(n, text, col='#ffd24a', size=64): return title(n, text, col, 300, size)
+ZOOM_ON = True
+ZS = 1.1
+def _ty(y): return round(1040 + (y - 1500) / ZS) if ZOOM_ON else y
+def _tt(n, text, col='#ffd24a', size=64): return title(n, text, col, _ty(300), round(size / ZS) if ZOOM_ON else size)
 Y = 1040
 
 def _monster(x, y, s=1.0):
@@ -1498,7 +1524,7 @@ def s11b(n, a, d):
     _p(n, 'sp', a, .2, 0, .2); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .7); _fin(n, a, d); return c, 'ph29'
 @shot(12, 1.2)
 def s12a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y, 1.0, True)) + gio(n, 'wd', 940, 760) + gio(n, 'w2', 940, 880, '#bfe4ff') + ''.join(_flake(x, y) for x, y in ((700, 700), (780, 640), (860, 800))) + '<rect x="-100" y="300" width="1300" height="1000" fill="#4a7ac8" opacity=".16"/>' + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 52)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y, 1.0, True)) + gio(n, 'wd', 940, 760) + gio(n, 'w2', 940, 880, '#bfe4ff') + ''.join(_flake(x, y) for x, y in ((700, 700), (780, 640), (860, 800))) + '<rect x="-100" y="300" width="1300" height="1000" fill="#4a7ac8" opacity=".16"/>' + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 52)
     gio_go(n, 'wd', a, d, -380); gio_go(n, 'w2', a + .3, d, -380); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'ky29'
 @shot(12, 1.0)
 def s12b(n, a, d):
@@ -1530,7 +1556,7 @@ def s19b(n, a, d):
     c = U('bin', 540, 1760, 3.2) + G(n, 'zz', zzz(780, 560, 1.1)); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d, 'in'); return c, 'chieu29'
 @shot(22, 1.0)
 def s22a(n, a, d):
-    c = U('bin', 280, Y, 2.0) + U('ba', 820, Y, 1.7) + plaque(n, 540, 270, 'NHÀ BẠN CÓ AI DẶN', 1.0, 'pq', 960, 140, 58) + plaque(n, 540, 350, 'KHÔNG NẰM CHÂN RA CỬA?', 1.0, 'pb', 960, 140, 50) + G(n, 'q', txt(540, 600, '?', 200, '#ffd24a'))
+    c = U('bin', 280, Y, 2.0) + U('ba', 820, Y, 1.7) + plaque(n, 540, _ty(270), 'NHÀ BẠN CÓ AI DẶN', 1.0, 'pq', 960, 140, 58) + plaque(n, 540, _ty(350), 'KHÔNG NẰM CHÂN RA CỬA?', 1.0, 'pb', 960, 140, 50) + G(n, 'q', txt(540, 600, '?', 200, '#ffd24a'))
     _p(n, 'pq', a, .3); _p(n, 'pb', a, .6); _p(n, 'q', a, 1.3); bob(n, 'q', a, d, 14, .8); _fin(n, a, d, 'in'); return c, 'hien29'
 @shot(23, 1.0)
 def s23a(n, a, d):
@@ -1539,7 +1565,7 @@ def s23a(n, a, d):
 
 @shot(0, 1.0)
 def s0a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'zz', zzz(200, 640, 1.0)) + _tt(n, 'TRƯA NẮNG, BÉ NGỦ TRƯA')
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'zz', zzz(200, 640, 1.0)) + _tt(n, 'TRƯA NẮNG, BÉ NGỦ TRƯA')
     _p(n, 'ph', a, .2, 40); _p(n, 'bn', a, .5, 30); _p(n, 'zz', a, 1.2, 20); _p(n, 'pq', a, .3); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'ph29'
 
 @shot(0, 1.0)
@@ -1549,22 +1575,22 @@ def s0b(n, a, d):
 
 @shot(1, 1.0)
 def s1a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 120, Y, 1.5)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 120, Y, 1.5)
     return c, 'ph29'
 
 @shot(1, 1.2)
 def s1b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 800, Y, 1.5) + G(n, 'ar', khi_arrow(420, 700, 260, '#3a9ad8', 20))
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 800, Y, 1.5) + G(n, 'ar', khi_arrow(420, 700, 260, '#3a9ad8', 20))
     _flip(n, 'bn', a, .9, 400, 912, .9); _p(n, 'ar', a, .6, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(6, 1.2)
 def s6b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + gio(n, 'wd', 860, 760) + gio(n, 'w2', 860, 880)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + gio(n, 'wd', 860, 760) + gio(n, 'w2', 860, 880)
     gio_go(n, 'wd', a, d, -420); gio_go(n, 'w2', a + .3, d, -420); _fin(n, a, d); return c, 'ph29'
 
 @shot(7, 1.0)
 def s7a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + gio(n, 'wd', 900, 700) + gio(n, 'w2', 900, 800, '#bfe4ff') + gio(n, 'w3', 900, 900)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + gio(n, 'wd', 900, 700) + gio(n, 'w2', 900, 800, '#bfe4ff') + gio(n, 'w3', 900, 900)
     gio_go(n, 'wd', a, d, -320); gio_go(n, 'w2', a + .2, d, -320); gio_go(n, 'w3', a + .4, d, -320); _fin(n, a, d, 'panR'); return c, 'ph29'
 
 @shot(7, 1.0)
@@ -1578,7 +1604,7 @@ def s8b(n, a, d):
 
 @shot(9, 1.2)
 def s9b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'ln', '<path d="M1010 1130 Q760 1110 560 1160 Q420 1190 140 1180" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1150 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + _tt(n, 'NGƯỜI ĐI QUA DỄ VẤP', '#ff7a6a', 56)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'ln', '<path d="M1010 1130 Q760 1110 560 1160 Q420 1190 140 1180" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1150 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + _tt(n, 'NGƯỜI ĐI QUA DỄ VẤP', '#ff7a6a', 56)
     c += G(n, 'pp', '<g transform="translate(1010,1070) scale(.95)"><use href="#figN"/></g>'); _mv(n, 'pp', a, .6, -870, 0, 2.6, 0, 'none'); _p(n, 'ln', a, .5, 0); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'ph29'
 
 @shot(10, 1.0)
@@ -1587,26 +1613,26 @@ def s10a(n, a, d):
 
 @shot(10, 1.2)
 def s10b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 960, Y - 4, 1.3) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 960, Y - 4, 1.3) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _fin(n, a, d); return c, 'ph29'
 
 @shot(11, 1.0)
 def s11a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
     _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(13, 1.2)
 def s13a(n, a, d):
-    c = G(n, 'ph', phan(500, Y)) + G(n, 'bn', be_nam(500, Y)) + U('ba', 150, Y, 1.4) + G(n, 'tk', tick(560, 640, 1.1))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'500 912'}});"); _p(n, 'tk', a, 1.0, 20); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(530, Y)) + G(n, 'bn', be_nam(530, Y)) + U('ba', 150, Y, 1.4) + G(n, 'tk', tick(560, 640, 1.1))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'530 912'}});"); _p(n, 'tk', a, 1.0, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(13, 1.0)
 def s13b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 990, Y - 4, 1.3) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 990, Y - 4, 1.3) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(14, 1.0)
 def s14a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'ar', khi_arrow(400, 700, 280, '#3a9ad8', 20)); _flip(n, 'bn', a, .5, 400, 912, .9); _p(n, 'ar', a, .3, 20); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'ar', khi_arrow(400, 700, 280, '#3a9ad8', 20)); _flip(n, 'bn', a, .5, 400, 912, .9); _p(n, 'ar', a, .3, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(15, 1.0)
 def s15a(n, a, d):
@@ -1625,13 +1651,13 @@ def s18a(n, a, d):
 
 @shot(19, 1.0)
 def s19a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'zz', zzz(180, 660, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});tl.to('#s{n}_bn',{{y:-6,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'chieu29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'zz', zzz(180, 660, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});tl.to('#s{n}_bn',{{y:-6,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'chieu29'
 
 @shot(20, 1.2)
 def s20a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 850, Y, 1.5) + G(n, 'qt', quat(640, 640, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});tl.to('#s{n}_qt',{{rotation:18,svgOrigin:'640 700',duration:.4,yoyo:true,repeat:{max(1,int(d/.4))},ease:'sine.inOut'}},{a+.3:.2f});"); _fin(n, a, d); return c, 'chieu29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 850, Y, 1.5) + G(n, 'qt', quat(640, 640, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});tl.to('#s{n}_qt',{{rotation:18,svgOrigin:'640 700',duration:.4,yoyo:true,repeat:{max(1,int(d/.4))},ease:'sine.inOut'}},{a+.3:.2f});"); _fin(n, a, d); return c, 'chieu29'
 
 @shot(20, .8)
 def s20b(n, a, d):
@@ -1900,6 +1926,7 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
+EXEMPT = {'s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
 def build():
     SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
     # chia cảnh
@@ -1917,6 +1944,8 @@ def build():
     htmls = []
     for k, (r, a, d, f, dy) in enumerate(plan):
         n = k + 1
+        _ex = getattr(f, '__name__', '') in EXEMPT
+        globals()['ZOOM_ON'] = not _ex
         PEOPLE.clear(); content, bgk = f(n, a, d)
         act(n, a, d, getattr(f, '__name__', '').removesuffix('_p'))
         content += ''.join(f'<circle class="s{n}_mt" cx="{rnd.randint(60,1020)}" cy="{rnd.randint(520,1000)}" r="{rnd.choice([2,3,4,5])}" fill="#ffe9a8" opacity=".{rnd.randint(2,5)}"/>' for _ in range(14))
@@ -1928,10 +1957,11 @@ def build():
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
         if bgk in ('ph29', 'cua29', 'bep29', 'goc29', 'dem29', 'pho29', 'hien29', 'ky29', 'chieu29', 'plan29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
+        ZT_ = 'translate(0,0)' if _ex else f'translate({540*(1-ZS):.1f},{1500-1040*ZS:.1f}) scale({ZS})'
         sA = max(0, a - .14); sD = round(d + (.48 if a > 0 else .34), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
-    <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
+    <svg viewBox="0 0 1080 1920"><g transform="{ZT_}"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></g></svg>
   </div>''')
         newrow = (k == 0) or plan[k-1][0] != r
         js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")

@@ -248,6 +248,7 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
+EXEMPT = {'s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
 def build():
     SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
     # chia cảnh
@@ -265,6 +266,8 @@ def build():
     htmls = []
     for k, (r, a, d, f, dy) in enumerate(plan):
         n = k + 1
+        _ex = getattr(f, '__name__', '') in EXEMPT
+        globals()['ZOOM_ON'] = not _ex
         PEOPLE.clear(); content, bgk = f(n, a, d)
         act(n, a, d, getattr(f, '__name__', '').removesuffix('_p'))
         content += ''.join(f'<circle class="s{n}_mt" cx="{rnd.randint(60,1020)}" cy="{rnd.randint(520,1000)}" r="{rnd.choice([2,3,4,5])}" fill="#ffe9a8" opacity=".{rnd.randint(2,5)}"/>' for _ in range(14))
@@ -276,10 +279,11 @@ def build():
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
         if bgk in ('ph29', 'cua29', 'bep29', 'goc29', 'dem29', 'pho29', 'hien29', 'ky29', 'chieu29', 'plan29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
+        ZT_ = 'translate(0,0)' if _ex else f'translate({540*(1-ZS):.1f},{1500-1040*ZS:.1f}) scale({ZS})'
         sA = max(0, a - .14); sD = round(d + (.48 if a > 0 else .34), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
-    <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
+    <svg viewBox="0 0 1080 1920"><g transform="{ZT_}"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></g></svg>
   </div>''')
         newrow = (k == 0) or plan[k-1][0] != r
         js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")

@@ -9,7 +9,10 @@ def _flip(n, key, a, t, cx, cy, dur=.9):
     js(f"tl.to('#s{n}_{key}',{{scaleX:-1,svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
 def _rot(n, key, a, t, deg, cx, cy, dur=.8):
     js(f"tl.to('#s{n}_{key}',{{rotation:{deg},svgOrigin:'{cx} {cy}',duration:{dur},ease:'power2.inOut'}},{a+t:.2f});")
-def _tt(n, text, col='#ffd24a', size=64): return title(n, text, col, 300, size)
+ZOOM_ON = True
+ZS = 1.1
+def _ty(y): return round(1040 + (y - 1500) / ZS) if ZOOM_ON else y
+def _tt(n, text, col='#ffd24a', size=64): return title(n, text, col, _ty(300), round(size / ZS) if ZOOM_ON else size)
 Y = 1040
 
 def _monster(x, y, s=1.0):
@@ -71,7 +74,7 @@ def s11b(n, a, d):
     _p(n, 'sp', a, .2, 0, .2); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .7); _fin(n, a, d); return c, 'ph29'
 @shot(12, 1.2)
 def s12a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y, 1.0, True)) + gio(n, 'wd', 940, 760) + gio(n, 'w2', 940, 880, '#bfe4ff') + ''.join(_flake(x, y) for x, y in ((700, 700), (780, 640), (860, 800))) + '<rect x="-100" y="300" width="1300" height="1000" fill="#4a7ac8" opacity=".16"/>' + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 52)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y, 1.0, True)) + gio(n, 'wd', 940, 760) + gio(n, 'w2', 940, 880, '#bfe4ff') + ''.join(_flake(x, y) for x, y in ((700, 700), (780, 640), (860, 800))) + '<rect x="-100" y="300" width="1300" height="1000" fill="#4a7ac8" opacity=".16"/>' + _tt(n, 'LẦN TRƯỚC LẠNH CẢ CHÂN', '#8ad0ff', 52)
     gio_go(n, 'wd', a, d, -380); gio_go(n, 'w2', a + .3, d, -380); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'ky29'
 @shot(12, 1.0)
 def s12b(n, a, d):
@@ -103,7 +106,7 @@ def s19b(n, a, d):
     c = U('bin', 540, 1760, 3.2) + G(n, 'zz', zzz(780, 560, 1.1)); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d, 'in'); return c, 'chieu29'
 @shot(22, 1.0)
 def s22a(n, a, d):
-    c = U('bin', 280, Y, 2.0) + U('ba', 820, Y, 1.7) + plaque(n, 540, 270, 'NHÀ BẠN CÓ AI DẶN', 1.0, 'pq', 960, 140, 58) + plaque(n, 540, 350, 'KHÔNG NẰM CHÂN RA CỬA?', 1.0, 'pb', 960, 140, 50) + G(n, 'q', txt(540, 600, '?', 200, '#ffd24a'))
+    c = U('bin', 280, Y, 2.0) + U('ba', 820, Y, 1.7) + plaque(n, 540, _ty(270), 'NHÀ BẠN CÓ AI DẶN', 1.0, 'pq', 960, 140, 58) + plaque(n, 540, _ty(350), 'KHÔNG NẰM CHÂN RA CỬA?', 1.0, 'pb', 960, 140, 50) + G(n, 'q', txt(540, 600, '?', 200, '#ffd24a'))
     _p(n, 'pq', a, .3); _p(n, 'pb', a, .6); _p(n, 'q', a, 1.3); bob(n, 'q', a, d, 14, .8); _fin(n, a, d, 'in'); return c, 'hien29'
 @shot(23, 1.0)
 def s23a(n, a, d):
@@ -112,7 +115,7 @@ def s23a(n, a, d):
 
 @shot(0, 1.0)
 def s0a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'zz', zzz(200, 640, 1.0)) + _tt(n, 'TRƯA NẮNG, BÉ NGỦ TRƯA')
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'zz', zzz(200, 640, 1.0)) + _tt(n, 'TRƯA NẮNG, BÉ NGỦ TRƯA')
     _p(n, 'ph', a, .2, 40); _p(n, 'bn', a, .5, 30); _p(n, 'zz', a, 1.2, 20); _p(n, 'pq', a, .3); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'ph29'
 
 @shot(0, 1.0)
@@ -122,22 +125,22 @@ def s0b(n, a, d):
 
 @shot(1, 1.0)
 def s1a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 120, Y, 1.5)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 120, Y, 1.5)
     return c, 'ph29'
 
 @shot(1, 1.2)
 def s1b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 800, Y, 1.5) + G(n, 'ar', khi_arrow(420, 700, 260, '#3a9ad8', 20))
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 800, Y, 1.5) + G(n, 'ar', khi_arrow(420, 700, 260, '#3a9ad8', 20))
     _flip(n, 'bn', a, .9, 400, 912, .9); _p(n, 'ar', a, .6, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(6, 1.2)
 def s6b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + gio(n, 'wd', 860, 760) + gio(n, 'w2', 860, 880)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + gio(n, 'wd', 860, 760) + gio(n, 'w2', 860, 880)
     gio_go(n, 'wd', a, d, -420); gio_go(n, 'w2', a + .3, d, -420); _fin(n, a, d); return c, 'ph29'
 
 @shot(7, 1.0)
 def s7a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + gio(n, 'wd', 900, 700) + gio(n, 'w2', 900, 800, '#bfe4ff') + gio(n, 'w3', 900, 900)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + gio(n, 'wd', 900, 700) + gio(n, 'w2', 900, 800, '#bfe4ff') + gio(n, 'w3', 900, 900)
     gio_go(n, 'wd', a, d, -320); gio_go(n, 'w2', a + .2, d, -320); gio_go(n, 'w3', a + .4, d, -320); _fin(n, a, d, 'panR'); return c, 'ph29'
 
 @shot(7, 1.0)
@@ -151,7 +154,7 @@ def s8b(n, a, d):
 
 @shot(9, 1.2)
 def s9b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'ln', '<path d="M1010 1130 Q760 1110 560 1160 Q420 1190 140 1180" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1150 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + _tt(n, 'NGƯỜI ĐI QUA DỄ VẤP', '#ff7a6a', 56)
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'ln', '<path d="M1010 1130 Q760 1110 560 1160 Q420 1190 140 1180" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1150 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + _tt(n, 'NGƯỜI ĐI QUA DỄ VẤP', '#ff7a6a', 56)
     c += G(n, 'pp', '<g transform="translate(1010,1070) scale(.95)"><use href="#figN"/></g>'); _mv(n, 'pp', a, .6, -870, 0, 2.6, 0, 'none'); _p(n, 'ln', a, .5, 0); _p(n, 'pq', a, .3); _fin(n, a, d); return c, 'ph29'
 
 @shot(10, 1.0)
@@ -160,26 +163,26 @@ def s10a(n, a, d):
 
 @shot(10, 1.2)
 def s10b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 960, Y - 4, 1.3) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 960, Y - 4, 1.3) + G(n, 'nc', noi_canh(1000, 730, .7)); _mv(n, 'nc', a, .3, -300, 0, 2.0, 0, 'none'); _fin(n, a, d); return c, 'ph29'
 
 @shot(11, 1.0)
 def s11a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
     _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(13, 1.2)
 def s13a(n, a, d):
-    c = G(n, 'ph', phan(500, Y)) + G(n, 'bn', be_nam(500, Y)) + U('ba', 150, Y, 1.4) + G(n, 'tk', tick(560, 640, 1.1))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'500 912'}});"); _p(n, 'tk', a, 1.0, 20); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(530, Y)) + G(n, 'bn', be_nam(530, Y)) + U('ba', 150, Y, 1.4) + G(n, 'tk', tick(560, 640, 1.1))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'530 912'}});"); _p(n, 'tk', a, 1.0, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(13, 1.0)
 def s13b(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 990, Y - 4, 1.3) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('manO', 990, Y - 4, 1.3) + G(n, 'nc', noi_canh(1030, 730, .7)) + G(n, 'tk', tick(620, 660, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});"); _mv(n, 'nc', a, .2, -700, 0, 2.4, 0, 'none'); _p(n, 'tk', a, 1.6, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
 
 @shot(14, 1.0)
 def s14a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'ar', khi_arrow(400, 700, 280, '#3a9ad8', 20)); _flip(n, 'bn', a, .5, 400, 912, .9); _p(n, 'ar', a, .3, 20); _fin(n, a, d); return c, 'ph29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'ar', khi_arrow(400, 700, 280, '#3a9ad8', 20)); _flip(n, 'bn', a, .5, 400, 912, .9); _p(n, 'ar', a, .3, 20); _fin(n, a, d); return c, 'ph29'
 
 @shot(15, 1.0)
 def s15a(n, a, d):
@@ -198,13 +201,13 @@ def s18a(n, a, d):
 
 @shot(19, 1.0)
 def s19a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + G(n, 'zz', zzz(180, 660, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});tl.to('#s{n}_bn',{{y:-6,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'chieu29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'zz', zzz(180, 660, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});tl.to('#s{n}_bn',{{y:-6,duration:1.2,yoyo:true,repeat:{max(1,int(d/1.2))},ease:'sine.inOut'}},{a:.2f});"); _p(n, 'zz', a, .6, 20); bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d); return c, 'chieu29'
 
 @shot(20, 1.2)
 def s20a(n, a, d):
-    c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('ba', 850, Y, 1.5) + G(n, 'qt', quat(640, 640, 1.0))
-    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'400 912'}});tl.to('#s{n}_qt',{{rotation:18,svgOrigin:'640 700',duration:.4,yoyo:true,repeat:{max(1,int(d/.4))},ease:'sine.inOut'}},{a+.3:.2f});"); _fin(n, a, d); return c, 'chieu29'
+    c = G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + U('ba', 850, Y, 1.5) + G(n, 'qt', quat(640, 640, 1.0))
+    js(f"gsap.set('#s{n}_bn',{{scaleX:-1,svgOrigin:'470 912'}});tl.to('#s{n}_qt',{{rotation:18,svgOrigin:'640 700',duration:.4,yoyo:true,repeat:{max(1,int(d/.4))},ease:'sine.inOut'}},{a+.3:.2f});"); _fin(n, a, d); return c, 'chieu29'
 
 @shot(20, .8)
 def s20b(n, a, d):

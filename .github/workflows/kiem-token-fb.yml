@@ -1,0 +1,54 @@
+name: Kiểm token Facebook Page
+on:
+  push:
+    branches: [claude/phong-tuc-viet]
+    paths: ['ke-hoach/dang-fb/kiem.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            ke-hoach/dang-fb
+          sparse-checkout-cone-mode: true
+      - name: Kiểm token (không in giá trị bí mật)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          pid, tok = os.environ.get('FB_PAGE_ID',''), os.environ.get('FB_PAGE_TOKEN','')
+          out = {'co_FB_PAGE_ID': bool(pid), 'co_FB_PAGE_TOKEN': bool(tok), 'do_dai_token': len(tok)}
+          def get(path, **q):
+              url = 'https://graph.facebook.com/v25.0/' + path + '?' + urllib.parse.urlencode(q)
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r: return json.load(r)
+              except urllib.error.HTTPError as e:
+                  try: return {'loi': json.load(e).get('error', {}).get('message', str(e.code))}
+                  except Exception: return {'loi': 'HTTP %s' % e.code}
+              except Exception as e: return {'loi': str(e)[:200]}
+          if pid and tok:
+              me = get('me', fields='id,name', access_token=tok)
+              out['me'] = {'id_khop_FB_PAGE_ID': me.get('id') == pid, 'ten': me.get('name'), 'loi': me.get('loi')}
+              dbg = get('debug_token', input_token=tok, access_token=tok).get('data', {})
+              if dbg:
+                  out['token'] = {'loai': dbg.get('type'), 'hop_le': dbg.get('is_valid'),
+                      'het_han': 'KHONG BAO GIO' if dbg.get('expires_at') == 0 else dbg.get('expires_at'),
+                      'quyen': dbg.get('scopes'), 'loi': (dbg.get('error') or {}).get('message')}
+              else: out['token'] = get('debug_token', input_token=tok, access_token=tok)
+          open('ke-hoach/dang-fb/ket-qua-kiem.json', 'w').write(json.dumps(out, ensure_ascii=False, indent=1))
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+      - name: Lưu kết quả
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/dang-fb/ket-qua-kiem.json
+          git commit -q -m "Kết quả kiểm token Facebook [skip ci]" || exit 0
+          git push -q || { git pull -q --rebase && git push -q; }

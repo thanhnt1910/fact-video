@@ -1698,6 +1698,237 @@ def s21b(n, a, d):
 _shots = sorted([(r, f.__name__) for r, w, f, dy in SCENES if f.__name__[:1] == 's' and f.__name__[1:2].isdigit()], key=lambda t: t[0:2])
 _wt = {f.__name__: w for r, w, f, dy in SCENES}
 PLAN = [(r, _wt[nm], nm, 0) for r, nm in _shots]
+# ===== Nhân vật có khớp: đi, cầm, chỉ tay, ngã. Chân tay là các nhóm xoay quanh khớp bằng attr transform =====
+OUT = '#4a2a1a'
+RK = {
+ 'bin': dict(skin='#f6cfa6', shirt='#4a8ad8', trim='#ffffff', pants='#4a3a3a', shoe='#2a1a14', hair='#2a1a14'),
+ 'ba':  dict(skin='#f2cba3', shirt='#7a4a32', trim='#c8402e', pants='#2a2222', shoe='#2a1a14', hair='#cfcac4'),
+ 'ong': dict(skin='#eec49a', shirt='#6a4a32', trim='#8a6a4a', pants='#ece4d2', shoe='#2a1a14', hair='#f2f0ea'),
+}
+LIMB = {'lL': (-16, -120), 'lR': (16, -120), 'kL': (0, 62), 'kR': (0, 62), 'aL': (-40, -206), 'aR': (40, -206),
+        'fL': (0, 55), 'fR': (0, 55), 'hd': (0, -222), 'bd': (0, 0)}
+_ST = f'stroke="{OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+
+def _tf(part, ang=0):
+    hx, hy = LIMB[part]
+    return f'translate({hx} {hy}) rotate({ang})'
+
+def _hair(kind, c):
+    if kind == 'bin':
+        return (f'<path d="M-53 -50 Q-56 -108 0 -110 Q56 -108 53 -50 Q34 -80 0 -78 Q-34 -80 -53 -50Z" fill="{c}" {_ST}/>'
+                f'<path d="M0 -110 q-8 -16 8 -26" fill="none" {_ST}/>')
+    if kind == 'ba':
+        return (f'<circle cx="26" cy="-112" r="22" fill="{c}" {_ST}/>'
+                f'<path d="M-53 -50 Q-56 -108 0 -110 Q56 -108 53 -50 Q34 -82 0 -80 Q-34 -82 -53 -50Z" fill="{c}" {_ST}/>')
+    return (f'<path d="M-53 -46 Q-56 -108 0 -110 Q56 -108 53 -46 Q40 -78 0 -78 Q-40 -78 -53 -46Z" fill="{c}" {_ST}/>'
+            f'<path d="M-42 -22 Q-40 22 0 32 Q40 22 42 -22 Q22 -2 0 -4 Q-22 -2 -42 -22Z" fill="#f6f4ee" {_ST}/>')
+
+def _face(kind, eyes, mouth):
+    brow = '#e8e4dc' if kind == 'ong' else ('#8a8480' if kind == 'ba' else OUT)
+    eo = (f'<g id="EO"><ellipse cx="-19" cy="-48" rx="7" ry="10" fill="#2a1a14"/><ellipse cx="19" cy="-48" rx="7" ry="10" fill="#2a1a14"/>'
+          f'<circle cx="-17" cy="-52" r="2.6" fill="#fff"/><circle cx="21" cy="-52" r="2.6" fill="#fff"/></g>')
+    ec = (f'<g id="EC" opacity="0"><path d="M-28 -48 Q-19 -40 -10 -48" fill="none" {_ST}/><path d="M10 -48 Q19 -40 28 -48" fill="none" {_ST}/></g>')
+    m1 = f'<path id="M1" d="M-12 -22 Q0 -8 12 -22" fill="none" {_ST}/>'
+    m2 = f'<ellipse id="M2" cx="0" cy="-17" rx="9" ry="12" fill="#8a2a2a" {_ST} opacity="0"/>'
+    m3 = f'<path id="M3" d="M-11 -13 Q0 -27 11 -13" fill="none" {_ST} opacity="0"/>'
+    return (f'<path d="M-30 -70 Q-19 -78 -8 -70" fill="none" stroke="{brow}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M8 -70 Q19 -78 30 -70" fill="none" stroke="{brow}" stroke-width="5" stroke-linecap="round"/>'
+            + eo + ec + '<circle cx="-31" cy="-30" r="8" fill="#f5a39a" opacity=".7"/><circle cx="31" cy="-30" r="8" fill="#f5a39a" opacity=".7"/>' + m1 + m2 + m3)
+
+def rig(n, k, kind, x, y, s=1.0, face=1, holdL='', holdR='', extra=''):
+    c = RK[kind]; P = lambda p: f'id="s{n}_{k}_{p}"'
+    leg = lambda side, hx: (f'<g {P("l"+side)} transform="{_tf("l"+side)}"><rect x="-13" y="-4" width="26" height="70" rx="12" fill="{c["pants"]}" {_ST}/>'
+                            f'<g {P("k"+side)} transform="{_tf("k"+side)}"><rect x="-11" y="-4" width="22" height="58" rx="10" fill="{c["pants"]}" {_ST}/>'
+                            f'<ellipse cx="3" cy="58" rx="25" ry="13" fill="{c["shoe"]}" {_ST}/></g></g>')
+    arm = lambda side: (f'<g {P("a"+side)} transform="{_tf("a"+side)}"><rect x="-10" y="-8" width="20" height="63" rx="10" fill="{c["shirt"]}" {_ST}/>'
+                        f'<g {P("f"+side)} transform="{_tf("f"+side)}"><rect x="-9" y="-6" width="18" height="56" rx="9" fill="{c["skin"]}" {_ST}/>'
+                        f'<circle cx="0" cy="54" r="13" fill="{c["skin"]}" {_ST}/><g>{holdL if side == "L" else holdR}</g></g></g>')
+    torso = (f'<path d="M-40 -214 Q-46 -164 -36 -114 L36 -114 Q46 -164 40 -214 Q0 -230 -40 -214Z" fill="{c["shirt"]}" {_ST}/>')
+    if kind == 'ba': torso += f'<path d="M-24 -210 L24 -210 L28 -130 L-28 -130Z" fill="{c["trim"]}" {_ST}/><path d="M-4 -200 L-4 -140" stroke="#ffd24a" stroke-width="5"/>'
+    elif kind == 'bin': torso += f'<path d="M-24 -216 Q0 -190 24 -216" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'
+    else: torso += f'<path d="M0 -218 L0 -116" stroke="{OUT}" stroke-width="4"/><circle cx="-8" cy="-170" r="4" fill="#d8b070"/><circle cx="-8" cy="-140" r="4" fill="#d8b070"/>'
+    head = (f'<g {P("hd")} transform="{_tf("hd")}"><circle cx="-50" cy="-48" r="10" fill="{c["skin"]}" {_ST}/><circle cx="50" cy="-48" r="10" fill="{c["skin"]}" {_ST}/>'
+            f'<circle cx="0" cy="-50" r="50" fill="{c["skin"]}" {_ST}/>' + _hair(kind, c['hair']).replace('id="', 'id="x') + _face(kind, 0, 0).replace('id="EO"', f'id="s{n}_{k}_eo"').replace('id="EC"', f'id="s{n}_{k}_ec"').replace('id="M1"', f'id="s{n}_{k}_m1"').replace('id="M2"', f'id="s{n}_{k}_m2"').replace('id="M3"', f'id="s{n}_{k}_m3"') + '</g>')
+    body = (f'<g {P("bd")} transform="translate(0 0)">{leg("L", -16)}{leg("R", 16)}{torso}<rect x="-12" y="-228" width="24" height="16" fill="{c["skin"]}"/>{head}{arm("L")}{arm("R")}{extra}</g>')
+    sh = f'<ellipse cx="0" cy="4" rx="60" ry="12" fill="#000" opacity=".18"/>'
+    return f'<g id="s{n}_{k}"><g transform="translate({x} {y}) scale({s * face} {s})">{sh}{body}</g></g>'
+
+# ---- hoạt ảnh ----
+def rot(n, k, part, t, ang, dur=.25, ease='power2.inOut'):
+    js(f"tl.to('#s{n}_{k}_{part}',{{attr:{{transform:'{_tf(part, ang)}'}},duration:{dur},ease:'{ease}'}},{t:.2f});")
+def loop(n, k, part, t, a0, a1, per=.25, cnt=3, ease='sine.inOut'):
+    js(f"tl.fromTo('#s{n}_{k}_{part}',{{attr:{{transform:'{_tf(part, a0)}'}}}},{{attr:{{transform:'{_tf(part, a1)}'}},duration:{per},yoyo:true,repeat:{max(1, cnt)},ease:'{ease}',immediateRender:false}},{t:.2f});")
+def pose(n, k, t, dur=.3, **a):
+    for part, ang in a.items(): rot(n, k, part, t, ang, dur)
+def rest(n, k, t, dur=.3): pose(n, k, t, dur, aL=6, fL=4, aR=-6, fR=-4, lL=0, lR=0, kL=0, kR=0, hd=0)
+def mouth(n, k, t, m):
+    for i in (1, 2, 3): js(f"tl.set('#s{n}_{k}_m{i}',{{opacity:{1 if i == m else 0}}},{t:.2f});")
+def eyes(n, k, t, closed=False):
+    js(f"tl.set('#s{n}_{k}_eo',{{opacity:{0 if closed else 1}}},{t:.2f});tl.set('#s{n}_{k}_ec',{{opacity:{1 if closed else 0}}},{t:.2f});")
+def walk(n, k, t, dur, dx, carry=False):
+    half = .24; cnt = max(1, int(dur / half))
+    _mv(n, k, 0, t, dx, 0, dur, 0, 'none')
+    loop(n, k, 'lL', t, 26, -26, half, cnt); loop(n, k, 'lR', t, -26, 26, half, cnt)
+    loop(n, k, 'kL', t, 0, 32, half, cnt); loop(n, k, 'kR', t, 32, 0, half, cnt)
+    if carry == 'both': pose(n, k, t, .25, aL=-25, fL=-65, aR=25, fR=65)
+    else:
+        if carry == 'L': pose(n, k, t, .25, aL=-12, fL=-30)
+        else: loop(n, k, 'aL', t, 24, -24, half, cnt)
+        if carry == 'R': pose(n, k, t, .25, aR=12, fR=30)
+        else: loop(n, k, 'aR', t, -24, 24, half, cnt)
+    js(f"tl.fromTo('#s{n}_{k}_bd',{{attr:{{transform:'translate(0 0)'}}}},{{attr:{{transform:'translate(0 -9)'}},duration:{half / 2},yoyo:true,repeat:{cnt * 2},ease:'sine.inOut',immediateRender:false}},{t:.2f});")
+    end = t + (cnt + 1) * half
+    pose(n, k, end, .2, lL=0, lR=0, kL=0, kR=0, **({} if carry == 'both' else dict(aL=6, fL=4, aR=-6, fR=-4)))
+    return end
+# ===== Cảnh có người di chuyển thật (nhân vật có khớp) =====
+RY = 1090          # mặt sàn cho người đứng cảnh rộng
+BASK = '<path d="M-24 0 L24 0 L18 32 L-18 32Z" fill="#c8a04a" stroke="#4a2a1a" stroke-width="5"/><path d="M-22 0 Q0 -34 22 0" fill="none" stroke="#4a2a1a" stroke-width="6"/><ellipse cx="0" cy="-2" rx="22" ry="9" fill="#e8e0d0" stroke="#4a2a1a" stroke-width="4"/>'
+def _pot_local(s=.6): return noi_canh(0, -156 + 104 * s, s)
+def _flipi(n, key, cx, cy): js(f"gsap.set('#s{n}_{key}',{{scaleX:-1,svgOrigin:'{cx} {cy}'}});")
+def _bed(n, x=470): return G(n, 'ph', phan(x, Y)) + G(n, 'bn', be_nam(x, Y))
+def _fade(n, key, t, to=1, dur=.2): js(f"tl.to('#s{n}_{key}',{{opacity:{to},duration:{dur}}},{t:.2f});")
+def _set0(n, key): js(f"gsap.set('#s{n}_{key}',{{opacity:0}});")
+
+@shot(1, 1.0)
+def a1a(n, a, d):
+    """Bà xách giỏ đi ngang, đặt giỏ xuống, đưa tay xoay Bin."""
+    c = _bed(n) + G(n, 'fb', f'<g transform="translate(905 1105)">{BASK}</g>') + rig(n, 'ba', 'ba', -240, RY, 1.2, holdR=f'<g id="s{n}_bsk" transform="translate(0 56)">{BASK}</g>')
+    _set0(n, 'fb'); t0 = a + .05; end = walk(n, 'ba', t0, .5 * d, 1000, carry='R')
+    tm = a + .56 * d
+    pose(n, 'ba', tm, .3, aL=84, fL=6, aR=100, fR=0, hd=-6)
+    js(f"tl.set('#s{n}_bsk',{{opacity:0}},{tm:.2f});tl.set('#s{n}_fb',{{opacity:1}},{tm:.2f});")
+    _flip(n, 'bn', a, .66 * d, 470, 912)
+    loop(n, 'ba', 'fR', a + .78 * d, 0, 22, .22, 3); mouth(n, 'ba', a + .7 * d, 1)
+    _fin(n, a, d, 'panR'); return c, 'ph29'
+
+@shot(2, 1.0)
+def a2a(n, a, d):
+    """Bin bật dậy, dụi mắt, giơ tay hỏi bà."""
+    c = _bed(n) + rig(n, 'ba', 'ba', 770, RY, 1.2) + rig(n, 'bin', 'bin', 330, RY, 1.2) + G(n, 'q', '<text x="330" y="500" text-anchor="middle" font-size="170" font-weight="900" fill="#ffd24a" stroke="#2a1008" stroke-width="16" paint-order="stroke">?</text>')
+    _flipi(n, 'bn', 470, 912); _set0(n, 'bin'); _set0(n, 'q')
+    t1 = a + .08 * d
+    js(f"tl.fromTo('#s{n}_bin',{{opacity:0,y:-70}},{{opacity:1,y:0,duration:.35,ease:'bounce.out'}},{t1:.2f});tl.to('#s{n}_bn',{{opacity:0,duration:.15}},{t1:.2f});")
+    eyes(n, 'bin', t1, True); mouth(n, 'bin', t1 + .1, 2)
+    pose(n, 'bin', t1 + .1, .25, aL=130, fL=120, aR=-130, fR=-120)
+    loop(n, 'bin', 'fL', t1 + .4, 120, 105, .18, 3); loop(n, 'bin', 'fR', t1 + .4, -120, -105, .18, 3)
+    t2 = a + .42 * d
+    eyes(n, 'bin', t2, False); mouth(n, 'bin', t2, 2)
+    pose(n, 'bin', t2, .3, aL=6, fL=4, aR=-150, fR=-25, hd=-8)
+    loop(n, 'bin', 'fR', t2 + .35, -25, -5, .2, 4)
+    js(f"tl.fromTo('#s{n}_q',{{opacity:0,scale:.2,svgOrigin:'330 440'}},{{opacity:1,scale:1,svgOrigin:'330 440',duration:.35,ease:'back.out(3)'}},{t2 + .1:.2f});")
+    pose(n, 'ba', a + .6 * d, .3, aR=-120, fR=-40, hd=6); mouth(n, 'ba', a + .6 * d, 1)
+    _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(3, 1.0)
+def a3a(n, a, d):
+    """Bà cười, giơ ngón tay lắc, Bin gật đầu."""
+    c = G(n, 'dr', '<rect x="700" y="420" width="190" height="460" rx="10" fill="#8a5a30" stroke="#3a1c08" stroke-width="10"/><circle cx="725" cy="650" r="14" fill="#e0b848"/>') + G(n, 'xm', xmark(795, 650, 140)) + rig(n, 'ba', 'ba', 620, RY, 1.25) + rig(n, 'bin', 'bin', 280, RY, 1.2)
+    _p(n, 'dr', a, .2); _p(n, 'xm', a, .9)
+    pose(n, 'ba', a + .15 * d, .3, aR=-120, fR=-60, hd=5); loop(n, 'ba', 'fR', a + .15 * d + .35, -60, -30, .2, 6)
+    pose(n, 'ba', a + .15 * d, .3, aL=14, fL=4)
+    loop(n, 'bin', 'hd', a + .4 * d, 0, 9, .35, 3); mouth(n, 'bin', a + .1, 1)
+    _fin(n, a, d, 'panR'); return c, 'ph29'
+
+@shot(5, 1.0)
+def a5b(n, a, d):
+    """Bà dắt Bin ra cửa, giơ ngón tay: còn một lý do nữa."""
+    c = rig(n, 'ba', 'ba', 560, RY, 1.25) + rig(n, 'bin', 'bin', 250, RY, 1.2) + G(n, 'bl', bulb(560, 470, 1.4))
+    pose(n, 'ba', a + .1, .3, aR=-125, fR=-55); loop(n, 'ba', 'fR', a + .5, -55, -30, .22, 5)
+    pose(n, 'bin', a + .2, .3, aR=-50, fR=140, hd=8)
+    _p(n, 'bl', a, .9); _beat(n, 'bl', a + .6, d); _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(8, 1.0)
+def a8b(n, a, d):
+    """Bin cúi xuống xoa bắp chân nhức mỏi."""
+    c = rig(n, 'bin', 'bin', 540, 1500, 2.0) + ''.join(f'<path class="s{n}_zg" d="M{x0} 1200 l30 -30 l-30 -30 l30 -30" stroke="#ff4a3a" stroke-width="10" fill="none" stroke-linecap="round"/>' for x0 in (260, 800))
+    js(f"gsap.set('.s{n}_zg',{{opacity:0}});tl.to('.s{n}_zg',{{opacity:1,duration:.12,yoyo:true,repeat:{max(2, int(d / .3))}}},{a + .4:.2f});")
+    mouth(n, 'bin', a + .05, 3)
+    js(f"tl.to('#s{n}_bin_bd',{{attr:{{transform:'translate(0 0) rotate(0)'}},duration:.01}},{a:.2f});")
+    pose(n, 'bin', a + .1, .35, aL=4, fL=-3, aR=-4, fR=3)
+    loop(n, 'bin', 'fL', a + .5, -3, -26, .22, max(3, int(d / .22)))
+    loop(n, 'bin', 'fR', a + .5, 3, 26, .22, max(3, int(d / .22)))
+    loop(n, 'bin', 'hd', a + .3, -4, 5, .5, 3)
+    _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(9, 1.2)
+def a9b(n, a, d):
+    """Người đi ngang phản, đường đi cắt qua chỗ chân nhô ra."""
+    c = _bed(n) + G(n, 'ln', '<path d="M1010 1175 Q760 1160 560 1190 Q420 1210 140 1200" stroke="#e03a2a" stroke-width="12" fill="none" stroke-dasharray="26 18" stroke-linecap="round"/><path d="M150 1170 l-40 30 l44 22" stroke="#e03a2a" stroke-width="12" fill="none" stroke-linecap="round"/>') + rig(n, 'ong', 'ong', 1230, 1170, 1.2, face=-1)
+    _p(n, 'ln', a, .3, 0); walk(n, 'ong', a + .35, .8 * d, -1100); _fin(n, a, d, 'panL'); return c, 'ph29'
+
+@shot(10, 1.0)
+def a10a(n, a, d):
+    """Ông bưng nồi canh đi ngang, mắt nhìn nồi."""
+    c = _bed(n) + rig(n, 'ong', 'ong', 1250, 1130, 1.25, face=-1, extra=f'<g id="s{n}_pot">{_pot_local(.62)}</g>')
+    walk(n, 'ong', a + .1, .8 * d, -1000, carry='both'); mouth(n, 'ong', a, 1)
+    js(f"tl.fromTo('#s{n}_ong_hd',{{attr:{{transform:'{_tf('hd', 0)}'}}}},{{attr:{{transform:'{_tf('hd', -10)}'}},duration:.4,immediateRender:false}},{a + .2:.2f});")
+    _fin(n, a, d, 'panL'); return c, 'ph29'
+
+@shot(11, 1.0)
+def a11a(n, a, d):
+    """Ông vấp phải chân bé, nồi bay, canh đổ, ông ngã."""
+    x0, dx = 1250, -430
+    c = (G(n, 'ph', phan(470, Y)) + G(n, 'bn', be_nam(470, Y)) + G(n, 'bn2', be_nam(470, Y, 1.0, True))
+         + G(n, 'pud', f'<ellipse cx="{x0 + dx - 330}" cy="1140" rx="210" ry="34" fill="#e8a23a" stroke="#8a5a14" stroke-width="6"/>')
+         + G(n, 'ogf', rig(n, 'ong', 'ong', x0, 1130, 1.25, face=-1, extra=f'<g id="s{n}_pot">{_pot_local(.62)}</g>'))
+         + G(n, 'wp', noi_canh(x0 + dx, 1130 - 156 * 1.25 + 104 * .75, .75)))
+    _set0(n, 'bn2'); _set0(n, 'wp'); _set0(n, 'pud')
+    tw = .34 * d; walk(n, 'ong', a + .02, tw, dx, carry='both')
+    tt = a + .02 + tw + .05
+    pose(n, 'ong', tt, .12, lL=-55, kL=40, aL=150, fL=10, aR=-150, fR=-10, hd=-12); mouth(n, 'ong', tt, 2)
+    fx, fy = x0 + dx, 1130
+    js(f"tl.to('#s{n}_ogf',{{rotation:-88,svgOrigin:'{fx} {fy}',duration:.45,ease:'power2.in'}},{tt + .1:.2f});tl.set('#s{n}_pot',{{opacity:0}},{tt:.2f});tl.set('#s{n}_wp',{{opacity:1}},{tt:.2f});"
+       f"tl.to('#s{n}_wp',{{x:-170,y:-250,rotation:-200,duration:.4,ease:'power2.out'}},{tt:.2f});tl.to('#s{n}_wp',{{x:-360,y:190,rotation:-400,duration:.45,ease:'power2.in'}},{tt + .4:.2f});"
+       f"tl.set('#s{n}_bn',{{opacity:0}},{tt + .8:.2f});tl.set('#s{n}_bn2',{{opacity:1}},{tt + .8:.2f});tl.fromTo('#s{n}_pud',{{opacity:0,scaleX:.2,svgOrigin:'{fx - 330} 1140'}},{{opacity:1,scaleX:1,duration:.4}},{tt + .8:.2f});")
+    _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(13, 1.0)
+def a13a(n, a, d):
+    """Bà đi tới chỉ cho Bin cách nằm quay chân vào trong."""
+    c = _bed(n, 530) + G(n, 'tk', tick(560, 640, 1.1)) + rig(n, 'ba', 'ba', 1250, RY, 1.25, face=-1)
+    _flipi(n, 'bn', 530, 912); walk(n, 'ba', a + .05, .4 * d, -470)
+    tm = a + .5 * d
+    pose(n, 'ba', tm, .3, aL=95, fL=-10, aR=100, fR=0, hd=-5); loop(n, 'ba', 'aL', tm + .4, 95, 70, .3, 3); mouth(n, 'ba', tm, 1)
+    _p(n, 'tk', a, .75 * d, 20); _fin(n, a, d, 'panL'); return c, 'ph29'
+
+@shot(15, 1.0)
+def a15a(n, a, d):
+    """Bà kéo rèm, rồi đi tới đẩy cánh cửa khép bớt, nắng dịu hẳn."""
+    c = G(n, 'rm', rem_cua(190, 700, 1.0, .35)) + G(n, 'cl', cua_la(900, 1040, 1.0, 0)) + G(n, 'dim', '<rect x="-100" y="-100" width="1300" height="2100" fill="#3a2040"/>') + rig(n, 'ba', 'ba', 330, RY, 1.25)
+    js(f"gsap.set('#s{n}_dim',{{opacity:0}});gsap.set('#s{n}_cl',{{scaleX:.12,svgOrigin:'900 700'}});")
+    pose(n, 'ba', a + .05 * d, .3, aL=135, fL=20, aR=6, fR=4, hd=-6); loop(n, 'ba', 'aL', a + .05 * d + .35, 135, 115, .25, 3)
+    js(f"tl.to('#s{n}_rm',{{scaleX:1.5,svgOrigin:'130 700',duration:.9,ease:'power1.inOut'}},{a + .1 * d:.2f});")
+    walk(n, 'ba', a + .4 * d, .3 * d, 480)
+    t2 = a + .76 * d
+    pose(n, 'ba', t2, .25, aL=-70, fL=-10, aR=70, fR=10)
+    js(f"tl.to('#s{n}_cl',{{scaleX:1,svgOrigin:'900 700',duration:{max(.5, .2 * d):.2f},ease:'power1.inOut'}},{t2:.2f});tl.to('#s{n}_dim',{{opacity:.3,duration:.8}},{t2 + .2:.2f});")
+    _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(16, 1.0)
+def a16a(n, a, d):
+    """Bin giơ tay hỏi, bà mỉm cười gật đầu."""
+    c = rig(n, 'bin', 'bin', 300, RY, 1.25) + rig(n, 'ba', 'ba', 760, RY, 1.25) + G(n, 'q', '<text x="300" y="470" text-anchor="middle" font-size="170" font-weight="900" fill="#ffd24a" stroke="#2a1008" stroke-width="16" paint-order="stroke">?</text>')
+    pose(n, 'bin', a + .1, .3, aR=-150, fR=-25, hd=-8); loop(n, 'bin', 'fR', a + .5, -25, -5, .2, 5); mouth(n, 'bin', a + .2, 2)
+    js(f"tl.fromTo('#s{n}_bin',{{y:0}},{{y:-30,duration:.18,yoyo:true,repeat:1,ease:'sine.out'}},{a + .1:.2f});")
+    loop(n, 'ba', 'hd', a + .6 * d, 0, 7, .35, 3); mouth(n, 'ba', a, 1)
+    _p(n, 'q', a, .35); _fin(n, a, d, 'in'); return c, 'ph29'
+
+@shot(20, 1.2)
+def a20a(n, a, d):
+    """Bà đứng cạnh phản quạt cho bé."""
+    fan = '<g transform="translate(0 40) scale(.7)"><path d="M0 0 L-60 -110 Q0 -150 60 -110Z" fill="#f0d070" stroke="#8a6a14" stroke-width="6"/><path d="M0 0 L-24 -126 M0 0 L24 -126" stroke="#8a6a14" stroke-width="4"/></g>'
+    c = _bed(n, 430) + G(n, 'zz', zzz(300, 620, 1.1)) + rig(n, 'ba', 'ba', 950, RY, 1.3, face=-1, holdR=fan)
+    _flipi(n, 'bn', 430, 912); mouth(n, 'ba', a, 1)
+    pose(n, 'ba', a + .1, .3, aL=6, fL=4, aR=-70, fR=-70)
+    loop(n, 'ba', 'fR', a + .45, -70, -30, .22, max(4, int(d / .22)))
+    bob(n, 'zz', a, d, 14, 1.0); _fin(n, a, d, 'in'); return c, 'chieu29'
+
+EXEMPT_EXTRA = {'a8b'}
+_NEW = ['a1a', 'a2a', 'a3a', 'a5b', 'a8b', 'a9b', 'a10a', 'a11a', 'a13a', 'a15a', 'a16a', 'a20a']
+_DROP = {'s1a', 's1b', 's2a', 's2b', 's3b', 's5b', 's8b', 's9b', 's10a', 's10b', 's11a', 's11b', 's13a', 's13b', 's13c', 's15a', 's15b', 's15c', 's16a', 's16b', 's20a'}
+_wt = {f.__name__: w for r, w, f, dy in SCENES}; _rw = {f.__name__: r for r, w, f, dy in SCENES}
+_all = sorted([(_rw[nm], nm) for nm in _wt if (nm[:1] == 's' and nm[1:2].isdigit() and nm not in _DROP) or nm in _NEW], key=lambda t: (t[0], 0 if t[1][:1] == 's' else 1, t[1]))
+PLAN = [(r, _wt[nm], nm, 0) for r, nm in _all]
 import random as _random
 _FN = {f.__name__: (f, dy) for r, w, f, dy in SCENES}
 SCENES = []
@@ -1951,7 +2182,7 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
-EXEMPT = {'s0_','s13c','s15c','s18c','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
+EXEMPT = set(globals().get('EXEMPT_EXTRA', set())) | {'s0_','s13c','s15c','s18c','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
 from popw import POPW
 def popwords(n, a, d, name, ex):
     o = ''
@@ -1962,7 +2193,7 @@ def popwords(n, a, d, name, ex):
         js(f"gsap.set('#s{n}_pw{i}',{{opacity:0}});tl.fromTo('#s{n}_pw{i}',{{scale:.2,opacity:0,svgOrigin:'540 {y}'}},{{scale:1,opacity:1,duration:.34,ease:'back.out(3)'}},{a+t0:.2f});tl.to('#s{n}_pw{i}',{{scale:1.07,svgOrigin:'540 {y}',duration:.3,yoyo:true,repeat:{max(1,int((d-t0)/.3))},ease:'sine.inOut'}},{a+t0+.4:.2f});")
     return o
 def build():
-    SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
+    SCENES.sort(key=lambda t_: t_[0])
     # chia cảnh
     byrow = {}
     for r, w, f, dy in SCENES: byrow.setdefault(r, []).append((w, f, dy))

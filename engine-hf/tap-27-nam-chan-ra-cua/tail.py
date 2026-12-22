@@ -251,7 +251,7 @@ def act(n, a, d, name):
     elif PEOPLE and os.environ.get('NX_LIST'): print('MOOD', name, [(p[1], p[2]) for p in PEOPLE])
 
 # ---------- ghép ----------
-EXEMPT = {'s0_','s13c','s15c','s18c','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
+EXEMPT = set(globals().get('EXEMPT_EXTRA', set())) | {'s0_','s13c','s15c','s18c','s2a','s2b','s3a','s3b','s5b','s6a','s9a','s12b','s14b','s16a','s16b','s17a','s17b','s19b'}
 from popw import POPW
 def popwords(n, a, d, name, ex):
     o = ''
@@ -262,7 +262,7 @@ def popwords(n, a, d, name, ex):
         js(f"gsap.set('#s{n}_pw{i}',{{opacity:0}});tl.fromTo('#s{n}_pw{i}',{{scale:.2,opacity:0,svgOrigin:'540 {y}'}},{{scale:1,opacity:1,duration:.34,ease:'back.out(3)'}},{a+t0:.2f});tl.to('#s{n}_pw{i}',{{scale:1.07,svgOrigin:'540 {y}',duration:.3,yoyo:true,repeat:{max(1,int((d-t0)/.3))},ease:'sine.inOut'}},{a+t0+.4:.2f});")
     return o
 def build():
-    SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
+    SCENES.sort(key=lambda t_: t_[0])
     # chia cảnh
     byrow = {}
     for r, w, f, dy in SCENES: byrow.setdefault(r, []).append((w, f, dy))

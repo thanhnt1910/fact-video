@@ -70,6 +70,8 @@ for r, a, d, name in T['plan']:
     if _prev is not None and r != _prev: put(sf, whoosh(.35), a - .08, .22)
     _prev = r
     if name in ('s7b', 's8a', 's8b', 's9a'): put(sf, hiss(min(d, 2.5)), a + .1, .14)
+    if name == 'a11a':
+        _tt = a + .07 + .34 * d; put(sf, thud(90, .4), _tt + .55, .5); put(sf, clink(500, .6), _tt + .6, .35); put(sf, clink(800, .4), _tt + .85, .25)
     if name == 's11a': put(sf, thud(90, .4), a + 1.55, .5); put(sf, clink(500, .6), a + 1.6, .35); put(sf, clink(800, .4), a + 1.7, .25)
     if name == 's11b': put(sf, pop_(), a + .3, .3)
     if name == 's13b': put(sf, whoosh(.6), a + .3, .2)

@@ -1,0 +1,1 @@
+NOW=2.4;PN([540,1060,1.12],[[1410,()=>man('bin',{x:350,y:1480,s:1.8,f:1,eye:'open',mouth:'talk',look:[.8,-.1],tay:1,armsFront:1,hf:[104,-170],hb:[70,-120],hold:()=>quat(30,10,.95,.35,{mat:1,eye:'open',mouth:'o',lx:-1})})]],0);pop('CÁI NÀY CẮM ĐIỆN',9,0,540,250,130,'#fff',-.03);pop('CHỖ NÀO HẢ BÀ?',9,0,540,398,144,'#ffd23c',-.03);

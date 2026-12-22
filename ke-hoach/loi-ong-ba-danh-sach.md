@@ -3,14 +3,14 @@
 Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/phong-tuc.md` (mạch con "Lời ông bà", mục 21, 22). Mỗi video: một câu hỏi, một đồ vật chính, một lý chính; mở bằng tình huống đời thường có việc phải làm; bà (hoặc ông) kể lẽ đời thường, bé Bin hỏi. Một bộ nhân vật có khớp cho cả tập. Nguồn chỉ tiếng Việt, tra ở cổng B; chưa tra được thì không đưa vào lời kể.
 
 ## Nhóm 1. Xem trời, xem vật (dự báo thời tiết xưa)
-1. Kiến tha trứng lên cao, vội thu thóc (ĐANG LÀM, mạch truyện chờ duyệt cổng B)
+1. Kiến tha trứng lên cao, vội thu thóc (ĐÃ DỰNG, tập 29)
 2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm
 3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa
 4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
 5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân
 
 ## Nhóm 2. Giữ của nhà (gạo, lửa, nước)
-6. Vì sao ủ lửa bằng tro, trấu trước khi đi ngủ
+6. Vì sao ủ lửa bằng tro, trấu trước khi đi ngủ (tập 30, lời kể chờ duyệt)
 7. Chum gạo để lá hay ớt, tỏi: ông bà giữ gạo khỏi mọt thế nào
 8. Lu nước mưa và phèn chua: nước trong veo từ đâu
 9. Nồi cơm còn nóng đậy vung, đừng mở sớm: bà dặn nhỏ khi nấu cơm bằng bếp củi

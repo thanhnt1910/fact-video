@@ -7,6 +7,12 @@ from datetime import datetime
 API = 'https://graph.facebook.com/v25.0/'
 PID, TOK = os.environ['FB_PAGE_ID'].strip(), os.environ['FB_PAGE_TOKEN'].strip()
 cfg = json.load(open('ke-hoach/dang-fb/dang.json'))
+if cfg.get('kiem_video'):
+    vid = cfg['kiem_video']
+    res = {'video': get(vid, fields='status,published,created_time,permalink_url,length,description'),
+           'reels_cua_page': get(PID + '/video_reels', fields='id,status,published,created_time', limit=10),
+           'video_chua_dang': get(PID + '/videos', fields='id,published,scheduled_publish_time,status', type='uploaded', limit=5)}
+    open('ke-hoach/dang-fb/ket-qua-dang.json', 'w').write(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False, indent=1)); sys.exit(0)
 tap, mode = cfg['tap'], cfg.get('che_do', 'DRAFT').upper()
 assert mode in ('DRAFT', 'SCHEDULED', 'PUBLISHED')
 out = {'tap': tap, 'che_do': mode}

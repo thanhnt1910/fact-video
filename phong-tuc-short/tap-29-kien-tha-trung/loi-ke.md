@@ -2,7 +2,7 @@
 
 Mạch truyện đã duyệt: `ke-hoach/nep-xua-31-kien-dom-to-mach-truyen.md`. Học thuyết: một cảnh đời thường (thu thóc trước mưa) kể trọn từ đầu đến cuối; lý do kể bằng lời bà. Nhân vật: Bin, bà, ông (một bộ nhân vật có khớp cho cả tập).
 
-## Lời kể (văn xuôi liền mạch, 24 câu)
+## Lời kể (văn xuôi liền mạch, 23 câu)
 Trưa nắng chang chang, thóc vàng phơi kín sân nhà bà.
 Bin ngồi chơi bên thềm, bỗng thấy một hàng kiến đen bò rất vội.
 Con nào cũng tha một quả trứng trắng, leo lên bậc thềm cao.
@@ -53,8 +53,6 @@ Bình luận cho mình biết nhé.
 | 21 | Bà, ông, Bin ngồi bậc thềm nhìn hàng kiến nhỏ, mưa tạnh |
 | 22 | Bin cầm rổ nhìn người xem, dấu hỏi |
 | 23 | Bong bóng "Bình luận nhé!" |
-
-(Câu 22 và 23 là hai câu kết; trong văn xuôi bên trên là hai dòng cuối, tổng 24 dòng gồm cả hai.)
 
 ## Bảng phân tích (loại, nguồn kiểm)
 | Câu | Ý | Loại | Nguồn kiểm |

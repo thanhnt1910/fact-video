@@ -48,13 +48,15 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 35. Đầu năm mua muối, cuối năm mua vôi: nhà còn đầy muối sao mẹ vẫn mua
 36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao **ĐÃ DỰNG (tập 64 mùng một xin nước, chờ duyệt video)**
 37. Vỡ bát mùng một: cả nhà đứng hình **ĐÃ DỰNG (tập 65 vỡ bát mùng một, chờ duyệt video)**
-38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi
+38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi **ĐÃ DỰNG (tập 66 đầu tháng kiêng vịt, chờ duyệt video)**
 39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn)
 40. Khen bé phải nói trộm vía
 41. Mèo đến nhà thì khó, chó đến nhà thì sang
 42. Nhặt tiền rơi ngoài đường
 43. Lên xe khách đừng đội nón, soi gương
 44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)
+45. Áo Tết rộng thùng thình (thay mục 43 vì mới có một nguồn)
+46. Cây nêu ngày Tết (thay mục 44 vì mới có một nguồn)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 

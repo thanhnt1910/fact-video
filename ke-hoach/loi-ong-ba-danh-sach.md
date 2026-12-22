@@ -17,7 +17,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 10. Vì sao nhà xưa kê chum, vại ở góc bếp
 
 ## Nhóm 3. Nếp nhà và làng
-11. Lũy tre quanh làng: vì sao ông bà trồng tre
+11. Lũy tre quanh làng: vì sao ông bà trồng tre **ĐÃ DỰNG (tập 38 lũy tre làng, chờ duyệt video)**
 12. Mái hiên rộng, sân gạch: nhà xưa che nắng che mưa thế nào
 13. Giếng làng: chuyện gánh nước buổi sớm và lời dặn giữ sạch giếng **ĐÃ DỰNG (tập 35 giếng làng, chờ duyệt video)**
 14. Cổng làng đóng giờ nào, vì sao tiếng mõ vang chiều **ĐÃ DỰNG (tập 33 tiếng mõ làng, chờ duyệt video)**

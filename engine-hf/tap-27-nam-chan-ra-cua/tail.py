@@ -43,6 +43,22 @@ MOODS = {
  's23a': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
 }
 SITS = {}
+MOODS.update({
+ 's2a': {0: [(.2, 'yawn'), (1.3, 'talk', 3)]},
+ 's2b': {0: [(.2, 'talk', 3)], 1: [(.6, 'smile'), (1.8, 'nod', 2)]},
+ 's3a': {0: [(.3, 'smile'), (.8, 'point', 'R', 2.4)]},
+ 's3b': {0: [(.3, 'nod', 3)]},
+ 's5b': {0: [(.3, 'think'), (1.4, 'talk', 3)]},
+ 's9a': {0: [(.3, 'talk', 3)]},
+ 's11b': {0: [(.2, 'surprise'), (1.2, 'hop', 2)], 1: [(.3, 'sad')]},
+ 's12b': {0: [(.3, 'shiver', 4)]},
+ 's14b': {0: [(.3, 'pull'), (1.6, 'smile')]},
+ 's16a': {0: [(.2, 'think'), (1.4, 'talk', 2)]},
+ 's16b': {0: [(.3, 'talk', 3), (2.0, 'smile')]},
+ 's19b': {0: [(.3, 'sleepy'), (1.5, 'breathe', 3)]},
+ 's22a': {0: [(.3, 'point', 'up', 2.0), (2.4, 'smile')], 1: [(.4, 'wave', 2), (2.0, 'smile')]},
+ 's23a': {0: [(.3, 'wave')], 1: [(.5, 'smile'), (.9, 'wave')]},
+})
 SPECIFIC = {'shake', 'hug', 'hugarms', 'open', 'pat', 'point', 'stop', 'press', 'pull', 'shiver', 'cup', 'whisper', 'peek', 'yawn', 'beckon', 'rock', 'sleepy', 'breathe'}
 _SITTING = set()
 def _leg(uid, side, ang, t, dur=.17):
@@ -233,6 +249,7 @@ def act(n, a, d, name):
 
 # ---------- ghép ----------
 def build():
+    SCENES.sort(key=lambda t_: (t_[0], t_[2].__name__))
     # chia cảnh
     byrow = {}
     for r, w, f, dy in SCENES: byrow.setdefault(r, []).append((w, f, dy))
@@ -257,7 +274,7 @@ def build():
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
         if bgk == 'yard': garden_anim(n, a, d)
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
-        if bgk in ('ph29', 'cua29', 'bep29', 'goc29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
+        if bgk in ('ph29', 'cua29', 'bep29', 'goc29', 'dem29', 'pho29', 'hien29', 'ky29', 'chieu29', 'plan29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
         sA = max(0, a - .14); sD = round(d + (.48 if a > 0 else .34), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)

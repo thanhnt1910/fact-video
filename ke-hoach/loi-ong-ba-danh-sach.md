@@ -35,9 +35,11 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 22. Nồi nước bồ kết: nước nâu mà gội vẫn sạch **ĐÃ DỰNG (tập 49 nồi nước bồ kết, chờ duyệt video)**
 23. Cái đòn gánh: vì sao gánh nặng mà vẫn đi phăng phăng **ĐÃ DỰNG (tập 51 cái đòn gánh, chờ duyệt video)**
 24. Đêm canh nồi bánh chưng: sao phải luộc suốt đêm (đăng gần Tết) **ĐÃ DỰNG (tập 52 đêm canh nồi bánh chưng, chờ duyệt video)**
-25. Bờm đổi quạt mo: sao không lấy ba bò chín trâu
+25. Bờm đổi quạt mo: sao không lấy ba bò chín trâu **ĐÃ DỰNG (tập 53 bờm đổi quạt mo, chờ duyệt video)**
 26. Kẹo kéo: đổi dép hỏng lấy kẹo, sao kẹo kéo dài mãi
 27. Nồi nước mùi già chiều ba mươi Tết (đăng 29 hoặc 30 Tết)
 28. Ổ rơm mùa đông: rơm không nóng mà nằm lại ấm
+29. Cái chổi rơm: sao bà chọn từng cọng rơm nếp
+30. Cây rơm giữa sân: mưa mấy ngày mà bên trong vẫn khô
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

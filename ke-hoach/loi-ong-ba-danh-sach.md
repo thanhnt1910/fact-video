@@ -1,0 +1,31 @@
+# Mạch con "Lời ông bà": kinh nghiệm và chuyện gần gũi ngày xưa (đề xuất 22/12/2026, chờ chủ kênh duyệt danh sách)
+
+Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/phong-tuc.md` (mạch con "Lời ông bà", mục 21, 22). Mỗi video: một câu hỏi, một đồ vật chính, một lý chính; mở bằng tình huống đời thường có việc phải làm; bà (hoặc ông) kể lẽ đời thường, bé Bin hỏi. Một bộ nhân vật có khớp cho cả tập. Nguồn chỉ tiếng Việt, tra ở cổng B; chưa tra được thì không đưa vào lời kể.
+
+## Nhóm 1. Xem trời, xem vật (dự báo thời tiết xưa)
+1. Kiến tha trứng lên cao, vội thu thóc (ĐANG LÀM, mạch truyện chờ duyệt cổng B)
+2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm
+3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa
+4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
+5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân
+
+## Nhóm 2. Giữ của nhà (gạo, lửa, nước)
+6. Vì sao ủ lửa bằng tro, trấu trước khi đi ngủ
+7. Chum gạo để lá hay ớt, tỏi: ông bà giữ gạo khỏi mọt thế nào
+8. Lu nước mưa và phèn chua: nước trong veo từ đâu
+9. Nồi cơm còn nóng đậy vung, đừng mở sớm: bà dặn nhỏ khi nấu cơm bằng bếp củi
+10. Vì sao nhà xưa kê chum, vại ở góc bếp
+
+## Nhóm 3. Nếp nhà và làng
+11. Lũy tre quanh làng: vì sao ông bà trồng tre
+12. Mái hiên rộng, sân gạch: nhà xưa che nắng che mưa thế nào
+13. Giếng làng: chuyện gánh nước buổi sớm và lời dặn giữ sạch giếng
+14. Cổng làng đóng giờ nào, vì sao tiếng mõ vang chiều
+
+## Nhóm 4. Bếp và vườn
+15. Vì sao muối dưa, muối cà vào cuối năm
+16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí
+17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng
+18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
+
+Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

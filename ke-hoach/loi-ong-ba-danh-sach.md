@@ -6,7 +6,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 1. Kiến tha trứng lên cao, vội thu thóc (ĐÃ DỰNG, tập 29)
 2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm **ĐÃ DỰNG (tập 36 chuồn chuồn bay thấp, chờ duyệt video)**
 3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa **ĐÃ DỰNG (tập 42 đêm đầy sao, chờ duyệt video)**
-4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
+4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời **ĐÃ DỰNG (tập 48 gà lên chuồng sớm, chờ duyệt video)**
 5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân **ĐÃ DỰNG (tập 43 rét nàng bân, chờ duyệt video)**
 
 ## Nhóm 2. Giữ của nhà (gạo, lửa, nước)
@@ -33,5 +33,6 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 20. Đèn dầu: vì sao phải úp cái ống thủy tinh **ĐÃ DỰNG (tập 45 ngọn đèn dầu, chờ duyệt video)**
 21. Cái mo cau: lá rụng mà cả xóm tranh nhau **ĐÃ DỰNG (tập 46 cái mo cau, chờ duyệt video)**
 22. Nồi nước bồ kết: nước nâu mà gội vẫn sạch
+23. Cái đòn gánh: vì sao gánh nặng mà vẫn đi phăng phăng
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

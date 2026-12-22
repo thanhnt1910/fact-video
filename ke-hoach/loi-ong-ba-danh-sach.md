@@ -24,7 +24,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 
 ## Nhóm 4. Bếp và vườn
 15. Vì sao muối dưa, muối cà vào cuối năm
-16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí
+16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí **ĐÃ DỰNG (tập 34 chậu nước vo gạo, chờ duyệt video)**
 17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng (ĐÃ DỰNG phần chuối sau cau trước, tập 31, chờ duyệt video)
 18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
 

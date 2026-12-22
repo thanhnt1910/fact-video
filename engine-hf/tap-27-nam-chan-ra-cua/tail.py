@@ -257,9 +257,9 @@ def build():
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
         if bgk == 'yard': garden_anim(n, a, d)
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
-        if bgk in ('ph29', 'cua29', 'bep29', 'goc29'): bg_anim20(n, a, d, bgk)
+        if bgk in ('ph29', 'cua29', 'bep29', 'goc29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
-        sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
+        sA = max(0, a - .14); sD = round(d + (.48 if a > 0 else .34), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
     <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
@@ -267,14 +267,13 @@ def build():
         newrow = (k == 0) or plan[k-1][0] != r
         js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")
         if a > 0:
-            st = a - .02
+            st = a - .14
             if newrow:
-                dr = [1, -1, 0, 0][n % 4]; vy = [0, 0, 1, 0][n % 4]; zs = [1, 1, 1, 1.35][n % 4]
-                js(f"tl.fromTo('#s{n}',{{opacity:0,x:{dr*260},y:{vy*300},scale:{zs}}},{{opacity:1,x:0,y:0,scale:1,duration:.3,ease:'power3.out'}},{st:.2f});")
-                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.45}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.3,filter:'blur(9px)'}},{{opacity:1,scale:1,filter:'blur(0px)',duration:.34,ease:'power2.out'}},{st:.2f});")
             else:
-                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:.2,ease:'power2.out'}},{st:.2f});")
-        if a + d < TOTAL - .05: js(f"tl.set('#s{n}',{{opacity:0}},{a+d+.02:.2f});")
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.07,filter:'blur(3px)'}},{{opacity:1,scale:1,filter:'blur(0px)',duration:.26,ease:'power2.out'}},{st:.2f});")
+        if a + d < TOTAL - .05:
+            js(f"tl.to('#s{n}',{{scale:1.1,duration:.3,ease:'power1.in'}},{a+d-.16:.2f});tl.set('#s{n}',{{opacity:0}},{a+d+.2:.2f});")
     return htmls, plan
 
 BRK = set('là thì nên bị khỏi ra và cho để còn nhưng vì với khi rồi chứ mà sang từ trong ở'.split())

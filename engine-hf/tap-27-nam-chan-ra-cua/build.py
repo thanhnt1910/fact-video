@@ -964,17 +964,20 @@ def bg_ph29(n):
     o += '<rect x="70" y="360" width="250" height="300" rx="8" fill="#cfeaf6" stroke="#7a4a24" stroke-width="12"/><path d="M195 360 V660 M70 510 H320" stroke="#7a4a24" stroke-width="7"/><path d="M40 330 q40 160 20 360 h70 q-20 -200 20 -360Z" fill="#e0707a" stroke="#7a2a34" stroke-width="5"/><path d="M350 330 q-40 160 -20 360 h-70 q20 -200 -20 -360Z" fill="#e0707a" stroke="#7a2a34" stroke-width="5"/>'
     o += '<rect x="800" y="250" width="270" height="790" fill="#7a4a24"/><rect x="826" y="276" width="244" height="764" fill="url(#gOut%d)"/>' % n
     o += f'<circle cx="980" cy="470" r="90" fill="#fff6b0" opacity=".9"/><path d="M826 820 q60 -120 130 -40 q40 -90 114 -30 V1040 H826Z" fill="#7ab45a" opacity=".85"/>'
+    o += f'<g clip-path="url(#dc{n})"><g class="s{n}_cl"><ellipse cx="900" cy="380" rx="60" ry="22" fill="#fff" opacity=".85"/><ellipse cx="940" cy="366" rx="40" ry="20" fill="#fff" opacity=".85"/></g><g class="s{n}_pass"><g transform="translate(1100,1030) scale(.62)"><use href="#figN"/></g></g><g class="s{n}_brd"><path d="M880 340 q12 -14 24 0 q12 -14 24 0" stroke="#3a2a1a" stroke-width="4" fill="none"/></g></g>'
+    o += f'<g transform="translate(560,330)"><rect x="-44" y="0" width="88" height="170" rx="12" fill="#8a5a30" stroke="#4a2a10" stroke-width="6"/><circle cx="0" cy="40" r="26" fill="#fff6dc" stroke="#4a2a10" stroke-width="4"/><path d="M0 40 V22 M0 40 L13 46" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/></g><g class="s{n}_pend"><path d="M560 400 V470" stroke="#4a2a10" stroke-width="4"/><circle cx="560" cy="478" r="12" fill="#e0b848" stroke="#4a2a10" stroke-width="4"/></g>'
     o += f'<circle cx="540" cy="100" r="240" fill="url(#gGlow)" class="s{n}_fl" opacity=".3"/></g>'
     near = fl + '<path d="M826 1040 L520 1180 L860 1260 L1080 1060Z" fill="#fff3b0" opacity=".28"/>' + _fireflies(n, r, 1060, 1500, 4)
-    defs = f'<defs><linearGradient id="gOut{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
+    defs = f'<defs><clipPath id="dc{n}"><rect x="826" y="276" width="244" height="764"/></clipPath><linearGradient id="gOut{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
     return defs + o + f'<g id="s{n}_near">{near}</g>'
 def bg_cua29(n):
     r = _rd.Random(n * 5 + 3)
     o, fl = _wall_floor(n, '#efd9b4', '#d8b684', '#a87a4a', '#523418', 'ca')
     o += '<rect x="150" y="230" width="780" height="810" fill="#6a3c1c"/><rect x="190" y="270" width="700" height="770" fill="url(#gOc%d)"/>' % n
     o += '<circle cx="740" cy="480" r="110" fill="#fff6b0" opacity=".9"/><path d="M190 840 q100 -150 220 -50 q80 -120 190 -30 q120 -80 280 20 V1040 H190Z" fill="#7ab45a" opacity=".85"/>'
+    o += f'<g clip-path="url(#dd{n})"><g class="s{n}_cl"><ellipse cx="300" cy="400" rx="90" ry="30" fill="#fff" opacity=".85"/><ellipse cx="360" cy="378" rx="60" ry="28" fill="#fff" opacity=".85"/></g><g class="s{n}_pass"><g transform="translate(940,1035) scale(1.1)"><use href="#figN"/></g></g><g class="s{n}_brd"><path d="M300 330 q16 -18 32 0 q16 -18 32 0" stroke="#3a2a1a" stroke-width="5" fill="none"/></g></g>'
     o += f'<circle cx="540" cy="100" r="240" fill="url(#gGlow)" class="s{n}_fl" opacity=".25"/></g>'
-    defs = f'<defs><linearGradient id="gOc{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
+    defs = f'<defs><clipPath id="dd{n}"><rect x="190" y="270" width="700" height="770"/></clipPath><linearGradient id="gOc{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#fff3b8"/></linearGradient></defs>'
     return defs + o + f'<g id="s{n}_near">{fl}{_fireflies(n, r, 1060, 1500, 4)}</g>'
 def bg_bep29(n):
     r = _rd.Random(n * 9 + 5)
@@ -990,6 +993,14 @@ def bg_goc29(n):
     o += f'<circle cx="200" cy="260" r="260" fill="url(#gGlow)" class="s{n}_fl" opacity=".45"/></g>'
     return o + f'<g id="s{n}_near">{fl}{_fireflies(n, r, 1060, 1500, 5)}</g>'
 BGS_NEW.update({'ph29': bg_ph29, 'cua29': bg_cua29, 'bep29': bg_bep29, 'goc29': bg_goc29})
+
+def amb29(n, a, d, k):
+    if k not in ('ph29', 'cua29'): return
+    w = 1.0 if k == 'ph29' else 3.0
+    js(f"tl.fromTo('.s{n}_cl',{{x:0}},{{x:{-60*w:.0f},duration:{d+.6:.2f},ease:'none'}},{a:.2f});")
+    js(f"tl.fromTo('.s{n}_pass',{{x:0}},{{x:{-330 if k=='ph29' else -480},duration:{d+.6:.2f},ease:'none'}},{a:.2f});")
+    js(f"tl.fromTo('.s{n}_brd',{{x:0,y:0}},{{x:{-120*w:.0f},y:-26,duration:{d+.6:.2f},ease:'sine.inOut'}},{a:.2f});")
+    if k == 'ph29': js(f"tl.fromTo('.s{n}_pend',{{rotation:-12}},{{rotation:12,svgOrigin:'560 400',duration:.9,yoyo:true,repeat:{max(1,int(d/.9))+1},ease:'sine.inOut'}},{a:.2f});")
 def bg_anim20(n, a, d, k):
     js(f"if(document.querySelector('.s{n}_sw'))tl.fromTo('.s{n}_sw',{{rotation:-2.4}},{{rotation:2.4,svgOrigin:function(i,t){{return t.getAttribute('data-x')+' 100';}},duration:2.2,yoyo:true,repeat:{max(1,int(d/2.2))+1},ease:'sine.inOut',stagger:.3}},{a:.2f});")
     js(f"if(document.querySelector('.s{n}_fl'))tl.fromTo('.s{n}_fl',{{opacity:.5}},{{opacity:1,duration:.35,yoyo:true,repeat:{max(1,int(d/.35))+1},ease:'sine.inOut'}},{a:.2f});")
@@ -1850,9 +1861,9 @@ def build():
         bgsvg = BGS[bgk if bgk != 'dawn_nofield' else 'dawn_nofield'](n)
         if bgk == 'yard': garden_anim(n, a, d)
         if bgk in ('hien', 'dong_n', 'dong_d', 'dong_m'): night_anim(n, a, d, bgk)
-        if bgk in ('ph29', 'cua29', 'bep29', 'goc29'): bg_anim20(n, a, d, bgk)
+        if bgk in ('ph29', 'cua29', 'bep29', 'goc29'): bg_anim20(n, a, d, bgk); amb29(n, a, d, bgk)
         if bgk == 'dawn_nofield': bgsvg = f'<g id="s{n}_far"><rect x="-300" y="-300" width="1680" height="2600" fill="url(#gDawn)"/>{cloud(300,200,1.2,.5)}</g><g id="s{n}_near">' + field_rows(300, 8, 6, 1.0) + '</g>'
-        sA = max(0, a - .14); sD = round(d + (.28 if a > 0 else .14), 2)
+        sA = max(0, a - .14); sD = round(d + (.48 if a > 0 else .34), 2)
         if a + d >= TOTAL - .05: sD = round(TOTAL - sA, 2)
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
     <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
@@ -1860,14 +1871,13 @@ def build():
         newrow = (k == 0) or plan[k-1][0] != r
         js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")
         if a > 0:
-            st = a - .02
+            st = a - .14
             if newrow:
-                dr = [1, -1, 0, 0][n % 4]; vy = [0, 0, 1, 0][n % 4]; zs = [1, 1, 1, 1.35][n % 4]
-                js(f"tl.fromTo('#s{n}',{{opacity:0,x:{dr*260},y:{vy*300},scale:{zs}}},{{opacity:1,x:0,y:0,scale:1,duration:.3,ease:'power3.out'}},{st:.2f});")
-                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.45}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.3,filter:'blur(9px)'}},{{opacity:1,scale:1,filter:'blur(0px)',duration:.34,ease:'power2.out'}},{st:.2f});")
             else:
-                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:.2,ease:'power2.out'}},{st:.2f});")
-        if a + d < TOTAL - .05: js(f"tl.set('#s{n}',{{opacity:0}},{a+d+.02:.2f});")
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.07,filter:'blur(3px)'}},{{opacity:1,scale:1,filter:'blur(0px)',duration:.26,ease:'power2.out'}},{st:.2f});")
+        if a + d < TOTAL - .05:
+            js(f"tl.to('#s{n}',{{scale:1.1,duration:.3,ease:'power1.in'}},{a+d-.16:.2f});tl.set('#s{n}',{{opacity:0}},{a+d+.2:.2f});")
     return htmls, plan
 
 BRK = set('là thì nên bị khỏi ra và cho để còn nhưng vì với khi rồi chứ mà sang từ trong ở'.split())

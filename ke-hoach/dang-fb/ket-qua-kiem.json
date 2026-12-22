@@ -3,21 +3,11 @@
  "co_FB_PAGE_TOKEN": true,
  "do_dai_token": 198,
  "me": {
-  "id_khop_FB_PAGE_ID": true,
-  "ten": "Nếp Xưa",
-  "loi": null
+  "id_khop_FB_PAGE_ID": false,
+  "ten": null,
+  "loi": "Error validating access token: The user has not authorized application 1558951389621260."
  },
  "token": {
-  "loai": "PAGE",
-  "hop_le": true,
-  "het_han": "KHONG BAO GIO",
-  "quyen": [
-   "pages_show_list",
-   "pages_read_engagement",
-   "pages_manage_metadata",
-   "pages_manage_posts",
-   "public_profile"
-  ],
-  "loi": null
+  "loi": "Error validating access token: The user has not authorized application 1558951389621260."
  }
 }

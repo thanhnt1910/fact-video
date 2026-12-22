@@ -12,7 +12,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 ## Nhóm 2. Giữ của nhà (gạo, lửa, nước)
 6. Vì sao ủ lửa bằng tro, trấu trước khi đi ngủ (ĐÃ DỰNG, tập 30, chờ duyệt video)
 7. Chum gạo để lá hay ớt, tỏi: ông bà giữ gạo khỏi mọt thế nào
-8. Lu nước mưa và phèn chua: nước trong veo từ đâu
+8. Lu nước mưa và phèn chua: nước trong veo từ đâu (tập 32 đánh phèn, lời kể chờ duyệt)
 9. Nồi cơm còn nóng đậy vung, đừng mở sớm: bà dặn nhỏ khi nấu cơm bằng bếp củi
 10. Vì sao nhà xưa kê chum, vại ở góc bếp
 

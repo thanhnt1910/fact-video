@@ -14,7 +14,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 7. Chum gạo để lá hay ớt, tỏi: ông bà giữ gạo khỏi mọt thế nào **ĐÃ DỰNG (tập 39 chum gạo của bà, chờ duyệt video)**
 8. Lu nước mưa và phèn chua: nước trong veo từ đâu (ĐÃ DỰNG, tập 32 đánh phèn, chờ duyệt video)
 9. Nồi cơm còn nóng đậy vung, đừng mở sớm: bà dặn nhỏ khi nấu cơm bằng bếp củi **ĐÃ DỰNG (tập 41 đừng mở vung, chờ duyệt video)**
-10. Vì sao nhà xưa kê chum, vại ở góc bếp
+10. Vì sao nhà xưa kê chum, vại ở góc bếp **ĐÃ DỰNG (tập 50 nước chum mát rượi, chờ duyệt video)**
 
 ## Nhóm 3. Nếp nhà và làng
 11. Lũy tre quanh làng: vì sao ông bà trồng tre **ĐÃ DỰNG (tập 38 lũy tre làng, chờ duyệt video)**

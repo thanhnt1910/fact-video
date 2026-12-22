@@ -5,7 +5,7 @@ def phan(x, y, w=640):
 def be_nam(x, y, s=1.0, bad=False):
     """Bé nằm ngửa trên phản, đầu bên trái, chân bên phải (hướng cửa). y = mặt phản."""
     return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="-250" cy="-148" rx="78" ry="30" fill="#fff3d6" stroke="#8a6a3a" stroke-width="5"/>'
-            f'<circle cx="-246" cy="-190" r="52" fill="{SKIN}" stroke="#5a3a1c" stroke-width="6"/><path d="M-298 -196 Q-290 -250 -246 -246 Q-200 -250 -194 -196 Q-220 -222 -246 -214 Q-276 -222 -298 -196Z" fill="#2a1a10"/>'
+            f'<circle cx="-246" cy="-190" r="52" fill="{SKIN}" stroke="#5a3a1c" stroke-width="6"/><path d="M-298 -196 Q-290 -250 -246 -246 Q-200 -250 -194 -196 Q-220 -222 -246 -214 Q-276 -222 -298 -196Z" fill="#2a1a10"/><circle cx="-292" cy="-238" r="24" fill="#2a1a10"/><circle cx="-200" cy="-238" r="24" fill="#2a1a10"/><circle cx="-292" cy="-222" r="7" fill="#d8382a"/><circle cx="-200" cy="-222" r="7" fill="#d8382a"/>'
             + ('<path d="M-272 -192 l16 8 M-236 -184 l16 -8" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>' if bad else '<path d="M-272 -190 q10 10 20 0 M-240 -190 q10 10 20 0" fill="none" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>')
             + '<ellipse cx="-266" cy="-172" rx="9" ry="6" fill="#ff9a8a" opacity=".7"/><ellipse cx="-222" cy="-172" rx="9" ry="6" fill="#ff9a8a" opacity=".7"/>'
             '<path d="M-246 -166 q6 5 12 0" fill="none" stroke="#7a3a2a" stroke-width="4" stroke-linecap="round"/>'

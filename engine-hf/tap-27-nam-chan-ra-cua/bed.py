@@ -62,6 +62,17 @@ for r, a, d, name in T['plan']:
     if name == 's_khoa_ky': put(sf, clink(900, .5), a + 1.3, .3)
     if name == 's_keo_then': put(sf, clink(700, .5), a + 1.4, .3)
     if name == 's_binh_luan': put(sf, clink(1400, .5), a + .4, .3)
+_prev = None
+for r, a, d, name in T['plan']:
+    if _prev is not None and r != _prev: put(sf, whoosh(.35), a - .08, .22)
+    _prev = r
+    if name in ('s7b', 's8a', 's8b', 's9a'): put(sf, hiss(min(d, 2.5)), a + .1, .14)
+    if name == 's11a': put(sf, thud(90, .4), a + 1.55, .5); put(sf, clink(500, .6), a + 1.6, .35); put(sf, clink(800, .4), a + 1.7, .25)
+    if name == 's11b': put(sf, pop_(), a + .3, .3)
+    if name == 's13b': put(sf, whoosh(.6), a + .3, .2)
+    if name == 's15a': put(sf, whoosh(.5), a + .3, .2)
+    if name == 's15b': put(sf, knock(), a + 1.4, .4)
+    if name in ('s3a', 's5a', 's12a', 's19a'): put(sf, pop_(), a + .4, .2)
 mix = bed * 1.0 + sf * duck * .8 + sf * (1 - duck) * .0
 mix = bed + sf * (.5 + .5 * duck)
 pk = np.abs(mix).max(); mix = mix / max(1, pk / .6)

@@ -264,8 +264,17 @@ def build():
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
     <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
   </div>''')
-        fi = 0 if a == 0 else .14
-        js(f"tl.fromTo('#s{n}',{{opacity:{0 if a>0 else 1}}},{{opacity:1,duration:{fi:.2f}}},{sA:.2f});tl.to('#s{n}',{{opacity:0,duration:.14}},{a+d:.2f});" if a + d < TOTAL - .05 else f"tl.fromTo('#s{n}',{{opacity:0}},{{opacity:1,duration:.14}},{sA:.2f});")
+        newrow = (k == 0) or plan[k-1][0] != r
+        js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")
+        if a > 0:
+            st = a - .02
+            if newrow:
+                dr = [1, -1, 0, 0][n % 4]; vy = [0, 0, 1, 0][n % 4]; zs = [1, 1, 1, 1.35][n % 4]
+                js(f"tl.fromTo('#s{n}',{{opacity:0,x:{dr*260},y:{vy*300},scale:{zs}}},{{opacity:1,x:0,y:0,scale:1,duration:.3,ease:'power3.out'}},{st:.2f});")
+                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.9}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
+            else:
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:.2,ease:'power2.out'}},{st:.2f});")
+        if a + d < TOTAL - .05: js(f"tl.set('#s{n}',{{opacity:0}},{a+d+.02:.2f});")
     return htmls, plan
 
 BRK = set('là thì nên bị khỏi ra và cho để còn nhưng vì với khi rồi chứ mà sang từ trong ở'.split())
@@ -284,6 +293,7 @@ def chunks(words):
     if len(m) > 1 and len(m[0]) == 1 and clen(m[0] + m[1]) <= 18: m[1] = m[0] + m[1]; m = m[1:]
     return m
 
+js("gsap.set('#wipe',{skewX:-12,x:-1400});")
 htmls, plan = build()
 CH = chunks(WORDS)
 cap_html = ''.join('<div class="chunk" id="ck%d">%s</div>' % (ci, ''.join('<span class="w" id="w%d_%d">%s</span>' % (ci, wi, w[0]) for wi, w in enumerate(ch))) for ci, ch in enumerate(CH))
@@ -307,6 +317,7 @@ doc = f'''<!doctype html>
   html,body{{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}}
   #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans",sans-serif}}
   .scene{{position:absolute;inset:0;overflow:hidden}}
+  #wipe{{position:absolute;top:-100px;left:0;width:420px;height:2120px;z-index:30;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,226,150,.85) 45%,rgba(255,255,255,.95) 55%,rgba(255,226,150,0))}}
   .scene svg{{position:absolute;inset:0;width:1080px;height:1920px}}
   #vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(30,8,4,0) 48%,rgba(30,8,4,.5) 100%)}}
   #grain{{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}}
@@ -324,6 +335,7 @@ doc = f'''<!doctype html>
   <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="{TOTAL - LEAD:.2f}" data-track-index="9" data-volume="1"></audio>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
+  <div id="wipe"></div>
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>
   <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Nằm chân ra cửa</div><div class="t2">Vì sao ông bà dặn không nên?</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>

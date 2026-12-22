@@ -1328,7 +1328,7 @@ def phan(x, y, w=640):
 def be_nam(x, y, s=1.0, bad=False):
     """Bé nằm ngửa trên phản, đầu bên trái, chân bên phải (hướng cửa). y = mặt phản."""
     return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="-250" cy="-148" rx="78" ry="30" fill="#fff3d6" stroke="#8a6a3a" stroke-width="5"/>'
-            f'<circle cx="-246" cy="-190" r="52" fill="{SKIN}" stroke="#5a3a1c" stroke-width="6"/><path d="M-298 -196 Q-290 -250 -246 -246 Q-200 -250 -194 -196 Q-220 -222 -246 -214 Q-276 -222 -298 -196Z" fill="#2a1a10"/>'
+            f'<circle cx="-246" cy="-190" r="52" fill="{SKIN}" stroke="#5a3a1c" stroke-width="6"/><path d="M-298 -196 Q-290 -250 -246 -246 Q-200 -250 -194 -196 Q-220 -222 -246 -214 Q-276 -222 -298 -196Z" fill="#2a1a10"/><circle cx="-292" cy="-238" r="24" fill="#2a1a10"/><circle cx="-200" cy="-238" r="24" fill="#2a1a10"/><circle cx="-292" cy="-222" r="7" fill="#d8382a"/><circle cx="-200" cy="-222" r="7" fill="#d8382a"/>'
             + ('<path d="M-272 -192 l16 8 M-236 -184 l16 -8" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>' if bad else '<path d="M-272 -190 q10 10 20 0 M-240 -190 q10 10 20 0" fill="none" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>')
             + '<ellipse cx="-266" cy="-172" rx="9" ry="6" fill="#ff9a8a" opacity=".7"/><ellipse cx="-222" cy="-172" rx="9" ry="6" fill="#ff9a8a" opacity=".7"/>'
             '<path d="M-246 -166 q6 5 12 0" fill="none" stroke="#7a3a2a" stroke-width="4" stroke-linecap="round"/>'
@@ -1474,7 +1474,7 @@ def s10b(n, a, d):
 @shot(11, 1.0)
 def s11a(n, a, d):
     c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
-    _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); _fin(n, a, d, 'panL'); return c, 'ph29'
+    _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 @shot(11, 1.2)
 def s11b(n, a, d):
     c = U('kid', 300, Y, 1.9) + U('manO', 800, Y, 1.7) + G(n, 'ex', txt(300, 470, 'ÁI!', 150, '#ff5a4a')) + G(n, 'ex2', txt(800, 330, 'ỐI!', 140, '#ff9a3a')); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .6); _fin(n, a, d); return c, 'goc29'
@@ -1850,8 +1850,17 @@ def build():
         htmls.append(f'''  <div id="s{n}" class="scene clip" data-start="{sA:.2f}" data-duration="{sD:.2f}" data-track-index="{n % 2}">
     <svg viewBox="0 0 1080 1920"><g id="s{n}_cam">{bgsvg}<g transform="translate(0,{dy})">{fix(content)}</g></g></svg>
   </div>''')
-        fi = 0 if a == 0 else .14
-        js(f"tl.fromTo('#s{n}',{{opacity:{0 if a>0 else 1}}},{{opacity:1,duration:{fi:.2f}}},{sA:.2f});tl.to('#s{n}',{{opacity:0,duration:.14}},{a+d:.2f});" if a + d < TOTAL - .05 else f"tl.fromTo('#s{n}',{{opacity:0}},{{opacity:1,duration:.14}},{sA:.2f});")
+        newrow = (k == 0) or plan[k-1][0] != r
+        js(f"tl.set('#s{n}',{{opacity:{1 if a==0 else 0}}},0);")
+        if a > 0:
+            st = a - .02
+            if newrow:
+                dr = [1, -1, 0, 0][n % 4]; vy = [0, 0, 1, 0][n % 4]; zs = [1, 1, 1, 1.35][n % 4]
+                js(f"tl.fromTo('#s{n}',{{opacity:0,x:{dr*260},y:{vy*300},scale:{zs}}},{{opacity:1,x:0,y:0,scale:1,duration:.3,ease:'power3.out'}},{st:.2f});")
+                js(f"tl.fromTo('#wipe',{{x:{-1400 if dr>=0 else 1400},opacity:.9}},{{x:{1400 if dr>=0 else -1400},opacity:.9,duration:.34,ease:'power2.inOut'}},{st-.05:.2f});")
+            else:
+                js(f"tl.fromTo('#s{n}',{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:.2,ease:'power2.out'}},{st:.2f});")
+        if a + d < TOTAL - .05: js(f"tl.set('#s{n}',{{opacity:0}},{a+d+.02:.2f});")
     return htmls, plan
 
 BRK = set('là thì nên bị khỏi ra và cho để còn nhưng vì với khi rồi chứ mà sang từ trong ở'.split())
@@ -1870,6 +1879,7 @@ def chunks(words):
     if len(m) > 1 and len(m[0]) == 1 and clen(m[0] + m[1]) <= 18: m[1] = m[0] + m[1]; m = m[1:]
     return m
 
+js("gsap.set('#wipe',{skewX:-12,x:-1400});")
 htmls, plan = build()
 CH = chunks(WORDS)
 cap_html = ''.join('<div class="chunk" id="ck%d">%s</div>' % (ci, ''.join('<span class="w" id="w%d_%d">%s</span>' % (ci, wi, w[0]) for wi, w in enumerate(ch))) for ci, ch in enumerate(CH))
@@ -1893,6 +1903,7 @@ doc = f'''<!doctype html>
   html,body{{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}}
   #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans",sans-serif}}
   .scene{{position:absolute;inset:0;overflow:hidden}}
+  #wipe{{position:absolute;top:-100px;left:0;width:420px;height:2120px;z-index:30;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,226,150,.85) 45%,rgba(255,255,255,.95) 55%,rgba(255,226,150,0))}}
   .scene svg{{position:absolute;inset:0;width:1080px;height:1920px}}
   #vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(30,8,4,0) 48%,rgba(30,8,4,.5) 100%)}}
   #grain{{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}}
@@ -1910,6 +1921,7 @@ doc = f'''<!doctype html>
   <audio id="voice" src="assets/voice.mp3" data-start="{LEAD}" data-duration="{TOTAL - LEAD:.2f}" data-track-index="9" data-volume="1"></audio>
   <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>
 {chr(10).join(htmls)}
+  <div id="wipe"></div>
   <div id="warm"></div><div id="vig"></div><div id="grain"></div>
   <div id="title" class="clip" data-start="0" data-duration="2.6" data-track-index="6"><div class="t1">Nằm chân ra cửa</div><div class="t2">Vì sao ông bà dặn không nên?</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5">{cap_html}</div>

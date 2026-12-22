@@ -108,7 +108,7 @@ def s10b(n, a, d):
 @shot(11, 1.0)
 def s11a(n, a, d):
     c = G(n, 'ph', phan(400, Y)) + G(n, 'bn', be_nam(400, Y)) + U('manO', 720, Y - 4, 1.3) + G(n, 'nc', noi_canh(640, 730, .7)) + G(n, 'sp', '<ellipse cx="640" cy="1000" rx="120" ry="26" fill="#e8a040" opacity=".9"/><circle cx="600" cy="960" r="12" fill="#e8a040"/><circle cx="700" cy="950" r="10" fill="#e8a040"/>') + G(n, 'ex', txt(640, 560, '!', 220, '#ff5a4a'))
-    _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); _fin(n, a, d, 'panL'); return c, 'ph29'
+    _mv(n, 'nc', a, .6, -80, -260, .5, -50); _mv(n, 'nc', a, 1.1, -140, 270, .45, -160, 'power2.in'); _p(n, 'sp', a, 1.5, 0, .2); _p(n, 'ex', a, .6); js(f"tl.fromTo('#s{n}_ex',{{scale:1}},{{scale:1.25,transformOrigin:'50% 50%',duration:.1,yoyo:true,repeat:3}},{a+1.55:.2f});tl.to('#s{n}',{{x:18,duration:.05,yoyo:true,repeat:7,ease:'none'}},{a+1.56:.2f});tl.to('#s{n}',{{x:0,duration:.05}},{a+2.0:.2f});"); _fin(n, a, d, 'panL'); return c, 'ph29'
 @shot(11, 1.2)
 def s11b(n, a, d):
     c = U('kid', 300, Y, 1.9) + U('manO', 800, Y, 1.7) + G(n, 'ex', txt(300, 470, 'ÁI!', 150, '#ff5a4a')) + G(n, 'ex2', txt(800, 330, 'ỐI!', 140, '#ff9a3a')); _p(n, 'ex', a, .3); _p(n, 'ex2', a, .6); _fin(n, a, d); return c, 'goc29'

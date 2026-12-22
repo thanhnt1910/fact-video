@@ -39,7 +39,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 26. Kẹo kéo: đổi dép hỏng lấy kẹo, sao kẹo kéo dài mãi **ĐÃ DỰNG (tập 54 kẹo kéo, chờ duyệt video)**
 27. Nồi nước mùi già chiều ba mươi Tết (đăng 29 hoặc 30 Tết) **ĐÃ DỰNG (tập 55 nồi nước mùi già, chờ duyệt video)**
 28. Ổ rơm mùa đông: rơm không nóng mà nằm lại ấm **ĐÃ DỰNG (tập 56 ổ rơm mùa đông, chờ duyệt video)**
-29. Cái chổi rơm: sao bà chọn từng cọng rơm nếp
+29. Cái chổi rơm: sao bà chọn từng cọng rơm nếp **ĐÃ DỰNG (tập 57 cái chổi rơm của bà, chờ duyệt video)**
 30. Cây rơm giữa sân: mưa mấy ngày mà bên trong vẫn khô
 31. Quạt nan: gió từ tay bà (để dành mùa nóng)
 32. Cối xay thóc: cối nặng sao gạo không nát

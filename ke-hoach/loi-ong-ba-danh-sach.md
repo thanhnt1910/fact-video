@@ -23,7 +23,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 14. Cổng làng đóng giờ nào, vì sao tiếng mõ vang chiều **ĐÃ DỰNG (tập 33 tiếng mõ làng, chờ duyệt video)**
 
 ## Nhóm 4. Bếp và vườn
-15. Vì sao muối dưa, muối cà vào cuối năm
+15. Vì sao muối dưa, muối cà vào cuối năm **ĐÃ DỰNG (tập 37 hòn đá trong vại dưa, chờ duyệt video)**
 16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí **ĐÃ DỰNG (tập 34 chậu nước vo gạo, chờ duyệt video)**
 17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng (ĐÃ DỰNG phần chuối sau cau trước, tập 31, chờ duyệt video)
 18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt

@@ -33,7 +33,9 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 20. Đèn dầu: vì sao phải úp cái ống thủy tinh **ĐÃ DỰNG (tập 45 ngọn đèn dầu, chờ duyệt video)**
 21. Cái mo cau: lá rụng mà cả xóm tranh nhau **ĐÃ DỰNG (tập 46 cái mo cau, chờ duyệt video)**
 22. Nồi nước bồ kết: nước nâu mà gội vẫn sạch **ĐÃ DỰNG (tập 49 nồi nước bồ kết, chờ duyệt video)**
-23. Cái đòn gánh: vì sao gánh nặng mà vẫn đi phăng phăng
+23. Cái đòn gánh: vì sao gánh nặng mà vẫn đi phăng phăng **ĐÃ DỰNG (tập 51 cái đòn gánh, chờ duyệt video)**
 24. Đêm canh nồi bánh chưng: sao phải luộc suốt đêm (đăng gần Tết)
+25. Bờm đổi quạt mo: sao không lấy ba bò chín trâu
+26. Kẹo kéo: đổi dép hỏng lấy kẹo, sao kẹo kéo dài mãi
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

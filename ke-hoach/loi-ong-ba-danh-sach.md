@@ -5,7 +5,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 ## Nhóm 1. Xem trời, xem vật (dự báo thời tiết xưa)
 1. Kiến tha trứng lên cao, vội thu thóc (ĐÃ DỰNG, tập 29)
 2. Chuồn chuồn bay thấp, mẹ gọi con vào nhà: vì sao cánh chuồn chuồn không bay cao được lúc trời ẩm **ĐÃ DỰNG (tập 36 chuồn chuồn bay thấp, chờ duyệt video)**
-3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa
+3. Đêm đầy sao mai nắng, trăng quầng thì hạn: ông bà ngắm trời trước khi phơi lúa **ĐÃ DỰNG (tập 42 đêm đầy sao, chờ duyệt video)**
 4. Gà lên chuồng sớm, mèo rửa mặt: xem con vật trong nhà đoán trời
 5. Rét tháng Ba, nắng tháng Tám: vì sao ông bà dặn giữ áo ấm dù đã vào xuân
 
@@ -27,5 +27,9 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí **ĐÃ DỰNG (tập 34 chậu nước vo gạo, chờ duyệt video)**
 17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng (ĐÃ DỰNG phần chuối sau cau trước, tập 31, chờ duyệt video)
 18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
+
+## Nhóm 5. Đồ dùng ngày xưa (thêm 23/12/2026)
+19. Áo tơi lá: lá hở mà sao mưa không lọt
+20. Đèn dầu: vì sao phải úp cái ống thủy tinh
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

@@ -11,6 +11,18 @@ tap, mode = cfg.get('tap'), cfg.get('che_do', 'DRAFT').upper()
 assert mode in ('DRAFT', 'SCHEDULED', 'PUBLISHED')
 out = {'tap': tap, 'che_do': mode}
 
+def sach(o):
+    # Không bao giờ ghi token: bỏ khối paging (Facebook nhét access_token vào link trang kế) và che mọi chuỗi còn chứa token
+    if isinstance(o, dict): return {k: sach(v) for k, v in o.items() if k not in ('paging', 'access_token')}
+    if isinstance(o, list): return [sach(v) for v in o]
+    if isinstance(o, str): return re.sub(r'(access_token=)[^&\s"]+', r'\1***', o.replace(TOK, '***'))
+    return o
+
+def ghi(o):
+    t = json.dumps(sach(o), ensure_ascii=False, indent=1)
+    assert TOK not in t and 'access_token=EAA' not in t
+    open('ke-hoach/dang-fb/ket-qua-dang.json', 'w').write(t); print(t)
+
 def post(url, data=None, headers=None, raw=None):
     body = raw if raw is not None else urllib.parse.urlencode(data or {}).encode()
     req = urllib.request.Request(url, data=body, headers=headers or {}, method='POST')
@@ -29,8 +41,7 @@ def get(path, **q):
         except Exception: return {'loi': 'HTTP %s' % e.code}
 
 def luu():
-    open('ke-hoach/dang-fb/ket-qua-dang.json', 'w').write(json.dumps(out, ensure_ascii=False, indent=1))
-    print(json.dumps(out, ensure_ascii=False, indent=1))
+    ghi(out)
 
 if cfg.get('kiem_lich'):
     F = 'id,message,scheduled_publish_time,is_published,created_time'
@@ -39,7 +50,7 @@ if cfg.get('kiem_lich'):
            'video_chua_dang': get(PID + '/videos', fields='id,title,published,scheduled_publish_time,created_time', type='uploaded', limit=10)}
     if cfg.get('liet_ke'): res['tat_ca_video'] = get(PID + '/videos', fields='id,title,description,published,created_time,scheduled_publish_time', type='uploaded', limit=100)
     if cfg.get('kiem_video'): res['video'] = get(cfg['kiem_video'], fields='status,published,created_time,length')
-    open('ke-hoach/dang-fb/ket-qua-dang.json', 'w').write(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False, indent=1)); sys.exit(0)
+    ghi(res); sys.exit(0)
 
 md = open(os.path.join(tap, 'bo-dang-bai.md'), encoding='utf-8').read()
 def truong(ten):

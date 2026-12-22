@@ -25,7 +25,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 ## Nhóm 4. Bếp và vườn
 15. Vì sao muối dưa, muối cà vào cuối năm
 16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí
-17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng
+17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng (tập 31 chuối sau cau trước, lời kể chờ duyệt)
 18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

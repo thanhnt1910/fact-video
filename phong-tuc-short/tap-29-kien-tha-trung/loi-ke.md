@@ -1,73 +1,109 @@
-# Tập 29: Kiến tha trứng lên cao (lời kể, chờ duyệt cổng C, 22/12/2026)
+# Tập 29: Kiến tha trứng lên cao (lời kể lần 2, chờ duyệt cổng C, 22/12/2026)
 
-Mạch truyện đã duyệt: `ke-hoach/nep-xua-31-kien-dom-to-mach-truyen.md`. Học thuyết: một cảnh đời thường (thu thóc trước mưa) kể trọn từ đầu đến cuối; lý do kể bằng lời bà. Nhân vật: Bin, bà, ông (một bộ nhân vật có khớp cho cả tập).
+Mạch truyện: `ke-hoach/nep-xua-31-kien-dom-to-mach-truyen.md`. Nhân vật Bin, bà, ông, một bộ nhân vật có khớp cho cả tập.
 
-## Lời kể (văn xuôi liền mạch, 23 câu)
-Trưa nắng chang chang, thóc vàng phơi kín sân nhà bà.
-Bin ngồi chơi bên thềm, bỗng thấy một hàng kiến đen bò rất vội.
-Con nào cũng tha một quả trứng trắng, leo lên bậc thềm cao.
-Bà nhìn hàng kiến rồi gọi lớn, cả nhà ơi, thu thóc mau!
-Bin ngơ ngác, trời nắng thế này mà thu thóc làm gì hả bà?
-Cả nhà chạy ra, bà quét, ông xúc, Bin ôm rổ chạy theo.
-Thóc vừa vào nhà thì mây đen kéo tới, mưa đổ ào xuống sân.
-Để thóc ngoài sân thì cả mùa phơi coi như hỏng, lại phải phơi lại từ đầu.
-Bin ngồi nhìn mưa và hỏi, sao bà biết trời sắp mưa?
-Bà cười, bảo ngày xưa ông bà đâu có đài báo, chỉ có đôi mắt.
-Ngày nào cũng nhìn trời, nhìn cây, nhìn con vật, thấy nhiều lần thì nhớ.
-Nhớ mãi rồi thành câu truyền lại, kiến đen tha trứng lên cao, thế nào cũng có mưa rào rất to.
-Bà hỏi Bin có biết tổ kiến ở đâu không.
-Ở dưới đất đó con.
-Trời sắp mưa lớn thì không khí ẩm, đất cũng ẩm dần, nước dễ thấm vào tổ.
-Ở lại thì trứng ngập hết, nên kiến phải dọn trứng lên chỗ cao trước.
-Ông bà thấy kiến dọn tổ là hiểu đất đã ẩm, mưa lớn có thể sắp tới.
-GÓC NHÌN NẾP XƯA. Bà không tin riêng vào đàn kiến, bà còn ngó mây, ngó gió rồi mới quyết.
-Nhưng kiến là lời nhắc đến sớm, để người ta kịp làm trước khi mưa tới.
-Thu thóc sớm một chút thì chẳng thiệt gì, còn thu muộn thì mất cả mùa.
-Cái hay của ông bà là biết nhìn những điều nhỏ để lo cho việc lớn.
-Nhà bạn có câu nào ông bà nhìn trời đoán mưa không?
-Bình luận cho mình biết nhé.
+## Kịch bản tập 29, 25 câu
 
-## Cột "hình" (mỗi câu một hình, cho cổng C2; một bộ nhân vật có khớp)
+### 3 phương án hook
+1. (chọn) Trời đang nắng oi, mà bà bắt cả nhà thu thóc ngay. Có điều lạ và có việc gấp.
+2. Bà ơi, kiến ăn trộm gạo! Vui, nhưng chưa thấy việc đang bị đe dọa.
+3. Chỉ nhìn một hàng kiến, bà cứu được cả sân thóc. Lộ kết quả sớm.
+
+### Toàn văn lời kể
+Trời đang nắng oi, mà bà bắt cả nhà thu thóc ngay.
+Cả sân thóc vàng mới phơi được nửa buổi.
+Chuyện bắt đầu từ lúc Bin ngồi chơi ở bậc thềm.
+Bin thấy một hàng kiến đen, con nào cũng tha một hạt trắng tí xíu, leo lên cột nhà.
+Bin gọi, bà ơi, kiến ăn trộm gạo!
+Bà cúi xuống nhìn rồi bảo, không phải gạo đâu, trứng kiến đấy.
+Bà ngó ra chân trời, thấy một vệt mây đen, gió cũng vừa đổi.
+Bà gọi lớn, cả nhà ơi, thu thóc mau!
+Ông cào thóc, bà xúc vào thúng, Bin lon ton kéo bao.
+Thúng cuối cùng vừa qua cửa thì mưa đổ ào xuống sân.
+Bin tròn mắt, sao bà biết hay thế?
+Bà kể, hồi xưa ở quê, đâu có ai báo trước mưa nắng cho mình.
+Người làm ruộng phải tự nhìn trời, nhìn cây, nhìn con vật quanh nhà.
+Thấy nhiều lần thì nhớ, rồi đặt thành câu cho dễ thuộc.
+Kiến đen tha trứng lên cao, thế nào cũng có mưa rào rất to.
+Bà chỉ xuống chân thềm, nhiều tổ kiến nằm sâu dưới đất.
+Trước cơn mưa lớn, không khí ẩm hẳn lên, và người ta hiểu là kiến nhận ra điều đó sớm hơn mình.
+Mưa to thì nước dễ tràn vào tổ, nên kiến tha trứng lên chỗ cao trước.
+Kiến lo cho trứng, bà lo cho thóc.
+Thóc phơi dở mà dính mưa thì dễ mốc, dễ nảy mầm, công cả nhà coi như đổ đi.
+Nhưng bà không chỉ trông vào đàn kiến, có hôm kiến dọn nhà mà trời vẫn nắng.
+Nên thấy kiến, bà còn ngó mây, ngó gió rồi mới gọi thu thóc.
+Thu hụt một hôm thì mai phơi lại, còn chậm một lúc thì ướt cả sân.
+Hôm sau nắng lên, Bin vừa ra sân đã cúi tìm hàng kiến.
+Nhà bạn có câu nào của ông bà đoán mưa đoán nắng không, bình luận cho mình biết nhé.
+
+### Cột "hình"
 | Câu | Hình |
 |---|---|
-| 1 | Sân gạch nắng gắt, thóc vàng trải kín, bà cầm cào đảo thóc |
-| 2 | Bin ngồi bậc thềm, mắt nhìn xuống, hàng kiến bò ngang |
-| 3 | Cận hàng kiến, mỗi con tha một quả trứng trắng, leo bậc thềm |
-| 4 | Bà ngẩng lên, tay chỉ hàng kiến, miệng mở gọi |
-| 5 | Cận Bin ngơ ngác, dấu hỏi trên đầu, mặt trời chói sau lưng |
-| 6 | Bà quét, ông xúc thóc vào bao, Bin ôm rổ chạy |
-| 7 | Mây đen kéo, giọt mưa đầu tiên rơi, sân đã trống |
-| 8 | Hình tưởng tượng: thóc ướt sũng trên sân, bà ôm đầu |
-| 9 | Bin và bà ngồi sau cửa nhìn mưa, Bin nghiêng đầu hỏi |
-| 10 | Bà cười, chỉ vào mắt mình, một cái đài cũ bị gạch chéo |
-| 11 | Bà ngước nhìn trời, cây, con gà, ba vòng sáng lần lượt |
-| 12 | Thẻ chữ câu truyền lại, đàn kiến tha trứng leo thành chữ |
-| 13 | Bà chỉ xuống đất, Bin nhìn theo |
-| 14 | Mặt cắt lát đất, tổ kiến dưới sâu |
-| 15 | Nước thấm từ trên xuống vào tổ, đất sẫm màu dần |
-| 16 | Kiến tha trứng lên các ngăn cao, ngăn thấp ngập |
-| 17 | Bà nhìn thềm kiến, hình đất ẩm trong bong bóng, mây đen xa |
-| 18 | Bà ngó mây, ngó gió, hai biểu tượng cạnh bà, nhãn GÓC NHÌN NẾP XƯA |
-| 19 | Hàng kiến như mũi tên chỉ lên, đồng hồ đếm lùi trước cơn mưa |
-| 20 | Hai nhánh: thu sớm thóc đầy kho, thu muộn thóc ướt (so sánh hai cảnh) |
-| 21 | Bà, ông, Bin ngồi bậc thềm nhìn hàng kiến nhỏ, mưa tạnh |
-| 22 | Bin cầm rổ nhìn người xem, dấu hỏi |
-| 23 | Bong bóng "Bình luận nhé!" |
+| 1 | Sân gạch nắng gắt, bà đứng giữa sân thóc vẫy gọi, ông và Bin ngơ ngác |
+| 2 | Nhìn từ trên xuống, thóc vàng phủ kín sân, cái cào bỏ dở |
+| 3 | Bin ngồi bậc thềm nghịch que, thóc phơi phía sau |
+| 4 | Cận hàng kiến ngậm hạt trắng leo cột gỗ, mắt Bin to phía sau |
+| 5 | Bin bật dậy chỉ vào cột, miệng há to |
+| 6 | Bà khom lưng nhìn sát cột, Bin ghé đầu bên cạnh |
+| 7 | Bà che tay nhìn xa, vệt mây đen cuối đồng, ngọn cau nghiêng theo gió |
+| 8 | Cận mặt bà gọi, tay bắc loa |
+| 9 | Ba người cùng làm trên sân, đống thóc nhỏ dần, trời tối dần |
+| 10 | Ông bưng thúng bước qua cửa, mưa trút xuống sân trống sau lưng |
+| 11 | Cận Bin tròn mắt ngước lên, mưa ngoài cửa |
+| 12 | Bà ngồi chõng bắt đầu kể, khung hình mở sang cánh đồng xưa |
+| 13 | Người làm ruộng chống cuốc ngẩng nhìn mây, ngọn tre, rồi đàn gà |
+| 14 | Bà hồi bé ngồi nghe người lớn đọc, tay vỗ nhịp |
+| 15 | Câu ca dao hiện từng chữ, đàn kiến leo dọc theo chữ, mưa rơi ở vế sau |
+| 16 | Bà chỉ xuống, khung hình hạ xuống mặt cắt đất lộ tổ kiến nhiều ngăn |
+| 17 | Cận kiến rung râu ở miệng tổ, hơi ẩm bay quanh, người phía xa vẫn phe phẩy quạt |
+| 18 | Mặt cắt tổ, đàn kiến tha trứng đi lên, hình nước mưa tràn vẽ bằng nét đứt |
+| 19 | Chia đôi khung, kiến ôm trứng và bà ôm thúng thóc cùng dáng |
+| 20 | Bong bóng nghĩ của bà, đống thóc ướt mọc mầm xanh, ông ngồi thở dài |
+| 21 | Kiến leo cột, mặt trời vẫn chói, bà gãi đầu cười |
+| 22 | Bà nhìn kiến, nhìn mây, giơ dải khăn thử gió, ba dấu tích lần lượt hiện |
+| 23 | Hai cảnh cạnh nhau, bà thong thả trải thóc lại và sân thóc ngập nước mưa |
+| 24 | Sân sáng còn vũng nước, Bin chổng mông soi chân cột, bà đứng sau cười |
+| 25 | Bin và bà nhìn người xem, bong bóng Bình luận nhé |
 
-## Bảng phân tích (loại, nguồn kiểm)
-| Câu | Ý | Loại | Nguồn kiểm |
-|---|---|---|---|
-| 1 đến 8 | Cảnh minh họa thu thóc trước mưa | Chuyện minh họa (nhân vật hư cấu) | VietJack: người phơi thóc thấy kiến bò lên cao thì vội thu dọn |
-| 9 đến 11 | Ngày xưa dựa vào quan sát, kinh nghiệm thành câu truyền lại | Có chép | VOH (85 câu ca dao tục ngữ thiên nhiên); Luật Minh Khuê |
-| 12 | Câu ca dao "Kiến đen tha trứng lên cao, thế nào cũng có mưa rào rất to" | Có chép | Luật Minh Khuê; VietJack |
-| 13 đến 14 | Tổ kiến ở dưới đất | Điều hiển nhiên | Không cần nguồn |
-| 15 đến 16 | Đất ẩm, nước thấm, tổ ngập nên kiến dọn trứng lên cao | Lý giải riêng của kênh, hợp với CafeF (ngập nước, độ ẩm khiến kiến chuyển chỗ ở) | CafeF "Kiến kéo cả đàn vào nhà"; cần đối chiếu thêm một nguồn tiếng Việt |
-| 17 | Ông bà thấy kiến dọn tổ thì hiểu mưa lớn có thể tới | Dân gian tin | Lời Giải Hay "Kiến dọn tổ thời mưa" |
-| 18 đến 21 | Không chỉ tin một dấu hiệu, thu sớm không thiệt, bài học nhìn điều nhỏ | Góc nhìn riêng của kênh | Không cần nguồn |
-| 22 đến 23 | Câu hỏi mở và lời mời bình luận | Khuôn kết series | `phong-tuc.md` mục 3 |
+Nhãn GÓC NHÌN NẾP XƯA hiện trên hình ở câu 21 đến 23, không đọc thành tiếng.
 
-## Soát quy tắc trước khi gửi
-- Không dấu hai chấm trong lời đọc; không số (không có năm, con số); không có chữ "bản", "trẻ"; không nước ngoài, không tên người, không tên nguồn, không dẫn chuyên gia; không viết "chưa có bằng chứng".
-- Câu 17 dùng "có thể sắp tới" nên không khẳng định kiến báo mưa chắc chắn (điểm lệch giữa các nguồn đã nêu ở mạch truyện).
-- Thoại nhân vật chỉ ở hook (câu 4, 5, 9) và hai câu kết; phần giải thích là bà kể, không phải người dẫn.
-- Cần chủ kênh biết: câu 15 và 16 là lý giải của kênh, chưa có một nguồn tiếng Việt nói thẳng "kiến dọn trứng vì tổ ngập"; CafeF chỉ nói mưa lớn, ngập nước, độ ẩm khiến kiến tìm chỗ ở mới. Nếu bạn muốn chắc hơn thì mình sẽ tra thêm nguồn sinh học tiếng Việt trước khi đọc giọng.
+### Bảng đổi so với lần 1
+| Lần 1 | Lần 2 | Vì sao |
+|---|---|---|
+| Câu 4: bà chỉ nhìn kiến rồi gọi thu thóc | Câu 7: bà ngó mây, ngó gió rồi mới gọi | Lần 1 tự mâu thuẫn với câu 18 "bà còn ngó mây, ngó gió rồi mới quyết" |
+| Câu 15, 17: đất ẩm dần, nước thấm, "đất đã ẩm" khi trời còn nắng | Câu 17, 18: không khí ẩm lên, mưa to thì nước dễ tràn vào tổ | Trời chưa mưa thì chưa có nước thấm xuống đất |
+| Câu 8: thóc hỏng, rồi "phơi lại từ đầu"; câu 20: "mất cả mùa" | Câu 20: dễ mốc, dễ nảy mầm; câu 23: ướt cả sân | Hỏng thì không phơi lại được; một sân thóc không phải cả mùa |
+| Câu 3: "quả trứng trắng" | Câu 4 đến 6: Bin tưởng gạo, bà bảo trứng kiến | Hạt trắng giống gạo, thêm một tình tiết vui |
+| Câu 1: tả nắng | Câu 1: nắng mà bắt thu thóc ngay | Mở bằng điều lạ và việc gấp |
+| Câu 18: đọc cả nhãn "GÓC NHÌN NẾP XƯA" | Nhãn chỉ hiện trên hình | Nhãn không phải lời kể |
+| Câu 14: "Ở dưới đất đó con", không rõ ai nói | Câu 16: bà chỉ xuống chân thềm | Rõ người nói |
+| Câu 19, 21: câu đạo lý | Câu 19, 24: việc nhìn thấy được | Câu đạo lý khó dựng hình |
+
+### Bảng phân tích
+| Câu | Loại | Nguồn |
+|---|---|---|
+| 1 đến 11, 24 | Chuyện minh họa | VietJack có ví dụ người phơi thóc thấy kiến thì vội thu |
+| 12 đến 14 | Có chép | VOH |
+| 15 | Có chép | VietJack, Lời Giải Hay |
+| 16 đến 18 | Dân gian hiểu, có lý giải | VietJack, Phú Nông |
+| 19 đến 23 | Góc nhìn của kênh | CafeF (không dựa riêng vào kiến để đoán chính xác) |
+
+### Nguồn đã đọc
+- https://vietjack.com/tai-lieu-tieng-viet/y-nghia-cau-kien-den-tha-trung-len-cao-the-nao-cung-a2026.jsp (đọc đoạn trích)
+- https://loigiaihay.com/y-nghia-cau-ca-dao-kien-den-tha-trung-len-cao-the-nao-cung-co-mua-rao-rat-to-a162088.html (đọc đoạn trích)
+- https://phunong.com/con-vat-bao-thoi-tiet-trong-tuc-ngu (đọc đoạn trích)
+- https://voh.com.vn/song-dep/ca-dao-tuc-ngu-thanh-ngu-ve-thien-nhien-379040.html (đọc đoạn trích)
+- https://cafef.vn/kien-keo-ca-dan-vao-nha-nen-mung-hay-nen-lo-188261211190657687.chn (đã mở trang)
+- Luật Minh Khuê: không mở được trang, không dùng làm nguồn chính.
+
+### Điểm lệch giữa các nguồn
+- VietJack nói là dấu hiệu chắc chắn; CafeF nói không đủ cơ sở để dự báo chính xác. Lời kể nêu ở câu 21 rằng có hôm kiến dọn nhà mà trời vẫn nắng.
+- VietJack giải thích bằng độ ẩm, Lời Giải Hay bằng áp suất. Lời kể chỉ dùng độ ẩm.
+- Hạt trắng có thể là trứng, ấu trùng hoặc nhộng (CafeF). Bà gọi "trứng kiến" theo cách gọi trong câu ca dao.
+
+### Chi tiết đã bỏ
+Áp suất, chuồn chuồn, đất ẩm trước mưa, đài báo.
+
+### Tôi đã tự chọn
+- Kiến leo cột nhà thay vì bậc thềm, để hướng đi lên thấy rõ trên khung dọc.
+- Câu 17 viết "người ta hiểu là", không khẳng định như kết luận khoa học.

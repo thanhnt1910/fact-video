@@ -12,6 +12,12 @@ Kiểu kể: lát đời thường. Trưa nắng, bà phơi thóc ngoài sân, b
 4. Lẽ đời thường: tổ kiến dưới đất, đất ẩm nước thấm thì tổ ngập nên kiến phải dọn trứng lên chỗ cao; thấy đàn kiến dọn tổ, ông bà hiểu là đất đang ẩm, mưa lớn có thể tới.
 5. Kết: ông bà không chỉ trông một dấu hiệu; trông trời, trông cây, trông con vật, rồi mới quyết thu thóc hay chưa. Kiến là một lời nhắc để chuẩn bị sớm cho khỏi tay trắng.
 
+## Sửa 22/12/2026 sau khi kiểm lại (thay các ý trên nếu lệch)
+- Bà thấy kiến, ngó mây và gió rồi mới gọi thu thóc (mục 1).
+- Thóc vào nhà xong thì mưa mới đổ (mục 2).
+- Lý chính: trước mưa lớn không khí ẩm lên, mưa to nước dễ tràn vào tổ nên kiến tha trứng lên cao. Bỏ ý "đất đang ẩm" lúc trời còn nắng (mục 4).
+- VietJack và Phú Nông có nói lý do tránh ngập tổ, nên ý này không còn là lý giải riêng của kênh.
+
 ## Nguồn (tra 22/12/2026, chỉ tiếng Việt cho lời kể)
 - luatminhkhue.vn (ca dao tục ngữ về thời tiết): có câu "Kiến đen tha trứng lên cao, thế nào cũng có mưa rào rất to"; kinh nghiệm cha ông truyền lại từ quan sát; độ ẩm cao làm ướt cánh chuồn chuồn nên không bay cao (không dùng trong lời kể, giữ một lý do).
 - voh.com.vn (85 câu ca dao tục ngữ thiên nhiên): không có dự báo thời tiết, ông cha dựa vào quan sát, kinh nghiệm đúc kết thành tục ngữ; có câu kiến bò từ dưới lên cao và kiến đắp bờ.

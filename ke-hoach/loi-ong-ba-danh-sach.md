@@ -45,5 +45,17 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 32. Cối xay thóc: cối nặng sao gạo không nát **ĐÃ DỰNG (tập 60 cối xay thóc, chờ duyệt video)**
 33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn **ĐÃ DỰNG (tập 61 ngâm tre dưới ao, chờ duyệt video)**
 34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm **ĐÃ DỰNG (tập 62 đồ chơi không mất tiền, chờ duyệt video)**
+35. Đầu năm mua muối, cuối năm mua vôi: nhà còn đầy muối sao mẹ vẫn mua
+36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao
+37. Vỡ bát mùng một: cả nhà đứng hình
+38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi
+39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn)
+40. Khen bé phải nói trộm vía
+41. Mèo đến nhà thì khó, chó đến nhà thì sang
+42. Nhặt tiền rơi ngoài đường
+43. Lên xe khách đừng đội nón, soi gương
+44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)
+
+Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

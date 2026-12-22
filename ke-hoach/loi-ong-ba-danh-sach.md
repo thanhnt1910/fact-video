@@ -37,11 +37,13 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 24. Đêm canh nồi bánh chưng: sao phải luộc suốt đêm (đăng gần Tết) **ĐÃ DỰNG (tập 52 đêm canh nồi bánh chưng, chờ duyệt video)**
 25. Bờm đổi quạt mo: sao không lấy ba bò chín trâu **ĐÃ DỰNG (tập 53 bờm đổi quạt mo, chờ duyệt video)**
 26. Kẹo kéo: đổi dép hỏng lấy kẹo, sao kẹo kéo dài mãi **ĐÃ DỰNG (tập 54 kẹo kéo, chờ duyệt video)**
-27. Nồi nước mùi già chiều ba mươi Tết (đăng 29 hoặc 30 Tết)
+27. Nồi nước mùi già chiều ba mươi Tết (đăng 29 hoặc 30 Tết) **ĐÃ DỰNG (tập 55 nồi nước mùi già, chờ duyệt video)**
 28. Ổ rơm mùa đông: rơm không nóng mà nằm lại ấm
 29. Cái chổi rơm: sao bà chọn từng cọng rơm nếp
 30. Cây rơm giữa sân: mưa mấy ngày mà bên trong vẫn khô
 31. Quạt nan: gió từ tay bà (để dành mùa nóng)
 32. Cối xay thóc: cối nặng sao gạo không nát
+33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn
+34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

@@ -37,6 +37,7 @@ if cfg.get('kiem_lich'):
     res = {'bai_dang_hen_gio': get(PID + '/scheduled_posts', fields=F, limit=25),
            'reels': get(PID + '/video_reels', fields='id,status,published,created_time', limit=10),
            'video_chua_dang': get(PID + '/videos', fields='id,title,published,scheduled_publish_time,created_time', type='uploaded', limit=10)}
+    if cfg.get('liet_ke'): res['tat_ca_video'] = get(PID + '/videos', fields='id,title,description,published,created_time,scheduled_publish_time', type='uploaded', limit=100)
     if cfg.get('kiem_video'): res['video'] = get(cfg['kiem_video'], fields='status,published,created_time,length')
     open('ke-hoach/dang-fb/ket-qua-dang.json', 'w').write(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False, indent=1)); sys.exit(0)
 

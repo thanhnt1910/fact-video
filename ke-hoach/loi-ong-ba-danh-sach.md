@@ -43,7 +43,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 30. Cây rơm giữa sân: mưa mấy ngày mà bên trong vẫn khô **ĐÃ DỰNG (tập 58 cây rơm giữa sân, chờ duyệt video)**
 31. Quạt nan: gió từ tay bà (để dành mùa nóng) **ĐÃ DỰNG (tập 59 gió từ tay bà, chờ duyệt video)**
 32. Cối xay thóc: cối nặng sao gạo không nát **ĐÃ DỰNG (tập 60 cối xay thóc, chờ duyệt video)**
-33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn
+33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn **ĐÃ DỰNG (tập 61 ngâm tre dưới ao, chờ duyệt video)**
 34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.

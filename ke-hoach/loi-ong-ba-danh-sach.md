@@ -26,7 +26,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 15. Vì sao muối dưa, muối cà vào cuối năm **ĐÃ DỰNG (tập 37 hòn đá trong vại dưa, chờ duyệt video)**
 16. Nước vo gạo gội đầu, rửa rau: bà không bỏ gì phí **ĐÃ DỰNG (tập 34 chậu nước vo gạo, chờ duyệt video)**
 17. Vì sao trồng cây trong vườn nhà: cau, mít, chuối đều có chỗ riêng (ĐÃ DỰNG phần chuối sau cau trước, tập 31, chờ duyệt video)
-18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt
+18. Phơi chăn chiếu ngày nắng: bà trông trời mà giặt **ĐÃ DỰNG (tập 47 phơi chăn ngày nắng, chờ duyệt video)**
 
 ## Nhóm 5. Đồ dùng ngày xưa (thêm 23/12/2026)
 19. Áo tơi lá: lá hở mà sao mưa không lọt **ĐÃ DỰNG (tập 44 áo tơi lá, chờ duyệt video)**

@@ -1,0 +1,23 @@
+const dao=(x,y,s)=>at(x,y,s,()=>{shp(()=>{c.moveTo(-50,0);c.quadraticCurveTo(-70,-90,-30,-130);c.lineTo(30,-130);c.quadraticCurveTo(70,-90,50,0);c.closePath()},'#4f8fc0',8);for(const L of[[[0,-126],[-20,-260],[-110,-400]],[[0,-126],[30,-280],[120,-420]],[[-10,-240],[60,-360],[20,-480]]])limb(L,12,'#6b4128',5);for(let i=0;i<18;i++){const X=(R(i)-.5)*280,Y=-250-R(i*3)*240;for(let k=0;k<5;k++)el(X+cos(k*1.257)*12,Y+sin(k*1.257)*12,10,10,'#ff9ab8',3);el(X,Y,6,6,'#ffd23c',2)}});
+// ===== bộ đồ chung nhóm Tết (tập 63-66) =====
+const NGOI={crouch:.42,lf:[52,0],lb:[24,0],tay:1};
+const KHUNG=(y,C,fn)=>{c.save();c.beginPath();c.roundRect(24,y,1032,700,22);c.save();c.clip();c.translate(0,y);c.fillStyle=C;c.fillRect(0,0,W,700);fn();c.restore();rr(24,y,1032,700,22,null,13);c.restore()};
+const CHAY=(t,k=12,L=48)=>({lf:[sin(t*k)*L,-max(0,cos(t*k))*34],lb:[-sin(t*k)*L,-max(0,-cos(t*k))*34],up:abs(sin(t*k))*10,tay:1});
+const NT=(cm,act,o={})=>NHA(cm,{ga:0,...o},[[1340,()=>dao(960,1345,.95)],...act]);
+const PT_=(cm,act,n=0)=>PN(cm,[[1230,()=>dao(980,1240,.9)],...act],n);
+const mat=(x,y,s,C,o={},n=1.2)=>at(x,y,s,()=>{if(C)el(0,6,40,30,C,0);matN(o.eye||'open',o.mouth||'smile',n,o.lx||0,o.ly||0)});
+const xu=(x,y,s,i=0,o={})=>at(x,y,s,()=>{el(5,6,58,58,'#b97a1a',8);el(0,0,56,56,'#ffcf3c',8);el(0,0,43,43,null,5,0,'#d99a22');if(o.mat===0){rr(-13,-13,26,26,3,'#b97a1a',5)}else matN(o.eye||(i%2?'vui':'open'),o.mouth||'big',1.25,o.lx||0);if(o.chan)for(const q of[-1,1])limb([[q*20,52],[q*20+sin(NOW*16+q*1.6+i)*20,84]],9,'#d99a22',4)},o.r||0);
+const lixi=(x,y,s,o={})=>at(x,y,s,()=>{rr(-60,-90,120,180,12,'#e2302a',9);shp(()=>{c.moveTo(-58,-86);c.lineTo(0,-34);c.lineTo(58,-86)},null,6,'#a81c1c');rr(-44,54,88,16,5,'#ffcf3c',4);mat(0,8,1.5,'#f04a3c',{eye:'vui',mouth:'big',...o})},o.r||0);
+const may_=(x,y,s,o={})=>at(x,y,s,()=>{for(const q of[[-80,10,60],[0,-24,84],[84,6,64],[0,26,90]])el(q[0],q[1],q[2],q[2]*.72,OL,0);for(const q of[[-80,10,50],[0,-24,74],[84,6,54],[0,26,80]])el(q[0],q[1],q[2],q[2]*.7,o.col||'#6d7690',0);matN(o.eye||'open',o.mouth||'sad',2,o.lx||0)});
+const LX=(cm,act,o={})=>XA(cm,{khoi:0,sx:-900,...o},act);
+const nghi=(x,y,s,fn)=>at(x,y,s,()=>{el(0,0,200,150,'#fff',10);el(-120,180,30,24,'#fff',8);el(-150,236,17,14,'#fff',7);fn()});
+CH.chu={...CH.bac,shirt:'#c8703a'};CH.co={...CH.me,shirt:'#7a9a4a'};
+const NAD=(cm,act,o={})=>NHA(cm,{ga:0,dem:1,...o},[[-99999,()=>{c.fillStyle='rgba(20,26,78,.5)';c.fillRect(-1500,-1600,5500,5000);el(960,560,54,54,'#fff3c0',7);quang(o.lx||640,1150,820,.75,'255,190,100')}],...act]);
+// ===== tập 64: xin nước, xin lửa =====
+const xoM=(x,y,s,nuoc,o={})=>at(x,y,s,()=>{xo(0,0,1,nuoc?'#8fdcf5':0);mat(0,-34,.8,0,{mouth:'smile',...o},1.2);if(nuoc)for(let i=0;i<3;i++){const u=(NOW*1.4+i/3)%1;giotN(-30+i*30,-76-sin(u*PI)*34,.6,'#8fdcf5')}},o.r||0);
+const giotM=(x,y,s,o={})=>at(x,y,s,()=>{shp(()=>{c.moveTo(0,-110);c.bezierCurveTo(26,-50,74,-26,74,26);c.bezierCurveTo(74,72,40,92,0,92);c.bezierCurveTo(-40,92,-74,72,-74,26);c.bezierCurveTo(-74,-26,-26,-50,0,-110);c.closePath()},'#7fd0f2',9);el(-34,10,12,24,'#fff',0,.3);if(o.tay)for(const q of[-1,1])limb([[q*70,26],[q*112,-6+sin(NOW*9+q)*18]],12,'#7fd0f2',5);matN(o.eye||'open',o.mouth||'big',1.6,o.lx||0)},o.r||0);
+const vangM=(x,y,s,o={})=>at(x,y,s,()=>{poly([[-104,46],[-76,-44],[76,-44],[104,46]],'#ffcf3c',9);poly([[-76,-44],[76,-44],[62,-20],[-62,-20]],'#ffe58a',0);matN(o.eye||'open',o.mouth||'smile',1.6,o.lx||0)},o.r||0);
+const luaM=(x,y,s,o={})=>at(x,y,s,()=>{quang(0,-60,240,.5,'255,140,60');const f=(k,C,lw)=>shp(()=>{const v=sin(NOW*9)*10,u=sin(NOW*7+1)*10;c.moveTo(-80*k,20);c.bezierCurveTo(-120*k,-60*k,-50*k,-90*k,-56*k+u,-150*k);c.quadraticCurveTo(-10*k,-130*k,0+v,-220*k);c.quadraticCurveTo(24*k,-130*k,62*k-u,-140*k);c.bezierCurveTo(60*k,-90*k,120*k,-50*k,80*k,20);c.quadraticCurveTo(0,50*k,-80*k,20);c.closePath()},C,lw);f(1,'#f0452a',9);f(.66,'#ffb52e',0);at(0,-46,1,()=>matN(o.eye||'vui',o.mouth||'big',1.5,o.lx||0,0))},o.r||0);
+const raoT=(y,x0,x1,h=190)=>{for(let x=x0,i=0;x<=x1;x+=52,i++)shp(()=>{c.moveTo(x-16,y);c.lineTo(x-16,y-h+(i%3)*14);c.lineTo(x,y-h-26+(i%3)*14);c.lineTo(x+16,y-h+(i%3)*14);c.lineTo(x+16,y);c.closePath()},i%2?'#d9b56a':'#c9a050',7);for(const q of[.3,.75])limb([[x0-20,y-h*q],[x1+20,y-h*q]],14,'#a5783a',6)};
+const chumT=(x,y,s,o={})=>at(x,y,s,()=>{lu(0,0,1,{nuoc:o.can?'#4a2413':o.tien?'#ffcf3c':'#8fdcf5'});if(o.tien)for(let i=0;i<7;i++)xu(-60+i*20,-252-(i%3)*16,.36,i,{mat:0});if(o.day)for(let i=0;i<4;i++){const u=(NOW*1.1+i/4)%1;giotN(-60+i*40,-250-sin(u*PI)*60,.9,'#8fdcf5')}mat(0,-110,2,0,{eye:'vui',mouth:'big',...o},1.2)},o.r||0);
+const xam=(k=1)=>{c.save();c.globalCompositeOperation='saturation';c.globalAlpha=k;c.fillStyle='#808080';c.fillRect(0,0,W,H);c.restore()};

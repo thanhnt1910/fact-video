@@ -46,7 +46,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn **ĐÃ DỰNG (tập 61 ngâm tre dưới ao, chờ duyệt video)**
 34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm **ĐÃ DỰNG (tập 62 đồ chơi không mất tiền, chờ duyệt video)**
 35. Đầu năm mua muối, cuối năm mua vôi: nhà còn đầy muối sao mẹ vẫn mua
-36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao
+36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao **ĐÃ DỰNG (tập 64 mùng một xin nước, chờ duyệt video)**
 37. Vỡ bát mùng một: cả nhà đứng hình
 38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi
 39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn)

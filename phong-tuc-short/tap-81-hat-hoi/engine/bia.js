@@ -1,0 +1,1 @@
+NOW=2.05;tia('#e0f0ff','#6aa4e0',540,1100,.42);man('ba',{x:250,y:1660,s:1.8,f:1,eye:'wide',mouth:'talk',tay:1,hf:[100,-240],hb:[-50,-150]});man('bin',{x:680,y:1670,s:1.8,f:1,lean:.26,eye:'shut',mouth:'big',tay:1,armsFront:1,hf:[40,-120],hb:[-20,-120]});xiF(870,1250,1,.25,.9);pop('HẮT XÌIII!',9,0,540,250,190,'#ffd23c',-.03);pop('AI NHẮC CHÁU THẾ?',9,0,540,410,126,'#fff',-.03);

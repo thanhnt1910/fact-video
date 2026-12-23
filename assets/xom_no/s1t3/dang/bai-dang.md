@@ -39,6 +39,8 @@ Tùng là nhân vật hư cấu, dựng từ những chuyện vay ứng dụng �
 
 Quyền đọc danh bạ là lý do người không vay cũng bị gọi. Báo chí đã phản ánh nhiều trường hợp người thân, đồng nghiệp bị gọi điện, nhắn tin, bị gửi ảnh ghép, dù họ không liên quan tới khoản vay.
 
+Theo khuyến cáo của công an, người bị gọi nên bình tĩnh, nói rõ mình không có trách nhiệm với khoản nợ, ghi âm cuộc gọi và lưu tin nhắn. Nếu bị làm phiền kéo dài thì trình báo công an nơi gần nhất.
+
 Con số 42 cuộc gọi và 214 số điện thoại là chi tiết dựng cho truyện.
 
 Trong tập này, tiền phạt là 2,5 triệu mỗi ngày. Sau 14 ngày thành 35 triệu, nên 40 triệu tăng lên 75 triệu dù Tùng không vay thêm.

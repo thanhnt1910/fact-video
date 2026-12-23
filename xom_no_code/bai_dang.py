@@ -6,8 +6,7 @@ N = {
  'ddk': '- Đại Đoàn Kết, về hệ lụy khi vay tiền trực tuyến: https://daidoanket.vn/nhung-he-luy-khon-luong-khi-vay-tien-truc-tuyen.html',
  'vnx': '- VnExpress, "Khủng bố con nợ": https://vnexpress.net/khung-bo-con-no-4714002.html',
  'ls': '- Luật sư Việt Nam, về cách xử lý khi bị khủng bố đòi nợ: https://lsvn.vn/khuyen-cao-nguoi-dan-mot-so-bien-phap-xu-ly-khi-bi-goi-dien-nhan-tin-khung-bo-doi-no-du-khong-vay-tien1663196433-a123893.html',
- '468': '- Thư viện Pháp luật, về lãi suất tối đa (Điều 468 Bộ luật Dân sự): https://thuvienphapluat.vn/hoi-dap-phap-luat/co-duoc-thoa-thuan-muc-lai-suat-cao-hon-quy-dinh-khong-283525.html',
- '201': '- Tạp chí Tòa án, về tội cho vay lãi nặng (Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/huong-dan-ap-dung-dieu-201-cua-blhs-va-viec-xet-xu-vu-an-cho-vay-lai-nang',
+ '468': '- Tạp chí Tòa án, về lãi suất tối đa và cho vay lãi nặng (Điều 468 Bộ luật Dân sự, Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/index.php/vuong-mac-trong-viec-ap-dung-phap-luat-de-xu-ly-hanh-vi-cho-vay-lai-nang-trong-giao-dich-dan-su',
 }
 HC = 'Tùng là nhân vật hư cấu, dựng từ những chuyện vay ứng dụng đã được báo chí phản ánh.'
 T = {
@@ -41,9 +40,11 @@ Nếu phải vay chỗ mới để trả chỗ cũ, hãy dừng lại và nói v
 Theo bạn, Tùng nên dừng lại từ lúc nào?''',
  '''Trong tập này, mỗi lần vay Tùng bị trừ trước 30%. Vay 10 triệu thì chỉ nhận 7 triệu. Vì vậy, dùng tiền vay mới để trả nợ cũ thì khoản sau luôn lớn hơn khoản trước khoảng 1,4 lần, trừ đi phần anh tự kiếm được.
 
-Các con số từng tuần được tính theo đúng quy tắc ấy, với giả định mỗi tuần Tùng để ra khoảng 2 triệu.
+Chuyện này có thật ngoài đời. Báo Thanh tra kể về một phụ nữ ở Vĩnh Phúc: trong một tháng, chị vay 78 lần qua nhiều ứng dụng, tổng cộng hơn 200 triệu nhưng chỉ nhận khoảng 140 triệu. Cuối cùng chị vẫn còn nợ hơn 100 triệu và phải trình báo công an.
 
-Tập 3: Điện thoại reo.''', ['vne', 'nd']),
+Các con số từng tuần của Tùng được tính với giả định mỗi tuần anh để ra khoảng 2 triệu.
+
+Tập 3: Điện thoại reo.''', ['tt', 'vne']),
 3: ('Điện thoại reo', '42 cuộc gọi đòi nợ trong một buổi trưa, gọi tới người không hề vay | Xóm Nợ – Tập 3',
  ['Một người vay, 214 người bị làm phiền | Xóm Nợ – Tập 3', 'Mẹ giấu điện thoại trong chum gạo | Xóm Nợ – Tập 3'],
 '''Chị Thảo bán cơm, không vay ai đồng nào. Vậy mà một buổi trưa, điện thoại quán reo 42 lần để đòi nợ.
@@ -68,6 +69,8 @@ Nếu bạn nhận được cuộc gọi như thế về một người quen, đ
 
 Đã bao giờ bạn bị gọi đòi nợ thay cho người khác chưa?''',
  '''Quyền đọc danh bạ là lý do người không vay cũng bị gọi. Báo chí đã phản ánh nhiều trường hợp người thân, đồng nghiệp bị gọi điện, nhắn tin, bị gửi ảnh ghép, dù họ không liên quan tới khoản vay.
+
+Theo khuyến cáo của công an, người bị gọi nên bình tĩnh, nói rõ mình không có trách nhiệm với khoản nợ, ghi âm cuộc gọi và lưu tin nhắn. Nếu bị làm phiền kéo dài thì trình báo công an nơi gần nhất.
 
 Con số 42 cuộc gọi và 214 số điện thoại là chi tiết dựng cho truyện.
 
@@ -97,13 +100,13 @@ Mai hỏi anh đặt cọc nhà hàng chưa. Tùng nhắn: rồi em. Đêm đó,
 Vay ở nơi đàng hoàng thì có hợp đồng, trả xong có giấy xác nhận. Nơi nào không có hai thứ ấy, đừng tin lời hứa trả nốt lần này là xong.
 
 Nếu là Mai, bạn sẽ hỏi Tùng câu gì đầu tiên?''',
- '''Báo chí đã phản ánh những trường hợp vay qua ứng dụng, trả rồi vẫn bị đòi thêm vì phí và tiền phạt.
+ '''Theo báo Đại Đoàn Kết, nhiều ứng dụng cho vay khoản đầu rất nhỏ, rồi cộng thêm phí ẩn, tiền phạt trả chậm và lãi chồng lãi.
 
-Cách phân biệt đơn giản nhất: nơi cho vay hợp pháp có tên công ty, địa chỉ, hợp đồng ghi rõ lãi và phí. Khi trả xong, bạn có thể yêu cầu giấy xác nhận hết nợ. Khi đã trả tiền, hãy giữ lại ảnh chụp và sao kê của từng lần chuyển.
+Theo khuyến cáo của công an, nên chọn nơi cho vay ghi đầy đủ tên công ty, mã số doanh nghiệp, địa chỉ và mức lãi. Khi trả xong, bạn có thể yêu cầu giấy xác nhận hết nợ. Khi đã trả tiền, hãy giữ lại ảnh chụp và sao kê của từng lần chuyển.
 
-Số tiền trong tập được dựng cho truyện.
+Số tiền và việc bị đòi thêm 35 triệu là chi tiết dựng cho truyện.
 
-Tập 5: Nói thật.''', ['tt', 'nd']),
+Tập 5: Nói thật.''', ['ls', 'tt', 'ddk']),
 5: ('Nói thật', '“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5',
  ['Nhận 104 triệu, trả 185 triệu, vẫn bị đòi thêm | Xóm Nợ – Tập 5', 'Mẹ biết từ lâu, mẹ chờ con tự nói | Xóm Nợ – Tập 5'],
 '''Mai không khóc. Cô đặt xấp thiệp cưới xuống chiếu rồi nói: em chỉ hỏi một lần thôi, tiền đâu anh?
@@ -139,7 +142,7 @@ Việc hai mẹ con làm trong tập này rất đáng học: ghi ra giấy hai 
 
 Số tiền trong tập được dựng cho truyện.
 
-Tập 6: Làm lại, tập cuối câu chuyện của Tùng.''', ['468', '201']),
+Tập 6: Làm lại, tập cuối câu chuyện của Tùng.''', ['468', 'vne']),
 6: ('Làm lại', 'Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)',
  ['Ba việc phải làm ngay khi bị đòi nợ kiểu đe dọa | Xóm Nợ – Tập 6', 'Hai mươi tháng trả nợ và nửa ổ bánh mì | Xóm Nợ – Tập 6'],
 '''Điện thoại reo lần thứ 17 trong buổi sáng. Tùng ghi lại số gọi tới, rồi đi rửa bát tiếp.
@@ -173,7 +176,7 @@ Theo bạn, Mai có nên cho Tùng thêm một cơ hội không?''',
 
 Về luật: theo Điều 468 Bộ luật Dân sự 2015, phần lãi vượt mức luật cho phép không có hiệu lực. Theo Điều 201 Bộ luật Hình sự, người cho vay với lãi từ 100% một năm trở lên và thu lợi bất chính từ 30 triệu đồng có thể bị xử lý hình sự. Mỗi vụ việc còn tùy hồ sơ cụ thể, nên hỏi cơ quan công an hoặc luật sư.
 
-Câu chuyện tiếp theo của Xóm Nợ: Vỡ hụi.''', ['ls', '468', '201']),
+Câu chuyện tiếp theo của Xóm Nợ: Vỡ hụi.''', ['ls', 'ddk', '468']),
 }
 for n, (ten, td, dp, bai, ghim, ng) in T.items():
     s = f'# Tập {n} "{ten}": nội dung đăng Facebook\n\nVideo: `xom-no-tap-{n}.mp4` · Ảnh bìa: `bia-tap-{n}.jpg`\n\n## Tiêu đề\n{td}\n\nDự phòng:\n' + '\n'.join('- ' + d for d in dp)

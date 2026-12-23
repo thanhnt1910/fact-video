@@ -101,6 +101,6 @@ const CANH = [
 ];
 const TAP = taoTap({ so: 3, ten: 'Điện thoại reo', CANH, ket: ['TẬP 4', 'TIỀN CƯỚI'],
   THE: [[10, 'mỗi ngày kiếm', 3, 0, 'MỖI NGÀY KIẾM', 'chưa tới 200.000 đ', CAT]],
-  NO: [[3, 'Quay lại', 'NỢ  40.000.000 đ'], [10, 'đã thành bảy', 'NỢ  75.000.000 đ']] });
+  TRE: [[339.2, 342]], NO: [[3, 'Quay lại', 'NỢ  40.000.000 đ'], [10, 'đã thành bảy', 'NỢ  75.000.000 đ']] });
 const TIENG = [['chuong_dt', 1, 'Điện thoại quán', 1], ['cham', 1, 'Chị dập máy', -14], ['chuong_dt', 1, 'Nó reo', 1], ['chuong_dt', 1, 'điện thoại quán', 2, 2], ['bup', 4, 'Màu tím', 240], ['bup', 4, 'Màu vàng', 240], ['tram', 4, 'Rồi cả bảy', -18], ['vut', 4, 'không còn ai'], ['rung', 5, 'Họ gọi người', 3], ['chuong_dt', 5, 'thì máy reo', 1], ['ting', 5, 'nhận tin nhắn', -30], ['cham', 5, 'chụp màn', -18], ['tram', 6, 'Họ ghép nó', -14], ['ting', 6, 'Tấm ảnh vào', -30], ['ting', 6, 'Vào cả nhóm', -30], ['ting', 6, 'Anh nhắn vào', -32], ['chuong_dt', 7, 'Rồi tới lượt', 2], ['chuong_dt', 8, 'Họ gọi tới', 1], ['tram', 8, 'tấm ảnh chữ', -20], ['rung', 9, 'điện thoại rung', 2], ['tram', 9, 'Câu này đau', -18, 40], ['tram', 10, 'đã thành bảy', -17], ['rung', 10, 'Mẹ anh ở', 2], ['go_cua', 10, 'có người gõ cửa thật'], ['bup', 11, 'Tám mươi', 420], ['ting', 12, 'Màn hình sáng'], ['sot_giay', 12, 'kéo khóa'], ['tram', 12, 'chiếc túi', -14, 40]].map(x => x[0] === 'chuong_dt' && x[4] ? [x[0], x[1], 'Tới hai giờ', x[3]] : x);
 const khung = TAP.khung, HET = TAP.HET;

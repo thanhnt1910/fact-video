@@ -92,6 +92,6 @@ const CANH = [
 ];
 const TAP = taoTap({ so: 2, ten: 'App thứ hai', CANH, ket: ['TẬP 3', 'ĐIỆN THOẠI REO'],
   THE: [[4, 'Tùng gửi về', 3.4, 0, 'GỬI MẸ', '1.500.000 đ', CAT], [4, 'Tùng rút ví', 3, 0, 'CỌC NHẪN', '2.000.000 đ', CAT], [5, 'Tùng có hai', 3.2, 0, 'TRONG TÚI', '2.500.000 đ', CAT], [7, 'anh vẫn chỉ', 2.8, 0, 'CẢ TUẦN ĐỂ RA', 'hơn 2.000.000 đ', CAT], [9, 'Đó là lần', 4.5, 0, 'CƠ HỘI NÓI THẬT', 'LẦN THỨ BA', CAT]],
-  NO: [[3, 'Vay mười triệu', 'NỢ  15.000.000 đ'], [3, 'đủ năm triệu', 'NỢ  10.000.000 đ'], [5, 'thành mười hai', 'NỢ  12.000.000 đ'], [8, 'Trong điện thoại', 'NỢ  29.000.000 đ'], [10, 'tiền phạt là', 'NỢ  40.000.000 đ']] });
+  TRE: [[64.2, 65.5], [110.2, 114.2], [130.8, 133.5], [328.2, 331.5]], NO: [[3, 'Vay mười triệu', 'NỢ  15.000.000 đ'], [3, 'đủ năm triệu', 'NỢ  10.000.000 đ'], [5, 'thành mười hai', 'NỢ  12.000.000 đ'], [8, 'Trong điện thoại', 'NỢ  29.000.000 đ'], [10, 'tiền phạt là', 'NỢ  40.000.000 đ']] });
 const khung = TAP.khung, HET = TAP.HET;
 const TIENG = [['rung', 1, 'Hai giờ sáng', 3], ['ting', 1, 'Bảy ứng dụng'], ['ting', 1, 'cùng nhắc'], ['ting', 3, 'thực nhận'], ['ting', 3, 'bông hoa'], ['tram', 5, 'thành mười hai', -17], ['bup', 6, 'Ba đồng mất', 260], ['tram', 6, 'món nợ vẫn tự', -18, 42], ['coi', 7, 'Tiếng còi'], ['tim_dap', 7, 'Tim đập'], ['tram', 8, 'Tuần thứ năm', -18], ['bup', 10, 'từ chối', 240], ['rung', 10, 'Và người gọi', 2], ['ting', 11, 'Bảy lần', -29], ['rung', 12, 'Sáu giờ sáng', 3], ['tram', 12, 'con nợ gì', -13]];

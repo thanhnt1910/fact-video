@@ -37,15 +37,16 @@ Nếu là Mai, bạn sẽ hỏi Tùng câu gì đầu tiên?
 ## Bình luận ghim
 Tùng là nhân vật hư cấu, dựng từ những chuyện vay ứng dụng đã được báo chí phản ánh.
 
-Báo chí đã phản ánh những trường hợp vay qua ứng dụng, trả rồi vẫn bị đòi thêm vì phí và tiền phạt.
+Theo báo Đại Đoàn Kết, nhiều ứng dụng cho vay khoản đầu rất nhỏ, rồi cộng thêm phí ẩn, tiền phạt trả chậm và lãi chồng lãi.
 
-Cách phân biệt đơn giản nhất: nơi cho vay hợp pháp có tên công ty, địa chỉ, hợp đồng ghi rõ lãi và phí. Khi trả xong, bạn có thể yêu cầu giấy xác nhận hết nợ. Khi đã trả tiền, hãy giữ lại ảnh chụp và sao kê của từng lần chuyển.
+Theo khuyến cáo của công an, nên chọn nơi cho vay ghi đầy đủ tên công ty, mã số doanh nghiệp, địa chỉ và mức lãi. Khi trả xong, bạn có thể yêu cầu giấy xác nhận hết nợ. Khi đã trả tiền, hãy giữ lại ảnh chụp và sao kê của từng lần chuyển.
 
-Số tiền trong tập được dựng cho truyện.
+Số tiền và việc bị đòi thêm 35 triệu là chi tiết dựng cho truyện.
 
 Tập 5: Nói thật.
 
 ## Bình luận nguồn (đăng riêng, dưới bình luận ghim)
 Nguồn tham khảo:
+- Luật sư Việt Nam, về cách xử lý khi bị khủng bố đòi nợ: https://lsvn.vn/khuyen-cao-nguoi-dan-mot-so-bien-phap-xu-ly-khi-bi-goi-dien-nhan-tin-khung-bo-doi-no-du-khong-vay-tien1663196433-a123893.html
 - Báo Thanh tra, "Vay dễ, trả khó": https://thanhtra.com.vn/an-ninh-trat-tu-D718A18CA/vay-de-tra-kho-F0965B77.html
-- Báo Nhân Dân, về lừa đảo vay tiền qua ứng dụng: https://nhandan.vn/ocop/lua-dao-vay-tien-qua-ung-dung-dien-thoai-di-dong-post722487.html
+- Đại Đoàn Kết, về hệ lụy khi vay tiền trực tuyến: https://daidoanket.vn/nhung-he-luy-khon-luong-khi-vay-tien-truc-tuyen.html

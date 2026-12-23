@@ -53,5 +53,5 @@ Tập 6: Làm lại, tập cuối câu chuyện của Tùng.
 
 ## Bình luận nguồn (đăng riêng, dưới bình luận ghim)
 Nguồn tham khảo:
-- Thư viện Pháp luật, về lãi suất tối đa (Điều 468 Bộ luật Dân sự): https://thuvienphapluat.vn/hoi-dap-phap-luat/co-duoc-thoa-thuan-muc-lai-suat-cao-hon-quy-dinh-khong-283525.html
-- Tạp chí Tòa án, về tội cho vay lãi nặng (Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/huong-dan-ap-dung-dieu-201-cua-blhs-va-viec-xet-xu-vu-an-cho-vay-lai-nang
+- Tạp chí Tòa án, về lãi suất tối đa và cho vay lãi nặng (Điều 468 Bộ luật Dân sự, Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/index.php/vuong-mac-trong-viec-ap-dung-phap-luat-de-xu-ly-hanh-vi-cho-vay-lai-nang-trong-giao-dich-dan-su
+- VnEconomy, về công nhân vay qua mạng: https://vneconomy.vn/cong-nhan-de-sap-bay-khi-vay-tin-dung-den-qua-mang.htm

@@ -52,5 +52,5 @@ Câu chuyện tiếp theo của Xóm Nợ: Vỡ hụi.
 ## Bình luận nguồn (đăng riêng, dưới bình luận ghim)
 Nguồn tham khảo:
 - Luật sư Việt Nam, về cách xử lý khi bị khủng bố đòi nợ: https://lsvn.vn/khuyen-cao-nguoi-dan-mot-so-bien-phap-xu-ly-khi-bi-goi-dien-nhan-tin-khung-bo-doi-no-du-khong-vay-tien1663196433-a123893.html
-- Thư viện Pháp luật, về lãi suất tối đa (Điều 468 Bộ luật Dân sự): https://thuvienphapluat.vn/hoi-dap-phap-luat/co-duoc-thoa-thuan-muc-lai-suat-cao-hon-quy-dinh-khong-283525.html
-- Tạp chí Tòa án, về tội cho vay lãi nặng (Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/huong-dan-ap-dung-dieu-201-cua-blhs-va-viec-xet-xu-vu-an-cho-vay-lai-nang
+- Đại Đoàn Kết, về hệ lụy khi vay tiền trực tuyến: https://daidoanket.vn/nhung-he-luy-khon-luong-khi-vay-tien-truc-tuyen.html
+- Tạp chí Tòa án, về lãi suất tối đa và cho vay lãi nặng (Điều 468 Bộ luật Dân sự, Điều 201 Bộ luật Hình sự): https://tapchitoaan.vn/index.php/vuong-mac-trong-viec-ap-dung-phap-luat-de-xu-ly-hanh-vi-cho-vay-lai-nang-trong-giao-dich-dan-su

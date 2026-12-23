@@ -44,11 +44,13 @@ Tùng là nhân vật hư cấu, dựng từ những chuyện vay ứng dụng �
 
 Trong tập này, mỗi lần vay Tùng bị trừ trước 30%. Vay 10 triệu thì chỉ nhận 7 triệu. Vì vậy, dùng tiền vay mới để trả nợ cũ thì khoản sau luôn lớn hơn khoản trước khoảng 1,4 lần, trừ đi phần anh tự kiếm được.
 
-Các con số từng tuần được tính theo đúng quy tắc ấy, với giả định mỗi tuần Tùng để ra khoảng 2 triệu.
+Chuyện này có thật ngoài đời. Báo Thanh tra kể về một phụ nữ ở Vĩnh Phúc: trong một tháng, chị vay 78 lần qua nhiều ứng dụng, tổng cộng hơn 200 triệu nhưng chỉ nhận khoảng 140 triệu. Cuối cùng chị vẫn còn nợ hơn 100 triệu và phải trình báo công an.
+
+Các con số từng tuần của Tùng được tính với giả định mỗi tuần anh để ra khoảng 2 triệu.
 
 Tập 3: Điện thoại reo.
 
 ## Bình luận nguồn (đăng riêng, dưới bình luận ghim)
 Nguồn tham khảo:
+- Báo Thanh tra, "Vay dễ, trả khó": https://thanhtra.com.vn/an-ninh-trat-tu-D718A18CA/vay-de-tra-kho-F0965B77.html
 - VnEconomy, về công nhân vay qua mạng: https://vneconomy.vn/cong-nhan-de-sap-bay-khi-vay-tin-dung-den-qua-mang.htm
-- Báo Nhân Dân, về lừa đảo vay tiền qua ứng dụng: https://nhandan.vn/ocop/lua-dao-vay-tien-qua-ung-dung-dien-thoai-di-dong-post722487.html

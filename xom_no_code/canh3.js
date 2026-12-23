@@ -66,9 +66,10 @@ const chieuTren = () => '<rect width="1920" height="1080" fill="#b98c4d"/>' + [.
 // ---- lắp cả tập ----
 const xomDem = (t, a, b, so, ten) => { const k = noi(t, a + .6, a + 1.1) * (1 - noi(t, b - .6, b - .15)); return xomTrenCao(t - a + 20, kep((t - a) / (b - a))) + (k > 0 ? g(`translate(960,${330 + 26 * (1 - k)})`, `<text text-anchor="middle" font-size="236" font-weight="800" fill="#ffc35e" filter="url(#sang)" opacity=".75">XÓM NỢ</text><text text-anchor="middle" font-size="236" font-weight="800" fill="#ffe9bd" stroke="#4a2408" stroke-width="12" paint-order="stroke">XÓM NỢ</text>`, `opacity="${k}"`) : ''); };
 const xomVao = (t, u, o = {}) => { const k = em(u); return xomNgang(t, [tron(960, 1010, k), tron(560, 705, k), tron(1.02, 2.3, k)], { dem: false, dt: .8, ...o }); };
-function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [] }) {
+function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [] }) {
   const noiHet = MOC[MOC.length - 1].kt, tK = noiHet + 1.6, het = tK + 6.4;
   const C = CANH.map(([i, c, f, an]) => [T_(i, c), f, an]).sort((a, b) => a[0] - b[0]); C[0][0] = 0;
+  TRE.forEach(([a, b]) => { const c = C.filter(x => x[0] <= a + .3).pop(); if (c && b - c[0] < 6) c[0] = b - .1; });   // giữ cảnh trước tới lúc số liệu hiện, tránh nền trống
   const TH = THE.map(([i, c, d, h, a, b, m]) => { const x = T_(i, c); return [x, x + d, h, a, b, m]; });
   TH.push([T_(2, 'Căn phòng'), T_(2, 'Căn phòng') + 4.6, 0, 'TẬP ' + so, ten.toUpperCase(), CAT]);
   const N = NO.map(([i, c, s]) => [T_(i, c), s]).sort((a, b) => a[0] - b[0]);

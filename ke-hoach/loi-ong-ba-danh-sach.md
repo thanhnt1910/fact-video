@@ -52,7 +52,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn) **ĐÃ DỰNG (tập 67 tặng khăn tay là chia ly, chờ duyệt video)**
 40. Khen bé phải nói trộm vía **ĐÃ DỰNG (tập 68 khen bé phải nói trộm vía, chờ duyệt video)**
 41. Mèo đến nhà thì khó, chó đến nhà thì sang **ĐÃ DỰNG (tập 69 mèo đến nhà thì khó, chờ duyệt video)**
-42. Nhặt tiền rơi ngoài đường
+42. Nhặt tiền rơi ngoài đường **ĐÃ DỰNG (tập 70 nhặt tiền rơi, chờ duyệt video)**
 43. Lên xe khách đừng đội nón, soi gương
 44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)
 45. Áo Tết rộng thùng thình (thay mục 43 vì mới có một nguồn)

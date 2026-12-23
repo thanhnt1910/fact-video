@@ -110,11 +110,11 @@ Bản đang dựng là `xom-no-s1-tap-2-kich-ban.md`. Bản này chưa đọc gi
 - Câu cuối của mẹ đổi, nên câu đầu mục 3 của tập 3 ("Mẹ hỏi, con nợ gì họ?") cần sửa cho khớp.
 
 ## Kiểm logic
-| Câu hỏi người xem có thể đặt ra | Trả lời trong truyện |
+| Câu hỏi người xem có thể đặt ra | Lý giải |
 |---|---|
 | Có hơn ba triệu tiền sửa xe, sao không hỏi mượn? | Tập 1: ngày kia không có xe là mất mối cơm; Tùng gọi Mai nhưng sĩ diện, không nói ra. |
 | Sao bên đòi nợ biết mẹ đau tim, biết Mai làm ở xưởng? | Tùng cho đọc danh bạ; tên lưu trong máy tự nói ra hết ("Bác sĩ tim của mẹ"). Tên xưởng may của Mai cũng lưu trong đó. |
-| Sao biết sắp cưới? | Danh bạ có số nhà hàng tiệc cưới và tiệm nhẫn. |
+| Sao biết sắp cưới? | Danh bạ có số nhà hàng tiệc cưới và tiệm nhẫn (chưa nói ra trong lời kể). |
 | Trả đúng hạn sao vẫn bị gọi? | Gọi nhắc trước hạn; chỉ dọa thật khi đã trễ. |
 | Nợ tăng có hợp lý không? | Tính theo mức trừ trước 30%, xem bản cũ, mục "Cách tính". |
 

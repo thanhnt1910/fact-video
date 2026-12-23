@@ -61,8 +61,8 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 48. Tát ao ăn Tết: cả xóm xuống bùn **ĐÃ DỰNG (tập 74 tát ao ăn tết, chờ duyệt video)**
 49. Đụng lợn: mấy nhà chung nhau một con lợn **ĐÃ DỰNG (tập 75 đụng lợn ngày tết, chờ duyệt video)**
 50. Đốt gốc đào: có làm hoa tươi lâu không **ĐÃ DỰNG (tập 76 đốt gốc đào, chờ duyệt video)**
-51. Tò he: món đồ chơi ăn được
-52. Nón lá: mười sáu vành tre của mẹ
+51. Tò he: món đồ chơi ăn được **ĐÃ DỰNG (tập 77 tò he, chờ duyệt video)**
+52. Nón lá: mười sáu vành tre của mẹ **ĐÃ DỰNG (tập 78 nón lá của mẹ, chờ duyệt video)**
 53. Diều sáo: con diều biết hát
 54. Bánh tro: gạo trắng ngâm nước tro
 

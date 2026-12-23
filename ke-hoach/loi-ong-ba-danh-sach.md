@@ -45,7 +45,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 32. Cối xay thóc: cối nặng sao gạo không nát **ĐÃ DỰNG (tập 60 cối xay thóc, chờ duyệt video)**
 33. Ngâm tre dưới ao: sao tre đẹp lại dìm xuống bùn **ĐÃ DỰNG (tập 61 ngâm tre dưới ao, chờ duyệt video)**
 34. Đồ chơi từ rơm: hồi bé bố giàu nhất xóm **ĐÃ DỰNG (tập 62 đồ chơi không mất tiền, chờ duyệt video)**
-35. Đầu năm mua muối, cuối năm mua vôi: nhà còn đầy muối sao mẹ vẫn mua
+35. Đầu năm mua muối, cuối năm mua vôi: nhà còn đầy muối sao mẹ vẫn mua **ĐÃ DỰNG (tập 63 đầu năm mua muối, chờ duyệt video)**
 36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao **ĐÃ DỰNG (tập 64 mùng một xin nước, chờ duyệt video)**
 37. Vỡ bát mùng một: cả nhà đứng hình **ĐÃ DỰNG (tập 65 vỡ bát mùng một, chờ duyệt video)**
 38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi **ĐÃ DỰNG (tập 66 đầu tháng kiêng vịt, chờ duyệt video)**
@@ -53,8 +53,8 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 40. Khen bé phải nói trộm vía **ĐÃ DỰNG (tập 68 khen bé phải nói trộm vía, chờ duyệt video)**
 41. Mèo đến nhà thì khó, chó đến nhà thì sang **ĐÃ DỰNG (tập 69 mèo đến nhà thì khó, chờ duyệt video)**
 42. Nhặt tiền rơi ngoài đường **ĐÃ DỰNG (tập 70 nhặt tiền rơi, chờ duyệt video)**
-43. Lên xe khách đừng đội nón, soi gương
-44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)
+43. Lên xe khách đừng đội nón, soi gương (HOÃN: mới có một nguồn)
+44. Răng sữa ném lên mái nhà (HOÃN: mới có một nguồn)
 45. Áo Tết rộng thùng thình (thay mục 43 vì mới có một nguồn) **ĐÃ DỰNG (tập 71 áo tết rộng thùng thình, chờ duyệt video)**
 46. Cây nêu ngày Tết (thay mục 44 vì mới có một nguồn) **ĐÃ DỰNG (tập 72 cây nêu ngày tết, chờ duyệt video)**
 

@@ -2,6 +2,11 @@
 const HET = 1;
 const BIA = {
   1: { nen: ['#142a36', '#f3bd68', '#1d3b49'], o: { nhin: [.3, .7], mi: .1, lo: 1.35, mieng: .7, noi: .3, mohoi: .5 }, den: '#ffcf7e', dong: [['VAY 5 TRIỆU', KEM, 150], ['CHỈ NHẬN', KEM, 150], ['3,5 TRIỆU', DO, 196]] },
+  2: { nen: ['#101c30', '#6d58a8', '#152238'], o: { nhin: [.2, .8], mi: .3, lo: 1.4, mieng: 1, noi: 0, mohoi: .7 }, den: '#9fb4ff', dong: [['TIÊU CHƯA TỚI', KEM, 128], ['7 TRIỆU, THÀNH', KEM, 128], ['NỢ 40 TRIỆU', DO, 172]] },
+  3: { nen: ['#3a1a1e', '#e0a04a', '#2a1518'], ai: 'thao', o: { nhin: [-.6, .2], mi: .1, lo: 1.5, mieng: 1 }, den: '#ffb27a', dong: [['42 CUỘC GỌI', DO, 158], ['TRONG MỘT', KEM, 140], ['BUỔI TRƯA', KEM, 140]] },
+  4: { nen: ['#4a2430', '#e7a27c', '#38202c'], ai: 'mai', o: { nhin: [-.5, .5], mi: .1, lo: 1.4, mieng: .9 }, den: '#ffd0a0', dong: [['75 TRIỆU', DO, 200], ['TIỀN CƯỚI', KEM, 150], ['MẤT TRONG 1 ĐÊM', KEM, 110]] },
+  5: { nen: ['#1c2a33', '#d58a4c', '#1a252e'], ai: 'mai', o: { nhin: [0, .1], mi: 0, lo: 1.1, mieng: .8 }, den: '#ffcf7e', dong: [['EM CHỈ HỎI', KEM, 145], ['MỘT LẦN THÔI', KEM, 145], ['TIỀN ĐÂU ANH?', DO, 136]] },
+  6: { nen: ['#1b3a38', '#f3bd68', '#1d4540'], o: { nhin: [-.2, 0], mi: .1, lo: -.1, mieng: -.7 }, den: '#ffe0a0', dong: [['HỌ VẪN GỌI', KEM, 150], ['NHƯNG TÙNG', KEM, 150], ['HẾT SỢ RỒI', '#5fd09a', 175]] },
 };
 const moTa = (a, x, y) => a.map(([s, m, c]) => { y += c * 1.2; return `<text x="${x}" y="${y}" font-size="${c}" font-weight="800" fill="${m}" stroke="#06101a" stroke-width="24" paint-order="stroke" stroke-linejoin="round">${s}</text>`; }).join('');
 function khung(t) {

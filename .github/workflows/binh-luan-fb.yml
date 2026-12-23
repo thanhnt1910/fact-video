@@ -1,0 +1,43 @@
+# Page tự bình luận câu hỏi gợi ý dưới Reels vừa lên sóng.
+# File này nằm ở main vì GitHub chỉ chạy lịch định kỳ từ nhánh chính; mã và sổ nằm ở claude/phong-tuc-viet.
+name: Tự bình luận Reels Nếp Xưa
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/binh-luan-fb.yml']
+  workflow_dispatch:
+concurrency:
+  group: binh-luan-fb
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  binh-luan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/phong-tuc-viet
+          sparse-checkout: |
+            /ke-hoach/dang-fb/
+            /phim_ban_do/binh_luan_fb.py
+            /phong-tuc-short/*/bo-dang-bai.md
+          sparse-checkout-cone-mode: false
+      - name: Bình luận (không in giá trị bí mật)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 phim_ban_do/binh_luan_fb.py
+      - name: Lưu sổ
+        if: always()
+        run: |
+          [ -f ke-hoach/dang-fb/da-binh-luan.json ] || exit 0
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/dang-fb/da-binh-luan.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sổ bình luận Facebook [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

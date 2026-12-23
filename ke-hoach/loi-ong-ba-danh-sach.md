@@ -58,7 +58,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 45. Áo Tết rộng thùng thình (thay mục 43 vì mới có một nguồn) **ĐÃ DỰNG (tập 71 áo tết rộng thùng thình, chờ duyệt video)**
 46. Cây nêu ngày Tết (thay mục 44 vì mới có một nguồn) **ĐÃ DỰNG (tập 72 cây nêu ngày tết, chờ duyệt video)**
 47. Dưa hành: sao đem hành ngâm nước tro **ĐÃ DỰNG (tập 73 dưa hành ngày tết, chờ duyệt video)**
-48. Tát ao ăn Tết: cả xóm xuống bùn
+48. Tát ao ăn Tết: cả xóm xuống bùn **ĐÃ DỰNG (tập 74 tát ao ăn tết, chờ duyệt video)**
 49. Đụng lợn: mấy nhà chung nhau một con lợn
 50. Đốt gốc đào: có làm hoa tươi lâu không
 

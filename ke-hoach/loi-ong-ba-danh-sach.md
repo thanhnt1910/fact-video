@@ -63,7 +63,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 50. Đốt gốc đào: có làm hoa tươi lâu không **ĐÃ DỰNG (tập 76 đốt gốc đào, chờ duyệt video)**
 51. Tò he: món đồ chơi ăn được **ĐÃ DỰNG (tập 77 tò he, chờ duyệt video)**
 52. Nón lá: mười sáu vành tre của mẹ **ĐÃ DỰNG (tập 78 nón lá của mẹ, chờ duyệt video)**
-53. Diều sáo: con diều biết hát
+53. Diều sáo: con diều biết hát **ĐÃ DỰNG (tập 79 diều sáo, chờ duyệt video)**
 54. Bánh tro: gạo trắng ngâm nước tro
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.

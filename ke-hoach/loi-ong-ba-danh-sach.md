@@ -60,7 +60,11 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 47. Dưa hành: sao đem hành ngâm nước tro **ĐÃ DỰNG (tập 73 dưa hành ngày tết, chờ duyệt video)**
 48. Tát ao ăn Tết: cả xóm xuống bùn **ĐÃ DỰNG (tập 74 tát ao ăn tết, chờ duyệt video)**
 49. Đụng lợn: mấy nhà chung nhau một con lợn **ĐÃ DỰNG (tập 75 đụng lợn ngày tết, chờ duyệt video)**
-50. Đốt gốc đào: có làm hoa tươi lâu không
+50. Đốt gốc đào: có làm hoa tươi lâu không **ĐÃ DỰNG (tập 76 đốt gốc đào, chờ duyệt video)**
+51. Tò he: món đồ chơi ăn được
+52. Nón lá: mười sáu vành tre của mẹ
+53. Diều sáo: con diều biết hát
+54. Bánh tro: gạo trắng ngâm nước tro
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 

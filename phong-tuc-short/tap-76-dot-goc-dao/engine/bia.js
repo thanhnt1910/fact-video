@@ -1,0 +1,1 @@
+NOW=2.4;tia('#ffd0a0','#e2602a',540,1100,.42);man('ba',{x:200,y:1650,s:1.75,f:1,lean:.08,eye:'happy',mouth:'smile',tay:1,armsFront:1,hf:[130,-190],hb:[90,-180]});canhD(770,1430,1.4,{r:-.1,eye:'open',mouth:'big',goc:'den',tay:1});for(let i=0;i<3;i++)lua(700+i*70,1610,1.4,1);pop('MUA ĐÀO VỀ',9,0,540,250,160,'#fff',-.03);pop('BÀ ĐEM RA ĐỐT!',9,0,540,405,150,'#ffd23c',-.03);

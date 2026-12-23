@@ -74,7 +74,19 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 61. Ăn cá đừng lật (tập 87)
 62. Xới cơm phải hai muôi (tập 86)
 63. Mơ rụng răng (tập 83)
+64. Nấu cơm bằng đốt ngón tay (tập 91)
+65. Vỗ dưa hấu (tập 92)
+66. Cơm khê và cục than (tập 93)
+67. Soi trứng (tập 94)
+68. Nhựa mít dính tay (tập 95)
+69. Luộc rau xanh mướt (tập 96)
+70. Ủ chuối bằng hương (tập 97)
+71. Đánh lư đồng bằng khế (tập 98)
+72. Luộc gà không nứt da (tập 99)
+73. Thả bánh chưng xuống giếng (tập 100)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.
+
+Loạt 64 đến 73 là kinh nghiệm ông bà, chủ kênh duyệt 12:38 ngày 23/12/2026. Để dành, chưa duyệt: 10 chủ đề phong tục (đốt vía, thôi nôi, mời cơm, phần cỗ, cắt tóc đầu tháng, nhuộm răng, trả nợ trước Tết, cúng giao thừa ngoài sân, mùng một Tết cha, bao lì xì). Chủ kênh thấy phong thủy, tuổi mệnh chưa hợp, tạm không làm.

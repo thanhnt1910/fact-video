@@ -4,12 +4,15 @@ on:
     branches: [claude/phong-tuc-viet]
     paths: ['ke-hoach/dang-fb/dang.json']
   workflow_dispatch:
+concurrency:
+  group: dang-fb
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   dang:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,5 +34,6 @@ jobs:
         run: |
           git config user.email noreply@anthropic.com; git config user.name Claude
           git add ke-hoach/dang-fb/ket-qua-dang.json
+          [ -f ke-hoach/dang-fb/da-hen.json ] && git add ke-hoach/dang-fb/da-hen.json
           git commit -q -m "Kết quả đăng Facebook [skip ci]" || exit 0
           git push -q || { git pull -q --rebase && git push -q; }

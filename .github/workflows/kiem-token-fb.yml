@@ -41,7 +41,7 @@ jobs:
               if dbg:
                   out['token'] = {'loai': dbg.get('type'), 'hop_le': dbg.get('is_valid'),
                       'het_han': 'KHONG BAO GIO' if dbg.get('expires_at') == 0 else dbg.get('expires_at'),
-                      'quyen': dbg.get('scopes'), 'loi': (dbg.get('error') or {}).get('message')}
+                      'quyen': dbg.get('scopes'), 'ung_dung': dbg.get('application'), 'thieu_quyen': sorted({'pages_show_list','pages_read_engagement','pages_manage_posts','pages_read_user_content','pages_manage_engagement'} - set(dbg.get('scopes') or [])), 'loi': (dbg.get('error') or {}).get('message')}
               else: out['token'] = get('debug_token', input_token=tok, access_token=tok)
           open('ke-hoach/dang-fb/ket-qua-kiem.json', 'w').write(json.dumps(out, ensure_ascii=False, indent=1))
           print(json.dumps(out, ensure_ascii=False, indent=1))

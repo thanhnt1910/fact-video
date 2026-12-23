@@ -56,7 +56,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 43. Lên xe khách đừng đội nón, soi gương
 44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)
 45. Áo Tết rộng thùng thình (thay mục 43 vì mới có một nguồn) **ĐÃ DỰNG (tập 71 áo tết rộng thùng thình, chờ duyệt video)**
-46. Cây nêu ngày Tết (thay mục 44 vì mới có một nguồn)
+46. Cây nêu ngày Tết (thay mục 44 vì mới có một nguồn) **ĐÃ DỰNG (tập 72 cây nêu ngày tết, chờ duyệt video)**
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 

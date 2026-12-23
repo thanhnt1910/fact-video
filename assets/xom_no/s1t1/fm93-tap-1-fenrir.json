@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Đêm thứ sáu",
+  "bat_dau": 0.0,
+  "ket_thuc": 19.227
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 20.177,
+  "ket_thuc": 36.577
+ },
+ {
+  "n": 3,
+  "muc": "2. Người chạy xe",
+  "bat_dau": 37.527,
+  "ket_thuc": 60.636
+ },
+ {
+  "n": 4,
+  "muc": "3. Mai",
+  "bat_dau": 61.586,
+  "ket_thuc": 87.923
+ },
+ {
+  "n": 5,
+  "muc": "4. Xe chết máy",
+  "bat_dau": 88.873,
+  "ket_thuc": 111.018
+ },
+ {
+  "n": 6,
+  "muc": "5. Chỗ dựa sắp mất",
+  "bat_dau": 111.968,
+  "ket_thuc": 139.532
+ },
+ {
+  "n": 7,
+  "muc": "6. Câu hỏi không dám nói",
+  "bat_dau": 140.482,
+  "ket_thuc": 176.527
+ },
+ {
+  "n": 8,
+  "muc": "7. Quảng cáo",
+  "bat_dau": 177.477,
+  "ket_thuc": 206.805
+ },
+ {
+  "n": 9,
+  "muc": "8. Những lần bấm đồng ý",
+  "bat_dau": 207.755,
+  "ket_thuc": 238.782
+ },
+ {
+  "n": 10,
+  "muc": "9. Tiền về",
+  "bat_dau": 239.732,
+  "ket_thuc": 270.132
+ },
+ {
+  "n": 11,
+  "muc": "10. Bài toán thật (hiện ô \"NỢ: 5.000.000 đ\")",
+  "bat_dau": 271.082,
+  "ket_thuc": 302.655
+ },
+ {
+  "n": 12,
+  "muc": "11. Vẫn còn kịp",
+  "bat_dau": 303.605,
+  "ket_thuc": 324.886
+ },
+ {
+  "n": 13,
+  "muc": "12. Bảy ngày",
+  "bat_dau": 325.836,
+  "ket_thuc": 370.445
+ },
+ {
+  "n": 14,
+  "muc": "13. Lời nhắc",
+  "bat_dau": 371.395,
+  "ket_thuc": 401.441
+ },
+ {
+  "n": 15,
+  "muc": "14. Cánh cửa thứ hai",
+  "bat_dau": 402.391,
+  "ket_thuc": 431.682
+ }
+]

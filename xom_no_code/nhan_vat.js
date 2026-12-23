@@ -14,7 +14,7 @@ const NV = {
   canbo: { kieu: 'khach', da: '#c99468', da2: '#8d5f47', toc: '#22252a', bong: '#4b525a', moi: '#6a3328', ao: '#6f8a62', ao2: '#4f6647', quan: '#3a4a3a', be: .86, tayDai: 1, nep: 1 },
   ban: { kieu: 'khach', da: '#c78e62', da2: '#8a5b43', toc: '#2a211c', bong: '#54463c', moi: '#6a3328', ao: '#9a5a48', ao2: '#6e3d30', quan: '#30363e', be: .8, tayDai: 0 },
   totruong: { kieu: 'thao', da: '#d9a57c', da2: '#a16f56', toc: '#3a2a22', bong: '#5f4a3e', moi: '#a5453c', ao: '#4f7488', ao2: '#365263', quan: '#2f3a4a', nu: 1, be: .8, tayDai: 1, nep: 1 },
-  letan: { kieu: 'mai', da: '#e4b68e', da2: '#b58262', toc: '#241a18', bong: '#4d3a34', moi: '#c0504a', ao: '#7c3f4c', ao2: '#5a2b37', quan: '#2b2430', nu: 1, be: .72, tayDai: 1 },
+  letan: { kieu: 'me', da: '#e4b68e', da2: '#b58262', toc: '#241a18', bong: '#4d3a34', moi: '#c0504a', ao: '#7c3f4c', ao2: '#5a2b37', quan: '#2b2430', nu: 1, be: .72, tayDai: 1 },
 };
 function dauNV(ai, { nhin = [0, .1], mi = .2, lo = 0, mieng = 0, noi: mm = 0, gio = 0, xoay = 0, mu = '', mohoi = 0, doi = 0 } = {}) {
   const c = NV[ai], id = 'e' + (_id++), mo = 1 - kep(mi), X = xoay * 26, nu = c.nu;

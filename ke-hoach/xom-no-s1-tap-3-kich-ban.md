@@ -63,9 +63,9 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 >
 > Tùng nhìn đôi tay Mai, đầu ngón tay còn vết kim. Anh đã định nói. Nhưng anh nghĩ tới bốn người trong văn phòng, tới câu Mai vừa nói trước mặt họ.
 >
-> Anh bảo, anh bị người ta lấy cắp thông tin. Mai thở ra, ôm lấy anh. Em biết mà.
->
 > Chỉ cần thêm một nhịp nữa thôi, có lẽ anh đã nói. Nhưng đúng lúc ấy, điện thoại rung trên chiếu. Tùng vội úp nó xuống, và câu nói thật trôi mất.
+>
+> Anh bảo Mai, anh bị người ta lấy cắp thông tin. Mai thở ra, ôm lấy anh. Em biết mà.
 >
 > Có câu nói dối đau vì bị phát hiện. Câu này đau vì được tin.
 

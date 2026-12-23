@@ -6,7 +6,7 @@ const font = [700, 800].flatMap(w => ur.map(([s, u]) => `@font-face{font-family:
 const micro = fs.readFileSync(G + '/assets/bia/FM93/micro.svg', 'utf8').replace(/<\/?svg[^>]*>/g, '').replace(/<!--.*?-->/g, '');
 (async () => {
   const tam = path.join(G, 'output', '_xom_no_code'); fs.mkdirSync(tam, { recursive: true });
-  const h = path.join(tam, 'a.html');
+  const h = path.join(tam, process.pid + '.html');
   fs.writeFileSync(h, `<meta charset=utf-8><style>${font}body{margin:0;background:#000;overflow:hidden}svg text{font-family:B}</style><div id=k></div><span style="font:700 9px B;position:absolute;top:-99px">Ầơđạ</span><span style="font:800 9px B;position:absolute;top:-99px">Ầơđạ</span><script>const MICRO=${JSON.stringify(micro)};const MOC=${fs.existsSync(canh.replace('.js', '_moc.json')) ? fs.readFileSync(canh.replace('.js', '_moc.json'), 'utf8') : 'null'};${['ve', 'nhan_vat', 'canh', 'canh2', 'chung', 'canh3', 'tap1_mau'].filter(f => !canh.endsWith(f + '.js')).map(f => fs.readFileSync(__dirname + '/' + f + '.js', 'utf8')).join('\n')}\n${fs.readFileSync(canh, 'utf8')}\nfunction dat(t){document.getElementById('k').innerHTML=(_id=0,khung(t))}</script>`);
   const br = await chromium.launch();
   const mo = async () => { const p = await br.newPage({ viewport: { width: 1920, height: 1080 } }); p.on('pageerror', e => { console.error(e.message); process.exit(1); }); await p.goto('file://' + h); await p.evaluate(() => document.fonts.ready); return p; };
@@ -14,5 +14,5 @@ const micro = fs.readFileSync(G + '/assets/bia/FM93/micro.svg', 'utf8').replace(
   else if (che === 'tieng') { const p = await mo(); fs.writeFileSync(a, JSON.stringify(await p.evaluate(() => tiengTap()))); }
   else { const fps = +(b || 24); fs.mkdirSync(a, { recursive: true }); const p0 = await mo(), N = Math.round(await p0.evaluate(() => HET) * fps); let i = Math.floor(+(process.env.TU || 0) * fps); const Z = Math.min(N, Math.ceil(+(process.env.DEN || 1e9) * fps));
     await Promise.all([p0, await mo(), await mo(), await mo()].map(async p => { while (i < Z) { const n = i++; await p.evaluate(t => dat(t), n / fps); await p.screenshot({ path: `${a}/${String(n).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 93 }); } })); console.log(N, 'khung'); }
-  await br.close();
+  await br.close(); fs.unlinkSync(h);
 })();

@@ -80,7 +80,7 @@ T[3]=("Điện thoại reo",[
 ("8. Được tin","Very intimate, painful. He almost confesses; a long hesitation; the lie is almost inaudible in feeling but still clear. The last sentence slow and hurt.",
 ["Tối đó Mai sang, mắt đỏ hoe. Cô kể chuyện ở xưởng, rồi chỉ hỏi một câu. Anh nói thật cho em biết đi.",
 "Tùng nhìn đôi tay Mai, đầu ngón tay còn vết kim. Anh đã định nói. Nhưng anh nghĩ tới bốn người trong văn phòng, tới câu Mai vừa nói trước mặt họ.",
-"Anh bảo, anh bị người ta lấy cắp thông tin. Mai thở ra, ôm lấy anh. Em biết mà.",
+"Anh bảo Mai, anh bị người ta lấy cắp thông tin. Mai thở ra, ôm lấy anh. Em biết mà.",
 "Có câu nói dối đau vì bị phát hiện. Câu này đau vì được tin."]),
 ("9. Bảy mươi lăm triệu","Weary, days blurring; numbers heavy; darkness and fear; the last sentence sudden and tense.",
 ["Hai tuần trôi qua như thế. Không vay thêm một đồng nào, chỉ tiền phạt thôi, bốn mươi triệu đã thành bảy mươi lăm triệu.",
@@ -154,7 +154,7 @@ T[5]=("Nói thật",[
 "Em không giận vì mất tiền. Tiền thì làm lại được. Em giận vì em đã đứng trước mặt bốn người ở xưởng mà nói, anh ấy không làm chuyện đó. Rồi tối về, anh để em ôm anh.",
 "Mai gom xấp thiệp lại, cất vào túi. Mình hoãn cưới đi anh. Cô không đóng sầm cửa. Cô khép lại rất nhẹ. Tiếng khép cửa ấy, Tùng nghe thấy suốt đêm."]),
 ("4. Người mặc sơ mi trắng","Feverish determination, then smooth, civil, dangerous calm of the lender; temptation at the end.",
-["Sáng hôm sau, trong đầu Tùng chỉ có một ý nghĩ. Phải có tám mươi triệu trả lại cho Mai, càng nhanh càng tốt.",
+["Sáng ra, trong đầu anh chỉ có một ý nghĩ. Phải có tám mươi triệu trả lại cho Mai, càng nhanh càng tốt.",
 "Một người quen chỉ cho anh một chỗ. Người đàn ông ngồi trong quán cà phê mặc sơ mi trắng, giọng nhỏ nhẹ, không một hình xăm. Anh ta đẩy sang một tờ giấy. Vay một trăm triệu. Mỗi ngày trả năm trăm nghìn tiền lãi. Giữ lại căn cước, và ghi địa chỉ nhà mẹ.",
 "Cây bút đã nằm trong tay Tùng. Chỉ cần ký, chiều nay anh có thể đặt tiền trước mặt Mai."]),
 ("5. Tính trước khi ký","Hesitation, then a slow clear awakening; numbers crisp and calm; the refusal simple and firm; the last sentence a great weight lifting.",
@@ -238,20 +238,20 @@ them(2,"10.",3,"Nếu ngày xe hỏng, anh hỏi Mai một câu, món nợ sẽ 
 # tập 3
 them(3,"4.",3,"Mỗi người chỉ bị làm phiền vài phút. Nhưng cộng hai trăm mười bốn người lại, cả cuộc sống của Tùng đã bị đem ra giữa chợ.")
 them(3,"5.",2,"Anh nhắn vào nhóm, bảo ảnh ghép đấy, em bị lấy cắp thông tin. Không ai trả lời. Bên dưới tin nhắn chỉ hiện một dòng, hai mươi sáu người đã xem.")
-them(3,"8.",3,"Chỉ cần thêm một nhịp nữa thôi, có lẽ anh đã nói. Nhưng đúng lúc ấy, điện thoại rung trên chiếu. Tùng vội úp nó xuống, và câu nói thật trôi mất.")
+them(3,"8.",2,"Chỉ cần thêm một nhịp nữa thôi, có lẽ anh đã nói. Nhưng đúng lúc ấy, điện thoại rung trên chiếu. Tùng vội úp nó xuống, và câu nói thật trôi mất.")
 them(3,"11.",2,"Nếu trả hết ngay đêm nay, sáng mai chị Thảo sẽ gọi anh quay lại. Mẹ sẽ ngủ yên. Không ai ở xưởng còn nhìn Mai như thế nữa. Mọi lý do đều nghe rất đúng.")
 them(3,"9.",2,"Mẹ anh ở quê không dám nghe điện thoại nữa. Có hôm bà để máy trong chum gạo, đậy nắp lại, cho khỏi nghe tiếng chuông.")
 # tập 4
-them(4,"1.",1,"Ngoài đồng tiền một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.")
+them(4,"1.",1,"Ngoài những tờ một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.")
 them(4,"3.",1,"Phía sau có một bà cụ chờ rút lương hưu. Bà cười, bảo cháu còn trẻ mà để dành giỏi quá. Tùng dạ một tiếng, không dám quay đầu lại.")
-them(4,"4.",2,"Tối đến, anh bật đèn phòng, lần đầu tiên sau nửa tháng. Mai sang chơi, thấy anh cười, cô cũng cười theo. Cô bảo, đấy, em nói mà, rồi họ cũng phải thôi. Tùng gật đầu.")
+them(4,"4.",3,"Tối đến, anh bật đèn phòng, lần đầu tiên sau nửa tháng. Mai sang chơi, thấy anh cười, cô cũng cười theo. Cô bảo, đấy, em nói mà, rồi họ cũng phải thôi. Tùng gật đầu.")
 them(4,"6.",1,"Anh gọi lại từng số. Số thì tắt máy, số thì không tồn tại. Có một lần đầu dây nhấc máy, và anh nghe thấy tiếng nhiều người cùng đang gọi điện, y như trong một văn phòng đông người. Rồi họ cúp.")
 them(4,"9.",2,"Hôm sau, cô khoe đã viết tới tên chị Thảo, chú Lâm, cả chị tổ trưởng ở xưởng. Cô hỏi, còn sót ai không anh? Tùng bảo, em viết thế là đủ rồi. Anh đếm thử. Hai trăm tấm, cho một đám cưới chưa có chỗ làm.")
 them(4,"10.",3,"Tối thứ sáu, Tùng đứng trước cửa phòng trọ của Mai. Đèn bên trong còn sáng, cô đang vừa viết thiệp vừa hát khe khẽ. Anh giơ tay định gõ cửa. Đứng mười phút, rồi anh hạ tay xuống, đi về.")
 # tập 5
 them(5,"2.",2,"Có những tin cô đọc hai lần. Có tin cô dừng lại, nhìn ngày tháng, rồi nhớ ra hôm đó hai đứa đang làm gì. Hôm đi xem nhẫn. Hôm cô gắp cho anh miếng thịt cuối cùng.")
 them(5,"3.",2,"Tùng nói, anh sợ em lo. Mai lắc đầu. Anh không sợ em lo. Anh sợ em biết anh cần giúp. Hai cái đó khác nhau.")
-them(5,"4.",1,"Anh không ngủ được một phút nào. Trời chưa sáng đã dắt xe ra khỏi ngõ, mà không biết mình sẽ đi đâu.")
+them(5,"4.",0,"Đêm ấy, Tùng không ngủ được phút nào. Trời chưa sáng đã dắt xe ra khỏi ngõ, mà không biết mình sẽ đi đâu.")
 them(5,"5.",4,"Người đàn ông vẫn cười. Anh ta bảo, lúc nào cần thì cứ gọi, cửa bên anh luôn mở. Tùng đứng dậy, trả tiền ly cà phê của mình, và xé mảnh giấy ghi số điện thoại ấy.")
 them(5,"7.",3,"Tùng hỏi, mẹ có xấu hổ vì con không? Bà nghĩ một lát. Có chứ. Nhưng xấu hổ thì vài hôm là hết. Con mà có làm sao, mẹ biết sống thế nào.")
 them(5,"8.",2,"Tùng nhìn hai cột số nằm cạnh nhau. Tám mươi mốt triệu. Gần đúng bằng số tiền trong cái túi vải của Mai.")

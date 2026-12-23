@@ -35,9 +35,9 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 > Mai gom xấp thiệp lại, cất vào túi. Mình hoãn cưới đi anh. Cô không đóng sầm cửa. Cô khép lại rất nhẹ. Tiếng khép cửa ấy, Tùng nghe thấy suốt đêm.
 
 ### 4. Người mặc sơ mi trắng
-> Sáng hôm sau, trong đầu Tùng chỉ có một ý nghĩ. Phải có tám mươi triệu trả lại cho Mai, càng nhanh càng tốt.
+> Đêm ấy, Tùng không ngủ được phút nào. Trời chưa sáng đã dắt xe ra khỏi ngõ, mà không biết mình sẽ đi đâu.
 >
-> Anh không ngủ được một phút nào. Trời chưa sáng đã dắt xe ra khỏi ngõ, mà không biết mình sẽ đi đâu.
+> Sáng ra, trong đầu anh chỉ có một ý nghĩ. Phải có tám mươi triệu trả lại cho Mai, càng nhanh càng tốt.
 >
 > Một người quen chỉ cho anh một chỗ. Người đàn ông ngồi trong quán cà phê mặc sơ mi trắng, giọng nhỏ nhẹ, không một hình xăm. Anh ta đẩy sang một tờ giấy. Vay một trăm triệu. Mỗi ngày trả năm trăm nghìn tiền lãi. Giữ lại căn cước, và ghi địa chỉ nhà mẹ.
 >

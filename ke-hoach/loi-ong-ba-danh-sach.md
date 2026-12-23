@@ -65,6 +65,15 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 52. Nón lá: mười sáu vành tre của mẹ **ĐÃ DỰNG (tập 78 nón lá của mẹ, chờ duyệt video)**
 53. Diều sáo: con diều biết hát **ĐÃ DỰNG (tập 79 diều sáo, chờ duyệt video)**
 54. Bánh tro: gạo trắng ngâm nước tro **ĐÃ DỰNG (tập 80 bánh tro, chờ duyệt video)**
+55. Ăn chân gà thì run tay (tập 84)
+56. Đi thi kiêng trứng, kiêng chuối (tập 85)
+57. Tắc kè kêu, cả nhà đếm (tập 90)
+58. Hắt hơi là có người nhắc (tập 81)
+59. Nháy mắt là điềm gì (tập 82)
+60. Chim én làm tổ trong nhà (tập 89)
+61. Ăn cá đừng lật (tập 87)
+62. Xới cơm phải hai muôi (tập 86)
+63. Mơ rụng răng (tập 83)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 

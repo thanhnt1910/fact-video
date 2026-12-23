@@ -1,0 +1,1 @@
+NOW=2.05;tia('#ffe0b0','#e2602a',540,1100,.42);man('bin',{x:280,y:1660,s:1.9,f:1,eye:'wide',mouth:'o',tay:1,armsFront:1,hf:[110,-210],hb:[-50,-120]});cgM(740,1270,2.0,{eye:'open',mouth:'big',tay:1,r:.1});pop('ĂN CHÂN GÀ',9,0,540,250,170,'#fff',-.03);pop('LÀ RUN TAY?',9,0,540,410,170,'#ffd23c',-.03);

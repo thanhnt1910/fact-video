@@ -1,0 +1,1 @@
+NOW=2.05;tia('#ffe6ea','#f29aa8',540,1100,.42);man('bin',{x:270,y:1640,s:1.95,f:1,lean:-.08,eye:'wide',mouth:'big',tay:1,hf:[70,-250],hb:[-80,-240],sweat:1});lonT(760,1390,1.8,{eye:'open',mouth:'smile',lx:-.8,no:1});pop('MAI ĐI ĐỤNG LỢN',9,0,540,250,140,'#fff',-.03);pop('CÓ ĐAU KHÔNG BỐ?',9,0,540,398,140,'#ffd23c',-.03);

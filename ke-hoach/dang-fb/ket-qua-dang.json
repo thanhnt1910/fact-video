@@ -1,15 +1,858 @@
 {
  "bai_dang_hen_gio": {
-  "loi": "(#200) User does not have sufficient administrative permission for this action on this page. If the page business requires Two Factor Authentication, the user also needs to enable Two Factor Authentication."
+  "data": []
  },
  "reels": {
-  "data": []
+  "data": [
+   {
+    "id": "2211566086106155",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T09:37:43+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T14:00:24+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T12:00:44+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T05:00:45+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T12:02:12+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T05:00:46+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T12:00:48+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T05:01:08+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   },
+   {
+    "id": "2995055777530036",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-19T12:00:43+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T09:58:20+0000"
+   },
+   {
+    "id": "1893328742086878",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-19T05:00:53+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-17T23:21:44+0000"
+   }
+  ]
  },
  "video_chua_dang": {
-  "data": []
+  "data": [
+   {
+    "id": "2211566086106155",
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   },
+   {
+    "id": "2995055777530036",
+    "published": true,
+    "created_time": "2026-12-19T09:58:20+0000"
+   },
+   {
+    "id": "1893328742086878",
+    "published": true,
+    "created_time": "2026-12-17T23:21:44+0000"
+   }
+  ]
  },
  "tat_ca_video": {
-  "data": []
+  "data": [
+   {
+    "id": "2211566086106155",
+    "description": "Trời đang nắng, sao bà bắt thu thóc ngay?\n\nBin tưởng kiến trộm gạo, còn bà nhìn hàng kiến tha trứng lên cột nhà rồi gọi cả nhà thu thóc. Kinh nghiệm nhìn trời, nhìn cây, nhìn con vật của ông bà ngày xưa.\n\n#nepxua #ongbadan #kinhnghiemdangian #cadaotucngu #chuyenngayxua",
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "description": "Than còn đỏ, sao bà lại đem chôn?\n#nepxua #ongbadan #bepcui #chuyenngayxua #kyuclangque",
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "description": "Ví mới mà trống không thì ông bà dặn đừng để vậy. Lý do dân gian là gì, và lẽ đời thường ra sao? Nhà bạn ông bà dặn gì về chuyện tiền bạc?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "description": "Đựng gạo bằng thùng nhựa nhà sẽ nghèo? Vì sao ông bà dặn vậy?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "description": "Nửa đêm chó tru, vì sao ông bà dặn đừng chạy ra sân?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "description": "Vì sao người xưa dặn đừng phơi áo ngoài sân qua đêm?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "description": "Nửa đêm nghe ai gọi tên, vì sao người xưa dặn đừng vội dạ?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "description": "Bị ma dắt giữa đêm, người xưa dặn gì? Vì sao người ta đi mãi không ra?\n#nepxua #ongbadan #viral",
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   },
+   {
+    "id": "2995055777530036",
+    "description": "Đi đêm đừng xức nước hoa, vì sao người xưa dặn vậy?\n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-19T09:58:20+0000"
+   },
+   {
+    "id": "1893328742086878",
+    "description": "Vì sao ông bà dặn đừng cắt móng tay ban đêm?\n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-17T23:21:44+0000"
+   },
+   {
+    "id": "2442163506539129",
+    "description": "Vì sao người xưa đặt tên con xấu cho dễ nuôi?\n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-17T23:19:31+0000"
+   },
+   {
+    "id": "2034339530874308",
+    "description": "Vì sao người xưa dặn đừng huýt sáo ban đêm? \n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-17T23:18:01+0000"
+   },
+   {
+    "id": "1479922270300905",
+    "description": "Đốt vàng mã bắt đầu từ đâu?\n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-17T11:15:27+0000"
+   },
+   {
+    "id": "2066225653895337",
+    "description": "Vì sao người Việt thờ tổ tiên? \n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-17T05:03:51+0000"
+   },
+   {
+    "id": "1750040886530222",
+    "description": "Mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? Mẹo cộng số ai cũng thử được\n#nepxua #viral",
+    "published": true,
+    "created_time": "2026-12-16T11:53:40+0000"
+   },
+   {
+    "id": "1181571387701789",
+    "description": "Vì sao ông Táo về trời bằng cá chép, mà không phải ngựa?\n#nepxua #phongtuc #viral",
+    "published": true,
+    "created_time": "2026-12-16T04:49:51+0000"
+   },
+   {
+    "id": "1255959667380536",
+    "description": "Vì sao Tết phải chờ người xông đất?\n#nepxua #phongtuc",
+    "published": true,
+    "created_time": "2026-12-14T16:36:55+0000"
+   },
+   {
+    "id": "2185319018766649",
+    "description": "Gương trong nhà: 6 chỗ tối kỵ không nên đặt gương\n#nepxua #phongtuc #phongthuy",
+    "published": true,
+    "created_time": "2026-12-14T16:34:28+0000"
+   },
+   {
+    "id": "1711892840680776",
+    "description": "Vì sao Tết kiêng quét nhà? Chuyện cái chổi được nghỉ ba ngày\n#nepxua #phongtuc #viral",
+    "published": true,
+    "created_time": "2026-12-14T10:15:28+0000"
+   },
+   {
+    "id": "1159785230106735",
+    "description": "Bàng Thống hiến liên hoàn kế: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-12T15:47:32+0000"
+   },
+   {
+    "id": "2440806443421300",
+    "description": "Quan Vũ tha Tào Tháo ở Hoa Dung: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-12T15:47:00+0000"
+   },
+   {
+    "id": "1144250041816358",
+    "description": "Tào Xung cân voi: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-12T15:46:22+0000"
+   },
+   {
+    "id": "1691336865965433",
+    "description": "Gia Cát Lượng mắng chết Vương Lãng ngoài trận: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-11T16:26:18+0000"
+   },
+   {
+    "id": "1611528647606571",
+    "description": "Quan Vũ cạo xương chữa độc, Hoa Đà chữa trị: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-11T16:25:25+0000"
+   },
+   {
+    "id": "1144547541675015",
+    "description": "Triệu Vân một ngựa xông qua trăm vạn quân cứu A Đẩu: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-11T16:23:41+0000"
+   },
+   {
+    "id": "3767470823399812",
+    "description": "Gia Cát Lượng bảy lần bắt, bảy lần tha Mạnh Hoạch: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-10T14:10:39+0000"
+   },
+   {
+    "id": "3053487931703339",
+    "description": "Gia Cát Lượng lập đàn mượn gió đông ở Xích Bích: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-10T14:08:22+0000"
+   },
+   {
+    "id": "1831065974609617",
+    "description": "Quan Vũ qua năm ải chém sáu tướng: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-10T14:07:14+0000"
+   },
+   {
+    "id": "1032910379860544",
+    "description": "Tào Tháo giết nhà Lã Bá Xa: “thà ta phụ người”: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-09T16:04:56+0000"
+   },
+   {
+    "id": "1142217368530815",
+    "description": "Trương Phi một mình quát lui quân Tào ở cầu Trường Bản: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-09T16:03:38+0000"
+   },
+   {
+    "id": "1519256613386059",
+    "description": "Lưu Bị, Quan Vũ, Trương Phi kết nghĩa vườn đào: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-09T16:02:25+0000"
+   },
+   {
+    "id": "2342430569633891",
+    "description": "Lưu Bị ba lần đến nhà tranh mời Gia Cát Lượng: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-08T23:21:37+0000"
+   },
+   {
+    "id": "1709428100768496",
+    "description": "Gia Cát Lượng chọc tức Chu Du đến chết: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-08T23:20:17+0000"
+   },
+   {
+    "id": "1166800492666121",
+    "description": "Điêu Thuyền và mỹ nhân kế chia rẽ Đổng Trác, Lữ Bố: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-08T23:18:13+0000"
+   },
+   {
+    "id": "1492134059727722",
+    "description": "Quan Vũ hâm rượu chém Hoa Hùng: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-08T12:17:27+0000"
+   },
+   {
+    "id": "4411827965695531",
+    "description": "Thuyền cỏ mượn tên của Gia Cát Lượng: có thật không?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-07T16:46:59+0000"
+   },
+   {
+    "id": "1536644048326911",
+    "description": "Cảnh nổi tiếng nhất Tam Quốc chưa từng xảy ra? Phương án 3: Người thật sự mở cổng thành dọa địch\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-07T16:45:18+0000"
+   },
+   {
+    "id": "1198104649450545",
+    "description": "Mộ Thành Cát Tư Hãn nằm ở đâu? | Hồ sơ bí ẩn thế giới #9",
+    "published": true,
+    "created_time": "2026-12-06T15:02:04+0000"
+   },
+   {
+    "id": "2643423272772031",
+    "description": "Đạo quân 50.000 người của Cambyses biến mất ở đâu? | Hồ sơ bí ẩn thế giới #8\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-06T15:00:35+0000"
+   },
+   {
+    "id": "1790973505538854",
+    "description": "Kiến Văn đế đã đi đâu sau năm 1402? | Hồ sơ bí ẩn thế giới #7\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-06T09:04:56+0000"
+   },
+   {
+    "id": "2335411853976236",
+    "description": "Alexander Đại đế chết vì bệnh hay bị đầu độc? | Hồ sơ bí ẩn thế giới #5\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-05T01:09:04+0000"
+   },
+   {
+    "id": "1430690988815490",
+    "description": "Quân đoàn IX La Mã biến mất ở đâu? Điều có thật mỏng hơn truyền thuyết\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-02T16:05:53+0000"
+   },
+   {
+    "id": "2718950358563346",
+    "description": "Roanoke: hơn 100 người biến mất, chỉ để lại một chữ khắc trên cột gỗ\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-02T16:00:53+0000"
+   },
+   {
+    "id": "1179453327863513",
+    "description": "Hai cậu bé trong Tháp London năm 1483 đã chết thế nào? | Hồ sơ bí ẩn thế giới\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-12-01T17:04:09+0000"
+   },
+   {
+    "id": "1987481812662002",
+    "description": "Vì sao Mitsuhide phản Nobunaga? Hồ sơ vụ án 1582\n#hosobiantg #lichsunhatban #bianlichsu #nguoigacsu",
+    "published": true,
+    "created_time": "2026-12-01T12:31:05+0000"
+   },
+   {
+    "id": "1147252981561273",
+    "description": "Nhà Hồ thắng trận đầu, sao vẫn mất nước?\n#NguoiGacSu #LichSuViet #NhaHo #HoQuyLy #NhaMinh",
+    "published": true,
+    "created_time": "2026-11-30T13:04:31+0000"
+   },
+   {
+    "id": "1497192592377323",
+    "description": "Mười mâm vàng, một lời nói dối và gần hai mươi năm khói lửa | Chế Bồng Nga\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-29T10:56:44+0000"
+   },
+   {
+    "id": "1691891165729935",
+    "description": "Dọa đuổi vua lên trời xuống nước, rồi bị bắt sống ở Bạch Đằng | Ô Mã Nhi năm 1288\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-26T12:53:02+0000"
+   },
+   {
+    "id": "1147242544860146",
+    "description": "Mang theo cả đoàn thuyền lương, quân Nguyên vẫn phải rút vì thiếu lương | Trần Khánh Dư ở Vân Đồn\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-26T12:49:52+0000"
+   },
+   {
+    "id": "1127763123202731",
+    "description": "Hoàng tử nhà Nguyên phải chui vào ống đồng mà trốn về nước | Hàm Tử, Chương Dương, Tây Kết năm 1285\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-25T07:32:59+0000"
+   },
+   {
+    "id": "1039738925807846",
+    "description": "Bị bắt là chết, vì sao lính nhà Trần vẫn xăm hai chữ này lên tay? | Sát Thát và Đỗ Khắc Chung năm 1285\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-25T07:31:15+0000"
+   },
+   {
+    "id": "2569475700222639",
+    "description": "Vị tướng gan nhất trận lại khuyên vua rút chạy | Lê Phụ Trần và trận Bình Lệ Nguyên năm 1257\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-25T07:29:56+0000"
+   },
+   {
+    "id": "1659375522229413",
+    "description": "Đinh Bộ Lĩnh và Hoa Lư 944–968\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-23T15:12:05+0000"
+   },
+   {
+    "id": "1703540964445513",
+    "description": "Được giao quân đi đánh trận, ông quay về đánh chính người giao quân | Dương Thanh năm 819\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-23T02:58:08+0000"
+   },
+   {
+    "id": "1814380756372142",
+    "description": "Người dân không gọi ông là vua, họ gọi ông là cha mẹ | Phùng Hưng và danh hiệu Bố Cái Đại Vương\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-22T03:11:04+0000"
+   },
+   {
+    "id": "1495938069264092",
+    "description": "Quê hương gọi ông là vua Đen, sử nhà Lê gọi ông là tướng giặc | Mai Thúc Loan năm 722\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-22T03:07:12+0000"
+   },
+   {
+    "id": "2650077968777083",
+    "description": "Câu nói nổi tiếng nhất của Bà Triệu không có trong bộ sử nào | Bà Triệu năm 248\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-22T03:04:12+0000"
+   },
+   {
+    "id": "29150409764579867",
+    "description": "Con ngựa đồng đúc từ trống của người Lạc Việt | Hai Bà Trưng và Mã Viện",
+    "published": true,
+    "created_time": "2026-11-21T09:20:31+0000"
+   },
+   {
+    "id": "2406907480076940",
+    "description": "Thứ đã cứu Lý Bí cũng là thứ khép lại đời ông? | Lý Nam Đế và nước Vạn Xuân\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-20T15:04:50+0000"
+   },
+   {
+    "id": "1839405023852302",
+    "description": "Vua đầm đêm: Triệu Quang Phục và đầm Dạ Trạch\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-19T15:21:28+0000"
+   },
+   {
+    "id": "1450985346699265",
+    "description": "Chiếm nước Việt dễ như bẻ cành khô.\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-18T14:57:36+0000"
+   },
+   {
+    "id": "2396113847783770",
+    "description": "Vì sao đội quân yếu hơn lại đánh tan chiến thuyền của quân Nam Hán?\n#nguoigacsu #lichsu #ngoquyen",
+    "published": true,
+    "created_time": "2026-11-17T15:07:32+0000"
+   },
+   {
+    "id": "1143366355211984",
+    "description": "Thái Nguyên: Bắc Kạn tách ra từ Thái Nguyên năm 1900, rồi hai lần gộp lại (Bắc Thái 1965, sáp nhập 2025)\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:30:51+0000"
+   },
+   {
+    "id": "1672708867864320",
+    "description": "Hà Tĩnh: hai lần nhập vào Nghệ An (năm 1853 và 1976), hai lần tách ra thành tỉnh riêng\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:29:16+0000"
+   },
+   {
+    "id": "1276742484656783",
+    "description": "Quảng Trị: nghĩa của tên, và ba lần Quảng Trị gộp chung một tỉnh với Quảng Bình\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:27:05+0000"
+   },
+   {
+    "id": "1769081827499751",
+    "description": "Đồng Nai: từ tên dân gian của vùng đất phía Nam, qua tên tỉnh Biên Hòa, đến thành phố trực thuộc Trung ương\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:19:40+0000"
+   },
+   {
+    "id": "1659289039020040",
+    "description": "Cà Mau: tên gốc Khmer nghĩa là nước đen, hai lần bị đổi thành An Xuyên và Minh Hải rồi quay về\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:16:46+0000"
+   },
+   {
+    "id": "1170664212212195",
+    "description": "Lạng Sơn: hai cái tên Lạng Giang (chữ sông) và Lạng Sơn (chữ núi), và vì sao tên Lạng Sơn ở lại\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:14:18+0000"
+   },
+   {
+    "id": "1131123243004461",
+    "description": "Điện Biên: thị xã Lai Châu từng nằm trong tỉnh Điện Biên, hai cái tên đã đổi chỗ cho nhau\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T16:09:58+0000"
+   },
+   {
+    "id": "1457273995743272",
+    "description": "Điện Biên: thị xã Lai Châu từng nằm trong tỉnh Điện Biên, hai cái tên đã đổi chỗ cho nhau\n#nguoigacsu #lichsu #viral",
+    "published": false,
+    "created_time": "2026-11-16T16:05:14+0000"
+   },
+   {
+    "id": "1138455578992394",
+    "description": "An Giang: vì sao tỉnh An Giang sau sáp nhập 2025 lại đặt trụ sở ở Rạch Giá\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T15:58:44+0000"
+   },
+   {
+    "id": "1442908730768590",
+    "description": "Bắc Ninh: vì sao tỉnh Bắc Ninh sau sáp nhập 2025 lại đặt trụ sở ở Bắc Giang\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T15:55:03+0000"
+   },
+   {
+    "id": "1883322463005084",
+    "description": "Ninh Bình: vùng đất từng là “phần ngoài” của Thanh Hóa, nay là tên chung của Ninh Bình, Nam Định, Hà Nam\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-16T15:39:23+0000"
+   },
+   {
+    "id": "1164774409236019",
+    "description": "Lâm Đồng: gần 20 năm Đà Lạt không thuộc Lâm Đồng, và tên tỉnh ghép từ Lâm Viên với Đồng Nai Thượng\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T13:36:04+0000"
+   },
+   {
+    "id": "1135872528927557",
+    "description": "Khánh Hòa: ba cái tên cũ trước khi thành Khánh Hòa, và lời chúc nằm trong tên mới\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T13:33:21+0000"
+   },
+   {
+    "id": "1942050900511944",
+    "description": "Quảng Ninh: tên ghép từ khu Hồng Quảng và tỉnh Hải Ninh, do Bác Hồ gợi ý năm 1963\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T13:32:32+0000"
+   },
+   {
+    "id": "1114859351327318",
+    "description": "Nghệ An: vì sao Hà Tĩnh cũng được gọi là xứ Nghệ, khi hai tỉnh từng là một trấn Nghệ An\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T13:31:17+0000"
+   },
+   {
+    "id": "1798014578171944",
+    "description": "Thanh Hóa: tên từng bị đổi thành Thanh Hoa gần 400 năm, rồi lấy lại vì kiêng tên mẹ một vị vua\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T11:57:10+0000"
+   },
+   {
+    "id": "1658477362623329",
+    "description": "Cần Thơ: tên thành phố nghĩa là sông của đàn và thơ, hay bắt nguồn từ tên cá sặc?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T07:49:16+0000"
+   },
+   {
+    "id": "988033120534678",
+    "description": "Hải Phòng: từ một góc nhỏ của tỉnh Hải Dương thành thành phố nay gồm cả Hải Dương\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T04:45:58+0000"
+   },
+   {
+    "id": "1152541141066017",
+    "description": "Đà Nẵng: thành phố từng mang tên Tây Tourane hơn 60 năm, còn tên Đà Nẵng có gốc tiếng Chăm\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-14T01:45:42+0000"
+   },
+   {
+    "id": "2326385701482390",
+    "description": "Huế: vùng đất từng là sính lễ cưới công chúa Huyền Trân\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-13T12:00:33+0000"
+   },
+   {
+    "id": "1182567157436343",
+    "description": "TP Hồ Chí Minh: tên Sài Gòn xưa vốn gọi vùng Chợ Lớn, người Pháp chuyển nó sang khu Bến Nghé\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-13T04:50:40+0000"
+   },
+   {
+    "id": "1852260295970476",
+    "description": "Hà Nội: tên do ai đặt, nghĩa là gì?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-12T13:53:46+0000"
+   },
+   {
+    "id": "1122940253999281",
+    "description": "Cây cầu trên tờ 20.000 đồng có mái che và có cả một ngôi chùa\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T14:56:16+0000"
+   },
+   {
+    "id": "1456043329829097",
+    "description": "Con trai Hồ Quý Ly chế súng thần cơ, rồi làm quan lớn nhà Minh\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T14:52:12+0000"
+   },
+   {
+    "id": "906544729117647",
+    "description": "Tượng Nữ thần Tự do ban đầu là quà kỷ niệm 100 năm nước Mỹ độc lập\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T14:49:33+0000"
+   },
+   {
+    "id": "974914458574297",
+    "description": "Dấu $ có từ trước cả đồng đô la của Mỹ, nhưng ai vẽ ra nó?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T14:47:23+0000"
+   },
+   {
+    "id": "2064376864213111",
+    "description": "Chín chiếc đỉnh đồng ở Huế khắc cả non sông nước Việt\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T14:43:46+0000"
+   },
+   {
+    "id": "1408349567724604",
+    "description": "82 tấm bia đá khắc tên hơn một nghìn người đỗ tiến sĩ\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T05:08:50+0000"
+   },
+   {
+    "id": "1895046448169057",
+    "description": "Đào xuống giữa Hà Nội, gặp dấu tích của 13 thế kỷ\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-10T04:47:33+0000"
+   },
+   {
+    "id": "1872890764131614",
+    "description": "Bãi cọc Bạch Đằng: cách đánh giặc bằng thủy triều từ năm 938\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-09T09:11:57+0000"
+   },
+   {
+    "id": "3232416543632692",
+    "description": "Thành Cổ Loa: vì sao người xưa đắp tới ba vòng thành?\n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-09T04:09:31+0000"
+   },
+   {
+    "id": "2532553473938855",
+    "description": "Trống đồng Đông Sơn: vì sao trên mặt trống có 36 con chim?\n#nguoigacsu #viral #trongdong",
+    "published": true,
+    "created_time": "2026-11-08T10:54:31+0000"
+   },
+   {
+    "id": "1133291779439103",
+    "description": "Tên nước Việt Nam suýt là \"Nam Việt\"? \n#nguoigacsu #lichsu #viral",
+    "published": true,
+    "created_time": "2026-11-08T05:11:29+0000"
+   },
+   {
+    "id": "1895860728386789",
+    "description": "Chữ quốc ngữ ra đời như thế nào? Ai xứng đáng được ghi công?\n#NgườiGácSử #BíMậtBiểuTượng #ChữQuốcNgữ #AlexandredeRhodes #FranciscodePina #LịchSửViệtNam",
+    "published": true,
+    "created_time": "2026-11-07T09:58:34+0000"
+   },
+   {
+    "id": "1865720268114640",
+    "description": "Vì sao kinh đô mang tên Thăng Long?\n#NguoiGacSu #ThangLong #LyThaiTo #ChieuDoiDo #LichSuVietNam #BiMatBieuTuong",
+    "published": true,
+    "created_time": "2026-11-07T04:55:39+0000"
+   },
+   {
+    "id": "1608097100998023",
+    "description": "Tập 01: Chuyện cai trị ngàn năm - Chín quận rồi sao?\n#nguoigacsu #lichsu #lichsuvietnam #chinhsu",
+    "published": true,
+    "created_time": "2026-11-06T09:58:49+0000"
+   },
+   {
+    "id": "1625693015710219",
+    "description": "Chu Du có thật sự bị Gia Cát Lượng chọc tức đến chết?\n#NgườiGácSử #ChuDu #GiaCátLượng #TamQuốc #XíchBích #LịchSử #ChínhSửvsTiểuThuyết",
+    "published": true,
+    "created_time": "2026-11-05T12:04:25+0000"
+   },
+   {
+    "id": "1432230718977377",
+    "description": "Vì sao cả ngàn năm người ta ghét Tào Tháo? | Tam Quốc theo chính sử\n#nguoigacsu #tamquoc #taothao #lichsu #chinhsu #chinhthong #tamquocdiennghia",
+    "published": true,
+    "created_time": "2026-11-03T11:17:41+0000"
+   }
+  ]
  },
  "video": {
   "loi": "Unsupported get request. Object with ID '1178732831309049' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"

@@ -112,7 +112,9 @@ def xom_no_tap(spec):
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-tap:"):
-        return xom_no_tap(sys.argv[1][11:])
+        for tap in sys.argv[1][11:].split(";"):                          # nhiều tập cách nhau dấu ;
+            xom_no_tap(tap)
+        return
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-cx:"):   # bản kể có cảm xúc
         return xom_no([v.strip() for v in sys.argv[1][10:].split(",") if v.strip()], cam_xuc=True)
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no:"):

@@ -1,11 +1,13 @@
 """Trộn âm thanh tập 1: giọng đọc + tiếng động (nhạc nền chỉ khi chọn kiểu), tất cả tự tạo bằng code (không vướng bản quyền).
-python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> [độ dài giây=441] [piano|day|khong]"""
-import subprocess, sys
+python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> [độ dài giây=441] [piano|day|khong]      (tập 1, mốc ghi sẵn)
+python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> <tapN_tieng.json>                          (từ tập 2, mốc do "dung.js <tapN.js> tieng" suy ra từ cảnh)"""
+import json, subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000
 rng = np.random.default_rng(93)
-giong, ra, DAI = sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 441
+TAP = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3].endswith('.json') else None
+giong, ra, DAI = sys.argv[1], sys.argv[2], TAP['dai'] if TAP else float(sys.argv[3]) if len(sys.argv) > 3 else 441
 N = int(DAI * SR)
 v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", giong, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout, np.float32)
 v = np.pad(v[:N], (0, max(0, N - len(v)))).astype(np.float64)
@@ -57,9 +59,13 @@ def chim(n):
     return x + .05 * loc(rng.standard_normal(n), 200, 900)
 
 
-for a, b, h, g in ((0, 38, de, -45), (169, 208, de, -46), (226, 231, de, -47), (240, 247, de, -47), (252, 260, de, -47), (304, 320, de, -47), (371.8, 377.2, de, -45), (384, 396, de, -49), (403, 404.8, de, -46), (416, 419, de, -47), (427.9, 431.5, de, -48),
+NEN1 = ((0, 38, de, -45), (169, 208, de, -46), (226, 231, de, -47), (240, 247, de, -47), (252, 260, de, -47), (304, 320, de, -47), (371.8, 377.2, de, -45), (384, 396, de, -49), (403, 404.8, de, -46), (416, 419, de, -47), (427.9, 431.5, de, -48),
                    (38, 44.4, chim, -44), (44.4, 59.4, pho, -40), (44.4, 48.2, may_no(62), -42), (52.2, 59.4, may_no(58), -42), (62, 67.1, may_khau, -41), (147.8, 154.8, may_khau, -45), (86.2, 87.9, may_no(66), -40), (86.2, 102.3, pho, -42), (89.3, 100.4, ve, -46),
-                   (130.5, 135, pho, -41), (132.6, 135, may_no(70), -41), (140.8, 147, pho, -43), (326.2, 332.2, may_no(48), -42), (335.6, 341.5, may_no(74), -39), (335.6, 341.5, pho, -41), (349.1, 354, mua, -34), (354, 357.8, pho, -44), (366, 371.8, may_no(56), -43), (404.8, 410.5, chim, -42)):
+                   (130.5, 135, pho, -41), (132.6, 135, may_no(70), -41), (140.8, 147, pho, -43), (326.2, 332.2, may_no(48), -42), (335.6, 341.5, may_no(74), -39), (335.6, 341.5, pho, -41), (349.1, 354, mua, -34), (354, 357.8, pho, -44), (366, 371.8, may_no(56), -43), (404.8, 410.5, chim, -42))
+if TAP:                                                                      # mốc suy ra từ cảnh
+    LOAI = {'de': de, 'pho': pho, 've': ve, 'mua': mua, 'chim': chim, 'may_khau': may_khau}
+    NEN1 = [(a, b, may_no(float(h[2:])) if h.startswith('xe') else LOAI[h], g) for a, b, h, g in TAP['nen']]
+for a, b, h, g in NEN1:
     nen_doan(a, b, h, g, min(.8, (b - a) / 4))
 
 
@@ -74,16 +80,34 @@ def vut(t, g=-28): n = int(.6 * SR); tt = np.linspace(0, 1, n); dat(dong, t, loc
 def bup(t, f=620, g=-26): n = int(.12 * SR); tt = np.arange(n) / SR; dat(dong, t, np.sin(2 * np.pi * (f * tt + 1800 * tt ** 2)) * np.exp(-tt * 28), db(g))
 
 
-ting(14.3); tram(19.8, -19); rung(242.0); ting(243.2, -24); rung(377.0); rung(390.95, 1); ting(401.62, -30); tram(401.7, -12); tram(432.3, -13, 40)
-for x in (6.7, 8.6, 110.2, 249.9, 274.0, 284.7, 287.9, 291.8, 359.4, 363.5): bup(x, 420, -27)
-for x in (183.0, 183.6, 184.2, 184.7, 190.4, 191.6, 192.8, 193.8, 216.3, 264.2, 265.3, 266.2, 267.8, 308.8, 312.0, 312.9, 378.4, 381.4, 424.8, 425.7): bup(x)
-for x in (147.05, 211.0, 213.2, 215.6, 231.0, 432.25): cham(x)
-for i in range(18): cham(35.0 + i * .072, -36)
-for i in range(10): cham(213.7 + i * .143, -34)
-for x in (210.5, 212.6): cham(x, -20); cham(x + .07, -22)
-vut(420.6); vut(301.9, -30); tram(302.0, -22, 60); vut(237.4, -30)
-for i in range(6): t0 = 89.6 + i * 1.05; n = int(.3 * SR); tt = np.arange(n) / SR; dat(dong, t0 + .12, loc(rng.standard_normal(n), 80, 900) * np.exp(-tt * 9) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 24 * tt))), db(-24))
-for i in range(4): cham(253 + i * 1.6, -40)
+def coi(t, g=-17): n = int(1.3 * SR); tt = np.arange(n) / SR; dat(dong, t, loc(sum(np.sign(np.sin(2 * np.pi * f * tt)) for f in (277, 349, 415)), 200, 1500) * vien(n, .03, .25) * .5, db(g))
+def go_cua(t, k=3):
+    for i in range(k): n = int(.18 * SR); tt = np.arange(n) / SR; dat(dong, t + i * .34, (np.sin(2 * np.pi * 120 * tt) + .5 * loc(rng.standard_normal(n), 200, 1200)) * np.exp(-tt * 34), db(-15))
+def chuong_dt(t, k=2):
+    for i in range(k): n = int(.9 * SR); tt = np.arange(n) / SR; dat(dong, t + i * 1.5, (np.sin(2 * np.pi * 620 * tt) + np.sin(2 * np.pi * 780 * tt)) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 18 * tt))) * vien(n, .01, .08), db(-31))
+def tut(t, k=3):
+    for i in range(k): n = int(.5 * SR); tt = np.arange(n) / SR; dat(dong, t + i * 1.0, np.sin(2 * np.pi * 425 * tt) * vien(n, .01, .02), db(-30))
+def tim_dap(t, k=5):
+    for i in range(k):
+        for q, f, h in ((0, 52, -16), (.26, 47, -19)): n = int(.3 * SR); tt = np.arange(n) / SR; dat(dong, t + i * .8 + q, np.sin(2 * np.pi * f * tt) * np.exp(-tt * 16), db(h))
+def khep_cua(t): n = int(.5 * SR); tt = np.arange(n) / SR; dat(dong, t, loc(rng.standard_normal(n), 60, 700) * np.exp(-tt * 18), db(-19)); cham(t + .16, -24)
+def sot_giay(t): n = int(.5 * SR); tt = np.linspace(0, 1, n); dat(dong, t, loc(rng.standard_normal(n), 1800, 7000) * np.sin(np.pi * tt) ** 2 * (.6 + .4 * np.sin(60 * tt)), db(-32))
+
+
+if TAP:
+    DONG = dict(ting=ting, rung=rung, cham=cham, tram=tram, vut=vut, bup=bup, coi=coi, go_cua=go_cua, chuong_dt=chuong_dt, tut=tut, tim_dap=tim_dap, khep_cua=khep_cua, sot_giay=sot_giay)
+    for ten, t0, *th in TAP["dong"]: DONG[ten](t0, *th)
+else:
+    ting(14.3); tram(19.8, -19); rung(242.0); ting(243.2, -24); rung(377.0); rung(390.95, 1); ting(401.62, -30); tram(401.7, -12); tram(432.3, -13, 40)
+    for x in (6.7, 8.6, 110.2, 249.9, 274.0, 284.7, 287.9, 291.8, 359.4, 363.5): bup(x, 420, -27)
+    for x in (183.0, 183.6, 184.2, 184.7, 190.4, 191.6, 192.8, 193.8, 216.3, 264.2, 265.3, 266.2, 267.8, 308.8, 312.0, 312.9, 378.4, 381.4, 424.8, 425.7): bup(x)
+    for x in (147.05, 211.0, 213.2, 215.6, 231.0, 432.25): cham(x)
+    for i in range(18): cham(35.0 + i * .072, -36)
+    for i in range(10): cham(213.7 + i * .143, -34)
+    for x in (210.5, 212.6): cham(x, -20); cham(x + .07, -22)
+    vut(420.6); vut(301.9, -30); tram(302.0, -22, 60); vut(237.4, -30)
+    for i in range(6): t0 = 89.6 + i * 1.05; n = int(.3 * SR); tt = np.arange(n) / SR; dat(dong, t0 + .12, loc(rng.standard_normal(n), 80, 900) * np.exp(-tt * 9) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 24 * tt))), db(-24))
+    for i in range(4): cham(253 + i * 1.6, -40)
 
 # nhạc nền theo cảm xúc từng cảnh. KIEU: piano | day (dây trầm) | khong (mặc định, chỉ giọng và tiếng động)
 KIEU = sys.argv[4] if len(sys.argv) > 4 else "khong"      # chủ kênh chốt: không nhạc nền
@@ -114,7 +138,7 @@ def day(m, d):                                                              # m�
 
 
 nhac = np.zeros(N)
-for a, b, cx in CAM_XUC:
+for a, b, cx in ([] if TAP or KIEU == 'khong' else CAM_XUC):
     H, kenh = HOP[cx], np.zeros(N); O = {"am": 5.2, "buon": 6.4, "lo": 6.4, "cang": 7.0}[cx]; t, k = a + .3, 0
     while t < b - 1.5:
         h = H[k % len(H)]; d = min(O + 2.4, b - t + 1.5)

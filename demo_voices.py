@@ -32,7 +32,31 @@ def slug(name):
     return "".join(c if c.isalnum() else "-" for c in s).strip("-").lower() or "giong"
 
 
+def xom_no(names):
+    """Nghe thử giọng nam VieNeu cho kênh Xóm Nợ: python demo_voices.py "xom-no:" -> demo/xom_no/vieneu-<giọng>.mp3"""
+    import subprocess
+    py = next((p for p in (ROOT / ".venv-tts/bin/python", ROOT / ".venv-tts/Scripts/python.exe") if p.exists()), sys.executable)
+    subprocess.run([str(py), str(ROOT / "vieneu_tts.py"), "--xom-no", names], check=True)
+    jobs = json.loads((ROOT / "output" / "_xom_no" / "jobs.json").read_text(encoding="utf-8"))
+    for job in jobs:
+        args = []
+        for f in job["files"]:
+            args += ["-i", f]
+        n = len(job["files"])
+        chain = "".join(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur=0.45[a{i}];" for i in range(n))
+        chain += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1," \
+            "highpass=f=75,equalizer=f=3000:t=q:w=1.1:g=2.5," \
+            "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7[o]"
+        mv.run_ffmpeg(args + ["-filter_complex", chain, "-map", "[o]", "-ar", "44100", "-b:a", "160k",
+                              str(ROOT / "demo" / "xom_no" / f"vieneu-{slug(job['name'])}.mp3")])
+        print("OK", job["name"], flush=True)
+    if not jobs:
+        sys.exit(1)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no:"):
+        return xom_no(sys.argv[1][7:])
     voices = [v.strip() for v in (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].strip() else ",".join(DEFAULT)).split(",") if v.strip()]
     script = json.loads((ROOT / DEMO_SCRIPT).read_text(encoding="utf-8"))
     script["scenes"] = script["scenes"][:DEMO_SCENES]

@@ -37,8 +37,11 @@ jobs:
           if ! .venv-tts/bin/python -c "import sys" 2>/dev/null; then rm -rf .venv-tts; python -m venv .venv-tts; fi
           .venv-tts/bin/python -m pip install -q vieneu
       - name: Tạo file nghe thử
-        run: mkdir -p demo && python demo_voices.py "${{ inputs.voices }}" 2>&1 | tee demo-run.log
+        run: |
+          set -o pipefail
+          mkdir -p demo && python demo_voices.py "${{ inputs.voices }}" 2>&1 | tee demo-run.log
       - name: Gửi Telegram
+        if: ${{ !startsWith(inputs.voices, 'xom-no:') }}
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |

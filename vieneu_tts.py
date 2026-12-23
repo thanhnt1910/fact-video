@@ -95,6 +95,38 @@ def main():
         for name, desc in preset_list(tts):
             print(f"{name}    |    {desc}")
         return
+    if args[0] == "--xom-no":   # đọc demo/xom_no/loi-doc.txt bằng mọi giọng nam (hoặc các giọng nêu tên)
+        import importlib.metadata as md
+        info = md.metadata("vieneu")
+        print("[vieneu] phiên bản", info["Version"], "| giấy phép:", info.get("License-Expression") or info.get("License"), flush=True)
+        tts = load()
+        allv = preset_list(tts)
+        for name, desc in allv:
+            print(f"[giọng] {name} | {desc}", flush=True)
+        want = [x.strip() for x in (args[1] if len(args) > 1 else "").split(",") if x.strip()]
+
+        def is_male(desc):
+            tail = desc.split(" — ", 1)[1] if " — " in desc else ""
+            return tail.split("·")[0].strip().lower() == "nam"
+        names = want or [n for n, d in allv if is_male(d)] or ["Thiện Minh", "Thanh Bình", "Thái Sơn"]
+        paras = [x.strip() for x in (ROOT / "demo" / "xom_no" / "loi-doc.txt").read_text(encoding="utf-8").split("\n\n") if x.strip()]
+        work = ROOT / "output" / "_xom_no"
+        work.mkdir(parents=True, exist_ok=True)
+        jobs = []
+        for i, n in enumerate(names):
+            t = time.time()
+            try:
+                outs = []
+                for j, para in enumerate(paras):
+                    out = work / f"{i}_{j}.wav"
+                    synth(tts, para, voice=n, out=out)
+                    outs.append(str(out))
+                jobs.append({"name": n, "files": outs})
+                print(f"[vieneu] OK {n} ({time.time() - t:.0f}s)", flush=True)
+            except Exception as e:
+                print(f"[vieneu] LỖI {n}: {e}", flush=True)
+        (work / "jobs.json").write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+        return
     if args[0] == "--samples":
         ref = args[args.index("--ref") + 1] if "--ref" in args else None
         out_dir = ROOT / "giong-mau" / "nghe-thu"

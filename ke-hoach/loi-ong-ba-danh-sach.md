@@ -51,7 +51,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi **ĐÃ DỰNG (tập 66 đầu tháng kiêng vịt, chờ duyệt video)**
 39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn) **ĐÃ DỰNG (tập 67 tặng khăn tay là chia ly, chờ duyệt video)**
 40. Khen bé phải nói trộm vía **ĐÃ DỰNG (tập 68 khen bé phải nói trộm vía, chờ duyệt video)**
-41. Mèo đến nhà thì khó, chó đến nhà thì sang
+41. Mèo đến nhà thì khó, chó đến nhà thì sang **ĐÃ DỰNG (tập 69 mèo đến nhà thì khó, chờ duyệt video)**
 42. Nhặt tiền rơi ngoài đường
 43. Lên xe khách đừng đội nón, soi gương
 44. Răng sữa ném lên mái nhà (dự phòng cho 39, 43, 44: tặng khăn tay là chia ly)

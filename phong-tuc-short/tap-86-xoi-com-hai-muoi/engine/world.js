@@ -1,0 +1,25 @@
+const dao=(x,y,s)=>at(x,y,s,()=>{shp(()=>{c.moveTo(-50,0);c.quadraticCurveTo(-70,-90,-30,-130);c.lineTo(30,-130);c.quadraticCurveTo(70,-90,50,0);c.closePath()},'#4f8fc0',8);for(const L of[[[0,-126],[-20,-260],[-110,-400]],[[0,-126],[30,-280],[120,-420]],[[-10,-240],[60,-360],[20,-480]]])limb(L,12,'#6b4128',5);for(let i=0;i<18;i++){const X=(R(i)-.5)*280,Y=-250-R(i*3)*240;for(let k=0;k<5;k++)el(X+cos(k*1.257)*12,Y+sin(k*1.257)*12,10,10,'#ff9ab8',3);el(X,Y,6,6,'#ffd23c',2)}});
+// ===== bộ đồ chung nhóm Tết (tập 63-66) =====
+const NGOI={crouch:.42,lf:[52,0],lb:[24,0],tay:1};
+const KHUNG=(y,C,fn)=>{c.save();c.beginPath();c.roundRect(24,y,1032,700,22);c.save();c.clip();c.translate(0,y);c.fillStyle=C;c.fillRect(0,0,W,700);fn();c.restore();rr(24,y,1032,700,22,null,13);c.restore()};
+const CHAY=(t,k=12,L=48)=>({lf:[sin(t*k)*L,-max(0,cos(t*k))*34],lb:[-sin(t*k)*L,-max(0,-cos(t*k))*34],up:abs(sin(t*k))*10,tay:1});
+const NT=(cm,act,o={})=>NHA(cm,{ga:0,...o},[[1340,()=>dao(960,1345,.95)],...act]);
+const PT_=(cm,act,n=0)=>PN(cm,[[1230,()=>dao(980,1240,.9)],...act],n);
+const mat=(x,y,s,C,o={},n=1.2)=>at(x,y,s,()=>{if(C)el(0,6,40,30,C,0);matN(o.eye||'open',o.mouth||'smile',n,o.lx||0,o.ly||0)});
+const xu=(x,y,s,i=0,o={})=>at(x,y,s,()=>{el(5,6,58,58,'#b97a1a',8);el(0,0,56,56,'#ffcf3c',8);el(0,0,43,43,null,5,0,'#d99a22');if(o.mat===0){rr(-13,-13,26,26,3,'#b97a1a',5)}else matN(o.eye||(i%2?'vui':'open'),o.mouth||'big',1.25,o.lx||0);if(o.chan)for(const q of[-1,1])limb([[q*20,52],[q*20+sin(NOW*16+q*1.6+i)*20,84]],9,'#d99a22',4)},o.r||0);
+const lixi=(x,y,s,o={})=>at(x,y,s,()=>{rr(-60,-90,120,180,12,'#e2302a',9);shp(()=>{c.moveTo(-58,-86);c.lineTo(0,-34);c.lineTo(58,-86)},null,6,'#a81c1c');rr(-44,54,88,16,5,'#ffcf3c',4);mat(0,8,1.5,'#f04a3c',{eye:'vui',mouth:'big',...o})},o.r||0);
+const may_=(x,y,s,o={})=>at(x,y,s,()=>{for(const q of[[-80,10,60],[0,-24,84],[84,6,64],[0,26,90]])el(q[0],q[1],q[2],q[2]*.72,OL,0);for(const q of[[-80,10,50],[0,-24,74],[84,6,54],[0,26,80]])el(q[0],q[1],q[2],q[2]*.7,o.col||'#6d7690',0);matN(o.eye||'open',o.mouth||'sad',2,o.lx||0)});
+const LX=(cm,act,o={})=>XA(cm,{khoi:0,sx:-900,...o},act);
+const nghi=(x,y,s,fn)=>at(x,y,s,()=>{el(0,0,200,150,'#fff',10);el(-120,180,30,24,'#fff',8);el(-150,236,17,14,'#fff',7);fn()});
+CH.chu={...CH.bac,shirt:'#c8703a'};CH.co={...CH.me,shirt:'#7a9a4a'};
+CH.boN={...CH.bebe,shirt:'#4f8fc8',pants:'#5a4a3a'};CH.baN={...CH.me,shirt:'#96507e'};{const h1=hair;hair=function(k,C,f){h1(k=='boN'?'ongb':k=='baN'?'me':k,C,f)}}
+const PH=(cm,act,n=.12)=>PN(cm,act,n);
+// ===== tập 86: xới cơm hai muôi =====
+const muoiX=(x,y,s,o={})=>at(x,y,s,()=>{limb([[0,60],[0,250]],34,'#c98a4a',9);if(o.tay)for(const q of[-1,1])limb([[q*70,20],[q*128,o.gai&&q>0?-90:30+sin(NOW*8+q)*20],...(o.gai&&q>0?[[70,-118+sin(NOW*16)*12]]:[])],15,'#d99a5a',6);shp(()=>{c.moveTo(-46,80);c.bezierCurveTo(-120,20,-104,-130,0,-134);c.bezierCurveTo(104,-130,120,20,46,80);c.closePath()},'#d99a5a',11);if(o.com){for(let i=0;i<12;i++)el(-54+(i%6)*22,-116-Math.floor(i/6)*18,16,12,'#fffdf5',4,R(i)*3)}at(0,-26,1,()=>matN(o.eye||'open',o.mouth||'big',1.9,o.lx||0,o.ly||0),o.lon?PI:0)},o.r||0);
+// hạt cơm đống: h cao
+const dongC=(w,h,n=40)=>{shp(()=>{c.moveTo(-w,0);c.quadraticCurveTo(-w*.6,-h*1.5,0,-h*1.5);c.quadraticCurveTo(w*.6,-h*1.5,w,0);c.closePath()},'#fffdf5',9);for(let i=0;i<n;i++){const u=R(i),a=(R(i+50)-.5)*2*(1-u*.8)*w*.8;el(a,-u*h*.98-6,9,6,'#efe6d2',0,R(i+9)*3)}};
+const batX=(x,y,s,h,o={})=>at(x,y,s,()=>{if(h>0)at(0,-104,1,()=>dongC(122,h));shp(()=>{c.moveTo(-134,-110);c.quadraticCurveTo(-116,4,-48,10);c.lineTo(48,10);c.quadraticCurveTo(116,4,134,-110);c.quadraticCurveTo(0,-84,-134,-110);c.closePath()},o.col||'#fff',10);shp(()=>{c.moveTo(-118,-70);c.quadraticCurveTo(0,-40,118,-70)},null,7,'#4f8fc0');if(o.eye)at(0,-34,1,()=>matN(o.eye,o.mouth||'smile',1.4))},o.r||0);
+const noiN=(x,y,s,o={})=>at(x,y,s,()=>{for(let i=0;i<4;i++){const u=(NOW*.6+i/4)%1;c.globalAlpha=(1-u)*.8;el(-90+i*60+sin(NOW*2+i)*12,-190-u*190,22+u*22,18+u*18,'#fff',0);c.globalAlpha=1}el(0,-150,190,44,'#4a4850',10);at(0,-146,[1.25,.5],()=>dongC(130,o.h==null?70:o.h));shp(()=>{c.moveTo(-190,-150);c.quadraticCurveTo(-210,10,-120,26);c.lineTo(120,26);c.quadraticCurveTo(210,10,190,-150);c.quadraticCurveTo(0,-90,-190,-150);c.closePath()},'#5f5c66',11);for(const q of[-1,1])limb([[q*190,-110],[q*226,-100],[q*192,-70]],15,'#5f5c66',6);at(0,-36,1,()=>matN(o.eye||'open',o.mouth||'smile',2))},0);
+const cucC=(x,y,s,o={})=>at(x,y,s,()=>{shp(()=>{for(let i=0;i<=16;i++){const a=i/16*6.283,q=84+(i%2)*13;c.lineTo(cos(a)*q,sin(a)*q)}c.closePath()},'#fffdf5',9);for(let i=0;i<16;i++)el((R(i)-.5)*120,(R(i+20)-.5)*120,9,6,'#efe6d2',0,i);matN(o.eye||'open',o.mouth||'big',1.7)},o.r||0);
+const mamX=(x,y,s,fn)=>at(x,y,s,()=>{el(0,14,430,96,'#8a5a30',9);el(0,0,430,96,'#c98a4a',10);fn&&fn()});
+const tayX=(x,y,s,n)=>at(x,y,s,()=>{limb([[0,60],[0,260]],64,'#e0a878',10);for(let i=0;i<5;i++){const up=i>0&&i<=n;if(i==0)limb([[-34,40],[-20,10]],28,'#e0a878',8);else limb([[-62+i*28,0],[-66+i*29,up?-130:-24]],26,'#e0a878',8)}rr(-52,-14,106,94,30,'#e0a878',9)});

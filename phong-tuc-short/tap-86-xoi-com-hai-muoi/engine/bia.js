@@ -1,0 +1,1 @@
+NOW=2.2;tia('#ffeccc','#e8803a',540,1100,.42);man('ba',{x:250,y:1690,s:1.75,f:1,eye:'wide',mouth:'big',tay:1,hf:[80,-270],hb:[-50,-150]});batX(720,1600,1.55,210,{eye:'open',mouth:'o'});muoiX(880,960,.95,{com:1,eye:'open',mouth:'big',r:.35});pop('XỚI CƠM',9,0,540,240,180,'#fff',-.03);pop('PHẢI HAI MUÔI?',9,0,540,410,144,'#ffd23c',-.03);

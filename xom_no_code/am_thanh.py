@@ -1,4 +1,4 @@
-"""Trộn âm thanh tập 1: giọng đọc + nhạc nền + tiếng động, tất cả tự tạo bằng code (không vướng bản quyền).
+"""Trộn âm thanh tập 1: giọng đọc + tiếng động (nhạc nền chỉ khi chọn kiểu), tất cả tự tạo bằng code (không vướng bản quyền).
 python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> [độ dài giây=441] [piano|day|khong]"""
 import subprocess, sys
 import numpy as np
@@ -85,8 +85,8 @@ vut(420.6); vut(301.9, -30); tram(302.0, -22, 60); vut(237.4, -30)
 for i in range(6): t0 = 89.6 + i * 1.05; n = int(.3 * SR); tt = np.arange(n) / SR; dat(dong, t0 + .12, loc(rng.standard_normal(n), 80, 900) * np.exp(-tt * 9) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 24 * tt))), db(-24))
 for i in range(4): cham(253 + i * 1.6, -40)
 
-# nhạc nền theo cảm xúc từng cảnh. KIEU: piano | day (dây trầm) | khong (chỉ vài tiếng trầm ở chỗ nặng)
-KIEU = sys.argv[4] if len(sys.argv) > 4 else "piano"
+# nhạc nền theo cảm xúc từng cảnh. KIEU: piano | day (dây trầm) | khong (mặc định, chỉ giọng và tiếng động)
+KIEU = sys.argv[4] if len(sys.argv) > 4 else "khong"      # chủ kênh chốt: không nhạc nền
 NOT = lambda m: 440 * 2 ** ((m - 69) / 12)
 CAM_XUC = [(0, 38, "buon"), (38, 86.2, "am"), (89.3, 112, "lo"), (112.3, 140.8, "buon"), (140.8, 178, "buon"), (178, 208, "lo"), (208.2, 240, "cang"), (247, 271.5, "lo"), (271.5, 304, "cang"), (304, 326, "buon"),
            (326.2, 335.6, "am"), (335.6, 371.8, "lo"), (371.8, 384, "buon"), (384, 401.4, "cang"), (404.8, 419.2, "buon"), (419.2, 432.2, "cang"), (433.2, DAI, "buon")]
@@ -133,8 +133,6 @@ for a, b, cx in CAM_XUC:
     if np.any(kenh):
         i0, i1 = int(a * SR), min(N, int((b + 3) * SR)); s = kenh[i0:i1]; s = s + .8 * fftconvolve(s, vang)[:len(s)]
         nhac[i0:i1] += chuan(s) * vien(len(s), .8, 3.0) * db({"am": -34, "buon": -33.5, "lo": -36, "cang": -34}[cx])
-if KIEU == "khong":
-    for x, g_ in ((231.0, -19), (274.0, -20), (388.0, -20)): tram(x, g_, 42)
 nhac *= vien(N, .5, 2)
 tt = np.arange(N) / SR
 # giọng cất lên thì nền tự nhỏ lại 6 dB

@@ -44,6 +44,15 @@ jobs:
           rm -f demo/list.txt
           set -o pipefail
           python demo_gemini.py "${{ inputs.voices }}" 2>&1 | tee logs/gemini-demo.txt
+      - name: Giữ bản sao tải về được (phòng khi bước lưu vào repo lỗi)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: giong-gemini
+          path: |
+            demo/xom_no
+            logs/gemini-demo.txt
+          retention-days: 7
       - name: Gửi Telegram
         if: always()
         env:

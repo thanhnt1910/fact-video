@@ -1,0 +1,17 @@
+// node xom_no_code/dung.js <cảnh.js> still 3,8,13 <thư mục ra>   |   node xom_no_code/dung.js <cảnh.js> video <thư mục khung> [fps=24]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const [, , canh, che, a, b] = process.argv, G = path.resolve(__dirname, '..'), F = 'file://' + G + '/assets/fonts/be-vietnam-pro-';
+const ur = [['latin', 'U+0-FF'], ['latin-ext', 'U+100-101,U+104-10F,U+112-127,U+12A-167,U+16A-19F,U+1B1-2FF'], ['vietnamese', 'U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-323,U+1EA0-1EF9,U+20AB']];
+const font = [700, 800].flatMap(w => ur.map(([s, u]) => `@font-face{font-family:B;font-weight:${w};src:url(${F}${s}-${w}-normal.woff2);unicode-range:${u}}`)).join('');
+const micro = fs.readFileSync(G + '/assets/bia/FM93/micro.svg', 'utf8').replace(/<\/?svg[^>]*>/g, '').replace(/<!--.*?-->/g, '');
+(async () => {
+  const tam = path.join(G, 'output', '_xom_no_code'); fs.mkdirSync(tam, { recursive: true });
+  const h = path.join(tam, 'a.html');
+  fs.writeFileSync(h, `<meta charset=utf-8><style>${font}body{margin:0;background:#000;overflow:hidden}svg text{font-family:B}</style><div id=k></div><span style="font:700 9px B;position:absolute;top:-99px">Ầơđạ</span><span style="font:800 9px B;position:absolute;top:-99px">Ầơđạ</span><script>const MICRO=${JSON.stringify(micro)};${fs.readFileSync(__dirname + '/ve.js', 'utf8')}\n${fs.readFileSync(canh, 'utf8')}\nfunction dat(t){document.getElementById('k').innerHTML=khung(t)}</script>`);
+  const br = await chromium.launch();
+  const mo = async () => { const p = await br.newPage({ viewport: { width: 1920, height: 1080 } }); p.on('pageerror', e => { console.error(e.message); process.exit(1); }); await p.goto('file://' + h); await p.evaluate(() => document.fonts.ready); return p; };
+  if (che === 'still') { const p = await mo(); fs.mkdirSync(b, { recursive: true }); for (const s of a.split(',')) { await p.evaluate(t => dat(t), +s); await p.screenshot({ path: `${b}/k_${(+s).toFixed(1).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 92 }); } }
+  else { const fps = +(b || 24); fs.mkdirSync(a, { recursive: true }); const p0 = await mo(), N = Math.round(await p0.evaluate(() => HET) * fps); let i = 0;
+    await Promise.all([p0, await mo(), await mo(), await mo()].map(async p => { while (i < N) { const n = i++; await p.evaluate(t => dat(t), n / fps); await p.screenshot({ path: `${a}/${String(n).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 93 }); } })); console.log(N, 'khung'); }
+  await br.close();
+})();

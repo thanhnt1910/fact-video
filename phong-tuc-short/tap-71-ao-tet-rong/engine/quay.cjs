@@ -1,0 +1,7 @@
+// node quay.cjs anh out.jpg t1,t2,... | node quay.cjs phim out.mp4 a b
+const p=require('/opt/npm-tools/node_modules/puppeteer-core'),{spawn}=require('child_process'),fs=require('fs');
+(async()=>{const[m,out,x,y]=process.argv.slice(2);const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files','--force-color-profile=srgb'],protocolTimeout:600000});const g=await b.newPage();g.on('pageerror',e=>{console.log('LỖI',e.message)});g.on('console',e=>console.log(e.text()));
+await g.goto('file://'+__dirname+'/index.html');await g.evaluate(()=>window.READY);
+if(m=='anh'){fs.mkdirSync(out,{recursive:true});let i=0;for(const t of x.split(',')){try{const d=await g.evaluate(t=>{draw(t);return document.getElementById('cv').toDataURL('image/jpeg',.85)},+t);fs.writeFileSync(`${out}/${String(i++).padStart(3,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}catch(e){console.log('LỖI tại',t,e.message.slice(0,300));i++}}}
+else{const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});for(let f=+x;f<+y;f++){const d=await g.evaluate(t=>{draw(t);return document.getElementById('cv').toDataURL('image/jpeg',.93)},f/30);if(!ff.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>ff.stdin.once('drain',r));if(f%300==0)console.log(f)}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close()})();

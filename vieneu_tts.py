@@ -95,6 +95,20 @@ def main():
         for name, desc in preset_list(tts):
             print(f"{name}    |    {desc}")
         return
+    if args[0] == "--tap":   # --tap <kịch bản .md> <giọng> <thư mục ra> [số đoạn cần đọc lại: 3,7]
+        # Lời đọc là các đoạn bắt đầu bằng "> " trong kịch bản; mỗi đoạn văn một lần đọc -> 001.wav, 002.wav…
+        md_text = Path(args[1]).read_text(encoding="utf-8")
+        paras = [ln[1:].strip() for ln in md_text.split("\n") if ln.startswith(">") and ln[1:].strip()]
+        out_dir = Path(args[3])
+        out_dir.mkdir(parents=True, exist_ok=True)
+        redo = {int(x) for x in (args[4] if len(args) > 4 else "").split(",") if x.strip()}
+        tts = load()
+        for i, para in enumerate(paras, 1):
+            if redo and i not in redo:
+                continue
+            synth(tts, para, voice=args[2], out=out_dir / f"{i:03d}.wav")
+            print(f"[vieneu] đoạn {i}/{len(paras)}", flush=True)
+        return
     if args[0] == "--xom-no":   # đọc demo/xom_no/loi-doc.txt bằng mọi giọng nam (hoặc các giọng nêu tên)
         import importlib.metadata as md
         info = md.metadata("vieneu")

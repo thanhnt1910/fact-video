@@ -54,7 +54,22 @@ def xom_no(names):
         sys.exit(1)
 
 
+def xom_no_tap(spec):
+    """Đọc trọn một tập Xóm Nợ: "xom-no-tap:<kịch bản .md>|<giọng>|<thư mục ra>|<đoạn đọc lại>" -> <thư mục ra>/NNN.mp3 (tốc độ gốc)"""
+    import subprocess
+    md, voice, out, redo = (spec.split("|") + ["", "", ""])[:4]
+    out = ROOT / out
+    out.mkdir(parents=True, exist_ok=True)
+    work = ROOT / "output" / "_xom_no_tap"
+    py = next((p for p in (ROOT / ".venv-tts/bin/python", ROOT / ".venv-tts/Scripts/python.exe") if p.exists()), sys.executable)
+    subprocess.run([str(py), str(ROOT / "vieneu_tts.py"), "--tap", str(ROOT / md), voice, str(work), redo], check=True)
+    for w in sorted(work.glob("*.wav")):
+        mv.run_ffmpeg(["-i", str(w), "-ac", "1", "-b:a", "192k", str(out / f"{w.stem}.mp3")])
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-tap:"):
+        return xom_no_tap(sys.argv[1][11:])
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no:"):
         return xom_no(sys.argv[1][7:])
     voices = [v.strip() for v in (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].strip() else ",".join(DEFAULT)).split(",") if v.strip()]

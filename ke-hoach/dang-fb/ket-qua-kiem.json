@@ -1,10 +1,10 @@
 {
  "co_FB_PAGE_ID": true,
  "co_FB_PAGE_TOKEN": true,
- "do_dai_token": 202,
+ "do_dai_token": 203,
  "me": {
-  "id_khop_FB_PAGE_ID": false,
-  "ten": "Trang Auth Hà Nội",
+  "id_khop_FB_PAGE_ID": true,
+  "ten": "Nếp Xưa",
   "loi": null
  },
  "token": {

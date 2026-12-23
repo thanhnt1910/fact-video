@@ -1,4 +1,4 @@
-# XÓM NỢ – Series 1: Tùng – Tập 1: "Năm triệu"
+# FM 93MHz – XÓM NỢ – Series 1: Tùng – Tập 1: "Năm triệu"
 
 Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi chú này đặt ở mô tả và bình luận ghim, không đọc trong video.
 
@@ -20,11 +20,11 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 Hình: (1) dãy trọ ban đêm, một ô cửa sáng; (2) tay Tùng đếm tiền lẻ; (3) bát mì nguội cạnh điện thoại.
 
 ### 1b. Giới thiệu series
-> Đây là Xóm Nợ, nơi mỗi căn nhà giữ một món nợ, và mỗi món nợ có một câu chuyện.
+> Bạn đang nghe FM chín mươi ba mê ga héc. Đây là Xóm Nợ, nơi mỗi căn nhà giữ một món nợ, và mỗi món nợ có một câu chuyện.
 >
 > Căn phòng trọ cuối ngõ này là của Tùng. Chuyện của anh bắt đầu từ một chiếc xe hỏng, và một câu nói thật mà anh không dám nói.
 
-Hình: (3a) toàn cảnh con xóm ban đêm nhìn từ trên cao, vài ô cửa còn sáng, hiện tên "XÓM NỢ"; (3b) máy quay tiến vào phòng Tùng, hiện chữ "Tập 1: Năm triệu". Nhạc hiệu 2–3 giây. Câu đầu dùng lại ở mọi tập, câu sau đổi theo nhân vật.
+Hình: (3a) toàn cảnh con xóm ban đêm nhìn từ trên cao, vài ô cửa còn sáng, hiện tên "XÓM NỢ"; (3b) máy quay tiến vào phòng Tùng, hiện chữ "Tập 1: Năm triệu". Nhạc hiệu 2–3 giây. Đoạn đầu dùng lại ở mọi tập, đoạn sau đổi theo nhân vật. Phụ đề hiện "FM 93MHz", lời đọc viết bằng chữ để giọng máy không đọc sai.
 
 ### 2. Người chạy xe
 > Một tuần trước, mọi chuyện vẫn bình thường. Tùng hai mươi bảy tuổi, làm nghề giao hàng. Sáu giờ sáng ra khỏi nhà, chín giờ tối mới về. Ngày nào khá thì được ba trăm rưỡi, bốn trăm nghìn, trừ xăng và cơm nước chưa còn tới ba trăm.

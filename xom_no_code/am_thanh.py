@@ -1,5 +1,5 @@
 """Trộn âm thanh tập 1: giọng đọc + nhạc nền + tiếng động, tất cả tự tạo bằng code (không vướng bản quyền).
-python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> [độ dài giây]"""
+python xom_no_code/am_thanh.py <giọng.mp3> <ra.wav> [độ dài giây=441] [piano|day|khong]"""
 import subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -85,33 +85,58 @@ vut(420.6); vut(301.9, -30); tram(302.0, -22, 60); vut(237.4, -30)
 for i in range(6): t0 = 89.6 + i * 1.05; n = int(.3 * SR); tt = np.arange(n) / SR; dat(dong, t0 + .12, loc(rng.standard_normal(n), 80, 900) * np.exp(-tt * 9) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 24 * tt))), db(-24))
 for i in range(4): cham(253 + i * 1.6, -40)
 
-# nhạc nền: đàn gảy (Karplus–Strong) + nền trầm, vòng hợp âm buồn La thứ
-def day_dan(f, d=3.4):
-    p = int(SR / f); n = int(d * SR); b = loc(rng.uniform(-1, 1, p), 2600); y = np.empty(n)
-    for k in range(0, n, p):
-        m = min(p, n - k); y[k:k + m] = b[:m]; b = .996 * .5 * (b + np.roll(b, 1))
-    return y * vien(n, .002, .5)
+# nhạc nền theo cảm xúc từng cảnh. KIEU: piano | day (dây trầm) | khong (chỉ vài tiếng trầm ở chỗ nặng)
+KIEU = sys.argv[4] if len(sys.argv) > 4 else "piano"
+NOT = lambda m: 440 * 2 ** ((m - 69) / 12)
+CAM_XUC = [(0, 38, "buon"), (38, 86.2, "am"), (89.3, 112, "lo"), (112.3, 140.8, "buon"), (140.8, 178, "buon"), (178, 208, "lo"), (208.2, 240, "cang"), (247, 271.5, "lo"), (271.5, 304, "cang"), (304, 326, "buon"),
+           (326.2, 335.6, "am"), (335.6, 371.8, "lo"), (371.8, 384, "buon"), (384, 401.4, "cang"), (404.8, 419.2, "buon"), (419.2, 432.2, "cang"), (433.2, DAI, "buon")]
+HOP = {"am": [(48, 55, 64, 67, 71), (45, 52, 60, 64, 67), (41, 48, 57, 60, 64), (43, 50, 59, 62, 67)], "buon": [(45, 52, 60, 64, 71), (41, 48, 57, 60, 67), (38, 45, 53, 57, 64), (40, 47, 55, 59, 66)],
+       "lo": [(45, 52, 57, 60, 64), (44, 52, 56, 59, 64)], "cang": [(33, 45, 52, 53, 64), (33, 45, 51, 52, 63)]}
+n_v = int(3.2 * SR); vang = rng.standard_normal(n_v) * np.exp(-np.arange(n_v) / SR * 2.0); vang = loc(vang, 200, 3800); vang /= np.sqrt((vang ** 2).sum())
 
 
-nhac, dem = np.zeros(N), np.zeros(N)
-HA = [(110, 220, 261.6, 329.6, 440), (87.3, 220, 261.6, 349.2, 440), (130.8, 196, 261.6, 329.6, 392), (82.4, 196, 246.9, 329.6, 392)]
-IM = [(208, 240), (290, 303.5), (371.8, 403.2), (419.2, 434)]                # đoạn căng: chỉ còn nền trầm
-O = 60 / 66 / 2 * 2
-kho = {f: day_dan(f) for h in HA for f in h}
-t, k = 0.6, 0
-while t < DAI - 4:
-    h = HA[k // 8 % 4]
-    if not any(a <= t < b for a, b in IM): dat(nhac, t, kho[h[[0, 2, 3, 4, 1, 3, 2, 3][k % 8]]], .8 if k % 8 == 0 else .5)
-    t += O; k += 1
-for i in range(int(DAI / (8 * O)) + 1):
-    h = HA[i % 4]; n = int((8 * O + 2.5) * SR); tt = np.arange(n) / SR
-    dat(dem, .6 + i * 8 * O, sum(np.sin(2 * np.pi * f * tt * (1 + d)) for f in (h[0], h[0] * 2, h[2] / 1) for d in (0, .0025)) * vien(n, 2.4, 2.4) / 6)
-vang = rng.standard_normal(int(2.4 * SR)) * np.exp(-np.arange(int(2.4 * SR)) / SR * 2.6); vang /= np.sqrt((vang ** 2).sum())
-nhac = nhac + .5 * fftconvolve(nhac, vang)[:N]
-nhac = chuan(nhac) * db(-35) + chuan(loc(dem, 900)) * db(-41)
-e = np.ones(N); tt = np.arange(N) / SR
-for a, b, x in ((19.7, 21.5, 1.4), (432.6, DAI, 2.2)): e += (x - 1) * np.clip(np.minimum((tt - a) / .8, (b - tt) / .8), 0, 1)
-nhac *= e * vien(N, 1, 3)
+def phim(m, luc=.6, d=5.0):                                                 # một phím piano nỉ, gõ nhẹ
+    f = NOT(m); n = int(d * SR); tt = np.arange(n) / SR; y = np.zeros(n)
+    for h in range(1, 9):
+        fh = f * h * np.sqrt(1 + .0004 * h * h)
+        if fh > 6000: break
+        y += np.sin(2 * np.pi * fh * tt + h) * h ** (-1.9 + .5 * luc) * (.7 * np.exp(-tt * (1.1 + .45 * h + f / 700)) + .3 * np.exp(-tt * (.35 + .12 * h)))
+    go = loc(rng.standard_normal(n), 150, 900) * np.exp(-tt * 90) * .05
+    return (y + go) * np.minimum(1, tt / .006) * vien(n, .001, .6) * luc
+
+
+def day(m, d):                                                              # một bè dây trầm, vào ra rất chậm
+    f = NOT(m); n = int(d * SR); tt = np.arange(n) / SR; y = np.zeros(n)
+    for k, c in enumerate((-.004, -.0015, .002, .0045)):
+        ph = np.cumsum(f * (1 + c + .0016 * np.sin(2 * np.pi * (4.3 + .3 * k) * tt + k))) / SR
+        y += sum(np.sin(2 * np.pi * h * ph + k * h) / h ** 1.35 for h in range(1, 7))
+    return loc(y, 1500) * vien(n, 2.2, 2.6) / 4
+
+
+nhac = np.zeros(N)
+for a, b, cx in CAM_XUC:
+    H, kenh = HOP[cx], np.zeros(N); O = {"am": 5.2, "buon": 6.4, "lo": 6.4, "cang": 7.0}[cx]; t, k = a + .3, 0
+    while t < b - 1.5:
+        h = H[k % len(H)]; d = min(O + 2.4, b - t + 1.5)
+        if KIEU == "piano" and cx != "cang":
+            dat(kenh, t, phim(h[0], .55), 1.1); dat(kenh, t + .02, phim(h[1], .4), .8)
+            mau = [(.9, 2), (1.8, 3), (2.7, 4), (3.9, 3)] if cx == "am" else [(1.3, 2), (2.6, 4), (4.3, 3)] if cx == "buon" else [(2.1, 3), (3.4, 2)]
+            for q, (dt, i) in enumerate(mau):
+                if t + dt < b - .8 and not (k % 4 == 3 and q == len(mau) - 1): dat(kenh, t + dt + rng.uniform(-.03, .03), phim(h[i] + (12 if cx != "lo" and q == 1 and k % 2 else 0), rng.uniform(.34, .5)), .9)
+            dat(kenh, t, day(h[0], d), .10)
+        elif KIEU == "day" or (KIEU == "piano" and cx == "cang"):
+            for i, g_ in ((0, .9), (1, .7), (2, .45), (3, .35)): dat(kenh, t, day(h[i], d), g_ * .4)
+        if KIEU != "khong" and cx == "cang":                                # nhịp tim
+            for q in np.arange(0, O, 1.75):
+                if t + q < b - .6: dat(kenh, t + q, np.sin(2 * np.pi * 52 * np.arange(int(.3 * SR)) / SR) * np.exp(-np.arange(int(.3 * SR)) / SR * 16), .9); dat(kenh, t + q + .3, np.sin(2 * np.pi * 47 * np.arange(int(.3 * SR)) / SR) * np.exp(-np.arange(int(.3 * SR)) / SR * 18), .6)
+        t += O; k += 1
+    if np.any(kenh):
+        i0, i1 = int(a * SR), min(N, int((b + 3) * SR)); s = kenh[i0:i1]; s = s + .8 * fftconvolve(s, vang)[:len(s)]
+        nhac[i0:i1] += chuan(s) * vien(len(s), .8, 3.0) * db({"am": -34, "buon": -33.5, "lo": -36, "cang": -34}[cx])
+if KIEU == "khong":
+    for x, g_ in ((231.0, -19), (274.0, -20), (388.0, -20)): tram(x, g_, 42)
+nhac *= vien(N, .5, 2)
+tt = np.arange(N) / SR
 # giọng cất lên thì nền tự nhỏ lại 6 dB
 k = SR // 50; bao = np.sqrt((v[:N // k * k].reshape(-1, k) ** 2).mean(1)); bao = np.convolve(np.minimum(1, bao / .03), np.ones(20) / 20, "same")
 ha = np.interp(np.arange(N), np.arange(len(bao)) * k, 1 - .45 * bao)

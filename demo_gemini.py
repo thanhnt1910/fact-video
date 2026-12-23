@@ -71,7 +71,48 @@ def xom_no(voices, cam_xuc=False):
         sys.exit(1)
 
 
+def xom_no_tap(spec):
+    """Đọc trọn một tập, mỗi mục "### " một lần gọi: "xom-no-tap:<kịch bản .md>|<giọng>|<thư mục ra>|<mục đọc lại: 03,07>"
+    Chỉ dẫn cảm xúc: dao_dien.json ở thư mục cha của <thư mục ra>. Mục đã có file thì bỏ qua (chạy lại để đọc tiếp phần thiếu)."""
+    md, voice, out, redo = (spec.split("|") + [""] * 3)[:4]
+    out = ROOT / out
+    out.mkdir(parents=True, exist_ok=True)
+    dd = json.loads((out.parent / "dao_dien.json").read_text(encoding="utf-8"))
+    muc = []
+    for ln in (ROOT / md).read_text(encoding="utf-8").split("\n"):
+        if ln.startswith("### "):
+            muc.append([ln[4:].split()[0], []])
+        elif ln.startswith("## ") and muc:
+            muc.append(["", []])
+        elif ln.startswith(">") and ln[1:].strip() and muc:
+            muc[-1][1].append(ln[1:].strip())
+    muc = [m for m in muc if m[1]]
+    lai = {x.strip() for x in redo.split(",") if x.strip()}
+    thieu = []
+    for i, (so, doan) in enumerate(muc, 1):
+        k = f"{i:02d}"
+        f = out / f"{k}.mp3"
+        if (lai and k not in lai) or (not lai and f.exists()):
+            continue
+        try:
+            wav = gemini_tts.synth("\n\n".join(doan), dd["chung"] + " This section: " + dd[so], voice)
+        except Exception as e:
+            print(f"LỖI mục {k}: {e}", flush=True)
+            thieu.append(k)
+            continue
+        w = out / f"{k}.wav"
+        w.write_bytes(wav)
+        mv.run_ffmpeg(["-i", str(w), "-ac", "1", "-b:a", "192k", str(f)])
+        w.unlink()
+        print(f"OK mục {k} ({so})", flush=True)
+    print("CÒN THIẾU:", ",".join(thieu) or "không", flush=True)
+    if thieu:
+        sys.exit(1)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-tap:"):
+        return xom_no_tap(sys.argv[1][11:])
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-cx:"):   # bản kể có cảm xúc
         return xom_no([v.strip() for v in sys.argv[1][10:].split(",") if v.strip()], cam_xuc=True)
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no:"):

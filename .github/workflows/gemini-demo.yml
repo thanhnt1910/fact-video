@@ -51,6 +51,7 @@ jobs:
           name: giong-gemini
           path: |
             demo/xom_no
+            assets/xom_no
             logs/gemini-demo.txt
           retention-days: 7
       - name: Gửi Telegram
@@ -72,6 +73,8 @@ jobs:
           git config user.name "fact-video-bot"
           git config user.email "actions@users.noreply.github.com"
           git add demo/ logs/gemini-demo.txt || true
+          git add assets/xom_no 2>/dev/null || true
           git commit -q -m "Nghe thử giọng Gemini" || exit 0
-          git pull --rebase -q || true
-          git push -q
+          git push -q && exit 0      # nhánh chưa đổi thì đẩy thẳng, khỏi tải cả lịch sử
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,1 @@
+NOW=2.2;tia('#dff2ff','#5aa8dc',540,1100,.42);man('bac',{x:270,y:1660,s:1.75,f:1,nosh:1,eye:'wide',mouth:'o',look:[.6,.6],tay:1,hf:[60,-270],hb:[-60,-270]});thuyG(760,1090,.95,{eye:'open',mouth:'o',ly:1});diaD(560,1580,1.5,()=>cadM(0,-60,1.1,{eye:'open',mouth:'o'}));pop('ĂN CÁ',9,0,540,240,190,'#fff',-.03);pop('ĐỪNG LẬT?',9,0,540,420,180,'#ffd23c',-.03);

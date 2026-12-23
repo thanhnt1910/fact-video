@@ -1,13 +1,31 @@
 """Ảnh bìa Facebook FM 93MHz: python assets/bia/FM93/tao_bia.py -> bia-facebook.jpg (1920x1080)
 Máy tính chỉ hiện dải giữa (tỉ lệ 2,7:1, y 185-895), điện thoại hiện cả ảnh; chữ nằm trọn trong dải giữa, tránh góc trái dưới (ảnh đại diện)."""
-import math
+import subprocess
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageFilter
 R = Path(__file__).resolve().parents[3]
 W, H, K = 1920, 1080, 2
-VANG, KEM = (226, 190, 128), (244, 234, 214)
-F = lambda s: ImageFont.truetype(str(R / "assets/fonts/BeVietnamPro-ExtraBoldItalic.ttf"), s)
+
+
+def chu():
+    """Lớp chữ + micro (cùng kiểu ảnh đại diện) dựng bằng trình duyệt, nền trong suốt."""
+    o = Path(__file__).parent
+    fw = (R / "assets/fonts").as_uri()
+    font = "".join(f"@font-face{{font-family:B;font-weight:{w};src:url({fw}/be-vietnam-pro-{s}-{w}-normal.woff2);unicode-range:{u}}}"
+                   for w in (700, 800) for s, u in (("latin", "U+0-FF"), ("latin-ext", "U+100-19F,U+1B1-2FF"), ("vietnamese", "U+102-103,U+110-111,U+1A0-1A1,U+1AF-1B0,U+300-323,U+1EA0-1EF9")))
+    html = f"""<meta charset=utf-8><style>{font}body{{margin:0;width:{W}px;height:{H}px;font-family:B;color:#dcbd8c;position:relative}}
+.c{{position:absolute;top:228px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:44px}}svg{{height:350px}}
+h1{{font-size:158px;font-weight:800;margin:0;line-height:1;letter-spacing:1px}}p{{font-size:47px;font-weight:700;margin:26px 0 0 6px;color:#f4ead6}}</style>
+<div class=c>{(o / "micro.svg").read_text(encoding="utf-8")}<div><h1>FM 93 MHz</h1><p>Chuyện đời kể lúc đêm muộn</p></div></div>"""
+    tam = R / "output" / "_bia_fm93"
+    tam.mkdir(parents=True, exist_ok=True)
+    (tam / "a.html").write_text(html, encoding="utf-8")
+    js = ("const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:%d,height:%d},deviceScaleFactor:%d});"
+          "await p.goto('%s');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'%s',omitBackground:true});await b.close()})()"
+          % (W, H, K, (tam / "a.html").as_uri(), tam / "chu.png"))
+    subprocess.run(["node", "-e", js], check=True)
+    return tam / "chu.png"
 
 
 def main():
@@ -25,24 +43,7 @@ def main():
     yy, xx = np.mgrid[0:H, 0:W]
     nen *= (1 - .45 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / H - .5) ** 2) * 1.8, 0, 1))[..., None]
     im = Image.fromarray(np.clip(nen, 0, 255).astype(np.uint8)).resize((W * K, H * K), Image.LANCZOS).convert("RGBA")
-    lop = Image.new("RGBA", im.size)
-    d = ImageDraw.Draw(lop)
-    s = lambda *v: [x * K for x in v]
-    f1, f2 = F(150 * K), F(46 * K)
-    ten, phu = "FM 93MHz", "Chuyện đời kể lúc đêm muộn"
-    w1 = d.textlength(ten, font=f1) / K
-    x0 = (W - (150 + 50 + w1)) / 2                      # micro + chữ, cả cụm nằm giữa
-    cx, cy = x0 + 75, 385
-    d.rounded_rectangle(s(cx - 34, cy - 78, cx + 34, cy + 38), 34 * K, fill=VANG)
-    for i in range(4):
-        d.line(s(cx - 20, cy - 44 + i * 19, cx + 20, cy - 44 + i * 19), fill=(24, 46, 52), width=5 * K)
-    d.arc(s(cx - 56, cy - 50, cx + 56, cy + 62), 0, 180, fill=VANG, width=8 * K)
-    d.line(s(cx, cy + 60, cx, cy + 92), fill=VANG, width=8 * K)
-    d.line(s(cx - 36, cy + 94, cx + 36, cy + 94), fill=VANG, width=9 * K)
-    for r in (62, 86):
-        d.arc(s(cx - r, cy - 60 - r, cx + r, cy - 60 + r), 222, 318, fill=VANG, width=7 * K)
-    d.text(((x0 + 200) * K, 392 * K), ten, font=f1, fill=KEM, anchor="lm")
-    d.text((W / 2 * K, 532 * K), phu, font=f2, fill=VANG, anchor="mm")
+    lop = Image.open(chu()).convert("RGBA")
     b = lop.getchannel("A").getbbox()
     print("khung chữ", [round(v / K) for v in b])
     assert b[0] / K > 330 and b[2] / K < W - 330 and b[1] / K > 200 and b[3] / K < 880

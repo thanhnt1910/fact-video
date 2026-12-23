@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 100 400 630">
+<!-- Vẽ lại theo micro trong ảnh đại diện FM 93MHz -->
+<defs>
+<mask id="than" maskUnits="userSpaceOnUse" x="400" y="100" width="400" height="630">
+<rect x="509" y="273" width="168" height="279" rx="76" transform="rotate(7 593 412)" fill="#fff"/>
+<g stroke="#000" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M500 332H558M496 360H554M492 388H551M488 417H547M484 446H543M484 474H539"/>
+<path d="M592 331Q632 332 660 347M588 359Q629 360 656 375M585 388Q626 389 653 404M581 417Q622 418 649 433M578 446Q618 447 645 462M574 474Q613 475 640 490"/>
+<path d="M550 306Q552 286 562 268M573 303Q575 284 584 266M596 303Q598 284 606 266M618 305Q620 288 629 270"/>
+<path d="M517 508Q521 532 534 552M541 509Q545 534 558 556M566 509Q570 536 582 558M590 509Q594 536 608 556"/>
+</g></mask>
+<mask id="gia" maskUnits="userSpaceOnUse" x="400" y="100" width="400" height="630">
+<rect x="400" y="100" width="400" height="630" fill="#fff"/>
+<rect x="509" y="273" width="168" height="279" rx="76" transform="rotate(7 593 412)" fill="#000" stroke="#000" stroke-width="22"/>
+</mask>
+<mask id="de" maskUnits="userSpaceOnUse" x="400" y="100" width="400" height="630">
+<rect x="400" y="100" width="400" height="630" fill="#fff"/><rect x="566" y="580" width="50" height="85" rx="14" fill="#000"/>
+</mask></defs>
+<g fill="none" stroke="#dcbd8c" stroke-linecap="round">
+<path stroke-width="31" d="M428 214A212 212 0 0 1 767 214"/><path stroke-width="29" d="M485 261A136 136 0 0 1 710 261"/>
+<g mask="url(#gia)"><path stroke-width="23" d="M482 430V486A97 97 0 0 0 579 583H594A95 95 0 0 0 689 488V432"/></g>
+</g>
+<g fill="#dcbd8c"><rect x="504" y="268" width="180" height="292" mask="url(#than)"/><rect x="577" y="585" width="29" height="72" rx="5"/>
+<ellipse cx="591" cy="683" rx="94" ry="29" mask="url(#de)"/></g>
+</svg>

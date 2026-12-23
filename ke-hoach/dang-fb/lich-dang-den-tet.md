@@ -47,20 +47,30 @@ Tiêu chí chủ kênh giao 09:55 ngày 23/12/2026: ưu tiên tập gần gũi, 
 | 13/01 | 12:00 | 33 | Bin gõ mấy tiếng, sao cả xóm chạy tới? |
 | 13/01 | 19:00 | 31 | Trồng chuối trước sân, sao bà bắt nhổ ngay? |
 | 14/01 | 12:00 | 32 | Bà thả cục đá vào lu nước đục, sao nước trong veo? |
+| 14/01 | 19:00 | 91 | Bà thọc ngón tay vào nồi gạo để làm gì? |
+| 15/01 | 12:00 | 92 | Ông vỗ quả dưa rồi ghé tai nghe, nghe thấy gì? |
+| 15/01 | 19:00 | 93 | Cơm đã cháy khét, bà còn đòi bỏ thêm cục than! |
+| 16/01 | 19:00 | 94 | Bà giơ quả trứng lên đèn, nhìn thấy cả bên trong! |
+| 17/01 | 19:00 | 95 | Bổ quả mít xong, hai tay bố dính chặt vào nhau! |
+| 18/01 | 19:00 | 96 | Cùng một mớ rau, sao rau bà xanh mà rau mẹ vàng? |
 | 20/01 | 12:00 | 74 | Ao to thế này, tát đến bao giờ mới cạn? |
 | 22/01 | 12:00 | 37 | Trong vại dưa của bà có hòn đá, để làm gì? |
 | 24/01 | 12:00 | 73 | Hành đang sạch, sao bà nhúng vào nước đen sì? |
 | 26/01 | 12:00 | 75 | Bố rủ đi đụng lợn, Bin sợ xanh mặt! |
 | 28/01 | 12:00 | 76 | Mua cành đào về, bà đem ngay ra đốt! |
+| 29/01 | 19:00 | 97 | Bà thắp hương trong chum, Bin tưởng bà cúng cái chum! |
 | 30/01 | 12:00 | 71 | Áo Tết hồi bé, chui hai người vẫn lọt! |
 | 31/01 | 12:00 | 72 | Ông vác cây tre dài hơn cả ngõ về làm gì? |
+| 01/02 | 12:00 | 98 | Bà lấy quả khế chua chà lên lư đồng, bố hốt hoảng! |
 | 03/02 | 12:00 | 52 | Nửa đêm, cả nhà ngồi canh cái nồi to đùng? |
+| 03/02 | 19:00 | 100 | Bánh chưng vừa ép xong, ông thả tõm xuống giếng! |
+| 04/02 | 12:00 | 99 | Sắp đến giờ cúng, mẹ mở vung thì gà nứt toác! |
 | 04/02 | 19:00 | 64 | Mùng một sang hàng xóm xin nước, bà giật xô lại! |
 | 05/02 | 12:00 | 55 | Ba mươi Tết bận tối mắt, sao bà bắt cả nhà đi tắm? |
 | 05/02 | 19:00 | 63 | Nhà còn cả hũ muối, sao mùng một mẹ vẫn chạy ra mua? |
 | 06/02 | 12:00 | 65 | Mùng một làm vỡ bát, cả nhà đứng hình! |
 
-Còn trống 35 khung, từ 14/01, cần tập mới.
+Còn trống 25 khung, từ 14/01, cần tập mới.
 
 Để dành: 43 (tháng ba âm), 50, 59, 79 (mùa nóng), 80 và chủ đề 88 (gần mùng năm tháng năm).
 

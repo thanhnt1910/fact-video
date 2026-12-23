@@ -1,20 +1,20 @@
 
-== Iapetus ==
-   [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK Iapetus
-
 == Alnilam ==
+   [gemini] dùng gemini-3.8-flash-tts (interactions)
 OK Alnilam
-
-== Schedar ==
-OK Schedar
 
 == Achird ==
 OK Achird
 
-== Algieba ==
-   [gemini] khóa …8www hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-OK Algieba
+== Fenrir ==
+OK Fenrir
 
-== Umbriel ==
-OK Umbriel
+== Enceladus ==
+OK Enceladus
+
+== Sadachbia ==
+   [gemini] khóa …8www hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+OK Sadachbia
+
+== Rasalgethi ==
+OK Rasalgethi

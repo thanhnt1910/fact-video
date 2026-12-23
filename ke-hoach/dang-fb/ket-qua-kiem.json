@@ -1,7 +1,7 @@
 {
  "co_FB_PAGE_ID": true,
  "co_FB_PAGE_TOKEN": true,
- "do_dai_token": 203,
+ "do_dai_token": 206,
  "me": {
   "id_khop_FB_PAGE_ID": true,
   "ten": "Nếp Xưa",
@@ -15,14 +15,14 @@
    "pages_show_list",
    "business_management",
    "pages_read_engagement",
+   "pages_manage_metadata",
+   "pages_read_user_content",
    "pages_manage_posts",
+   "pages_manage_engagement",
    "public_profile"
   ],
   "ung_dung": "my app",
-  "thieu_quyen": [
-   "pages_manage_engagement",
-   "pages_read_user_content"
-  ],
+  "thieu_quyen": [],
   "loi": null
  }
 }

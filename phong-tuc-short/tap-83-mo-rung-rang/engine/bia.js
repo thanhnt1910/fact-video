@@ -1,0 +1,1 @@
+NOW=2.2;tia('#d8d0ff','#6a5ac0',540,1100,.42);man('me',{x:310,y:1700,s:1.95,f:1,eye:'wide',mouth:'flat',look:[.7,-.2],tay:1,armsFront:1,hf:[38,MM],hb:[-8,MM+4],bf:1,bb:-1});rangM(790,1240,1.9,{du:'#e2503c',eye:'open',mouth:'big',tay:1,r:.1});pop('MƠ RỤNG RĂNG',9,0,540,240,150,'#fff',-.03);pop('LÀ ĐIỀM GÌ?',9,0,540,400,170,'#ffd23c',-.03);

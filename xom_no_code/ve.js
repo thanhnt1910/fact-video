@@ -62,8 +62,8 @@ function tungNgoi(t, { dem = true, dt = 0 } = {}) {                             
     + ban(hx, hy, 1) + ban(36, -50, -1);
 }
 
-function xe(t) {                                                                                          // xe số cũ chở thùng hàng, nhìn ngang; gốc: mặt đất
-  const banh = x => `<circle cx="${x}" cy="-52" r="50" fill="#12191f" stroke="${L}" stroke-width="5"/><circle cx="${x}" cy="-52" r="35" fill="#33424b" stroke="#8b9aa0" stroke-width="4"/>` + [...Array(9)].map((_, i) => `<path d="M${x},-52 l${33 * Math.cos(i * .698)},${33 * Math.sin(i * .698)}" stroke="#7b8a90" stroke-width="2"/>`).join('') + `<circle cx="${x}" cy="-52" r="9" fill="#9aa8ac" stroke="${L}" stroke-width="3"/>`;
+function xe(t, q = 0, chong = 1) {                                                                                          // xe số cũ chở thùng hàng, nhìn ngang; gốc: mặt đất
+  const banh = x => `<circle cx="${x}" cy="-52" r="50" fill="#12191f" stroke="${L}" stroke-width="5"/><circle cx="${x}" cy="-52" r="35" fill="#33424b" stroke="#8b9aa0" stroke-width="4"/>` + [...Array(9)].map((_, i) => `<path d="M${x},-52 l${33 * Math.cos(i * .698 + q)},${33 * Math.sin(i * .698 + q)}" stroke="#7b8a90" stroke-width="2"/>`).join('') + `<circle cx="${x}" cy="-52" r="9" fill="#9aa8ac" stroke="${L}" stroke-width="3"/>`;
   return banh(-118) + banh(122)
     + chi('M122,-52 L76,-196', 12, '#8b9aa0') + p('M-150,-84 Q-118,-122 -70,-100 L-40,-70 L-118,-52Z', '#47616e', L, 5)
     + p('M-34,-56 h66 l12,30 h-84z', '#6b7a80', L, 5) + p('M-20,-44h40M-22,-34h46', 'none', L, 3) + chi('M-10,-30 L-160,-34', 9, '#a4b0b3')
@@ -72,7 +72,7 @@ function xe(t) {                                                                
     + p('M84,-150 Q132,-132 168,-78 Q130,-112 88,-112Z', '#8fa3a0', L, 5)
     + p('M62,-214 L108,-208 L112,-172 L74,-176Z', '#8fa3a0', L, 5) + `<ellipse cx="112" cy="-190" rx="11" ry="17" fill="#e8dcae" stroke="${L}" stroke-width="4"/>` + chi('M78,-210 L44,-226', 8, '#2a333b') + chi('M84,-212 L78,-256', 4, '#8b9aa0') + p('M62,-272h30v18h-30z', '#7e98a3', L, 4)
     + chi('M-60,-140 L-172,-154', 9, '#8b9aa0') + chi('M-150,-152 L-112,-84', 8, '#8b9aa0') + p('M-172,-252h96v92h-96z', '#a65c3c', L, 6) + p('M-178,-262h108v18h-108z', '#bb6c48', L, 5) + p('M-124,-240v74', 'none', '#7d4229', 4) + p('M-172,-160h100', 'none', '#8b9aa0', 7)
-    + p('M-166,-108 h20 v20 h-20z', '#c2402f', L, 4) + chi('M-6,-30 L-24,-2', 7, '#8b9aa0');
+    + p('M-166,-108 h20 v20 h-20z', '#c2402f', L, 4) + (chong ? chi('M-6,-30 L-24,-2', 7, '#8b9aa0') : '');
 }
 const cay = (x, y, s, t, n = 1) => g(`translate(${x},${y}) scale(${s})`, [-68, -40, -16, 10, 36, 64].map((a, i) => g(`rotate(${a + 2.5 * Math.sin(t * 1.1 + i + n)})`, p('M0,0 C-20,-40 -14,-86 0,-118 C14,-86 20,-40 0,0Z', i % 2 ? '#2f5a4a' : '#3c6f58', L, 4) + p('M0,-8V-92', 'none', '#22443a', 3))).join('') + p('M-38,-6 h76 l-11,62 h-54z', '#a85f42', L, 5) + p('M-43,-14 h86 v15 h-86z', '#bd7150', L, 5));
 
@@ -94,7 +94,7 @@ function troi(t, lech = 0) {
   return s;
 }
 
-function xomNgang(t, may, { dem = true, dt = 0 } = {}) {                                                   // dãy trọ nhìn thẳng; may = [x, y, phóng]
+function xomNgang(t, may, { dem = true, dt = 0, ngay = null, giua: gi = null, den = 1 } = {}) {                                                   // dãy trọ nhìn thẳng; may = [x, y, phóng]
   const [cx, cy, z] = may, lop = (k, s) => g(`translate(960,540) scale(${1 + (z - 1) * k}) translate(${-960 - (cx - 960) * k},${-540 - (cy - 540) * k})`, s);
   const fl = .93 + .05 * Math.sin(t * 9) + .03 * Math.sin(t * 23) - (((t * 1.0) % 7.3) < .12 ? .25 : 0);
   let tuong = p('M-300,330H2300V832H-300z', '#8a7a48', L, 7) + p('M-300,742H2300V832H-300z', '#5d6349', 'none', 0);
@@ -107,10 +107,10 @@ function xomNgang(t, may, { dem = true, dt = 0 } = {}) {                        
   const bac = p('M846,800h308v24h-308z', '#8b9088', L, 6) + p('M846,824h308v62h-308z', '#5a6360', L, 6) + p('M900,836 l24,18 l-8,20 M1090,830 l-14,26', 'none', '#3c4543', 4);
   const day = [0, 1, 2, 3].map(i => p(`M-300,${330 + i * 22} Q${520 + i * 60},${470 + i * 26 + 3 * Math.sin(t * .8 + i)} 1240,${330 + i * 8} T2300,${360 + i * 12}`, 'none', '#0b151c', 5 - i * .6)).join('');
   const phoi = p('M1400,500 Q1590,536 1790,498', 'none', '#0b151c', 4) + [[1460, '#b65f55'], [1536, '#c9c2ae'], [1616, '#55808f'], [1700, '#8e6f86']].map(([x, m], i) => g(`translate(${x},${514 + (i % 2) * 3}) rotate(${2.4 * Math.sin(t * 1.2 + i)})`, p('M-26,0h52l12,24l-14,8v48h-48v-48l-14,-8Z', m, L, 4))).join('');
-  return lop(.25, troi(t)) + lop(1, tuong + so(240, 0) + cua(60) + cua(440) + so(640, 0) + phong + cua(1360) + so(1560, 1) + cua(1780) + mai(-300, 2300, 246) + p('M700,600h34v46h-34z', '#9aa7a5', L, 4) + p('M717,600V424', 'none', L, 5) + phoi + san
-    + `<path d="M904,808 H1090 L1330,1300 H620Z" fill="url(#vet)" opacity="${.75 * fl}"/>` + bac + `<ellipse cx="1000" cy="914" rx="120" ry="15" fill="#081218" opacity=".55"/>`
-    + g('translate(1000,802) scale(.56)', tungNgoi(t, { dem, dt })) + `<ellipse cx="1330" cy="924" rx="150" ry="13" fill="#081218" opacity=".6"/>` + g('translate(1330,926) scale(.86)', xe(t)) + cay(770, 858, .62, t) + cay(560, 860, .5, t, 3)
-    + `<rect x="-400" y="-300" width="2800" height="1700" fill="url(#dem)"/>` + `<rect x="700" y="380" width="620" height="620" fill="url(#hat)" opacity="${.5 * fl}"/>`)
+  return lop(.25, ngay ? (() => { const [d, u] = grad(ngay[0], ngay[1]); return d + `<rect x="-400" y="-300" width="2800" height="1700" fill="${u}"/>`; })() : troi(t)) + lop(1, tuong + so(240, 0) + cua(60) + cua(440) + so(640, 0) + phong + cua(1360) + so(1560, 1) + cua(1780) + mai(-300, 2300, 246) + p('M700,600h34v46h-34z', '#9aa7a5', L, 4) + p('M717,600V424', 'none', L, 5) + phoi + san
+    + `<path d="M904,808 H1090 L1330,1300 H620Z" fill="url(#vet)" opacity="${ngay ? 0 : .75 * fl * den}"/>` + bac + (gi !== null ? gi : `<ellipse cx="1000" cy="914" rx="120" ry="15" fill="#081218" opacity=".55"/>`
+    + g('translate(1000,802) scale(.56)', tungNgoi(t, { dem, dt })) + `<ellipse cx="1330" cy="924" rx="150" ry="13" fill="#081218" opacity=".6"/>` + g('translate(1330,926) scale(.86)', xe(t))) + cay(770, 858, .62, t) + cay(560, 860, .5, t, 3)
+    + (ngay ? nhan(ngay[2]) : `<rect x="-400" y="-300" width="2800" height="1700" fill="url(#dem)"/>`) + `<rect x="700" y="380" width="620" height="620" fill="url(#hat)" opacity="${ngay ? 0 : .5 * fl * den}"/>`)
     + lop(1.12, day) + lop(1.5, cay(150, 1120, 1.7, t, 5) + cay(1840, 1130, 1.9, t, 8));
 }
 

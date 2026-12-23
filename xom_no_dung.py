@@ -26,14 +26,23 @@ def ease(x):
 
 
 class Canh:
-    def __init__(self, p):
+    def __init__(self, p, cat=None):
         im = cv2.imread(str(ROOT / p))
+        if cat:      # [x, y, rộng] theo tỉ lệ ảnh: chỉ lấy một phần (bỏ góc lỗi)
+            hh, ww = im.shape[:2]
+            x, y, r = int(cat[0] * ww), int(cat[1] * hh), cat[2]
+            im = im[y:y + int(hh * r), x:x + int(ww * r)].copy()
         h, w = im.shape[:2]
         k = max(W / w, H / h)
         im = cv2.resize(im, (round(w * k), round(h * k)), interpolation=cv2.INTER_LANCZOS4)
         y, x = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
         self.im = im[y:y + H, x:x + W]
-        d = motion.depth_map(ROOT / p)
+        d = motion.depth_map(ROOT / p) if not cat else None
+        if cat:
+            tam = ROOT / "output" / "_xom_no_cat.png"
+            tam.parent.mkdir(exist_ok=True)
+            cv2.imwrite(str(tam), self.im)
+            d = motion.depth_map(tam)
         self.d = None
         if d:
             q = cv2.resize(cv2.imread(str(d), 0), (im.shape[1], im.shape[0]))[y:y + H, x:x + W]
@@ -41,11 +50,11 @@ class Canh:
         self.xs, self.ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 
     def khung(self, p, kieu):
-        e = 0.5 - 0.5 * np.cos(np.pi * min(1, max(0, p)))
+        e = float(0.5 - 0.5 * np.cos(np.pi * min(1, max(0, p))))
         z = 1.05 + 0.05 * (e if kieu != 2 else 1 - e)
         xs, ys = (self.xs - W / 2) / z + W / 2, (self.ys - H / 2) / z + H / 2
         if self.d is not None:
-            dd = cv2.remap(self.d, xs, ys, cv2.INTER_LINEAR)
+            dd = cv2.remap(self.d, xs.astype(np.float32), ys.astype(np.float32), cv2.INTER_LINEAR)
             xs, ys = motion.parallax_maps(xs, ys, dd, W, H, motion.camera(kieu, p, 0.8))
         return cv2.remap(self.im, xs.astype(np.float32), ys.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
@@ -135,8 +144,8 @@ def main():
     cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     dur, C = cfg["het"], cfg["canh"]
     anh = {c["anh"]: None for c in C}
-    for a in anh:
-        anh[a] = Canh(a)
+    for c in C:
+        anh[c["anh"]] = Canh(c["anh"], c.get("cat"))
     PD = [(a, b, cat(lop_phu_de(s))) for a, b, s in cfg["phu_de"]]
     THE = [(x, cat(lop_ten(x) if "ten" in x else lop_tien(x))) for x in cfg["the"]]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)

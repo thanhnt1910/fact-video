@@ -1,12 +1,12 @@
 {"giong":"assets/xom_no/s1t1/xom-no-tap-1-giong-doc.mp3","het_giong":28.2,"het":31.0,
 "canh":[
 {"t":0,"anh":"assets/anh_2d/XN1/001.jpg","kieu":0},
-{"t":2.4,"anh":"assets/anh_2d/XN1/002.jpg","kieu":0},
+{"t":2.4,"anh":"assets/anh_2d/XN1/102.jpg","cat":[0.03,0.0,0.95],"kieu":0},
 {"t":5.4,"anh":"assets/anh_2d/XN1/003.jpg","kieu":1},
 {"t":8.3,"anh":"assets/anh_2d/XN1/004.jpg","kieu":0},
-{"t":11.9,"anh":"assets/anh_2d/XN1/103.jpg","kieu":2},
+{"t":11.9,"anh":"assets/anh_2d/XN1/103.jpg","cat":[0.12,0,0.72],"kieu":2},
 {"t":15.6,"anh":"assets/anh_2d/XN1/005.jpg","kieu":1},
-{"t":21.0,"anh":"assets/anh_2d/XN1/006.jpg","kieu":0}],
+{"t":21.0,"anh":"assets/anh_2d/XN1/106.jpg","cat":[0.17,0.13,0.8],"kieu":0}],
 "phu_de":[
 [0.0,2.45,"Mười một giờ đêm, Tùng ngồi trên bậc thềm phòng trọ,"],
 [2.45,4.05,"đếm lại tiền lần thứ ba."],

@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Bảy lần sáng",
+  "bat_dau": 0.0,
+  "ket_thuc": 21.245
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 22.195,
+  "ket_thuc": 35.914
+ },
+ {
+  "n": 3,
+  "muc": "2. Bông hoa cảm ơn",
+  "bat_dau": 36.864,
+  "ket_thuc": 63.427
+ },
+ {
+  "n": 4,
+  "muc": "3. Bốn triệu trong tay",
+  "bat_dau": 64.377,
+  "ket_thuc": 105.15
+ },
+ {
+  "n": 5,
+  "muc": "4. Hạn thứ hai",
+  "bat_dau": 106.1,
+  "ket_thuc": 137.582
+ },
+ {
+  "n": 6,
+  "muc": "5. Cái bẫy",
+  "bat_dau": 138.532,
+  "ket_thuc": 163.859
+ },
+ {
+  "n": 7,
+  "muc": "6. Ca đêm",
+  "bat_dau": 164.809,
+  "ket_thuc": 195.5
+ },
+ {
+  "n": 8,
+  "muc": "7. Bảy màu",
+  "bat_dau": 196.45,
+  "ket_thuc": 232.85
+ },
+ {
+  "n": 9,
+  "muc": "8. Mai để ý",
+  "bat_dau": 233.8,
+  "ket_thuc": 261.991
+ },
+ {
+  "n": 10,
+  "muc": "9. Trễ hai ngày",
+  "bat_dau": 262.941,
+  "ket_thuc": 294.55
+ },
+ {
+  "n": 11,
+  "muc": "10. Lần đầu cộng lại",
+  "bat_dau": 295.5,
+  "ket_thuc": 337.136
+ },
+ {
+  "n": 12,
+  "muc": "11. Sáu giờ sáng",
+  "bat_dau": 338.086,
+  "ket_thuc": 357.895
+ }
+]

@@ -17,7 +17,7 @@ db = lambda x: 10 ** (x / 20)
 
 
 def dat(kenh, t, x, g=1.0):
-    i = int(t * SR); j = min(N, i + len(x))
+    i = max(0, int(t * SR)); j = min(N, i + len(x))
     if j > i: kenh[i:j] += g * x[:j - i]
 
 

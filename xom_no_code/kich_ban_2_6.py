@@ -242,7 +242,7 @@ them(3,"8.",2,"Chỉ cần thêm một nhịp nữa thôi, có lẽ anh đã nó
 them(3,"11.",2,"Nếu trả hết ngay đêm nay, sáng mai chị Thảo sẽ gọi anh quay lại. Mẹ sẽ ngủ yên. Không ai ở xưởng còn nhìn Mai như thế nữa. Mọi lý do đều nghe rất đúng.")
 them(3,"9.",2,"Mẹ anh ở quê không dám nghe điện thoại nữa. Có hôm bà để máy trong chum gạo, đậy nắp lại, cho khỏi nghe tiếng chuông.")
 # tập 4
-them(4,"1.",1,"Ngoài những tờ một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.")
+them(4,"1.",1,"Ngoài đồng tiền một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.")
 them(4,"3.",1,"Phía sau có một bà cụ chờ rút lương hưu. Bà cười, bảo cháu còn trẻ mà để dành giỏi quá. Tùng dạ một tiếng, không dám quay đầu lại.")
 them(4,"4.",3,"Tối đến, anh bật đèn phòng, lần đầu tiên sau nửa tháng. Mai sang chơi, thấy anh cười, cô cũng cười theo. Cô bảo, đấy, em nói mà, rồi họ cũng phải thôi. Tùng gật đầu.")
 them(4,"6.",1,"Anh gọi lại từng số. Số thì tắt máy, số thì không tồn tại. Có một lần đầu dây nhấc máy, và anh nghe thấy tiếng nhiều người cùng đang gọi điện, y như trong một văn phòng đông người. Rồi họ cúp.")

@@ -7,7 +7,7 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 ### 1. Những tờ tiền vuốt phẳng
 > Bảy mươi lăm triệu đồng, Tùng đếm mất hai mươi phút. Anh đếm hai lần, vì tay cứ run. Tờ nào cũng được vuốt phẳng, xếp cùng một chiều. Mai có thói quen ấy.
 >
-> Ngoài những tờ một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.
+> Ngoài đồng tiền một trăm, hai trăm nghìn, có cả mấy xấp hai mươi nghìn buộc dây chun. Đó là tiền tăng ca của Mai, mỗi đêm một ít, suốt hai năm.
 >
 > Sáng hôm sau, trong túi vải chỉ còn năm triệu. Và Tùng thấy nhẹ nhõm. Đó mới là điều đáng sợ nhất.
 

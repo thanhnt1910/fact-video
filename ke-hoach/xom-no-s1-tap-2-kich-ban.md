@@ -72,7 +72,7 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 >
 > Chỉ hai ngày ấy, tiền phạt là một triệu tư. Và người gọi tới không còn xưng là nhân viên nữa. Giọng đàn ông, nói rất nhỏ nhẹ. Anh Tùng à, em có đủ số của cả nhà anh đây. Anh đừng để em phải gọi.
 >
-> Tùng đứng giữa đường nghe hết câu ấy. Người ta bấm còi, anh cũng không hay. Tối hôm đó, anh vay thêm ở ứng dụng thứ bảy.
+> Tùng đứng giữa đường nghe hết câu ấy. Người ta bấm còi, anh cũng không hay. Tối hôm đó, anh lại mở cả bảy ứng dụng, xem cái nào còn cho mình vay.
 
 ### 10. Lần đầu cộng lại
 > Và thế là ta trở lại hai giờ sáng hôm ấy. Bảy lần màn hình sáng. Bốn mươi triệu đồng.

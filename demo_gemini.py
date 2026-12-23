@@ -32,17 +32,27 @@ XOM_NO_STYLE = (
     "Keep the volume strong to the very end of each sentence; slightly heavier stress on amounts of money.")
 
 
-def xom_no(voices):
+CAM_XUC_STYLE = (
+    "Native Vietnamese male storyteller, Northern (Hanoi) accent, performing an intimate real-life drama for listeners who should feel it. "
+    "Act the story, do not read it: warm, human, emotionally involved, with real rises and falls in pitch, pace and intensity. "
+    "Voice stays clear and strong enough to hear on a phone speaker, every syllable and tone finished, never whispered, never a news-reader. "
+    "Vary the pace: hurry slightly when Tung is anxious, slow right down on the painful facts, and leave a true silence before a revelation. "
+    "Paragraph 1: tired and tense, the amounts of money land heavily. Paragraph 2: quiet bitterness, the last clause slow and hurt. "
+    "Paragraph 3: rising dread, tightening. Paragraph 4: one single word, after a long pause, low, stunned, voice nearly breaking. "
+    "Paragraph 5: tender and aching, a son thinking of his mother, a slight catch in the voice on the proud words.")
+
+
+def xom_no(voices, cam_xuc=False):
     """Nghe thử giọng kênh Xóm Nợ: python demo_gemini.py "xom-no:Iapetus,Alnilam" -> demo/xom_no/<giọng>.mp3
     Không ghi demo/list.txt nên workflow không gửi Telegram."""
-    out = ROOT / "demo" / "xom_no"
+    out = ROOT / "demo" / "xom_no" / ("cam_xuc" if cam_xuc else "")
     out.mkdir(parents=True, exist_ok=True)
     text = (out / "loi-doc.txt").read_text(encoding="utf-8").strip()
     ok = 0
     for v in voices:
         print(f"\n== {v} ==", flush=True)
         try:
-            wav = gemini_tts.synth(text, XOM_NO_STYLE, v)
+            wav = gemini_tts.synth(text, CAM_XUC_STYLE if cam_xuc else XOM_NO_STYLE, v)
         except Exception as e:
             print(f"LỖI {v}: {e}", flush=True)
             continue
@@ -51,8 +61,8 @@ def xom_no(voices):
         # rõ chữ: cắt ù trầm, nâng nhẹ dải 3 kHz, nén vừa, độ to chuẩn mạng xã hội
         mv.run_ffmpeg(["-i", str(raw), "-af",
                        "highpass=f=75,equalizer=f=3000:t=q:w=1.1:g=2.5,"
-                       "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,"
-                       "loudnorm=I=-14:TP=-1.5:LRA=7",
+                       + ("acompressor=threshold=-18dB:ratio=1.8:attack=12:release=180,loudnorm=I=-14:TP=-1.5:LRA=14" if cam_xuc else
+                          "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7"),
                        "-ar", "44100", "-b:a", "160k", str(out / f"{v.lower()}.mp3")])
         raw.unlink()
         ok += 1
@@ -62,6 +72,8 @@ def xom_no(voices):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no-cx:"):   # bản kể có cảm xúc
+        return xom_no([v.strip() for v in sys.argv[1][10:].split(",") if v.strip()], cam_xuc=True)
     if len(sys.argv) > 1 and sys.argv[1].startswith("xom-no:"):
         return xom_no([v.strip() for v in sys.argv[1][7:].split(",") if v.strip()])
     voices = [v.strip() for v in (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].strip()

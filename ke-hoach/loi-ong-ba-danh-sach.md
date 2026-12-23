@@ -49,7 +49,7 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 36. Mùng một kiêng cho nước, cho lửa: hàng xóm sang xin thì sao **ĐÃ DỰNG (tập 64 mùng một xin nước, chờ duyệt video)**
 37. Vỡ bát mùng một: cả nhà đứng hình **ĐÃ DỰNG (tập 65 vỡ bát mùng một, chờ duyệt video)**
 38. Đầu năm kiêng vịt, mực, tôm: tan đàn, đen, đi giật lùi **ĐÃ DỰNG (tập 66 đầu tháng kiêng vịt, chờ duyệt video)**
-39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn)
+39. Tặng khăn tay là chia ly (thay mục quét nhà ban đêm vì chỉ có một nguồn) **ĐÃ DỰNG (tập 67 tặng khăn tay là chia ly, chờ duyệt video)**
 40. Khen bé phải nói trộm vía **ĐÃ DỰNG (tập 68 khen bé phải nói trộm vía, chờ duyệt video)**
 41. Mèo đến nhà thì khó, chó đến nhà thì sang
 42. Nhặt tiền rơi ngoài đường

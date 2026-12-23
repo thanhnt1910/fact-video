@@ -1,0 +1,52 @@
+[
+ {
+  "n": 2666001,
+  "chuong": 176,
+  "nhip": "story",
+  "tone": "nx_vui_hook",
+  "text": "Bà giơ quả trứng lên ngọn đèn, rồi lắc đầu, quả này cũ rồi! Bin há hốc mồm, bà nhìn xuyên được vào trong à? Bà cười, trong này có một căn phòng, cháu nhìn đi. Bàn tay khum lại, quả trứng sáng rực lên như cái đèn lồng. Ở phía đầu to có một khoảng trống, đấy là buồng khí.",
+  "tts": "Bà giơ quả trứng lên ngọn đèn, rồi lắc đầu, quả này cũ rồi! Bin há hốc mồm, bà nhìn xuyên được vào trong à? Bà cười, trong này có một căn phòng, cháu nhìn đi. Bàn tay khum lại, quả trứng sáng rực lên như cái đèn lồng. Ở phía đầu to có một khoảng trống, đấy là buồng khí.",
+  "hien": "Bà giơ quả trứng lên ngọn đèn, rồi lắc đầu, quả này cũ rồi! Bin há hốc mồm, bà nhìn xuyên được vào trong à? Bà cười, trong này có một căn phòng, cháu nhìn đi. Bàn tay khum lại, quả trứng sáng rực lên như cái đèn lồng. Ở phía đầu to có một khoảng trống, đấy là buồng khí.",
+  "doan": "SOI TRỨNG"
+ },
+ {
+  "n": 2666002,
+  "chuong": 176,
+  "nhip": "story",
+  "tone": "nx_vui",
+  "text": "Trứng mới đẻ, khoảng trống ấy bé tí tẹo. Để lâu ngày, nước trong trứng bay bớt ra, khoảng trống to dần. Vỏ trứng trông kín thế, chứ có vô số cái lỗ nhỏ xíu. Nên quả nào khoảng trống rộng toang, là bà biết trứng đã cũ.",
+  "tts": "Trứng mới đẻ, khoảng trống ấy bé tí tẹo. Để lâu ngày, nước trong trứng bay bớt ra, khoảng trống to dần. Vỏ trứng trông kín thế, chứ có vô số cái lỗ nhỏ xíu. Nên quả nào khoảng trống rộng toang, là bà biết trứng đã cũ.",
+  "hien": "Trứng mới đẻ, khoảng trống ấy bé tí tẹo. Để lâu ngày, nước trong trứng bay bớt ra, khoảng trống to dần. Vỏ trứng trông kín thế, chứ có vô số cái lỗ nhỏ xíu. Nên quả nào khoảng trống rộng toang, là bà biết trứng đã cũ.",
+  "doan": "SOI TRỨNG"
+ },
+ {
+  "n": 2666003,
+  "chuong": 176,
+  "nhip": "story",
+  "tone": "nx_vui",
+  "text": "Không có đèn thì sao, bà thả luôn vào chậu nước. Trứng mới thì chìm, nằm ngang dưới đáy, ngủ khì. Trứng cũ thì đứng dậy, cũ quá thì nổi lềnh bềnh. Còn trứng gà đang ấp, soi lên thấy những sợi li ti như rễ cây.",
+  "tts": "Không có đèn thì sao, bà thả luôn vào chậu nước. Trứng mới thì chìm, nằm ngang dưới đáy, ngủ khì. Trứng cũ thì đứng dậy, cũ quá thì nổi lềnh bềnh. Còn trứng gà đang ấp, soi lên thấy những sợi li ti như rễ cây.",
+  "hien": "Không có đèn thì sao, bà thả luôn vào chậu nước. Trứng mới thì chìm, nằm ngang dưới đáy, ngủ khì. Trứng cũ thì đứng dậy, cũ quá thì nổi lềnh bềnh. Còn trứng gà đang ấp, soi lên thấy những sợi li ti như rễ cây.",
+  "doan": "SOI TRỨNG"
+ },
+ {
+  "n": 2666004,
+  "chuong": 176,
+  "nhip": "story",
+  "tone": "nx_vui_wry",
+  "text": "Thế là biết bên trong, đang có một chú gà con. Quả nào soi vẫn trong veo, bà nhặt ra, cho gà mẹ khỏi ấp uổng công. Bin thích quá, soi hết trứng trong nhà, soi sang cả đầu bố. Bin reo lên, bà ơi, trong này cũng có khoảng trống to lắm!",
+  "tts": "Thế là biết bên trong, đang có một chú gà con. Quả nào soi vẫn trong veo, bà nhặt ra, cho gà mẹ khỏi ấp uổng công. Bin thích quá, soi hết trứng trong nhà, soi sang cả đầu bố. Bin reo lên, bà ơi, trong này cũng có khoảng trống to lắm!",
+  "hien": "Thế là biết bên trong, đang có một chú gà con. Quả nào soi vẫn trong veo, bà nhặt ra, cho gà mẹ khỏi ấp uổng công. Bin thích quá, soi hết trứng trong nhà, soi sang cả đầu bố. Bin reo lên, bà ơi, trong này cũng có khoảng trống to lắm!",
+  "doan": "SOI TRỨNG"
+ },
+ {
+  "n": 2666005,
+  "chuong": 176,
+  "nhip": "story",
+  "tone": "nx_vui_ask",
+  "text": "Nhà bạn có ai biết soi trứng không, bình luận kể mình nghe nhé.",
+  "tts": "Nhà bạn có ai biết soi trứng không, bình luận kể mình nghe nhé.",
+  "hien": "Nhà bạn có ai biết soi trứng không, bình luận kể mình nghe nhé.",
+  "doan": "SOI TRỨNG"
+ }
+]

@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 2: "Mười bảy cái tên"
 
-Trạng thái: BẢN NHÁP, chờ chủ kênh duyệt. Chưa đọc giọng, chưa dựng. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Nhân vật mới trong tập
 - **Ông Vượng**, gác cổng trường, ăn trưa ở quán mỗi ngày. Từng mất tiền hụi. Người duy nhất hỏi câu cần hỏi.

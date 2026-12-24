@@ -3,7 +3,7 @@ Object.assign(NV, {
   aphong: { kieu: 'khach', da: '#b9825a', da2: '#7f5239', toc: '#1d1c1e', bong: '#46484c', moi: '#6a3328', ao: '#c98a3a', ao2: '#96632a', quan: '#30363e', be: .88, tayDai: 1 },
   chanh: { kieu: 'thao', da: '#dca880', da2: '#a4705a', toc: '#2b1c18', bong: '#543c34', moi: '#b5504a', ao: '#d98a94', ao2: '#a85f6a', quan: '#2f3a4a', nu: 1, be: .74, tayDai: 1 },
   vy: { kieu: 'dai', da: '#ecc09a', da2: '#bd8a6a', toc: '#5a3524', bong: '#8a5a40', moi: '#c0605a', ao: '#8f86c8', ao2: '#655d9c', quan: '#2f3a4a', nu: 1, be: .66, tayDai: 1 },
-  galua: { kieu: 'lam', da: '#d2a784', da2: '#94694f', toc: '#4a4038', bong: '#6d6056', moi: '#5a2f26', ao: '#23272f', ao2: '#14171d', quan: '#15181e', be: .9, tayDai: 1 },
+  galua: { kieu: 'lam', da: '#d2a784', da2: '#94694f', toc: '#2f2a28', bong: '#3a3230', ria: '#2f2a28', moi: '#5a2f26', ao: '#23272f', ao2: '#14171d', quan: '#15181e', be: .9, tayDai: 1 },
 });
 const NHOM3 = [['aphong', 'Anh Phong'], ['chanh', 'Chị Hạnh'], ['vy', 'Vy']];
 const TENN = { aphong: 'Phong', chanh: 'Hạnh', vy: 'Vy', ngan: 'Ngân' };

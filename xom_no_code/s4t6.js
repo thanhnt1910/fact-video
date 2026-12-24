@@ -46,7 +46,7 @@ const CANH = [
 [4, 'Bà đứng dậy', (t, u) => phoDung(t, 9200 + 50 * t, GIO.ngay, DIBO('khoa', 860, t * .6, { tayP: [70, -100], gP: -1 }, { xoay: .4, nhin: [.5, .3], lo: 1.1, mieng: .1 }, 1.2, 985) + DIBO('lua', 1040, t * .6 + .4, { tayT: [-60, -100], gT: 1 }, { xoay: .3, nhin: [.5, .1], lo: .3, mieng: 0, noi: .5 * dang(t, 4, 'Thôi dắt tôi', '') }, 1.12, 985), u, 1.2)],
 // 4. Quán cơm
 [5, 'Tối ấy Khoa', (t, u) => quanDong(t, u)],
-[5, 'Anh kể hết', (t, u) => luoi + [['mua gấp mười lần', 'Mua gấp mười'], ['không đặt mức dừng', 'Không đặt mức'], ['hết trong 17 phút', 'Mười bảy phút'], ['tấm ảnh cũ', 'Rồi tấm ảnh']].map(([a, c], i) => lan_(H(t, 5, c, .3), hop(520, 150 + i * 165, 880, 130, i === 3 ? '#c2503f' : '#22485a', 26, 7) + chu(960, 238 + i * 165, a, 66, KEM, 800, 'middle'))).join('')],
+[5, 'Anh kể hết', (t, u) => luoi + chanDung('khoa', 280, 460, 150, { lo: 1, mieng: 0, noi: .5 * tieng_(t) }, 'Khoa') + [['mua gấp mười lần', 'Mua gấp mười'], ['không đặt mức dừng', 'Không đặt mức'], ['hết trong 17 phút', 'Mười bảy phút'], ['tấm ảnh cũ', 'Rồi tấm ảnh']].map(([a, c], i) => lan_(H(t, 5, c, .3), hop(520, 150 + i * 165, 880, 130, i === 3 ? '#c2503f' : '#22485a', 26, 7) + chu(960, 238 + i * 165, a, 66, KEM, 800, 'middle'))).join('')],
 [5, 'Cô Liên đứng', (t, u) => mat('lien', 'quan', t, u, { lo: 1.4, gian: .6, mieng: .3, noi: .8 * dang(t, 5, 'Hai mươi lăm', 'Anh Dũng'), nhin: [.2, 0] }, { z: 1.48 })],
 [5, 'Chị bán bao', (t, u) => luoi + [...Array(40)].map((_, i) => lan_(noi(u, i * .02, i * .02 + .05), goiXoi(330 + (i % 10) * 140, 250 + Math.floor(i / 10) * 150))).join('')],
 [5, 'Anh Dũng ngồi', (t, u) => mat('dung', 'quan', t, u, { lo: 1, mieng: .3, nhin: [0, .5] }, { x: 1180, z: 1.32 })],

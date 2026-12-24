@@ -1,7 +1,4 @@
 // Vỡ hụi, tập 1: Một lần giữ lời. [mục, cụm chữ mở cảnh, vẽ(t,u)]
-const DAM = [['tho', 330, 1.02, 0], ['cn', 500, .98, .3], ['bo', 690, 1.04, .15], ['hx', 1240, 1, .25], ['khach', 1420, 1.03, .1], ['totruong', 1600, .98, .35], ['ban', 560, 1.2, .5, 1040], ['lam', 1380, 1.2, .45, 1040]];
-const damDong = (t, k = () => 0, go = 1, lua = 0) => { const a = DAM.slice(0, 6), b = DAM.slice(6), f = ([ai, x, z, tre, y], i) => { const v = k(tre); return v <= 0 ? LUNG(ai, x, t, z, y || 975, { go: go && i === 2, mu: ai === 'tho' ? '#e0b040' : '' }) : QUAY(ai, x, t, v, z, y || 975, { mu: ai === 'tho' ? '#e0b040' : '' }); };
-  return a.map(f).join('') + (lua ? QUAY('lua', 960, t, lua, 1.08, 1000, { lo: 1.2, mieng: .5, nhin: [0, 0] }) : LUNG('lua', 960, t, 1.08, 1000)) + b.map((x, i) => f(x, i + 10)).join(''); };
 const MOI = (ai, x, y, k) => bat(k, x, y, g('scale(1)', hop(-140, -40, 280, 80, '#07121a', 16) + chu(0, 14, ai, 40, KEM, 800, 'middle')));
 const CANH = [
 // 1. Cửa cuốn

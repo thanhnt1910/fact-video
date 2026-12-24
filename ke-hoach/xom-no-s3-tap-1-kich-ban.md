@@ -152,3 +152,15 @@ Trạng thái: chủ kênh cho làm và dựng luôn ngày 24/12/2026. Nhân v�
 | Bị lừa lần hai bởi "luật sư" hứa lấy lại tiền (tập 4) | Đã đọc bài | https://vnexpress.net/lua-dao-con-co-hau-mai-4880675.html |
 | Cho mượn tài khoản nhận tiền lừa đảo (tập 5) | Mới đọc qua kết quả tìm kiếm | https://nhandan.vn/tiep-tay-cho-lua-dao-tu-viec-thue-tai-khoan-ngan-hang-post977728.html |
 | Bấm tim lấy tiền, câu "ai bắt nộp trước là lừa đảo", số tiền từng đơn, nhân vật, lời thoại | | **Dựng cho truyện** |
+
+## Sổ chi tiết
+| Chi tiết | Lần đầu xuất hiện | Đã nói rõ ở câu nào |
+|---|---|---|
+| 36 triệu đã chuyển đi | Mục 1 | Mở đầu cố ý gây tò mò; tập 1 kể khoản đầu tiên (mục 10), phần còn lại ở tập 2 và 3 |
+| Thúy từng mất tiền vì tin người | Mục 1b | Ngay câu đó; chi tiết ở series "Vỡ hụi" |
+| Nhà vệ sinh cuối vườn | Mục 2 | Mẹ ngã trên đường ra đó trong đêm mưa |
+| Xây nhà vệ sinh mới, thợ báo giá 25 triệu | Mục 3 | "Hai chị em bàn nhau, phải xây cho mẹ một nhà vệ sinh mới" |
+| 17 triệu tiền chung | Mục 3 | "Từ đầu năm, hai chị em đã dành dụm được" |
+| Thiếu 8 triệu, 16 ngày | Mục 3 | 25 trừ 17 bằng 8; 8 triệu chia 500 nghìn mỗi ngày bằng 16 |
+| Chuyền may "được tăng ca" | Mục 6 | Lời nói dối của Thúy; mục 3 đã nói xưởng cắt hết tăng ca |
+| Chưa tới một triệu tiền lãi | Mục 10 | Bấm tim 5 ngày 500 nghìn, ba đơn lãi 60, 150, 250 nghìn (mục 5, 7, 8): tổng 960 nghìn |

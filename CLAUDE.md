@@ -263,3 +263,7 @@ Chủ kênh KHÔNG phải nghe từng câu để liệt kê đoạn lệch: máy
 - **Đoạn mốc nằm trong cùng một prompt với mọi câu.** Nhật ký giọng cho thấy cả video đọc từng câu, cùng mô hình, cùng giọng, cùng hồ sơ phong cách. Khác biệt đến từ lấy mẫu ngẫu nhiên của Gemini (không đặt temperature/seed), nên đọc lại chỉ là bốc thăm lại: dùng chọn bản tốt nhất, không trông chờ đổi prompt.
 - Không dựng video (45 phút) khi bước này chưa chạy và danh sách "ĐỌC LẠI" chưa xử lý. Báo chủ kênh danh sách đoạn lệch kèm số đo, không hỏi chủ kênh nghe thử.
 - Cái này bổ sung cho mục "Giọng đọc đồng đều trong một video" ở trên (cân âm lượng, tốc độ); hai bước dùng chung và bước này thay phần chỉnh cao độ.
+
+## Kịch bản Xóm Nợ (kênh FM 93MHz): không để người xem bị hẫng (chủ kênh hỏi cách tránh, 24/12/2026)
+- Trước khi viết hay sửa kịch bản Xóm Nợ, đọc `ke-hoach/xom-no-quy-tac-mach-truyen.md`. Tóm tắt: nói mục đích trước con số; người, đồ vật, việc mới phải kèm lý do; mỗi tập tự hiểu được; con số tính lại phải khớp; quay ngược thời gian phải nói rõ về lúc nào.
+- Trước khi đọc giọng, kịch bản phải có bảng "Sổ chi tiết" và phải được đọc lại từng câu như người chưa biết chuyện. Chưa làm bước này thì không đọc giọng.

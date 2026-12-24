@@ -108,7 +108,8 @@ function tiengTap() {
     else if (co(/xuong\(|'xuong'/)) them(a, b, 'may_khau', -45);
     else if (co(/que\(|'que'/)) them(a, b, 'chim', -43);
     else if (co(/quan\(|'quan'/)) them(a, b, 'pho', -43);
-    else if (co(/xomDem|GIO\.dem|phong\(|nam\(|'dem'|'phongtoi'|chieuTren|giay\(|NHA\(|soMoi/)) them(a, b, 'de', -47);
+    else if (co(/xomDem|GIO\.dem|phong\(|nam\(|'dem'|'phongtoi'|chieuTren|giay\(|NHA\(|soMoi|so17/)) them(a, b, 'de', -47);
+    if (co(/muaRoi|toiQuan|bepDot\(t, ''/)) them(a, b, 'mua', -44);
     if (co(/man\(t/)) dong.push(['bup', a + .05]);
     if (co(/xomDem/)) dong.push(['tram', a + .5, -20]);
     for (const m of s.matchAll(/nut: kep\(\(t - (T_\(\d+, '[^']+'\)|a)\)/g)) if (m[1] !== 'a') dong.push(['cham', eval(m[1]) + .15]);

@@ -93,9 +93,11 @@ def tim_dap(t, k=5):
 def khep_cua(t): n = int(.5 * SR); tt = np.arange(n) / SR; dat(dong, t, loc(rng.standard_normal(n), 60, 700) * np.exp(-tt * 18), db(-19)); cham(t + .16, -24)
 def sot_giay(t): n = int(.5 * SR); tt = np.linspace(0, 1, n); dat(dong, t, loc(rng.standard_normal(n), 1800, 7000) * np.sin(np.pi * tt) ** 2 * (.6 + .4 * np.sin(60 * tt)), db(-32))
 
+def giot(t, g=-19): n = int(.22 * SR); tt = np.arange(n) / SR; dat(dong, t, (np.sin(2 * np.pi * (760 * tt + 2600 * tt ** 2)) * np.exp(-tt * 20) + .35 * np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt * 70)), db(g))
+
 
 if TAP:
-    DONG = dict(ting=ting, rung=rung, cham=cham, tram=tram, vut=vut, bup=bup, coi=coi, go_cua=go_cua, chuong_dt=chuong_dt, tut=tut, tim_dap=tim_dap, khep_cua=khep_cua, sot_giay=sot_giay)
+    DONG = dict(giot=giot, ting=ting, rung=rung, cham=cham, tram=tram, vut=vut, bup=bup, coi=coi, go_cua=go_cua, chuong_dt=chuong_dt, tut=tut, tim_dap=tim_dap, khep_cua=khep_cua, sot_giay=sot_giay)
     for ten, t0, *th in TAP["dong"]: DONG[ten](t0, *th)
 else:
     ting(14.3); tram(19.8, -19); rung(242.0); ting(243.2, -24); rung(377.0); rung(390.95, 1); ting(401.62, -30); tram(401.7, -12); tram(432.3, -13, 40)

@@ -26,7 +26,7 @@ const KD = (t, u, d = {}, o = {}) => mat('khoa', 'dem', t, u, { lo: .7, mieng: .
 const TI = (t, u, d = {}, o = {}) => mat('tien', 'tiemdt', t, u, { lo: -.1, mieng: -.7, nhin: [.1, 0], nham: .15, ...d }, o);
 const DU = (n, t, u, d = {}, o = {}) => mat('dung', n, t, u, { lo: .2, mieng: -.4, nhin: [.1, .1], nham: .15, ...d }, o);
 const gara = (t, u, nd, { z = 1.1, x = 960, y = 640, som = 0 } = {}) => quay(x, y, z + .06 * u, tiem(t, nd) + (som ? '<rect x="-400" y="-400" width="2800" height="2000" fill="#1c3350" opacity=".42"/>' : '')) + gocToi;
-const haiNguoiKhieng = (t, x) => DIBO('m2', x - 330, t, { tayT: [40, -96], tayP: [70, -96] }, { xoay: .4 }, 1.15, 1000) + banNang(x, 900, .95, .1) + DIBO('m5', x + 330, t + .3, { tayT: [-70, -96], tayP: [-40, -96] }, { xoay: .4 }, 1.15, 1000);
+const haiNguoiKhieng = (t, x) => DIBO('m2', x - 330, t, { tayT: [40, -96], tayP: [70, -96] }, { xoay: .4 }, 1.15, 1000) + banNang(x + 10, 735, 1.05, .1) + DIBO('m5', x + 330, t + .3, { tayT: [-70, -96], tayP: [-40, -96] }, { xoay: .4 }, 1.15, 1000);
 const lamCoi = (t, x = 760, d = {}, y = 950) => g(`translate(${x},${y}) scale(1.12)`, nguoi('lam', { chan: 'coi', tayT: [70, -76], tayP: [104, -50 + 8 * Math.sin(t * 5)], nghieng: 8, tho: Math.sin(t * 1.8), dau: { xoay: .5, nhin: [.6, .7], lo: .3, mieng: 0, mi: Math.max(.25, chop(t)), ...d } }));
 const xeDuoi = (t, x = 1130, y = 966) => g(`translate(${x},${y}) scale(1.35)`, xe(t));
 const ungTien = (t, u, gio) => man(t, 'luc', giaoDien(gio, 'Ngân hàng', '#1f7a56', bong(-206, -240, 412, ['Tiền đã về'], '#d7efe0', '#1f7a56', noi(u, .1, .25), 46) + lan_(noi(u, .25, .4), tien(-70, u && gio === '10:12' ? '+2.000.000 đ' : '+16.000.000 đ', '#1f7a56', 54))), { z: 1.12 + .05 * u });

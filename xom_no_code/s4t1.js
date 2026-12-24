@@ -79,7 +79,7 @@ const CANH = [
 [8, 'Chú nhai xong', (t, u) => LA('nhalam', t, u, { lo: .1, mieng: 0, noi: .6 * dang(t, 8, 'Thế đồng ấy', 'Khoa nghĩ một'), nhin: [.3, 0] }, { z: 1.42 })],
 [8, 'Khoa nghĩ một', (t, u) => mat('khoa', 'nhalam', t, u, { lo: .3, mieng: 0, noi: .6 * dang(t, 8, 'Để bán lại', 'Chú gật'), nhin: [-.2, -.3 + .3 * H(t, 8, 'Để bán lại')] }, { x: 1260, z: 1.26 })],
 [8, 'Chú gật đầu', (t, u) => nhaLam(t, u, ngoi('lam', 760, t, { tayP: [130, -70], gP: 1, dau: { xoay: .4, nhin: [.6, .4], lo: 0, mieng: -.4 } }) + ngoi('khoa', 1160, t, { dau: { xoay: -.4, nhin: [-.5, .5], mieng: -.4 } }) + mamCom(t, 960), { z: 1.24, y: 680 })],
-[8, 'Rồi chú hỏi', (t, u) => luoi + (() => { const N = ['khoa', 'm3', 'dung', 'm5', null], k = [noi(u, .05, .12), noi(u, .14, .22), noi(u, .24, .32), noi(u, .34, .42), H(t, 8, 'thì bán cho', .4)]; return N.map((a, i) => lan_(k[i], (a ? chanDung(a, 260 + i * 350, 420, 120, { lo: 0, mieng: -.4 }) : `<circle cx="1660" cy="420" r="120" fill="#3a2530" stroke="#ffb8a6" stroke-width="8"/>` + chu(1660, 480, '?', 170, '#ffb8a6', 800, 'middle')) + (i ? p(`M${64 + i * 350},420h52m-22,-20l24,20l-24,20`, 'none', '#ffd36a', 10) : ''))).join('') + lan_(k[4], chu(960, 720, 'người mua sau cùng, bán cho ai?', 76, KEM, 800, 'middle')); })()],
+[8, 'Rồi chú hỏi', (t, u) => luoi + (() => { const N = ['khoa', 'm3', 'dung', 'm5', null], k = [noi(u, .05, .12), noi(u, .14, .22), noi(u, .24, .32), noi(u, .34, .42), H(t, 8, 'Thế người mua', .4)]; return N.map((a, i) => lan_(k[i], (a ? chanDung(a, 260 + i * 350, 420, 120, { lo: 0, mieng: -.4 }) : `<circle cx="1660" cy="420" r="120" fill="#3a2530" stroke="#ffb8a6" stroke-width="8"/>` + chu(1660, 480, '?', 170, '#ffb8a6', 800, 'middle')) + (i ? p(`M${64 + i * 350},420h52m-22,-20l24,20l-24,20`, 'none', '#ffd36a', 10) : ''))).join('') + lan_(k[4], chu(960, 720, 'người mua sau cùng, bán cho ai?', 76, KEM, 800, 'middle')); })()],
 [8, 'Khoa bật cười', (t, u) => KH('nhalam', t, u, { lo: -.2, mieng: -1, noi: .5 * tieng_(t), nhin: [-.2, 0] }, { z: 1.44 })],
 [8, 'Nhưng tối ấy', (t, u) => KD(t, u, { lo: .5, mieng: .1, nhin: [.2, -.5], nham: .05 }, { z: 1.4 })],
 // 8. Sáu triệu
@@ -87,7 +87,7 @@ const CANH = [
 [9, 'Nhưng ba hôm', (t, u) => tiemDT(t, u, oBan('khoa', 960, t, { lo: .1 }, camNo) + oBan('tien', 1500, t), { z: 1.3 })],
 [9, 'Giá vẫn lên', (t, u) => manGia(t, u, '15:22', '22.000.000 đ', [.1, .16, .3, .28, .5, .62, .6, .8, .98], 1, { ve: em(kep(u * 1.5)), phu: 'Nếu chưa bán', z: 1.14 })],
 [9, 'Mười sáu với', (t, u) => haiSo(t, 1, 'đã bán', '16 triệu', H(t, 9, 'hai mươi hai triệu', .1) || noi(u, .1, .2), 'giá bây giờ', '22 triệu') + lan_(H(t, 9, 'lãi mười một', .3), chu(960, 730, 'lãi 11 triệu', 80, '#8fd6a8', 800, 'middle'))],
-[9, 'Vậy mà suốt', (t, u) => KH('tiemdt', t, u, { lo: 1.2, mieng: .5, nhin: [0, .5] }, { z: 1.46 }) + lan_(H(t, 9, 'mất sáu triệu', .3), chuTo('mất 6 triệu?', 1460, 330, 100, '#ffb8a6'))],
+[9, 'Vậy mà suốt', (t, u) => KH('tiemdt', t, u, { lo: 1.2, mieng: .5, nhin: [.2, .5] }, { x: 760, z: 1.4 }) + lan_(H(t, 9, 'anh cứ thấy', .4), chuTo('mất 6 triệu?', 1500, 240, 96, '#ffb8a6'))],
 [9, 'Cuối tuần anh', (t, u) => man(t, 'toi', giaoDien('22:15', 'Mua', '#23405a', chu(0, -190, 'Số tiền', 36, XAM, 700, 'middle') + tien(-100, '1.000.000 đ', DEN, 56) + nut(60, 'MUA', '#23405a')), { z: 1.14, ng: [40, tron(260, 110, em(kep(u * 1.7)))], nut: kep(u * 1.7 - 1) })],
 [9, 'Một triệu thôi', (t, u) => KD(t, u, { lo: .1, mieng: -.4 }, { z: 1.46 })],
 // 9. Tiếng đồn

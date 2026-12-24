@@ -115,6 +115,7 @@ function tiengTap() {
     for (const m of s.matchAll(/nut: kep\(\(t - (T_\(\d+, '[^']+'\)|a)\)/g)) if (m[1] !== 'a') dong.push(['cham', eval(m[1]) + .15]);
     for (const m of s.matchAll(/o_\([^;]*?H\(t, (\d+), '([^']+)'\)/g)) dong.push(['bup', T_(+m[1], m[2]) + .05, 420, -28]); });
   if (typeof TIENG !== 'undefined') for (const [k, i, c, ...r] of TIENG) dong.push([k, T_(i, c), ...r]);
+  if (typeof MUA_LIEN !== 'undefined') { for (let i = nen.length; i--;) if (nen[i][2] === 'mua') nen.splice(i, 1); for (const [x, y] of MUA_LIEN) nen.push([x, y, 'mua', -45]); }   // mưa liền một dải, không ngắt theo cảnh
   dong.push(['tram', TAP.NOI_HET + 1.7, -14, 40]);
   return { dai: Math.round(TAP.HET * 24) / 24, nen, dong };
 }

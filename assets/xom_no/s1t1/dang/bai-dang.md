@@ -1,6 +1,6 @@
 # Tập 1 "Năm triệu": nội dung đăng Facebook
 
-Video: `xom-no-tap-1-ban-dang.mp4` · Ảnh bìa: `bia-tap-1.jpg`
+Video: `xom-no-tap-1.mp4` · Ảnh bìa: `bia-tap-1.jpg`
 
 ## Tiêu đề
 Vay 5 triệu, chỉ nhận 3,5 triệu, 7 ngày sau phải trả đủ | Xóm Nợ – Tập 1

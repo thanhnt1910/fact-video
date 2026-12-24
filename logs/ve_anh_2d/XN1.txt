@@ -1,8 +1,0 @@
-Cần vẽ 9 ảnh (đợt 1)
-     🖥️  Gửi 9 tranh sang Kaggle (GPU miễn phí)
-     🖥️   0.5 phút: .queued
-     🖥️  29.9 phút: .running
-     🖥️  37.5 phút: .complete
-     🖥️  Kaggle: thanhnguyen9x/ngs-flux-draw has status "kernelworkerstatus.complete" (38 phút)
-     🖥️  Nhận về 9/9 tranh từ Kaggle
-Nhận về 9/9 ảnh

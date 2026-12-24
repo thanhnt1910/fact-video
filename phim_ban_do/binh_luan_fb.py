@@ -1,8 +1,9 @@
 """Page tự bình luận câu hỏi gợi ý dưới Reels đã lên sóng, mỗi video một lần.
 Đọc sổ đã hẹn ke-hoach/dang-fb/da-hen.json và dòng "Gợi ý bình luận" trong bo-dang-bai.md của tập.
 Sổ riêng: ke-hoach/dang-fb/da-binh-luan.json. Muốn bỏ qua một tập: thêm {"<tap>": {"tinh_trang": "bo-qua"}}.
+GitHub hay bỏ lượt chạy định kỳ, nên nếu sắp có video đến giờ (trong CHO_PHUT phút) thì lượt này chờ sẵn đến lúc đó.
 Token lấy từ biến môi trường FB_PAGE_ID, FB_PAGE_TOKEN; không in ra nhật ký."""
-import json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = 'https://graph.facebook.com/v25.0/'
@@ -45,7 +46,7 @@ def cau_hoi(tap):
 def gon(t): return ' '.join((t or '').split())
 
 
-def chay(now, pid, tok):
+def chay(now, pid, tok, cho=None):   # cho: danh sách nhận tên tập đã đến giờ mà video chưa lên
     hen, so, hong = doc(HEN), doc(SO), False
     for tap, h in sorted(hen.items(), key=lambda x: x[1]['gio']):
         cu, gio = so.get(tap, {}), datetime.fromisoformat(h['gio'])
@@ -58,7 +59,9 @@ def chay(now, pid, tok):
                 so[tap] = {'tinh_trang': 'bo-qua', 'ly_do': 'không có câu gợi ý'}; ghi_so(so); continue
             vid = h['video_id']
             if not goi(vid, tok, fields='published').get('published'):
-                print('[CHỜ] %s: video chưa lên sóng' % tap); continue
+                print('[CHỜ] %s: video chưa lên sóng' % tap)
+                if cho is not None: cho.append(tap)
+                continue
             # Xem bình luận đang có trước khi gửi. Không đọc được thì không gửi, để khỏi trùng
             co = [c for c in goi(vid + '/comments', tok, fields='id,message,from', filter='stream', limit=100).get('data', [])
                   if gon(c.get('message')) == gon(cau) and (c.get('from') or {}).get('id') == pid]
@@ -76,6 +79,33 @@ def chay(now, pid, tok):
     return 1 if hong else 0
 
 
+def gio_ke(now, toi_da):
+    """Giờ đăng gần nhất sắp tới mà lượt này chờ được, chưa bình luận; không có thì None."""
+    so = doc(SO)
+    ds = [datetime.fromisoformat(h['gio']) for t, h in doc(HEN).items()
+          if h.get('video_id') and so.get(t, {}).get('tinh_trang') not in ('da-binh-luan', 'bo-qua')]
+    return min((g for g in ds if now < g <= now + toi_da), default=None)
+
+
+def lay_moi():   # trong lúc chờ có thể có tập mới hẹn hoặc sửa câu hỏi
+    r = subprocess.run(['git', 'pull', '-q', '--ff-only'], capture_output=True, text=True)
+    if r.returncode: print('[CHÚ Ý] không lấy được bản mới, dùng bản đang có')
+
+
+def chinh(pid, tok, toi_da, gio=lambda: datetime.now(timezone.utc), ngu=time.sleep, keo=lay_moi):
+    cho = []; ma = chay(gio(), pid, tok, cho)
+    g = gio_ke(gio(), toi_da)
+    if not cho and not g: return ma
+    if not cho:
+        print('Chờ đến %s' % g.isoformat(), flush=True)
+        ngu((g - gio()).total_seconds() + 60); keo()
+    for _ in range(10):   # video có thể lên chậm vài phút sau giờ hẹn
+        cho = []; ma = max(ma, chay(gio(), pid, tok, cho))
+        if not cho: break
+        ngu(120)
+    return ma
+
+
 if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
-    sys.exit(chay(datetime.now(timezone.utc), os.environ['FB_PAGE_ID'].strip(), os.environ['FB_PAGE_TOKEN'].strip()))
+    sys.exit(chinh(os.environ['FB_PAGE_ID'].strip(), os.environ['FB_PAGE_TOKEN'].strip(), timedelta(minutes=int(os.environ.get('CHO_PHUT', '0')))))

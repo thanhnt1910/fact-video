@@ -48,7 +48,6 @@ Loạt "Việc nhẹ" kết thúc ở đây. Cảm ơn mọi người đã theo 
 ## Bình luận nguồn (đăng riêng, dưới bình luận ghim)
 Nguồn tham khảo:
 - Báo Nhân Dân, tiếp tay cho lừa đảo từ việc thuê tài khoản ngân hàng: https://nhandan.vn/tiep-tay-cho-lua-dao-tu-viec-thue-tai-khoan-ngan-hang-post977728.html
-- VOH, cảnh báo thủ đoạn dọa tung hình ảnh để tống tiền: https://voh.com.vn/xa-hoi/canh-bao-thu-doan-tong-tien-qua-hinh-anh-ghep-591369.html
 
 ## Mô tả YouTube
 Thúy bị lừa mất 36 triệu, và giấu chị gái suốt hơn một tháng. Đêm chị biết chuyện, kẻ lừa đảo đòi thêm 4 triệu để giữ im lặng với cả xưởng may. Người suýt chuyển tiền lần này lại là chị cô. Tập cuối kể cách hai chị em bước ra khỏi món nợ, và một cốc nước đầy vào đêm ba mươi.
@@ -62,6 +61,5 @@ Nhân vật trong truyện là hư cấu, dựng từ thủ đoạn lừa đảo
 
 Nguồn tham khảo:
 - Nhân Dân: https://nhandan.vn/tiep-tay-cho-lua-dao-tu-viec-thue-tai-khoan-ngan-hang-post977728.html
-- VOH: https://voh.com.vn/xa-hoi/canh-bao-thu-doan-tong-tien-qua-hinh-anh-ghep-591369.html
 
 #XomNo #FM93MHz #ViecNhe

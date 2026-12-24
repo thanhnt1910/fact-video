@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Dấu vân tay",
+  "bat_dau": 0.0,
+  "ket_thuc": 25.759
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu",
+  "bat_dau": 26.709,
+  "ket_thuc": 48.239
+ },
+ {
+  "n": 3,
+  "muc": "2. Người đầu tiên",
+  "bat_dau": 49.189,
+  "ket_thuc": 82.843
+ },
+ {
+  "n": 4,
+  "muc": "3. Ai chịu",
+  "bat_dau": 83.793,
+  "ket_thuc": 127.955
+ },
+ {
+  "n": 5,
+  "muc": "4. Chị Thảo không gửi",
+  "bat_dau": 128.905,
+  "ket_thuc": 166.91
+ },
+ {
+  "n": 6,
+  "muc": "5. Bà Lụa",
+  "bat_dau": 167.86,
+  "ket_thuc": 208.491
+ },
+ {
+  "n": 7,
+  "muc": "6. Lãi trên màn hình",
+  "bat_dau": 209.441,
+  "ket_thuc": 257.805
+ },
+ {
+  "n": 8,
+  "muc": "7. Hôm nay lên chưa em",
+  "bat_dau": 258.755,
+  "ket_thuc": 302.624
+ },
+ {
+  "n": 9,
+  "muc": "8. Hai triệu tiền cọc",
+  "bat_dau": 303.574,
+  "ket_thuc": 349.17
+ },
+ {
+  "n": 10,
+  "muc": "9. Nút mười lần",
+  "bat_dau": 350.12,
+  "ket_thuc": 386.839
+ }
+]

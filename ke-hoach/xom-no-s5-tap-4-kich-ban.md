@@ -3,7 +3,7 @@
 Trạng thái: không chờ duyệt kịch bản (chủ kênh dặn 24/12/2026). Nhân vật hư cấu, ghi chú đặt ở bình luận ghim.
 
 ## Mạch tập
-Mở đầu: sáng thứ tư, ba người thợ xông vào đòi tiền chủ thầu, người thứ tư đứng ngoài cửa → lùi về tháng mười một: chơi dưới trần bốn mươi triệu, thua dần hai mươi hai → thứ sáu nhận phong bì, làm lại y cách tháng trước → tối thứ bảy mất nốt mười bốn → tối chủ nhật ghi sổ ba mươi sáu triệu để gỡ, thua → Bống che gạch khỏi mưa → sáng thứ hai nói dối, đổ cho chủ thầu → ba người, ba việc bị lỡ → thứ tư cả tổ kéo tới chủ thầu → sổ ký nhận có tên Phú → anh Tư hỏi câu nước mía.
+Mở đầu: sáng thứ tư, ba người thợ xông vào đòi tiền chủ thầu, người thứ tư đứng ngoài cửa → lùi về tháng mười một: chơi dưới trần bốn mươi triệu, thua dần hai mươi hai → thứ sáu nhận phong bì, làm lại y cách tháng trước → tối thứ bảy mất nốt mười bốn → tối chủ nhật ghi sổ ba mươi sáu triệu để gỡ, thua → Bống che gạch khỏi mưa → sáng thứ hai nói dối, đổ cho chủ thầu → Hải sẻ mì cho Phú, Phú gọi điện giả → ba người, ba việc bị lỡ → thứ tư cả tổ kéo tới chủ thầu → sổ ký nhận có tên Phú → anh Tư hỏi câu nước mía.
 
 ## Lời kể
 
@@ -86,7 +86,20 @@ Mở đầu: sáng thứ tư, ba người thợ xông vào đòi tiền chủ th
 >
 > Vì cả ba người cùng tin.
 
-### 7. Ba việc bị lỡ
+### 7. Gói mì chia đôi
+> Trưa thứ hai, cả tổ hết tiền ăn. Hải pha một gói mì, sẻ ra hai bát, đẩy một bát sang cho Phú.
+>
+> Hải bảo, anh cũng chưa có lương, ăn đi anh.
+>
+> Phú cầm đũa. Sợi mì vào tới cổ thì không trôi nữa. Người mất tiền lại đi thương người lấy tiền.
+>
+> Chiều, Bảy giục, anh gọi hỏi chủ thầu đi. Phú ra góc sân, áp điện thoại lên tai, nói to cho cả ba người nghe. Dạ, chú cố giúp anh em cháu.
+>
+> Đầu bên kia không có ai. Anh chưa hề bấm số.
+>
+> Quay vào, anh gặp anh Tư đứng sau lưng. Anh Tư nhìn cái màn hình tối đen trong tay Phú, rồi cúi xuống, nhặt xẻng lên.
+
+### 8. Ba việc bị lỡ
 > Chiều thứ hai, bệnh viện gọi Hải. Mẹ anh phải tập chân sau mổ, mỗi tuần đóng tiền một lần. Hải xin khất.
 >
 > Sáng thứ ba, tiệm vàng nhắn Bảy. Không trả nốt thì người ta bán cái nhẫn. Bảy bảo, thôi, bán đi.
@@ -99,7 +112,7 @@ Mở đầu: sáng thứ tư, ba người thợ xông vào đòi tiền chủ th
 >
 > Phú bảo, để tôi hỏi, các chú đừng vào. Hải đáp, anh hiền quá, nên người ta mới bắt nạt anh.
 
-### 8. Cuốn sổ ký nhận
+### 9. Cuốn sổ ký nhận
 > Thế là sáng thứ tư, ba người bước vào phòng chủ thầu. Hải nói một tràng. Bảy đứng chắn cửa, bảo, không trả thì hôm nay không ai đổ bê tông.
 >
 > Chủ thầu không cãi. Năm ngoái bão, công trường nghỉ nửa tháng, chính ông vẫn ứng tiền cho cả tổ ăn.
@@ -129,9 +142,10 @@ Mở đầu: sáng thứ tư, ba người thợ xông vào đòi tiền chủ th
 | Nợ Long 36, nợ tổ 36 | Mục 5 | Dùng ở tập 5 và 6 |
 | Hòa là thua | Mục 4 | Tập 3 mục 5 |
 | Căn thứ ba mươi hai | Mục 5 | Tập 1: đã xây ba mươi mốt |
-| Mẹ Hải, nhẫn của Bảy, học phí con anh Tư | Mục 7 | Tập 3 mục 4; ở đó đã nộp viện phí, giờ là tiền tập chân |
-| Ngày 27 tháng 11 là thứ sáu | Mục 8 | Lịch năm 2026 |
-| Tiền dính nước gì | Mục 8 | Tập 3 mục 8: tờ tiền dính nước mía |
+| Mẹ Hải, nhẫn của Bảy, học phí con anh Tư | Mục 8 | Tập 3 mục 4; ở đó đã nộp viện phí, giờ là tiền tập chân |
+| Ngày 27 tháng 11 là thứ sáu | Mục 9 | Lịch năm 2026 |
+| Cú gọi giả, màn hình tối | Mục 7 | Anh Tư thấy, nên ở mục 9 anh là người hỏi |
+| Tiền dính nước gì | Mục 9 | Tập 3 mục 8: tờ tiền dính nước mía |
 
 ## Trạng thái kiểm chứng
 | Chi tiết | Mức chắc | Nguồn |

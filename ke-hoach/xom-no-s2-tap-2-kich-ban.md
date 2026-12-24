@@ -64,7 +64,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi 
 >
 > Ông bảo, tôi không quen bà Hậu. Tôi đưa cho cô.
 >
-> Mấy người ngồi quanh gật đầu. Ừ, đưa cho cô Thảo cho tiện.
+> Mấy người ngồi quanh gật đầu. Ừ, đưa cô Thảo cho tiện.
 
 ### 6. Mười bảy mảnh giấy
 > Từ đó, cứ mùng năm là quán cơm thành chỗ thu tiền. Chị Thảo nhận, chị đếm, rồi chị ôm sang tiệm tạp hóa cho bà Hậu.

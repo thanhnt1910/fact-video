@@ -39,6 +39,9 @@ Ghi `ke-hoach/dang-fb-xom-no/dang.json` rồi đẩy lên nhánh `claude/sleepy-
 Lời viết kèm video theo kiểu ngắn như tập 1: dòng đầu của mục "Tiêu đề" trong `dang/bai-dang.md`, dưới là
 `#XomNo #FM93MHz`. Mục "Bài đăng", bình luận ghim và bình luận nguồn không được tự đăng.
 
+Khi video lên sóng, page tự bình luận câu hỏi cuối cùng của mục "Bài đăng", mỗi video một lần. Lịch chạy nằm ở nhánh
+`main`, file `.github/workflows/binh-luan-fb-xom-no.yml`. Video đăng tay không được tự bình luận.
+
 Xem các bài đang hẹn: `{"kiem_lich": true}`. Sửa hoặc huỷ bài đã hẹn thì làm trong Meta Business Suite.
 
 ## Script tự chặn
@@ -51,4 +54,4 @@ Xem các bài đang hẹn: `{"kiem_lich": true}`. Sửa hoặc huỷ bài đã h
 Tập ghi `khong-ro` trong `da-hen.json` là lúc gửi bị mất mạng. Xem lịch trên page: có bài rồi thì đổi thành
 `da-hen`, chưa có thì xoá mục đó rồi hẹn lại.
 
-Chạy kiểm tra trên máy: `python xom_no_code/test_dang_fb.py`
+Chạy kiểm tra trên máy: `python xom_no_code/test_dang_fb.py` và `python xom_no_code/test_binh_luan_fb.py`

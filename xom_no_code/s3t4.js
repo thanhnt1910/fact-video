@@ -105,7 +105,7 @@ const CANH = [
 [9, 'Rồi cô ngồi', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: 1.2 }), { anh: [760, 780, 420], z: 1.22 })],
 [9, 'giống như Ngân', (t, u) => luoi + chanDung('ngan', 960, 440, 220, { mieng: -.8, lo: 0 }) + `<circle cx="960" cy="440" r="224" fill="#7d8990" opacity="${noi(u, .2, .7)}"/>` + chu(960, 760, 'Ngân', 60, XAM, 700, 'middle')],
 [9, 'Nhưng Quang không', (t, u) => LQ(t, u, '21:09', [['b', -260, ['Thôi, để anh tìm', 'cách khác.'], H(t, 9, 'thôi để anh', .3), '#fff', DEN, 40], ['b', -110, ['Em không có tiền,', 'thì em giúp anh', 'một việc.'], H(t, 9, 'Em không có', .3), '#ffe9bd', DEN, 40]])],
-[9, 'Anh đang thu', (t, u) => duongTien(t, H(t, 9, 'mấy chục người'), H(t, 9, 'Tiền phải đi'), H(t, 9, 'rồi mới chia'))],
+[9, 'Anh đang thu', (t, u) => duongTien(t, H(t, 9, 'Anh đang thu', .3), H(t, 9, 'Tiền phải đi'), H(t, 9, 'rồi mới chia'))],
 [9, 'Tiền vào chỗ', (t, u) => LQ(t, u, '21:12', [['b', -240, ['Tiền vào chỗ em,', 'em chuyển tiếp', 'cho anh là được.'], 1, '#fff', DEN, 40]])],
 [9, 'Thúy đọc lại', (t, u) => T1(t, u, { lo: .6, mieng: 0, nhin: [.25 * Math.sin(t * 2), .4] }, { z: 1.42 })],
 [9, 'mà lại giúp', (t, u) => LQ(t, u, '21:15', [['a', -180, ['Vâng.'], H(t, 9, 'vâng', .3), null, null, 60]])],

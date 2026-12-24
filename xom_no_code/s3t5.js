@@ -71,7 +71,7 @@ const CANH = [
 [4, 'Nửa tiếng Rồi', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: 1 }), { anh: [760, 780, 420], z: 1.3, phut: 1350 + 55 * u })],
 // 4. Người ôm tiền bỏ trốn
 [5, 'Hương có đọc', (t, u) => mat('huong', 'phongtoi', t, u, { lo: 1.3, mieng: .4, nhin: [0, .5], nham: .05 }, { z: 1.4 })],
-[5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -255, ['LỪA ĐẢO ĐẤY', 'CHỊ ĐỪNG NẠP NỮA'], noi(u, .05, .2), 30, '', 1], ['', -110, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
+[5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -262, ['LỪA ĐẢO ĐẤY', 'CHỊ ĐỪNG', 'NẠP NỮA'], noi(u, .05, .2), 38, '', 1], ['', -70, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
 [5, 'Nhóm ấy có', (t, u) => luoi + chanDung('huong', 300, 400, 140, { lo: 1 }, 'Hương') + lan_(H(t, 5, 'Hương là người'), chu(300, 660, 'người thật', 54, '#8fd6a8', 800, 'middle')) + ['vy', 'aphong', 'chanh'].map((ai, i) => chanDung(ai, 780 + i * 390, 400, 140, { lo: .5, mi: Math.max(.25, chop(t + i)) }, TENN[ai])).join('')],
 [5, 'Ba người còn', (t, u) => bonLua(t, u)],
 [5, 'Anh ta cầm', (t, u) => trongLua(t, u, 'chanh', { z: 1.2 })],
@@ -132,7 +132,7 @@ const CANH = [
 [11, 'Hơn bảy rưỡi', (t, u) => hemToi(t, u, D('thuy', 520 + 620 * u, t, { ...buocDi(t * 1.7) }, { xoay: .5, nhin: [.7, 0], lo: 1.5, mieng: .5 }, 1.3, 1060))],
 [11, 'Quang hẹn tám', (t, u) => luoi + dongHo(960, 440, 260, 1172 + 4 * u) + chu(960, 800, 'hẹn: 8 giờ', 70, KEM, 800, 'middle')],
 [11, 'Suốt quãng đường', (t, u) => mat('thuy', 'dem', t, u, { lo: 1.4, noi: .6 * dang(t, 11, 'Chị ơi em', 'Cô đẩy cửa'), nhin: [.3, 0], nham: .1 }, { z: 1.4 })],
-[11, 'Cô đẩy cửa', (t, u) => PT(t, u, 1177, ngoi('chithom', 960, t, { dau: { nhin: [0, .7], lo: 1.3, mieng: .4 } }) + mamCom(t, 690).replace(/opacity="[^"]*"/g, 'opacity="0"') + g('translate(1200,985) rotate(8)', hop(-52, -14, 104, 24, '#11181f', 6, 5) + hop(-46, -20, 92, 12, '#cfeaf4', 4)) + sangLen(1200, 940, 260, '#8fdcf2', .45))],
+[11, 'Cô đẩy cửa', (t, u) => PT(t, u, 1177, ngoi('chithom', 960, t, { dau: { nhin: [0, .7], lo: 1.3, mieng: .4 } }) + mamCom(t, 690).replace(/opacity="[^"]*"/g, 'opacity="0"') + g('translate(1290,905) rotate(8)', hop(-52, -14, 104, 24, '#11181f', 6, 5) + hop(-46, -20, 92, 12, '#cfeaf4', 4)) + sangLen(1290, 890, 260, '#8fdcf2', .45))],
 [11, 'Quang hẹn tám giờ Nhưng', (t, u) => luoi + chu(560, 300, 'hẹn', 70, KEM, 700, 'middle') + chuTo('20:00', 560, 480, 160, KEM) + lan_(H(t, 11, 'gửi từ bảy'), chu(1360, 300, 'đã gửi', 70, KEM, 700, 'middle') + chuTo('19:30', 1360, 480, 160, '#ffb8a6'))],
 [11, 'Kẻ lừa thì', (t, u) => Q1(t, u, { mieng: -.8, nhin: [.1, .1] }, { z: 1.5 })],
 [11, 'Thơm ngẩng lên', (t, u) => C1(t, u, { lo: 1.7, mieng: .5, nhin: [0, -.1], nham: .2 }, { z: 1.46 }) + le(960, 1.46 + .1 * u, t)],

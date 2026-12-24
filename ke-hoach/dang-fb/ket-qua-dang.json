@@ -1,357 +1,350 @@
 {
- "xem_truoc": false,
- "hen": [
-  {
-   "tap": "phong-tuc-short/tap-78-non-la",
-   "gio": "2026-12-27T12:00:00+07:00",
-   "tieu_de": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!",
-   "dung_luong_MB": 17.3,
-   "buoc1_start": {
-    "video_id": "2266768000694462",
-    "loi": null
+ "bai_dang_hen_gio": {
+  "data": [
+   {
+    "id": "1323357070856021_122137969617460812",
+    "message": "Bin tè dầm, sao bà lại ra sân đếm sao?\n\nBà chỉ ngửa cổ nhìn trời một cái là biết mai phơi được chiếu. Tối nay bạn thử nhìn lên xem có nhiều sao không nhé!\n\n#nepxua #ongbadan #demsao #doantroi #chuyenngayxua",
+    "scheduled_publish_time": 1798632000,
+    "is_published": false,
+    "created_time": "2026-12-30T12:00:00+0000"
    },
-   "video_id": "2266768000694462",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   {
+    "id": "1323357070856021_122137969485460812",
+    "message": "Lá rụng thôi mà, sao cả xóm tranh nhau?\n\nMo cau là xe riêng của bà hồi bé, rồi thành quạt, thành gói cơm, thành cái gáo. Hồi bé bạn kéo hay được ngồi?\n\n#nepxua #ongbadan #mocau #tuoitho #chuyenngayxua",
+    "scheduled_publish_time": 1798606800,
+    "is_published": false,
+    "created_time": "2026-12-30T05:00:00+0000"
    },
-   "gio_hen": "2026-12-27T12:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137968891460812"
+   {
+    "id": "1323357070856021_122137969383460812",
+    "message": "Sáng đi thi, bà giật phắt đĩa trứng!\n\nTrứng thì không điểm, chuối thì trượt, bí thì bí. Cả mâm bị đuổi hết, vậy Bin ăn gì đi thi? Xem đến cuối có một trăm điểm.\n\n#nepxua #ongbadan #quanniemdangian #muathi #hoctro",
+    "scheduled_publish_time": 1798545600,
+    "is_published": false,
+    "created_time": "2026-12-29T12:00:00+0000"
    },
-   "bia": {
-    "success": true
+   {
+    "id": "1323357070856021_122137969263460812",
+    "message": "Ba bò chín trâu, sao Bờm không lấy?\n\nLời hứa to quá thì khoan tin, nắm xôi nóng trước mặt mới là thật. Bin cũng đem quạt mo đi đổi xe đạp, và cái kết...\n\n#nepxua #ongbadan #thangbom #quatmo #chuyenngayxua",
+    "scheduled_publish_time": 1798520400,
+    "is_published": false,
+    "created_time": "2026-12-29T05:00:00+0000"
    },
-   "trang_thai": {
+   {
+    "id": "1323357070856021_122137969167460812",
+    "message": "Bin vừa gắp cái chân gà, cả mâm hét lên!\n\nĂn chân gà thì run tay, chữ xấu như gà bới. Nhưng Bin đã ăn miếng nào đâu mà chữ xấu sẵn? Nghe cái chân gà kêu oan nhé.\n\n#nepxua #ongbadan #quanniemdangian #changa #kyuctuoitho",
+    "scheduled_publish_time": 1798459200,
+    "is_published": false,
+    "created_time": "2026-12-28T12:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137969017460812",
+    "message": "Bà bé tí, sao gánh được hai thúng khoai?\n\nNhờ cái đòn gánh tre biết nhún như lò xo đấy! Bin gánh thử con mèo thì quay tít luôn.\n\n#nepxua #ongbadan #donganh #quangganh #chuyenngayxua",
+    "scheduled_publish_time": 1798434000,
+    "is_published": false,
+    "created_time": "2026-12-28T05:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137968957460812",
+    "message": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!\n\nTặng khăn tay là chia ly? Câu ấy từ đâu ra, và mẹ Bin đã xử lý gọn bằng đúng một nghìn đồng.\n\n#nepxua #ongbadan #khantay #kiengky #giadinh",
+    "scheduled_publish_time": 1798372800,
+    "is_published": false,
+    "created_time": "2026-12-27T12:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137968891460812",
+    "message": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!\n\nCái nón mỏng dính mà che được cả mưa lẫn nắng. Bin tò mò nên đem ra gõ thử, và chuyện gì đến cũng đến.\n\n#nepxua #ongbadan #nonla #me #kyucque",
+    "scheduled_publish_time": 1798347600,
+    "is_published": false,
+    "created_time": "2026-12-27T05:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137922067460812",
+    "message": "Mèo đến nhà thì khó? Oan cho con mèo quá!\n\nMèo lạ đến thì ông nhăn mặt, chó lạ đến thì ông trải chiếu. Đến trưa có chuột, ông mới biết ai được việc.\n\n#nepxua #ongbadan #meo #cho #kiengky",
+    "scheduled_publish_time": 1798286400,
+    "is_published": false,
+    "created_time": "2026-12-26T12:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137922025460812",
+    "message": "Con gà đẹp nhất chợ, đến trưa thì mất đầu!\n\nTò he ngày xưa vừa chơi vừa ăn được, thế mới khổ: chơi thì đói, ăn thì mất đồ chơi. Còn tò he bây giờ thì khác nhé.\n\n#nepxua #ongbadan #tohe #dochoixua #tuoitho",
+    "scheduled_publish_time": 1798261200,
+    "is_published": false,
+    "created_time": "2026-12-26T05:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137916253460812",
+    "message": "Khen em bé béo quá, cả phòng im phăng phắc!\n\nTrộm vía nghĩa là gì mà ai khen em bé cũng phải nói? Bin nghe xong tưởng nhà mình đi ăn trộm.\n\n#nepxua #ongbadan #tromvia #embe #phongtucviet",
+    "scheduled_publish_time": 1798200000,
+    "is_published": false,
+    "created_time": "2026-12-25T12:00:00+0000"
+   },
+   {
+    "id": "1323357070856021_122137916223460812",
+    "message": "Bố bảo hồi bé bố giàu nhất xóm, giàu cái gì?\n\nTài sản là một chùm rơm! Bin tết con gà mà cả nhà đoán mãi không ra con gì.\n\n#nepxua #ongbadan #dochoingayxua #tuoitho #chuyenngayxua",
+    "scheduled_publish_time": 1798174800,
+    "is_published": false,
+    "created_time": "2026-12-25T05:00:00+0000"
+   }
+  ]
+ },
+ "reels": {
+  "data": [
+   {
+    "id": "1911064076998470",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 17317572
+      "bytes_transferred": 17513179
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-24T12:00:05+0000"
      },
      "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "matches_found": false
      }
     },
-    "id": "2266768000694462"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-67-tang-khan-tay",
-   "gio": "2026-12-27T19:00:00+07:00",
-   "tieu_de": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!",
-   "dung_luong_MB": 14.9,
-   "buoc1_start": {
-    "video_id": "1175901672007450",
-    "loi": null
+    "published": true,
+    "created_time": "2026-12-23T16:05:24+0000"
    },
-   "video_id": "1175901672007450",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-27T19:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137968957460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "2348582229263061",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 14915400
+      "bytes_transferred": 20402607
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
-     }
-    },
-    "id": "1175901672007450"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-51-don-ganh",
-   "gio": "2026-12-28T12:00:00+07:00",
-   "tieu_de": "Bà bé tí, sao gánh được hai thúng khoai?",
-   "dung_luong_MB": 23.8,
-   "buoc1_start": {
-    "video_id": "1896934071531376",
-    "loi": null
-   },
-   "video_id": "1896934071531376",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-28T12:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969017460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
-    "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
-     "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 23757413
-     },
-     "processing_phase": {
-      "status": "in_progress"
-     },
-     "publishing_phase": {
-      "status": "not_started"
+      "publish_status": "published",
+      "publish_time": "2026-12-24T05:00:17+0000"
      },
      "copyright_check_status": {
-      "status": "in_progress"
-     }
-    },
-    "id": "1896934071531376"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-84-an-chan-ga",
-   "gio": "2026-12-28T19:00:00+07:00",
-   "tieu_de": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
-   "dung_luong_MB": 16.9,
-   "buoc1_start": {
-    "video_id": "1811193339975448",
-    "loi": null
-   },
-   "video_id": "1811193339975448",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-28T19:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969167460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
-    "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
-     "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 16913734
-     },
-     "processing_phase": {
-      "status": "in_progress"
-     },
-     "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
+      "matches_found": false
      }
     },
-    "id": "1811193339975448"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-53-bom-doi-quat-mo",
-   "gio": "2026-12-29T12:00:00+07:00",
-   "tieu_de": "Ba bò chín trâu, sao Bờm không lấy?",
-   "dung_luong_MB": 21.4,
-   "buoc1_start": {
-    "video_id": "1918894369525247",
-    "loi": null
+    "published": true,
+    "created_time": "2026-12-23T16:05:14+0000"
    },
-   "video_id": "1918894369525247",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-29T12:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969263460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "2211566086106155",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 21392170
+      "status": "complete"
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T09:37:43+0000"
      }
     },
-    "id": "1918894369525247"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-85-di-thi-kieng-trung",
-   "gio": "2026-12-29T19:00:00+07:00",
-   "tieu_de": "Sáng đi thi, bà giật phắt đĩa trứng!",
-   "dung_luong_MB": 16.9,
-   "buoc1_start": {
-    "video_id": "1693617452208052",
-    "loi": null
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
    },
-   "video_id": "1693617452208052",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-29T19:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969383460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "1175115375414685",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 16897267
+      "status": "complete"
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T14:00:24+0000"
      }
     },
-    "id": "1693617452208052"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-46-mo-cau",
-   "gio": "2026-12-30T12:00:00+07:00",
-   "tieu_de": "Lá rụng thôi mà, sao cả xóm tranh nhau?",
-   "dung_luong_MB": 21.8,
-   "buoc1_start": {
-    "video_id": "1001363422776940",
-    "loi": null
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
    },
-   "video_id": "1001363422776940",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-30T12:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969485460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "1492081662353057",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 21774624
+      "status": "complete"
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T12:00:44+0000"
      }
     },
-    "id": "1001363422776940"
-   }
-  },
-  {
-   "tap": "phong-tuc-short/tap-42-dem-day-sao",
-   "gio": "2026-12-30T19:00:00+07:00",
-   "tieu_de": "Bin tè dầm, sao bà lại ra sân đếm sao?",
-   "dung_luong_MB": 18.4,
-   "buoc1_start": {
-    "video_id": "30473038232303382",
-    "loi": null
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
    },
-   "video_id": "30473038232303382",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-30T19:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137969617460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "2663792737427017",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 18368319
+      "status": "complete"
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T05:00:45+0000"
      }
     },
-    "id": "30473038232303382"
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T12:02:12+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T05:00:46+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T12:00:48+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T05:01:08+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
    }
-  }
- ]
+  ]
+ },
+ "video_chua_dang": {
+  "data": [
+   {
+    "id": "1911064076998470",
+    "title": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!",
+    "published": true,
+    "created_time": "2026-12-23T16:05:24+0000"
+   },
+   {
+    "id": "2348582229263061",
+    "title": "Leng keng, cả xóm chạy đi tìm dép hỏng?",
+    "published": true,
+    "created_time": "2026-12-23T16:05:14+0000"
+   },
+   {
+    "id": "2211566086106155",
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   }
+  ]
+ }
 }

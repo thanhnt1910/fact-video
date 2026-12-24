@@ -52,13 +52,13 @@ Trạng thái: chủ kênh cho làm và dựng luôn ngày 24/12/2026. Nhân v�
 > Thúy nghe câu ấy, và không ăn nổi bữa cơm.
 
 ### 3. Mười sáu ngày
-> Hai chị em đã dành dụm lại từ đầu năm. Mỗi tháng một ít, cộng với tiền chị Thảo trả, được mười bảy triệu. Tiền để chung trong tài khoản của Thúy.
+> Hai chị em bàn nhau, phải xây cho mẹ một nhà vệ sinh mới, ngay sát trong nhà. Thợ xây ở quê báo giá hai mươi lăm triệu.
 >
-> Thợ xây ở quê báo giá hai mươi lăm triệu. Còn thiếu tám triệu.
+> Từ đầu năm, hai chị em đã dành dụm được mười bảy triệu, để chung trong tài khoản của Thúy. Muốn xây cho mẹ, còn thiếu tám triệu.
 >
-> Đúng tháng ấy, xưởng may ít hàng, cắt hết tăng ca. Thơm tính đi tính lại, rồi bảo, chắc phải tới Tết.
+> Đúng tháng ấy, xưởng may ít hàng, cắt hết tăng ca. Thơm tính đi tính lại, rồi bảo, chắc phải tới Tết mới đủ tiền xây.
 >
-> Đêm đó, Thúy nằm nghe mưa. Cô mở lại tin nhắn cũ. Tám triệu, chia cho năm trăm nghìn mỗi ngày. Mười sáu ngày.
+> Đêm đó, Thúy nằm nghe mưa, lại nghĩ tới mẹ. Cô mở lại tin nhắn cũ. Tám triệu, chia cho năm trăm nghìn mỗi ngày. Mười sáu ngày.
 
 ### 4. Ba câu hỏi
 > Người nhắn tin tên là Ngân. Ảnh đại diện là một chị mặc áo sơ mi trắng, cười hiền.

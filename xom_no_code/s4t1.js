@@ -1,16 +1,4 @@
 // Lãi thật, tập 1: Cái bàn nâng. [mục, cụm chữ mở cảnh, vẽ(t,u)]
-const KD = (t, u, d = {}, o = {}) => mat('khoa', 'dem', t, u, { lo: .7, mieng: .1, nhin: [0, .5], nham: .1, ...d }, { sl: .4, ...o });
-const TI = (t, u, d = {}, o = {}) => mat('tien', 'tiemdt', t, u, { lo: -.1, mieng: -.7, nhin: [.1, 0], nham: .15, ...d }, o);
-const DU = (n, t, u, d = {}, o = {}) => mat('dung', n, t, u, { lo: .2, mieng: -.4, nhin: [.1, .1], nham: .15, ...d }, o);
-const gara = (t, u, nd, { z = 1.1, x = 960, y = 640, som = 0 } = {}) => quay(x, y, z + .06 * u, tiem(t, nd) + (som ? '<rect x="-400" y="-400" width="2800" height="2000" fill="#1c3350" opacity=".42"/>' : '')) + gocToi;
-const haiNguoiKhieng = (t, x) => DIBO('m2', x - 330, t, { tayT: [40, -96], tayP: [70, -96] }, { xoay: .4 }, 1.15, 1000) + banNang(x, 900, .95, .1) + DIBO('m5', x + 330, t + .3, { tayT: [-70, -96], tayP: [-40, -96] }, { xoay: .4 }, 1.15, 1000);
-const lamCoi = (t, x = 760, d = {}, y = 950) => g(`translate(${x},${y}) scale(1.12)`, nguoi('lam', { chan: 'coi', tayT: [70, -76], tayP: [104, -50 + 8 * Math.sin(t * 5)], nghieng: 8, tho: Math.sin(t * 1.8), dau: { xoay: .5, nhin: [.6, .7], lo: .3, mieng: 0, mi: Math.max(.25, chop(t)), ...d } }));
-const xeDuoi = (t, x = 1130, y = 966) => g(`translate(${x},${y}) scale(1.35)`, xe(t));
-const ungTien = (t, u, gio) => man(t, 'luc', giaoDien(gio, 'Ngân hàng', '#1f7a56', bong(-206, -240, 412, ['Tiền đã về'], '#d7efe0', '#1f7a56', noi(u, .1, .25), 46) + lan_(noi(u, .25, .4), tien(-70, u && gio === '10:12' ? '+2.000.000 đ' : '+16.000.000 đ', '#1f7a56', 54))), { z: 1.12 + .05 * u });
-const CONGIA = [['Sáng hôm sau', '4.200.000 đ'], ['Sang ngày thứ', '6.000.000 đ'], ['Ngày thứ năm', '9.000.000 đ']];
-const quanXom = (t, u, a, b, da = {}, db = {}, o = {}) => NEP(t, u, D(a, 700, t, { chan: 'an', tayT: [-50, -40], tayP: [50, -40] }, { xoay: .4, nhin: [.6, 0], lo: .1, mieng: -.4, ...da }, 1.15, 1000) + banQuan(dia(880, 756, .5)) + D(b, 1420, t, {}, { xoay: -.4, nhin: [-.6, 0], lo: 0, mieng: -.5, ...db }, 1.15, 1080), { quay: 0, ...o });
-const haiSo = (t, k1, a, b, k2, c, d, m1 = KEM, m2 = '#ffd36a') => luoi + lan_(k1, chu(560, 300, a, 62, KEM, 700, 'middle') + chuTo(b, 560, 480, 130, m1)) + lan_(k2, chu(1360, 300, c, 62, KEM, 700, 'middle') + chuTo(d, 1360, 480, 130, m2));
-const phoDung = (t, x, G_, nd, u, z = 1.12) => quay(960, 640, z + .05 * u, pho(t, x, G_, { y: 890, nguoiXe: '', bong: 0 }) + nd) + gocToi;
 const CANH = [
 // 1. Năm giờ sáng
 [1, 'Năm giờ sáng', (t, u) => gara(t, u, haiNguoiKhieng(t, 760 + 260 * u) + D('lam', 1560, t, {}, { xoay: -.4, nhin: [-.6, .1], lo: .8, mieng: .1 }, 1.15, 1000), { som: 1 })],

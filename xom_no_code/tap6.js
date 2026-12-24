@@ -34,7 +34,7 @@ const CANH = [
 [3, 'Những thứ Tùng', (t, u) => man(t, 'luc', nhanTin('15:40', 'Số lạ', DOD, [0, 1, 2, 3].map(i => ['b', -280 + i * 120, [['Mày trốn đâu cho thoát', 'Trả tiền đi'], ['Tao gửi ảnh cho', 'cả làng'], ['Hôm nay không trả', 'thì đừng trách'], ['Ba mươi lăm triệu', 'trước sáu giờ']][i], 1, '#f1ddd8', DEN, 30])) + bat(H(t, 3, 'có ích nhất'), 110, 200, g('rotate(-14)', hop(-140, -56, 280, 112, 'none', 14, 10, '#2fa36b') + chu(0, 20, 'BẰNG CHỨNG', 38, '#2fa36b', 800, 'middle'))), { z: 1.1 + .08 * u, ng: null })],
 [3, 'May mà anh', (t, u) => mat('tung', 'congso', t, u, { lo: .8, mieng: 0, nhin: [.2, .4], nham: .15 })],
 // 3
-[4, 'Không ai hứa', (t, u) => mat('tung', 'congso', t, u, { lo: 1.3, mieng: .7, nhin: [.3, .1], nham: .12 })],
+[4, 'Không ai hứa', (t, u) => truc(t, u, { lo: 1.3, mieng: .7 }, { lo: .5, mieng: .2 }, xapGiayBan(1), { z: 1.04 })],
 [4, 'Người cán bộ', (t, u) => mat('canbo', 'congso', t, u, { lo: .6, mieng: .3, nhin: [-.2, 0], noi: dang(t, 4, 'những đường dây', 'Nhưng có'), nham: .1 }, { z: 1.4 })],
 [4, 'Nhưng có mấy', (t, u) => truc(t, u, {}, { noi: tieng_(t) }, xapGiayBan(1), { z: 1.36, y: 620 })],
 [4, 'Phần lãi vượt', (t, u) => luoi + p('M300,850H1620', 'none', KEM, 7) + hop(700, 640, 340, 206, '#4fc08a', 6, 6) + lan_(H(t, 4, 'Phần lãi vượt', .6), hop(700, 230, 340, 400, DO, 6, 6, L, `fill-opacity="${1 - .6 * H(t, 4, 'không có hiệu lực')}"`)) + chu(1100, 760, 'Mức luật cho phép', 50, '#4fc08a', 800) + chu(1100, 440, 'Phần vượt mức', 50, DO, 800) + lan_(H(t, 4, 'không có hiệu lực'), p('M710,240L1030,620M1030,240L710,620', 'none', KEM, 16) + chu(1100, 510, 'không có hiệu lực', 46, CAT, 800))],

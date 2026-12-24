@@ -7,12 +7,14 @@ const BIA = {
   4: { nen: ['#4a2430', '#e7a27c', '#38202c'], ai: 'mai', o: { nhin: [-.5, .5], mi: .1, lo: 1.4, mieng: .9 }, den: '#ffd0a0', dong: [['75 TRIỆU', DO, 200], ['TIỀN CƯỚI', KEM, 150], ['MẤT TRONG 1 ĐÊM', KEM, 110]] },
   5: { nen: ['#1c2a33', '#d58a4c', '#1a252e'], ai: 'mai', o: { nhin: [0, .1], mi: 0, lo: 1.1, mieng: .8 }, den: '#ffcf7e', dong: [['EM CHỈ HỎI', KEM, 145], ['MỘT LẦN THÔI', KEM, 145], ['TIỀN ĐÂU ANH?', DO, 136]] },
   6: { nen: ['#1b3a38', '#f3bd68', '#1d4540'], o: { nhin: [-.2, 0], mi: .1, lo: -.1, mieng: -.7 }, den: '#ffe0a0', dong: [['HỌ VẪN GỌI', KEM, 150], ['NHƯNG TÙNG', KEM, 150], ['HẾT SỢ RỒI', '#5fd09a', 175]] },
+  21: { nhan: 'VỠ HỤI · TẬP 1', nen: ['#5a3a34', '#e7a850', '#3a2a30'], dong: [['CẦM ĐỦ 30 TRIỆU', '#ffd36a', 112], ['CHỊ RỦ THÊM', KEM, 140], ['17 NGƯỜI', DO, 200]], y: 270,
+    ve: () => canNV('hau', 1745, 800, .92, { nhin: [-.6, .1], mi: .1, lo: -.1, mieng: -.9, xoay: -.3 }, -2) + nhan('#a79ab8', .6) + canNV('thao', 1370, 850, 1.25, { nhin: [-.2, 0], mi: .02, lo: .1, mieng: -.9 }, 2) + sangLen(1430, 1050, 800, '#ffcf7e', .25) + [0, 1].map(i => xapTien(1240 + 250 * i, 1000 - 14 * i, M500, '500.000', 9, 1, 1)).join('') },
 };
 const moTa = (a, x, y) => a.map(([s, m, c]) => { y += c * 1.2; return `<text x="${x}" y="${y}" font-size="${c}" font-weight="800" fill="${m}" stroke="#06101a" stroke-width="24" paint-order="stroke" stroke-linejoin="round">${s}</text>`; }).join('');
 function khung(t) {
   const n = Math.round(t), b = BIA[n];
   let s = canh_mo(...b.nen) + (b.ve ? b.ve() : canNV(b.ai || 'tung', 1460, 960, 1.66, b.o, 3) + sangLen(1460, 1150, 900, b.den, .32)) + '<rect width="1920" height="1080" fill="url(#goc)"/><rect width="1500" height="1080" fill="url(#trai)"/>';
-  s += hop(84, 150, 560, 92, DO, 14) + chu(364, 216, 'XÓM NỢ · TẬP ' + n, 56, '#fff', 800, 'middle') + moTa(b.dong, 80, b.y || 250);
+  s += hop(84, 150, 560, 92, DO, 14) + chu(364, 216, b.nhan || 'XÓM NỢ · TẬP ' + n, 56, '#fff', 800, 'middle') + moTa(b.dong, 80, b.y || 250);
   s += g('translate(1560,44)', `<g style="filter:drop-shadow(0 0 7px #06101a)"><svg width="72" height="112" viewBox="400 100 400 630">${MICRO}</svg><text x="82" y="75" font-size="40" font-weight="800" fill="${CAT}">FM 93 MHz</text></g>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${DINH}<linearGradient id="trai"><stop offset="0" stop-color="#040d15" stop-opacity=".88"/><stop offset=".6" stop-color="#040d15" stop-opacity=".55"/><stop offset="1" stop-color="#040d15" stop-opacity="0"/></linearGradient>${s}</svg>`;
 }

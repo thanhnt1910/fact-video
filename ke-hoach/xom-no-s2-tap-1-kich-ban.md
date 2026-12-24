@@ -134,7 +134,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026, kèm mạch 6 tập. Nhân 
 | Một gia đình bị giật hụi ba lần, đều là người quen | Đã đọc bài (ý kiến độc giả) | https://vnexpress.net/me-toi-ba-lan-bi-giat-hui-4126653.html |
 | Chủ hụi dùng tên khống để hốt tiền, bị phạt 14 năm tù (chi tiết "chị Hoa") | Mới đọc qua kết quả tìm kiếm, chưa mở được trang | https://nguoiquansat.vn/tuyen-phat-chu-hui-vo-thi-kieu-oanh-14-nam-tu-226100.html |
 | Người lấy trước nhận ít hơn, người lấy sau hưởng phần chênh | Mới đọc qua kết quả tìm kiếm | https://vietcetera.com/vn/choi-hui-kieu-tiet-kiem-an-toan-hay-tiem-tang-nguy-hiem |
-| Chơi hụi không bị cấm; thỏa thuận phải bằng văn bản; được yêu cầu giấy biên nhận; lãi không quá 20%/năm; chủ hụi có từ hai dây hoặc từ 100 triệu một kỳ phải báo UBND xã | Nghị định 19/2019/NĐ-CP, mới đọc qua kết quả tìm kiếm; phải đọc nguyên văn trước tập 5 | https://tapchitoaan.vn/nhung-diem-moi-ve-ho-hui-bieu-phuong |
-| Có người không góp thì chủ hụi phải góp thay | Nghị định 19/2019, mới đọc qua kết quả tìm kiếm | https://tapchitoaan.vn/quyen-nghia-vu-va-trach-nhiem-cua-chu-ho-thanh-vien-khi-co-tranh-chap |
+| Chơi hụi không bị cấm; thỏa thuận phải bằng văn bản; được yêu cầu giấy biên nhận; lãi không quá 20%/năm; chủ hụi có từ hai dây hoặc từ 100 triệu một kỳ phải báo UBND xã | Đã đọc bài Tạp chí Tòa án về Nghị định 19/2019/NĐ-CP (văn bản, giấy biên nhận, trần 20%/năm, báo UBND xã); chưa đọc nguyên văn nghị định, phải đọc trước tập 5 | https://tapchitoaan.vn/nhung-diem-moi-ve-ho-hui-bieu-phuong |
+| Có người không góp thì chủ hụi phải góp thay | Đã đọc bài Tạp chí Tòa án (Điều 18, trừ khi có thỏa thuận khác) | https://tapchitoaan.vn/quyen-nghia-vu-va-trach-nhiem-cua-chu-ho-thanh-vien-khi-co-tranh-chap |
 | Chủ hụi lấy kỳ đầu, không chịu bớt | Chưa tìm được nguồn; trong truyện là thỏa thuận riêng của dây này | Dựng cho truyện |
 | Nhân vật, lời thoại, số tiền, diễn biến | **Dựng cho truyện** | |

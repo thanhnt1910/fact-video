@@ -26,7 +26,6 @@ const CANH = [
 [2, 'Hai giờ sáng', (t, u) => KD(t, u, { lo: .4, mieng: 0, nham: 1, mi: 1 }, { z: 1.36 })],
 // 2. Tiếng gõ cửa
 [3, 'Ba giờ sáng', (t, u) => banGo('#2b3a4c', '#22303f') + g(`translate(${960 + 7 * Math.sin(t * 60)},470) rotate(${8 + 1.4 * Math.sin(t * 47)}) scale(1.5)`, hop(-120, -230, 240, 460, '#1b2a33', 30, 10) + hop(-104, -212, 208, 424, '#7a2320', 18) + chu(0, -90, '03:00', 66, '#fff', 800, 'middle') + chu(0, 40, 'Cảnh báo', 42, '#ffd9cf', 800, 'middle')) + nhan('#5f7196', .7) + gocToi],
-[3, 'Khoa không dậy', (t, u) => KD(t, u, { lo: .3, mieng: .2, nham: 1, mi: 1 }, { x: 1200, z: 1.3 })],
 [3, 'Người dậy là', (t, u) => cuaPhong(t, u, DIBO('lam', tron(420, 760, em(kep(u * 1.4))), t * .7, {}, { xoay: .4, nhin: [.6, 0], lo: .6 }, 1.25, 1040))],
 [3, 'rồi gõ Khoa', (t, u) => cuaPhong(t, u, D('lam', 800, t, { tayP: [150 + 12 * Math.max(0, Math.sin(t * 12)), -200], gP: -1 }, { xoay: .5, nhin: [.7, 0], lo: .6, mieng: 0, noi: .5 * dang(t, 3, 'Khoa ơi ai', 'Không phải') }, 1.25, 1040), { z: 1.2 })],
 [3, 'Không phải ai', (t, u) => canhBao(t, u, '03:00')],
@@ -72,7 +71,7 @@ const CANH = [
 [7, 'Rồi bà hỏi', (t, u) => LU4('tiemxe', t, u, { mieng: -.4, lo: .2, noi: .5 * dang(t, 7, 'Tiền của tôi', 'Khoa há'), nhin: [-.2, 0] }, { z: 1.52 })],
 [7, 'Khoa há miệng', (t, u) => KH('tiemxe', t, u, { lo: 1.4, mieng: .2, noi: .35, nhin: [.2, .1] }, { z: 1.46 })],
 [7, 'Mất rồi bà', (t, u) => luoi + g(`rotate(-1 960 480)`, `<rect x="480" y="320" width="960" height="280" rx="50" fill="none" stroke="#8fa7b3" stroke-width="8" stroke-dasharray="28 20"/>` + chu(960, 505, 'Mất rồi bà.', 130, KEM, 800, 'middle')) + chu(960, 740, 'câu không nói ra', 56, '#9fb4bf', 700, 'middle')],
-[7, 'Anh nói lên', (t, u) => KH('tiemxe', t, u, { lo: 1.1, mieng: -.2, noi: .5 * tieng_(t), nhin: [.1, .4] }, { x: 1180, z: 1.32 })],
+[7, 'Anh nói lên', (t, u) => luoi + chanDung('khoa', 960, 250, 130, { lo: 1.1, mieng: -.2, noi: .5 * tieng_(t), nhin: [.1, .4] }) + `<rect x="440" y="450" width="1040" height="270" rx="50" fill="#f4ead6" stroke="${L}" stroke-width="10"/>` + chu(960, 625, 'Lên rồi bà ạ.', 124, DEN, 800, 'middle')],
 [7, 'Vừa nói xong', (t, u) => gara(t, u, D('khoa', 760, t, { tayP: [70, -96], tayT: [20, -92], gP: -1, vat: g('translate(66,-104)', [-16, -6, 6, 16].map(i => p(`M0,20Q${i},-20 ${i * 2.4},-64`, 'none', '#3f8a4f', 9)).join('') + hop(-20, 4, 40, 14, '#c2503f', 4, 4)) }, { xoay: .3, nhin: [.4, .4], lo: 1.3, mieng: .2 }, 1.3, 1040) + D('lua', 1160, t, { tayT: [-80, -100], gT: 1 }, { xoay: -.4, nhin: [-.5, 0], lo: 0, mieng: -.8, noi: .5 * dang(t, 7, 'Cậu ăn đi', '') }, 1.2, 1040), { z: 1.18 })],
 // 7. Tám lần
 [8, 'Câu nói dối', (t, u) => luoi + chu(620, 300, 'câu nói dối thứ 1', 58, KEM, 700, 'middle') + chuTo('gần 1 phút', 620, 480, 120, '#ffb8a6') + lan_(H(t, 8, 'Câu thứ hai', .3), chu(1360, 300, 'câu thứ 2', 58, KEM, 700, 'middle') + chuTo('mấy giây', 1360, 480, 120, '#ffd36a'))],

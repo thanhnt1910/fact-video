@@ -53,3 +53,20 @@ Nguồn tham khảo:
 - Tạp chí Tòa án, trách nhiệm của chủ hụi khi có tranh chấp: https://tapchitoaan.vn/quyen-nghia-vu-va-trach-nhiem-cua-chu-ho-thanh-vien-khi-co-tranh-chap
 - Tuổi Trẻ, các bài về hụi viên và vỡ hụi: https://tuoitre.vn/hui-vien.html
 - Báo Lâm Đồng, vụ chủ hụi trên mạng lãnh án: https://baolamdong.vn/lua-dao-choi-hui-online-chu-hui-9x-lanh-an-392832.html
+
+## Mô tả YouTube
+Quán cơm đang đông thì ông Vượng hỏi: lỡ bà Hậu không trả, thì ai trả? Chị Thảo cười, đáp luôn: thì cháu trả. Mười bảy người góp hụi, mười bảy mảnh giấy, mảnh nào cũng có chữ ký của chị.
+
+🎧 Xóm Nợ: Vỡ hụi – Tập 2: Mười bảy cái tên
+◀ Tập 1: Một lần giữ lời
+▶ Tập 3: Khất ba hôm
+
+📌 Nếu góp hụi qua người quen, hãy xin giấy có chữ ký của chính chủ hụi. Nếu đi thu tiền giúp người khác, đừng ký nhận thay họ.
+
+Nhân vật trong truyện là hư cấu, dựng từ những kiểu vỡ hụi đã được báo chí phản ánh.
+
+Nguồn tham khảo:
+- Tạp chí Tòa án, những điểm mới về họ, hụi: https://tapchitoaan.vn/nhung-diem-moi-ve-ho-hui-bieu-phuong
+- Tuổi Trẻ, các bài về hụi viên và vỡ hụi: https://tuoitre.vn/hui-vien.html
+
+#XomNo #FM93MHz #VoHui

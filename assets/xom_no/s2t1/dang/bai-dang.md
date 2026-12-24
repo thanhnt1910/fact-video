@@ -59,3 +59,19 @@ Nguồn tham khảo:
 - Tạp chí Tòa án, trách nhiệm của chủ hụi khi có tranh chấp: https://tapchitoaan.vn/quyen-nghia-vu-va-trach-nhiem-cua-chu-ho-thanh-vien-khi-co-tranh-chap
 - VnExpress, "Cơn bão hụi": https://vnexpress.net/con-bao-hui-3825135.html
 - VnExpress, ý kiến độc giả về ba lần bị giật hụi: https://vnexpress.net/me-toi-ba-lan-bi-giat-hui-4126653.html
+
+## Mô tả YouTube
+Chị Thảo bán cơm, cần gấp 30 triệu để giữ quán. Người rủ chị chơi hụi lại chính là người từng nấu cháo cho mẹ con chị ngày chồng chị mất. Tờ giấy bà viết thiếu ba điều. Chị thấy hết, nhưng ngại hỏi.
+
+🎧 Xóm Nợ: Vỡ hụi – Tập 1: Một lần giữ lời
+▶ Tập 2: Mười bảy cái tên
+
+📌 Trước khi góp hụi, hãy xin một tờ giấy ghi rõ: có những ai tham gia, mỗi kỳ góp bao nhiêu, ngày nào ai được lấy, và ai chịu trách nhiệm khi có người không góp.
+
+Nhân vật trong truyện là hư cấu, dựng từ những vụ vỡ hụi đã được báo chí phản ánh.
+
+Nguồn tham khảo:
+- Tạp chí Tòa án, những điểm mới về họ, hụi: https://tapchitoaan.vn/nhung-diem-moi-ve-ho-hui-bieu-phuong
+- VnExpress, "Cơn bão hụi": https://vnexpress.net/con-bao-hui-3825135.html
+
+#XomNo #FM93MHz #VoHui

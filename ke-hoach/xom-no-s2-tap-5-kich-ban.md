@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 5: "Tờ lịch"
 
-Trạng thái: bản viết ngày 24/12/2026, chờ chủ kênh duyệt. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Mạch tập
 1. Trả lời câu hỏi cuối tập 4 của ông Vượng: sáu người ngoài chợ không tới đòi, vì họ chưa từng góp hụi.

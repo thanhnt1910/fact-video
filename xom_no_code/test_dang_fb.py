@@ -81,7 +81,7 @@ class Thu(unittest.TestCase):
         kq, ok = self.hen(('s1t1', '2026-12-25T19:00:00+07:00'))
         self.assertTrue(ok, kq); f = self.pha('finish')[0]
         self.assertEqual(self.s.nhan, VIDEO)
-        self.assertEqual((f['title'], f['description']), ('Tên s1t1', 'Nội dung s1t1\n\n#Tag'))
+        self.assertEqual((f['title'], f['description']), ('Tên s1t1', 'Tên s1t1\n#XomNo #FM93MHz'))
         self.assertEqual((f['published'], f['unpublished_content_type']), ('false', 'SCHEDULED'))
         self.assertEqual(int(f['scheduled_publish_time']), int(datetime(2026, 12, 25, 12, tzinfo=d.timezone.utc).timestamp()))
         self.assertEqual(self.pha('BIA'), [b'JPG']); self.assertEqual(self.so()['s1t1']['tinh_trang'], 'da-hen')
@@ -108,7 +108,7 @@ class Thu(unittest.TestCase):
         self.assertEqual(self.pha('start'), [])
 
     def test_noi_dung_da_co(self):
-        self.s.da_co = [{'id': '1', 'message': 'Nội dung s1t1\n#Tag'}]
+        self.s.da_co = [{'id': '1', 'message': 'Tên s1t1 #XomNo #FM93MHz'}]
         kq, ok = self.hen(('s1t1', '2026-12-25T19:00:00+07:00'))
         self.assertTrue(ok); self.assertIn('bo_qua', kq['hen'][0]); self.assertEqual(self.pha('start'), [])
 
@@ -139,8 +139,14 @@ class Thu(unittest.TestCase):
         self.assertTrue(tap)
         for t in tap:
             td, nd = d.doc_bai(t)
-            self.assertTrue(td and len(nd) > 300 and '#XomNo' in nd, t)
-            self.assertNotIn('Bình luận ghim', nd); self.assertNotIn('Dự phòng', td); self.assertNotIn('**', nd)
+            self.assertIn('Tập', td); self.assertEqual(nd, td + '\n#XomNo #FM93MHz')
+            self.assertNotIn('Dự phòng', td); self.assertNotIn('**', td)
+
+    def test_thieu_tieu_de(self):
+        f = d.TAP / 's1t1' / 'dang' / 'bai-dang.md'
+        f.write_text('# A\n\n## Tiêu đề\n\n## Bài đăng\nNội dung\n', 'utf-8')
+        kq, ok = self.hen(('s1t1', '2026-12-25T19:00:00+07:00'))
+        self.assertFalse(ok); self.assertEqual(kq['hen'][0]['loi'], ['thiếu tiêu đề']); self.assertEqual(self.s.nhat_ky[1:], [])
 
 
 if __name__ == '__main__':

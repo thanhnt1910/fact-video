@@ -19,6 +19,7 @@ API = 'https://graph.facebook.com/v25.0/'
 API_VIDEO = 'https://graph-video.facebook.com/v25.0/'
 VN = timezone(timedelta(hours=7))
 TOI_DA_NGAY, CACH, SOM, MUON = 2, timedelta(hours=3), timedelta(minutes=20), timedelta(days=29)
+HASHTAG = '#XomNo #FM93MHz'
 QUYEN = {'pages_show_list', 'pages_read_engagement', 'pages_manage_posts'}
 NGHI = 5   # giây chờ trước khi gửi lại một đoạn video bị rớt mạng
 
@@ -66,10 +67,12 @@ def lay(path, tok, **q):
 
 
 def doc_bai(tap):
-    """Tách tiêu đề và bài đăng từ bai-dang.md. Tiêu đề là dòng đầu, các dòng sau là bản dự phòng."""
+    """Trả về tiêu đề và lời viết kèm video. Chủ kênh chọn kiểu ngắn như tập 1: chỉ tiêu đề và hashtag.
+    Tiêu đề là dòng đầu của mục "Tiêu đề" trong bai-dang.md, các dòng sau là bản dự phòng."""
     md = (TAP / tap / 'dang' / 'bai-dang.md').read_text('utf-8-sig')
-    muc = {k.strip(): v.strip() for k, v in re.findall(r'^## (.+)\n([\s\S]*?)(?=^## |\Z)', md, re.M)}
-    return (muc.get('Tiêu đề') or '').split('\n')[0].strip(), muc.get('Bài đăng', '')
+    m = re.search(r'^## Tiêu đề[ \t]*\n+(?!#)(.+)', md, re.M)
+    tieu_de = m.group(1).strip() if m else ''
+    return tieu_de, tieu_de + '\n' + HASHTAG
 
 
 def tep_tap(tap):
@@ -85,9 +88,7 @@ def kiem(bai, so, now):
     if not re.fullmatch(r's\d+t\d+', tap): return ['tên tập sai, cần dạng s1t1']
     if bai.get('duyet') is not True: loi.append('chưa duyệt')
     if (TAP / tap / 'dang' / 'bai-dang.md').exists():
-        tieu_de, noi_dung = doc_bai(tap)
-        if not tieu_de: loi.append('thiếu tiêu đề')
-        if not noi_dung: loi.append('thiếu bài đăng')
+        if not doc_bai(tap)[0]: loi.append('thiếu tiêu đề')
     else: loi.append('thiếu bai-dang.md')
     for ds, ten in zip(tep_tap(tap), ('video .mp4', 'ảnh bìa bia-*.jpg')):
         if len(ds) != 1: loi.append('cần đúng 1 %s, đang có %d' % (ten, len(ds)))

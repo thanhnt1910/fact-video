@@ -15,7 +15,7 @@ const CANH = [
 [1, 'Nhưng chị nhìn', (t, u) => quay(960, 660, 1.5 + .1 * u, quanNgoai(t, haiBe(t, 960, 1010, .95, { nhin: [0, -.5], mieng: -.7, lo: .3 }, 130), { gio: GIO.ngay }))],
 [1, 'Về rồi em', (t, u) => mat('thao', 'quan', t, u, { lo: .1, mieng: -.8, nhin: [-.3, .1], noi: dang(t, 1, 'Về rồi em', 'Cả đời'), nham: .1 }, { x: 600 }) + bat(H(t, 1, 'Về rồi em', .3), 1390, 470, chuTo('“Về rồi em ạ.”', 0, 0, 108))],
 [1, 'Cả đời chị', (t, u) => mat('thao', 'quan', t, u, { lo: .9, mieng: .1, nhin: [.5, .5], nham: .25 }, { z: 1.5 })],
-[1, 'Lần đầu tiên', (t, u) => luoi + chuTo('“Về rồi em ạ.”', 960, 330, 130) + lan_(H(t, 1, 'nói dối hộ'), chu(960, 520, 'nói dối', 84, DO, 800, 'middle') + chu(960, 640, 'hộ người khác', 84, KEM, 800, 'middle'))],
+[1, 'Lần đầu tiên', (t, u) => luoi + chanDung('thao', 460, 460, 200, { lo: 1, mieng: .3, mi: Math.max(.2, chop(t)), nhin: [.4, .2] }, 'Chị Thảo') + chuTo('“Về rồi em ạ.”', 1230, 370, 124) + lan_(H(t, 1, 'nói dối hộ'), chu(1230, 540, 'nói dối', 84, DO, 800, 'middle') + chu(1230, 650, 'hộ người khác', 84, KEM, 800, 'middle'))],
 // 1b. Giới thiệu
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Mười bảy người')), 1],
 [2, 'Mười bảy người', (t, u) => quay(520, 560, 1.0 + .06 * u, quanNgoai(t, D('thao', 860, t, {}, { lo: .4, mieng: -.3 }, 1.15, 1000), { gio: GIO.som }).replaceAll(gocToi, '')) + gocToi],

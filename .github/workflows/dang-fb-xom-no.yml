@@ -1,0 +1,46 @@
+name: Hẹn video Xóm Nợ lên Page Facebook
+on:
+  push:
+    branches: [claude/sleepy-hamilton-44obo2]
+    paths: ['ke-hoach/dang-fb-xom-no/dang.json']
+concurrency:
+  group: dang-fb-xom-no
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /ke-hoach/dang-fb-xom-no/
+            /xom_no_code/dang_fb.py
+            /assets/xom_no/*/dang/bai-dang.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Chỉ tải video của các tập cần hẹn
+        run: |
+          for t in $(python3 xom_no_code/dang_fb.py ds-tap); do
+            git sparse-checkout add "/assets/xom_no/$t/dang/"
+          done
+      - name: Hẹn (không in giá trị bí mật)
+        env:
+          FB_PAGE_ID_XOM_NO: ${{ secrets.FB_PAGE_ID_XOM_NO }}
+          FB_PAGE_TOKEN_XOM_NO: ${{ secrets.FB_PAGE_TOKEN_XOM_NO }}
+          FB_PAGE_ID_NEP_XUA: ${{ secrets.FB_PAGE_ID }}
+        run: python3 xom_no_code/dang_fb.py
+      - name: Lưu kết quả
+        if: always()
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          for f in ket-qua-dang.json da-hen.json; do
+            [ -f "ke-hoach/dang-fb-xom-no/$f" ] && git add "ke-hoach/dang-fb-xom-no/$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Kết quả hẹn Facebook Xóm Nợ [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

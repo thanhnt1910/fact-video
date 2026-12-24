@@ -14,8 +14,7 @@ const CANH = [
 [1, 'Người vừa thắng', (t, u) => luoi + chuTo('Vừa thắng', 960, 400, 170, '#8fd6a8') + lan_(H(t, 1, 'chẳng ai cản', .3), chu(960, 600, 'thì chẳng ai cản được', 88, KEM, 800, 'middle'))],
 // 1b
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Khoa giữ hộ')), 1],
-[2, 'Khoa giữ hộ', (t, u) => soKhoa(t, u, so8(), { y: 480, z: .76 })],
-[2, 'để mua tiền', (t, u) => KH('phong', t, u, { lo: .3, nhin: [0, .5] }, { z: 1.36 })],
+[2, 'Khoa giữ hộ', (t, u) => soKhoa(t, u, so8(), { y: 565, z: .66 })],
 [2, 'Anh Dũng chạy', (t, u) => luoi + g('translate(560,760) scale(1.7)', xeDo(t)) + lan_(H(t, 2, 'cuối tháng sáu', .3), chu(1330, 300, 'cuối tháng sáu cần', 62, KEM, 700, 'middle') + chuTo('20 triệu', 1330, 450, 150, '#ffd36a')) + lan_(H(t, 2, 'mười ba', .3), chu(1330, 620, 'mới có 13 triệu', 72, '#ffb8a6', 800, 'middle'))],
 [2, 'Còn hai tuần', (t, u) => man(t, 'toi', '<rect x="-230" y="-450" width="460" height="900" fill="#101a22"/>' + gioDt('01:14', '#fff') + chu(0, -190, 'Mua bằng tiền vay', 40, '#9fb4bf', 700, 'middle') + nut(-120, 'MƯỜI LẦN', '#c8871f') + `<rect x="-212" y="${-134 - 3 * Math.sin(t * 4)}" width="424" height="${112 + 6 * Math.sin(t * 4)}" rx="34" fill="none" stroke="#ffd36a" stroke-width="6" opacity="${.5 + .4 * Math.sin(t * 4)}"/>`, { z: 1.2 + .1 * u })],
 // 2. Thử bằng tiền mình
@@ -95,7 +94,7 @@ const CANH = [
 [9, 'Bà còn không', (t, u) => banGo('#6f7f86', '#5d6d74') + g(`translate(960,480) rotate(-2) scale(${1.05 + .05 * u})`, hop(-620, -300, 1240, 600, '#f7f3e4', 8, 9) + p('M-600,150H600M-600,-130H600', 'none', '#cfd6d2', 6) + chu(-520, 60, 'Bà Lụa', 120, '#23405a', 700) + vanTay(360, 10, 1, 3.2)) + nhan('#eef6fa') + gocToi],
 // 9. Một lần thôi
 [10, 'Cuối tháng bảy', (t, u) => haiSo(t, 1, 'cuối tháng bảy', '130 triệu', H(t, 10, 'Lãi mười triệu', .3), 'chia tám người', '+10 triệu')],
-[10, 'chẳng ai thấy', (t, u) => luoi + ['lien', 'm1', 'tho', 'm5'].map((a, i) => chanDung(a, 330 + i * 420, 460, 150, { lo: .4, mieng: .4, nhin: [.1, .1] })).join('')],
+[10, 'chia cho tám', (t, u) => luoi + ['lien', 'm1', 'tho', 'm5'].map((a, i) => chanDung(a, 330 + i * 420, 460, 150, { lo: .4, mieng: .4, nhin: [.1, .1] })).join('')],
 [10, 'Khoa tính chỉ', (t, u) => luoi + chu(420, 280, 'lên 5% nữa', 62, KEM, 700, 'middle') + chuTo('130', 420, 500, 170, '#ffd36a') + lan_(H(t, 10, 'thành gần hai', .3), p('M620,445h170m-40,-40l42,40l-42,40', 'none', '#8fd6a8', 13) + chuTo('gần 200 triệu', 1290, 500, 150, '#8fd6a8'))],
 [10, 'Trả hết cho', (t, u) => KD(t, u, { lo: .4, mieng: -.2, nhin: [.1, 0] }, { z: 1.4 })],
 [10, 'Mười một giờ', (t, u) => man(t, 'toi', giaoDien('23:00', 'Mười lần', '#c8871f', chu(0, -190, 'Cả cuốn sổ', 36, XAM, 700, 'middle') + tien(-100, '130.000.000 đ', DEN, 50) + nut(20, 'MUA MƯỜI LẦN', '#c8871f', 390, 84, 32) + lan_(H(t, 10, 'mua bằng một', .3), chu(0, 200, 'Mua: 1.300.000.000 đ', 36, '#d3392c', 800, 'middle'))), { z: 1.14, ng: [60, tron(220, 80, em(kep(u * 1.7)))], nut: kep(u * 1.7 - 1) })],

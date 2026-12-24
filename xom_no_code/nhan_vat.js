@@ -23,7 +23,7 @@ function dauNV(ai, { nhin = [0, .1], mi = .2, lo = 0, mieng = 0, noi: mm = 0, gi
   const mot = (x, i) => {
     const h = (nu ? 40 : 34) * mo, [a, b] = nhin;
     if (mo < .14) return p(`M${x - 34},-152 Q${x},${doi ? -172 : -138} ${x + 34},-152`, 'none', L, 8);
-    return `<clipPath id="${id}${i}"><path d="M${x - 35},-153 Q${x},${-153 - h} ${x + 35},-153 Q${x},${-153 + h * .75} ${x - 35},-153Z"/></clipPath><g clip-path="url(#${id}${i})"><rect x="${x - 40}" y="-205" width="80" height="90" fill="#efe6d6"/><circle cx="${x + a * 13}" cy="${-156 + b * 9}" r="${nu ? 18 : 17}" fill="${c.moMat && i ? '#aebfc4' : '#2a1a14'}"/><circle cx="${x + a * 13 - 5}" cy="${-162 + b * 9}" r="5" fill="#fff" opacity=".88"/></g>`
+    return `<clipPath id="${id}${i}"><path d="M${x - 35},-153 Q${x},${-153 - h} ${x + 35},-153 Q${x},${-153 + h * .75} ${x - 35},-153Z"/></clipPath><g clip-path="url(#${id}${i})"><rect x="${x - 40}" y="-205" width="80" height="90" fill="#efe6d6"/><circle cx="${x + a * 13}" cy="${-156 + b * 9}" r="${nu ? 18 : 17}" fill="${c.moMat && i ? '#8b9ca2' : '#2a1a14'}"/><circle cx="${x + a * 13 - 5}" cy="${-162 + b * 9}" r="5" fill="#fff" opacity=".88"/></g>`
       + p(`M${x - 38},-151 Q${x},${-155 - h} ${x + 38},-151`, 'none', L, nu ? 9 : 8) + (nu && c.nep !== 2 ? p(i ? `M${x + 36},-153 l13,-9` : `M${x - 36},-153 l-13,-9`, 'none', L, 7) : '');
   };
   const may = (x, d) => p(`M${x - 38 * d},${-200 + 7 * lo} Q${x - 4 * d},${-215 - 2 * lo} ${x + 36 * d},${-197 - 17 * lo}`, 'none', c.nep && !nu ? '#5b5f60' : c.toc == '#a7a9a6' ? '#7d7f7c' : c.toc, nu ? 9 : 14);
@@ -57,7 +57,7 @@ function thanNV(ai, tho = 0) {
   let s = than_ + bong;
   if ((c.kieu || ai) === 'mai') s += p('M-40,-230 L0,-180 L40,-230 L30,-238 H-30Z', c.da, L, 4) + p('M-40,-232 L-62,-204 L-20,-168 L0,-182Z M40,-232 L62,-204 L20,-168 L0,-182Z', '#d58a90', L, 4) + p('M0,-180V12', 'none', L, 3) + [-140, -96, -52].map(y => `<circle cx="9" cy="${y}" r="4" fill="${KEM}"/>`).join('');
   if ((c.kieu || ai) === 'thao') s += p('M-36,-232 Q0,-186 36,-232Z', c.da, L, 4) + [...Array(16)].map((_, i) => `<circle cx="${-84 + ngau(i) * 168}" cy="${-190 + ngau(i + 9) * 190}" r="6" fill="#d9b6d8" opacity=".7"/>`).join('') + p('M-58,-160 H58 L74,14 H-74Z', '#e3dcc6', L, 5) + p('M-58,-160 L-46,-226 M58,-160 L46,-226', 'none', '#e3dcc6', 9) + p('M-40,-84h80v50q-40,20 -80,0Z', 'none', '#a59d84', 4);
-  if ((c.kieu || ai) === 'lam') s += p('M-38,-232 Q0,-184 38,-232Z', c.da, L, 4) + p('M-60,-110 q24,-12 30,14 q-18,16 -34,2Z M34,-60 q20,-6 24,10 q-16,14 -26,2Z', '#2f3833', 'none', 0, 'opacity=".7"');
+  if ((c.kieu || ai) === 'lam') s += p('M-38,-232 Q0,-184 38,-232Z', c.da, L, 4) + (c.sach ? p('M0,-206V12', 'none', c.ao2, 4) : '') + (c.sach ? '' : p('M-60,-110 q24,-12 30,14 q-18,16 -34,2Z M34,-60 q20,-6 24,10 q-16,14 -26,2Z', '#2f3833', 'none', 0, 'opacity=".7"'));
   if ((c.kieu || ai) === 'me') s += p('M-34,-232 L0,-190 L34,-232Z', c.da, L, 4) + p('M0,-190V12', 'none', L, 3) + [-150, -106, -62, -18].map(y => `<circle cx="0" cy="${y}" r="5" fill="${CAT}" stroke="${L}" stroke-width="2"/>`).join('');
   if ((c.kieu || ai) === 'khach') s += p('M-36,-232 Q0,-190 36,-232Z', c.da, L, 4);
   return s;

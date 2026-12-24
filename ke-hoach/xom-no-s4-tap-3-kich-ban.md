@@ -149,6 +149,6 @@ Trạng thái: tự kiểm xong, làm luôn theo yêu cầu 24/12/2026. Nhân v�
 ## Trạng thái kiểm chứng
 | Chi tiết | Mức chắc | Nguồn |
 |---|---|---|
-| Vay gấp mười: giá xuống khoảng một phần mười là hết vốn, sàn tự bán | Phép tính, bỏ qua phí (thực tế thường bị bán sớm hơn một chút) | cần nguồn trước khi đăng |
+| Vay gấp mười: giá xuống khoảng một phần mười là hết vốn, sàn tự bán | Phép tính, bỏ qua phí (thực tế thường bị bán sớm hơn một chút) | đã có nguồn: https://vnexpress.net/chay-tai-khoan-vi-tien-so-4421597.html |
 | Bàn nâng xe có chốt an toàn | Chung | dựng theo hiểu biết chung |
 | Giá xe, tiền cầm đồ, mức tăng giảm | **Dựng cho truyện** | |

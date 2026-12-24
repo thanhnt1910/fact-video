@@ -27,3 +27,7 @@ Người viết đã biết sẵn cả câu chuyện nên tự điền phần th
 | Vỡ hụi 3 | Thợ lợp mái và ba cái chậu xuất hiện, lý do nằm ở tập trước | 4 | Nhắc lại mái bếp dột và tiền sửa mái bà Hậu đang giữ |
 | Vỡ hụi 1 | Góp 3 triệu mỗi tháng mà tổng chỉ 28 triệu | 5 | Nói rõ được góp ít đi vì có người lấy sớm |
 | Series 1, tập 3 | "Sáu giờ sáng hôm ấy" chỉ sai ngày | 6 | "Quay lại mấy hôm trước, lúc sáu giờ sáng" |
+
+## Không cần chờ duyệt kịch bản (chủ kênh yêu cầu 24/12/2026, chỉ áp dụng cho Xóm Nợ)
+- Viết kịch bản xong, tự kiểm theo file này, rồi đọc giọng và dựng video luôn. Không dừng lại hỏi duyệt kịch bản.
+- Vẫn phải làm đủ bước tự kiểm, và khi gửi video thì báo rõ đã sửa gì, chi tiết nào chưa có nguồn chắc.

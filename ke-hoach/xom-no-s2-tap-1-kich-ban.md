@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 1: "Một lần giữ lời"
 
-Trạng thái: chờ chủ kênh duyệt (24/12/2026). Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026, kèm mạch 6 tập. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Nhân vật
 - **Chị Thảo**, 38 tuổi, chủ quán cơm. Chồng mất năm năm. Chăm, thẳng, cả xóm tin. Điểm yếu: ngại làm mất lòng người mình mang ơn.

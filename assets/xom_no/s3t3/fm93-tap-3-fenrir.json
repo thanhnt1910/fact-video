@@ -1,0 +1,68 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Câu nói dối",
+  "bat_dau": 0.0,
+  "ket_thuc": 19.982
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu",
+  "bat_dau": 20.932,
+  "ket_thuc": 43.915
+ },
+ {
+  "n": 3,
+  "muc": "2. Tiền bị treo",
+  "bat_dau": 44.865,
+  "ket_thuc": 80.953
+ },
+ {
+  "n": 4,
+  "muc": "3. Cái nhà vệ sinh cũ",
+  "bat_dau": 81.903,
+  "ket_thuc": 107.416
+ },
+ {
+  "n": 5,
+  "muc": "4. Một dấu chấm",
+  "bat_dau": 108.366,
+  "ket_thuc": 146.945
+ },
+ {
+  "n": 6,
+  "muc": "5. Ứng lương",
+  "bat_dau": 147.895,
+  "ket_thuc": 187.956
+ },
+ {
+  "n": 7,
+  "muc": "6. Cái giá của việc dừng lại",
+  "bat_dau": 188.906,
+  "ket_thuc": 228.731
+ },
+ {
+  "n": 8,
+  "muc": "7. Phong bì của chị Loan",
+  "bat_dau": 229.681,
+  "ket_thuc": 260.554
+ },
+ {
+  "n": 9,
+  "muc": "8. Thơm nói thật",
+  "bat_dau": 261.504,
+  "ket_thuc": 295.429
+ },
+ {
+  "n": 10,
+  "muc": "9. Mười lăm triệu còn nguyên",
+  "bat_dau": 296.379,
+  "ket_thuc": 336.585
+ },
+ {
+  "n": 11,
+  "muc": "10. Nhà vệ sinh dãy trọ",
+  "bat_dau": 337.535,
+  "ket_thuc": 413.697
+ }
+]

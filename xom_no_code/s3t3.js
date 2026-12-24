@@ -82,13 +82,13 @@ const CANH = [
 // 6. Cái giá của việc dừng lại
 [7, 'Ngân bảo sửa', (t, u) => NHAN(t, u, '17:31', [['b', -250, ['Giờ em phải', 'chứng minh mình', 'không cố ý.'], 1, '#fff', DEN, 40]])],
 [7, 'Em nạp thêm', (t, u) => luoi + chu(960, 260, 'nạp thêm để chứng minh', 66, KEM, 700, 'middle') + chuTo('15 triệu', 960, 470, 200, '#ffb8a6') + lan_(H(t, 7, 'rồi trả lại'), chu(960, 650, 'rồi trả lại hết (Ngân hứa)', 66, '#8fd6a8', 700, 'middle'))],
-[7, 'Mười lăm triệu', (t, u) => luoi + p('M560,740H1360', 'none', KEM, 6) + cot(760, 740, 190, 185, '#4fc08a', em(kep(u * 2)), '6,5 triệu', 'một tháng lương', 50) + cot(1170, 740, 190, 430, DO, em(kep(u * 2 - .5)), '15 triệu', 'Ngân đòi', 50)],
+[7, 'Mười lăm triệu là', (t, u) => luoi + p('M560,740H1360', 'none', KEM, 6) + cot(760, 740, 190, 185, '#4fc08a', em(kep(u * 2)), '6,5 triệu', 'một tháng lương', 50) + cot(1170, 740, 190, 430, DO, em(kep(u * 2 - .5)), '15 triệu', 'Ngân đòi', 50)],
 [7, 'Cô thấy vô', (t, u) => T1(t, u, { lo: .8, mieng: .3, nhin: [-.2, .1] }, { z: 1.42 }, 'phong')],
 [7, 'Cô gõ em', (t, u) => NHAN(t, u, '17:40', [['a', -200, [H(t, 7, 'và xóa đi') > .5 ? '…' : 'Em xin thôi'], 1, null, null, 50]])],
 [7, 'Mấy hôm trước', (t, u) => luoi + chu(960, 210, 'dừng lại thì mất', 72, KEM, 800, 'middle') + p('M560,760H1360', 'none', KEM, 6) + cot(720, 760, 200, 300, '#c98a5a', em(kep(u * 3)), '17 triệu', 'hôm trước', 54) + cot(1200, 760, 200, 372, DO, H(t, 7, 'Bây giờ'), '21 triệu', 'bây giờ', 54)],
 [7, 'Cứ mỗi lần', (t, u) => T1(t, u, { lo: 1.1, mieng: .2, nhin: [0, .5] }, { z: 1.48 })],
 [7, 'Đêm ấy Thúy', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: 1 }), { anh: [760, 780, 420], z: 1.2 })],
-[7, 'Con chị đang', (t, u) => NHOM(t, u, '22:40', [['chanh', -240, ['Con chị', 'đang ốm.'], 1, '#ffe9bd', 44]], { nen: 'toi' })],
+[7, 'tới tin nhắn cũ', (t, u) => NHOM(t, u, '22:40', [['chanh', -240, ['Con chị', 'đang ốm.'], 1, '#ffe9bd', 44]], { nen: 'toi' })],
 [7, 'Chính vì câu', (t, u) => luoi + chanDung('chanh', 520, 430, 160, { lo: 1.4, mieng: .6 }, 'Hạnh') + p('M720,430H1130', 'none', '#ffb8a6', 14, 'stroke-dasharray="34 20"') + chuTo('5 triệu', 1420, 480, 150, '#ffb8a6')],
 [7, 'Thúy mở một', (t, u) => man(t, 'toi', nhanTin('22:47', 'Chị em chuyền may', '#3f5f7a', [['a', -200, [goPhim(t, T_(7, 'Cô gõ mẹ'), T_(7, 'Cô gõ mẹ') + 1.9, 'Mẹ em đang nằm viện.').slice(0, 11) || '…', goPhim(t, T_(7, 'Cô gõ mẹ'), T_(7, 'Cô gõ mẹ') + 1.9, 'Mẹ em đang nằm viện.').slice(11)], 1, null, null, 46]]), { z: 1.14 + .06 * u, nen: '#1a242e' })],
 // 7. Phong bì của chị Loan

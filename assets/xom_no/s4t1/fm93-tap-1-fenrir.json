@@ -1,0 +1,68 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Năm giờ sáng",
+  "bat_dau": 0.0,
+  "ket_thuc": 27.461
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 28.411,
+  "ket_thuc": 47.911
+ },
+ {
+  "n": 3,
+  "muc": "2. Cái lưng",
+  "bat_dau": 48.861,
+  "ket_thuc": 96.128
+ },
+ {
+  "n": 4,
+  "muc": "3. Không có ai lừa",
+  "bat_dau": 97.078,
+  "ket_thuc": 142.311
+ },
+ {
+  "n": 5,
+  "muc": "4. Năm triệu",
+  "bat_dau": 143.261,
+  "ket_thuc": 169.353
+ },
+ {
+  "n": 6,
+  "muc": "5. Ngón tay",
+  "bat_dau": 170.303,
+  "ket_thuc": 195.974
+ },
+ {
+  "n": 7,
+  "muc": "6. Bấm nút",
+  "bat_dau": 196.924,
+  "ket_thuc": 231.498
+ },
+ {
+  "n": 8,
+  "muc": "7. Câu hỏi của bố",
+  "bat_dau": 232.448,
+  "ket_thuc": 260.676
+ },
+ {
+  "n": 9,
+  "muc": "8. Sáu triệu",
+  "bat_dau": 261.626,
+  "ket_thuc": 293.771
+ },
+ {
+  "n": 10,
+  "muc": "9. Tiếng đồn",
+  "bat_dau": 294.721,
+  "ket_thuc": 333.471
+ },
+ {
+  "n": 11,
+  "muc": "10. Phong bì",
+  "bat_dau": 334.421,
+  "ket_thuc": 376.355
+ }
+]

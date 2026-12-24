@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 4: "Cửa cuốn"
 
-Trạng thái: bản nháp ngày 24/12/2026, chờ chủ kênh duyệt. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Mạch tập
 1. Nối thẳng vào cảnh mở đầu tập 1: cửa cuốn mở được, bên trong không còn gì, tiền thì đi mất.

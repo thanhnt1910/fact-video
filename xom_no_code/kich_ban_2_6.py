@@ -55,7 +55,7 @@ T[3]=("Điện thoại reo",[
 "Chị dập máy. Nó reo lại. Tới hai giờ chiều, điện thoại quán đã reo bốn mươi hai lần."]),
 ("1b. Giới thiệu series",D1B,[INTRO,"Căn phòng trọ cuối ngõ này là của Tùng. Anh nợ bảy ứng dụng, tổng cộng bốn mươi triệu. Từ hôm nay, món nợ ấy không còn là chuyện của riêng anh."]),
 ("2. Câu trả lời cho mẹ","Hushed, tight. The lie comes out too fast. The mother is trusting and tender. The last two sentences dry and ashamed.",
-["Quay lại sáu giờ sáng hôm ấy. Mẹ hỏi, con nợ gì họ? Tùng nghe rõ cả tiếng bà thở.",
+["Quay lại sáu giờ sáng hôm ấy. Mẹ hỏi, con nợ người ta thật à? Tùng nghe rõ cả tiếng bà thở.",
 "Anh trả lời nhanh hơn cả lúc nghĩ. Con có nợ ai đâu. Chắc con bị lấy cắp thông tin, mẹ đừng nghe máy số lạ nữa.",
 "Bà tin ngay. Bà còn dặn, khổ thân, thế con phải cẩn thận đấy. Tùng tắt máy, và nhận ra câu nói dối ấy rất tiện. Nó dùng được cho tất cả mọi người."]),
 ("3. Hết chỗ vay","Growing panic with each refusal, then flat and cold; the numbers crisp.",
@@ -280,6 +280,7 @@ KC="""| Chi tiết | Mức chắc | Nguồn |
 | Lời thoại, số tiền từng tuần, 42 cuộc gọi, các cảnh gia đình | **Dựng cho truyện** | |
 """
 for n,(ten,M) in T.items():
+    if n==2: continue   # tập 2 đã viết lại 24/12/2026: sửa thẳng ke-hoach/xom-no-s1-tap-2-kich-ban.md và assets/xom_no/s1t2/dao_dien.json
     s=f'# FM 93MHz – XÓM NỢ – Series 1: Tùng – Tập {n}: "{ten}"\n\nNhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi chú này đặt ở mô tả và bình luận ghim, không đọc trong video. Hình dựng bằng code: `xom_no_code/tap{n}.js`.\n\n## Lời kể\n\n'
     for h,_,p in M: s+=f'### {h}\n'+'\n>\n'.join('> '+x for x in p)+'\n\n'
     s+=f'## Cách tính các con số trong tập\n{GHI[n]}\n\n## Trạng thái kiểm chứng\n{KC}'

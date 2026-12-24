@@ -108,7 +108,7 @@ const CANH = [
 [9, 'Anh đang thu', (t, u) => duongTien(t, H(t, 9, 'Anh đang thu', .3), H(t, 9, 'Tiền phải đi'), H(t, 9, 'rồi mới chia'))],
 [9, 'Tiền vào chỗ', (t, u) => LQ(t, u, '21:12', [['b', -240, ['Tiền vào chỗ em,', 'em chuyển tiếp', 'cho anh là được.'], 1, '#fff', DEN, 40]])],
 [9, 'Thúy đọc lại', (t, u) => T1(t, u, { lo: .6, mieng: 0, nhin: [.25 * Math.sin(t * 2), .4] }, { z: 1.42 })],
-[9, 'mà lại giúp', (t, u) => LQ(t, u, '21:15', [['a', -180, ['Vâng.'], H(t, 9, 'vâng', .3), null, null, 60]])],
+[9, 'Cô trả lời', (t, u) => LQ(t, u, '21:15', [['a', -180, ['Vâng.'], H(t, 9, 'Cô trả lời', .3), null, null, 60]])],
 [9, 'Lần này anh', (t, u) => soTen(t, u)],
 // 9. Hai tối nhẹ lòng
 [10, 'Tối đầu tiên', (t, u) => tienVao(t, u, '21:40', '3.000.000 đ', '. . .', [], 1, 0)],

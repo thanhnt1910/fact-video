@@ -1,0 +1,46 @@
+# Page FM 93MHz tự bình luận câu hỏi ngắn dưới video Xóm Nợ vừa lên sóng (18:00 mỗi ngày).
+# File này nằm ở main vì GitHub chỉ chạy lịch định kỳ từ nhánh chính; mã và sổ nằm ở claude/sleepy-hamilton-44obo2.
+name: Tự bình luận video Xóm Nợ
+on:
+  schedule:
+    # 13:23 đến 23:23 giờ Việt Nam. Lượt chạy sớm sẽ chờ sẵn tới 18:00.
+    - cron: '23 6-16 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/binh-luan-fb-xom-no.yml']
+  workflow_dispatch:
+concurrency:
+  group: binh-luan-fb-xom-no
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  binh-luan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/sleepy-hamilton-44obo2
+          sparse-checkout: |
+            /ke-hoach/dang-fb-xom-no/
+            /xom_no_code/dang_fb.py
+            /xom_no_code/binh_luan_fb.py
+            /assets/xom_no/*/dang/bai-dang.md
+          sparse-checkout-cone-mode: false
+      - name: Bình luận (không in giá trị bí mật)
+        env:
+          FB_PAGE_ID_XOM_NO: ${{ secrets.FB_PAGE_ID_XOM_NO }}
+          FB_PAGE_TOKEN_XOM_NO: ${{ secrets.FB_PAGE_TOKEN_XOM_NO }}
+          CHO_PHUT: "300"
+        run: python3 -u xom_no_code/binh_luan_fb.py
+      - name: Lưu sổ
+        if: always()
+        run: |
+          [ -f ke-hoach/dang-fb-xom-no/da-binh-luan.json ] || exit 0
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/dang-fb-xom-no/da-binh-luan.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sổ bình luận Facebook Xóm Nợ [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

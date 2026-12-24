@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 3: "Khất ba hôm"
 
-Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026, đã đọc giọng và dựng xong (6 phút 37 giây). Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Mạch tập
 1. Câu "ba hôm nữa" đi từ miệng bà Hậu sang miệng chị Thảo, qua bốn lần: khất hộ, khất thật, và cuối cùng tự chạy ra.

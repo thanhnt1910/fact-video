@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 3: Thúy (Việc nhẹ) – Tập 5: "Tài khoản của Thúy"
 
-Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026, đã đọc giọng và dựng (6 phút 14 giây). Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Nhân vật
 - **Thúy**, 24 tuổi, công nhân may. Tập này lần đầu cô tự quyết, không để điện thoại dắt đi.

@@ -58,8 +58,7 @@ const CANH = [
 [3, 'Vậy là ba', (t, u) => T1(t, u, { lo: 1.7, mieng: .6, nhin: [0, .3], nham: .1 }, { z: 1.52 })],
 [3, 'chính tay cô', (t, u) => chuyen(t, .3 + .3 * u, '3.000.000 đ', '21:42')],
 [3, 'Cô muốn trả', (t, u) => luoi + chanDung('thuy', 480, 440, 160, { lo: .8 }, 'Thúy') + chanDung('huong', 1440, 440, 160, { lo: .4 }, 'Hương') + p('M680,440H1220M1180,400L1226,440L1180,480', 'none', '#8fd6a8', 12) + chu(950, 380, '5 triệu', 70, '#ffd36a', 800, 'middle')],
-[3, 'Nhưng Hương vẫn', (t, u) => NHH(t, u, '22:14', [['#8f86c8', -250, ['Chị Hương ơi,', 'cố lên chị!'], noi(u, .02, .15)], ['', -110, ['Chị nạp xong', 'lượt hai rồi.'], noi(u, .25, .4), 38, '', 1]])],
-[3, 'Trả hôm nay', (t, u) => luoi + chanDung('huong', 420, 440, 160, { lo: .4 }, 'Hương') + p('M620,440H1180M1140,400L1186,440L1140,480', 'none', '#ffb8a6', 12) + chu(890, 380, '5 triệu', 70, '#ffd36a', 800, 'middle') + g('translate(1440,440)', hop(-190, -150, 380, 300, '#3f6b66', 26, 9) + chu(0, -20, 'NHÓM', 64, '#fff', 800, 'middle') + chu(0, 60, 'ĐƠN ĐÔI', 64, '#fff', 800, 'middle'))],
+[3, 'Nhưng Hương vẫn', (t, u) => NHH(t, u, '22:14', [['#8f86c8', -255, ['Chị Hương ơi,', 'cố lên chị!'], noi(u, .02, .1)], ['', -115, ['Chị nạp xong', 'lượt hai rồi.'], noi(u, .14, .24), 38, '', 1], ['', 25, ['Mai chị nạp', 'tiếp nhé.'], H(t, 3, 'thì mai chị', .3), 38, '#ffe9bd', 1]])],
 [3, 'Phải làm cho', (t, u) => T1(t, u, { lo: .6, mieng: 0, nhin: [.2, -.1] }, { z: 1.44 })],
 // 3. Mười nghìn đồng
 [4, 'Thúy không có', (t, u) => man(t, 'luc', giaoDien('22:20', 'Người gửi', '#1f7a56', chu(-200, -190, 'Tên', 32, XAM, 700) + chu(-200, -136, 'HƯƠNG', 54, DEN, 800) + chu(-200, -64, 'Số điện thoại', 32, XAM, 700) + chu(-200, -10, 'không có', 48, '#d3392c', 800) + lan_(H(t, 4, 'Cô chỉ có'), chu(-200, 62, 'Số tài khoản', 32, XAM, 700) + chu(-200, 118, '•••• •••• 27', 52, '#1f8a56', 800))), { z: 1.12 + .05 * u })],

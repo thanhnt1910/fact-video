@@ -7,6 +7,8 @@ const BIA = {
   4: { nen: ['#4a2430', '#e7a27c', '#38202c'], ai: 'mai', o: { nhin: [-.5, .5], mi: .1, lo: 1.4, mieng: .9 }, den: '#ffd0a0', dong: [['75 TRIỆU', DO, 200], ['TIỀN CƯỚI', KEM, 150], ['MẤT TRONG 1 ĐÊM', KEM, 110]] },
   5: { nen: ['#1c2a33', '#d58a4c', '#1a252e'], ai: 'mai', o: { nhin: [0, .1], mi: 0, lo: 1.1, mieng: .8 }, den: '#ffcf7e', dong: [['EM CHỈ HỎI', KEM, 145], ['MỘT LẦN THÔI', KEM, 145], ['TIỀN ĐÂU ANH?', DO, 136]] },
   6: { nen: ['#1b3a38', '#f3bd68', '#1d4540'], o: { nhin: [-.2, 0], mi: .1, lo: -.1, mieng: -.7 }, den: '#ffe0a0', dong: [['HỌ VẪN GỌI', KEM, 150], ['NHƯNG TÙNG', KEM, 150], ['HẾT SỢ RỒI', '#5fd09a', 175]] },
+  22: { nhan: 'VỠ HỤI · TẬP 2', nen: ['#2f4a4a', '#e7a850', '#233338'], dong: [['“LỠ BÀ ẤY', KEM, 116], ['KHÔNG TRẢ?”', KEM, 116], ['“THÌ CHÁU', '#ffd36a', 150], ['TRẢ!”', DO, 220]], y: 250,
+    ve: () => canNV('vuong', 1130, 800, .74, { lo: .6, mieng: .1, nhin: [.5, 0], xoay: .3 }) + canNV('thao', 1530, 770, 1.15, { lo: 0, mieng: -1, noi: .7, nhin: [-.3, 0] }) + [0, 1, 2].map(i => g(`translate(${1190 + i * 290},${985 + 12 * (i % 2)}) rotate(${-5 + 5 * i})`, manhGiay(0, 0, .52, 0))).join('') },
   21: { nhan: 'VỠ HỤI · TẬP 1', nen: ['#5a3a34', '#e7a850', '#3a2a30'], dong: [['CẦM ĐỦ 30 TRIỆU', '#ffd36a', 112], ['CHỊ RỦ THÊM', KEM, 140], ['17 NGƯỜI', DO, 200]], y: 270,
     ve: () => canNV('hau', 1745, 800, .92, { nhin: [-.6, .1], mi: .1, lo: -.1, mieng: -.9, xoay: -.3 }, -2) + nhan('#a79ab8', .6) + canNV('thao', 1370, 850, 1.25, { nhin: [-.2, 0], mi: .02, lo: .1, mieng: -.9 }, 2) + sangLen(1430, 1050, 800, '#ffcf7e', .25) + [0, 1].map(i => xapTien(1240 + 250 * i, 1000 - 14 * i, M500, '500.000', 9, 1, 1)).join('') },
 };

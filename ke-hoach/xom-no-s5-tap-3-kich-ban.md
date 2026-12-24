@@ -46,7 +46,7 @@ Mở đầu: sáu giờ năm mươi sáng thứ hai, Phú chạy bộ ra công t
 ### 4. Ba người, ba việc
 > Chiều, Hải nằm trên chiếu, tính tiền lương thứ hai. Mẹ Hải mổ khớp gối. Sáng thứ hai lĩnh tiền, trưa Hải phải gửi về nộp viện phí.
 >
-> Bảy thì đặt cọc mua cái nhẫn, đầu năm cưới. Còn anh Tư gửi cho con gái, học năm cuối đại học.
+> Bảy thì sang tháng giêng cưới vợ, đã đặt cọc mua cái nhẫn. Còn anh Tư gửi cho con gái, học năm cuối đại học.
 >
 > Mười hai triệu của mỗi người, ai cũng có chỗ để đi rồi.
 >

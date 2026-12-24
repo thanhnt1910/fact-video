@@ -1,293 +1,93 @@
 {
- "bai_dang_hen_gio": {
-  "data": [
-   {
-    "id": "1323357070856021_122137646247460812",
-    "message": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!\n\nVì sao ông bà ngại nhặt tiền rơi? Nghe thì sợ, mà nghĩ kỹ lại có cái lý rất đời. Đoạn cuối Bin được trả công bằng một củ cà rốt.\n\n#nepxua #ongbadan #nhatduoccuaroi #kiengky #daycon",
-    "scheduled_publish_time": 1798113600,
-    "is_published": false,
-    "created_time": "2026-12-24T12:00:00+0000"
+ "xem_truoc": false,
+ "hen": [
+  {
+   "tap": "phong-tuc-short/tap-62-do-choi-rom",
+   "gio": "2026-12-25T12:00:00+07:00",
+   "tieu_de": "Bố bảo hồi bé bố giàu nhất xóm, giàu cái gì?",
+   "dung_luong_MB": 19.3,
+   "buoc1_start": {
+    "video_id": "1175492795452756",
+    "loi": null
    },
-   {
-    "id": "1323357070856021_122137646211460812",
-    "message": "Leng keng, cả xóm chạy đi tìm dép hỏng?\n\nDép đứt đổi được kẹo kéo! Có hôm hết dép hỏng, bố liều đem luôn đôi dép mới của ông, và cái kết...\n\n#nepxua #ongbadan #keokeo #tuoitho #chuyenngayxua",
-    "scheduled_publish_time": 1798088400,
-    "is_published": false,
-    "created_time": "2026-12-24T05:00:00+0000"
-   }
-  ]
- },
- "reels": {
-  "data": [
-   {
-    "id": "2211566086106155",
+   "video_id": "1175492795452756",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2026-12-25T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122137916223460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
     "status": {
-     "video_status": "ready",
+     "video_status": "processing",
+     "processing_progress": 0,
      "uploading_phase": {
-      "status": "complete"
+      "status": "complete",
+      "bytes_transferred": 19343436
      },
      "processing_phase": {
-      "status": "complete"
+      "status": "in_progress"
      },
      "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-23T09:37:43+0000"
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
      }
     },
-    "published": true,
-    "created_time": "2026-12-23T09:37:43+0000"
-   },
-   {
-    "id": "1175115375414685",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-23T14:00:24+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-23T05:19:01+0000"
-   },
-   {
-    "id": "1492081662353057",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-22T12:00:44+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-21T12:27:29+0000"
-   },
-   {
-    "id": "2663792737427017",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-22T05:00:45+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-21T12:26:27+0000"
-   },
-   {
-    "id": "1434789793059063",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-21T12:02:12+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-21T12:02:12+0000"
-   },
-   {
-    "id": "1661559925771566",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-21T05:00:46+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-19T10:03:49+0000"
-   },
-   {
-    "id": "2010759516571432",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-20T12:00:48+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-19T10:02:59+0000"
-   },
-   {
-    "id": "4446588438985982",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-20T05:01:08+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-19T10:01:57+0000"
-   },
-   {
-    "id": "2995055777530036",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-19T12:00:43+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-19T09:58:20+0000"
-   },
-   {
-    "id": "1893328742086878",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-19T05:00:53+0000"
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-17T23:21:44+0000"
-   }
-  ]
- },
- "video_chua_dang": {
-  "data": [
-   {
-    "id": "2211566086106155",
-    "published": true,
-    "created_time": "2026-12-23T09:37:43+0000"
-   },
-   {
-    "id": "1175115375414685",
-    "published": true,
-    "created_time": "2026-12-23T05:19:01+0000"
-   },
-   {
-    "id": "1492081662353057",
-    "published": true,
-    "created_time": "2026-12-21T12:27:29+0000"
-   },
-   {
-    "id": "2663792737427017",
-    "published": true,
-    "created_time": "2026-12-21T12:26:27+0000"
-   },
-   {
-    "id": "1434789793059063",
-    "published": true,
-    "created_time": "2026-12-21T12:02:12+0000"
-   },
-   {
-    "id": "1661559925771566",
-    "published": true,
-    "created_time": "2026-12-19T10:03:49+0000"
-   },
-   {
-    "id": "2010759516571432",
-    "published": true,
-    "created_time": "2026-12-19T10:02:59+0000"
-   },
-   {
-    "id": "4446588438985982",
-    "published": true,
-    "created_time": "2026-12-19T10:01:57+0000"
-   },
-   {
-    "id": "2995055777530036",
-    "published": true,
-    "created_time": "2026-12-19T09:58:20+0000"
-   },
-   {
-    "id": "1893328742086878",
-    "published": true,
-    "created_time": "2026-12-17T23:21:44+0000"
-   }
-  ]
- },
- "video": {
-  "status": {
-   "video_status": "ready",
-   "uploading_phase": {
-    "status": "complete",
-    "bytes_transferred": 20402607
-   },
-   "processing_phase": {
-    "status": "complete"
-   },
-   "publishing_phase": {
-    "status": "complete",
-    "publish_status": "scheduled",
-    "publish_time": "2026-12-24T05:00:00+0000"
-   },
-   "copyright_check_status": {
-    "status": "complete",
-    "matches_found": false
+    "id": "1175492795452756"
    }
   },
-  "published": false,
-  "created_time": "2026-12-23T16:05:14+0000",
-  "length": 90.466,
-  "id": "2348582229263061"
- }
+  {
+   "tap": "phong-tuc-short/tap-68-trom-via",
+   "gio": "2026-12-25T19:00:00+07:00",
+   "tieu_de": "Khen em bé béo quá, cả phòng im phăng phắc!",
+   "dung_luong_MB": 16.9,
+   "buoc1_start": {
+    "video_id": "1159669596669376",
+    "loi": null
+   },
+   "video_id": "1159669596669376",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2026-12-25T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122137916253460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 16853419
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1159669596669376"
+   }
+  }
+ ]
 }

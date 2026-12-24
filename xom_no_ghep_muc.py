@@ -60,10 +60,14 @@ def main():
             M[-1][1].append(ln[1:].strip())
     M = [m for m in M if m[1]]
     ys, moc, t = [], [], 0
+    lang = json.loads((d / "them_lang.json").read_text()) if (d / "them_lang.json").exists() else {}
     for i, (h, p) in enumerate(M, 1):
         f = d / f"{i:02d}.mp3"
         y = doc(f) * 10 ** ((-19 - do_to(f)) / 20)
         y = rut(y, td * v, len(p[-1].split()) <= 2)
+        for cho, them in lang.get(f"{i:02d}", []):   # chỗ cần im lâu hơn: [giây trong mục ở bản đã ghép, số giây thêm]
+            k = int(cho * v * SR)
+            y = np.concatenate([y[:k], np.zeros(int(them * v * SR), np.float32), y[k:]])
         moc.append({"n": i, "muc": h, "bat_dau": round(t / v, 3), "ket_thuc": round((t + len(y) / SR) / v, 3)})
         g = np.zeros(int(.95 * v * SR), np.float32)
         ys += [y, g]

@@ -1,3 +1,7 @@
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK mục 04 (3.)
+OK mục 03 (2.)
+CÒN THIẾU: không
+OK mục 03 (2.)
+CÒN THIẾU: không
+OK mục 09 (8.)
 CÒN THIẾU: không

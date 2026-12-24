@@ -1,74 +1,74 @@
 [
  {
   "n": 1,
-  "muc": "1. Bảy lần sáng",
+  "muc": "1. Giọng nói nhỏ nhẹ",
   "bat_dau": 0.0,
-  "ket_thuc": 21.245
+  "ket_thuc": 18.391
  },
  {
   "n": 2,
   "muc": "1b. Giới thiệu series",
-  "bat_dau": 22.195,
-  "ket_thuc": 35.914
+  "bat_dau": 19.341,
+  "ket_thuc": 36.232
  },
  {
   "n": 3,
   "muc": "2. Bông hoa cảm ơn",
-  "bat_dau": 36.864,
-  "ket_thuc": 63.427
+  "bat_dau": 37.182,
+  "ket_thuc": 61.245
  },
  {
   "n": 4,
-  "muc": "3. Bốn triệu trong tay",
-  "bat_dau": 64.377,
-  "ket_thuc": 105.15
+  "muc": "3. Hai lần rút ví",
+  "bat_dau": 62.195,
+  "ket_thuc": 101.959
  },
  {
   "n": 5,
-  "muc": "4. Hạn thứ hai",
-  "bat_dau": 106.1,
-  "ket_thuc": 137.582
+  "muc": "4. Cuộc gọi thứ nhất",
+  "bat_dau": 102.909,
+  "ket_thuc": 144.073
  },
  {
   "n": 6,
-  "muc": "5. Cái bẫy",
-  "bat_dau": 138.532,
-  "ket_thuc": 163.859
+  "muc": "5. Bẫy",
+  "bat_dau": 145.023,
+  "ket_thuc": 168.968
  },
  {
   "n": 7,
-  "muc": "6. Ca đêm",
-  "bat_dau": 164.809,
-  "ket_thuc": 195.5
+  "muc": "6. Ngủ gục ở đèn đỏ",
+  "bat_dau": 169.918,
+  "ket_thuc": 201.618
  },
  {
   "n": 8,
-  "muc": "7. Bảy màu",
-  "bat_dau": 196.45,
-  "ket_thuc": 232.85
+  "muc": "7. Cuộc gọi thứ hai",
+  "bat_dau": 202.568,
+  "ket_thuc": 232.105
  },
  {
   "n": 9,
-  "muc": "8. Mai để ý",
-  "bat_dau": 233.8,
-  "ket_thuc": 261.991
+  "muc": "8. Mảnh bìa sau cánh cửa",
+  "bat_dau": 233.055,
+  "ket_thuc": 297.655
  },
  {
   "n": 10,
-  "muc": "9. Trễ hai ngày",
-  "bat_dau": 262.941,
-  "ket_thuc": 294.55
+  "muc": "9. Cuộc gọi thứ ba",
+  "bat_dau": 298.605,
+  "ket_thuc": 325.695
  },
  {
   "n": 11,
-  "muc": "10. Lần đầu cộng lại",
-  "bat_dau": 295.5,
-  "ket_thuc": 337.136
+  "muc": "10. Bốn mươi triệu",
+  "bat_dau": 326.645,
+  "ket_thuc": 366.118
  },
  {
   "n": 12,
-  "muc": "11. Sáu giờ sáng",
-  "bat_dau": 338.086,
-  "ket_thuc": 357.895
+  "muc": "11. Mẹ gọi",
+  "bat_dau": 367.068,
+  "ket_thuc": 386.759
  }
 ]

@@ -16,7 +16,7 @@ permissions:
 jobs:
   binh-luan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,8 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: python3 phim_ban_do/binh_luan_fb.py
+          CHO_PHUT: "300"
+        run: python3 -u phim_ban_do/binh_luan_fb.py
       - name: Lưu sổ
         if: always()
         run: |

@@ -2,11 +2,43 @@
  "xem_truoc": false,
  "hen": [
   {
-   "tap": "s1t3",
-   "gio": "2026-12-25T18:00:00+07:00",
-   "video_id": "1229382083088200",
-   "tieu_de": "42 cuộc gọi đòi nợ trong một buổi trưa, gọi tới người không hề vay | Xóm Nợ – Tập 3",
-   "dung_luong_MB": 44.0,
+   "tap": "s1t4",
+   "gio": "2026-12-26T18:00:00+07:00",
+   "video_id": "1192140716659530",
+   "tieu_de": "Lấy 75 triệu tiền cưới trả nợ, 2 ngày sau họ đòi thêm 35 triệu | Xóm Nợ – Tập 4",
+   "dung_luong_MB": 50.0,
+   "bia": "đã nhận"
+  },
+  {
+   "tap": "s1t5",
+   "gio": "2026-12-27T18:00:00+07:00",
+   "video_id": "2074505046578330",
+   "tieu_de": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5",
+   "dung_luong_MB": 51.6,
+   "bia": "đã nhận"
+  },
+  {
+   "tap": "s1t6",
+   "gio": "2026-12-28T18:00:00+07:00",
+   "video_id": "1884091496110608",
+   "tieu_de": "Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)",
+   "dung_luong_MB": 42.7,
+   "bia": "đã nhận"
+  },
+  {
+   "tap": "s2t1",
+   "gio": "2026-12-29T18:00:00+07:00",
+   "video_id": "1703998874438811",
+   "tieu_de": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1",
+   "dung_luong_MB": 55.7,
+   "bia": "đã nhận"
+  },
+  {
+   "tap": "s2t2",
+   "gio": "2026-12-30T18:00:00+07:00",
+   "video_id": "1915111666337507",
+   "tieu_de": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – Tập 2",
+   "dung_luong_MB": 57.7,
    "bia": "đã nhận"
   }
  ]

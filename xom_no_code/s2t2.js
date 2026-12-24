@@ -1,12 +1,5 @@
 // Vỡ hụi, tập 2: Mười bảy cái tên. [mục, cụm chữ mở cảnh, vẽ(t,u)]
-const baMat = (t, u, ds, o = {}, nen = 'quan') => canh_mo(...NEN[nen].slice(0, 3)) + ds.map((ai, i) => { const x = [420, 960, 1500][i]; return canNV(ai, x, 900, .92 + .05 * u, { mi: Math.max(.2, chop(t + x)), lo: .3, mieng: -.2, nhin: [(960 - x) / 1100, 0], xoay: (960 - x) / 1200, ...(typeof o === 'function' ? o(i, x) : o) }, 0, Math.sin(t * 1.9 + x)); }).join('') + nhan(NEN[nen][3]) + gocToi;
-const chuTo = (s, x, y, c, m = '#fff3cf') => chu(x, y, s, c, m, 800, 'middle', `stroke="${L}" stroke-width="${c * .14}" paint-order="stroke" stroke-linejoin="round"`);
-const kyUc = (k, x, y, nd, r = 300) => bat(k, x, y, `<circle r="${r}" fill="#26303e" stroke="${CAT}" stroke-width="9"/>` + sangLen(0, 40, r * .95, '#ffb27a', .4) + nd);
-const nauChao = t => g('translate(0,60) scale(.62)', noiCanh(0, 0, 1, t).replace(/#8a9a4a/g, '#efe9d8'));
 const bat_ = (t, u) => banGo('#a65c3c', '#8a4a30') + khoi(960, 380, t, 7, 1.3) + g(`translate(900,580) scale(${1.6 + .1 * u})`, p('M-170,-30 C-150,-190 150,-190 170,-30Z', '#fbf8ec', L, 7) + [...Array(26)].map((_, i) => p(`M${-120 + ngau(i) * 240},${-50 - ngau(i + 5) * 80} l10,-6`, 'none', '#d9d3bd', 5)).join('') + p('M-190,-34 Q0,14 190,-34 Q170,150 70,170 H-70 Q-170,150 -190,-34Z', '#eef0e6', L, 8) + p('M-168,40 Q0,90 168,40', 'none', '#4f7488', 8)) + (() => { const k = Math.abs(Math.sin(t * 2.6)); return g(`translate(${1130 + 90 * k},${330 - 60 * k}) rotate(${-18 + 14 * k})`, p('M-30,-10 L330,-120 L346,-84 L-10,40Z', '#c9d2d4', L, 7) + `<ellipse cx="-70" cy="30" rx="96" ry="56" fill="#c9d2d4" stroke="${L}" stroke-width="8"/><ellipse cx="-70" cy="8" rx="80" ry="44" fill="#fbf8ec" stroke="${L}" stroke-width="5"/>` + g('translate(400,-130) rotate(-108)', bannTay(0, 0, 0, 'thao'))); })() + nhan('#fff0d2') + gocToi;
-const dungXeOm = (t, u, truoc = '') => quay(960, 600, 1.12 + .06 * u, pho(t, 6200, GIO.ngay, { bong: 0 }) + g('translate(1180,930) scale(1.25)', xe(0)) + D('dung', 700, t, {}, { xoay: .3, nhin: [.4, .2], lo: .6, mieng: 0 }, 1.25, 960) + truoc) + gocToi;
-const PHONGTRO = (t, u, nd) => quay(960, 640, 1.14 + .08 * u, canhPhong(t, GIO.dem, { den: 1, phut: 1230, nguoi_: nd })) + gocToi;
-const toiQuan = (t, truoc) => quanNgoai(t, muaRoi(t) + truoc, { gio: GIO.dem, den: 1 });
 const lui = (ai, x, t, z, y) => LUNG(ai, x, t, z, y);
 const CANH = [
 // 1. Ai trả

@@ -69,7 +69,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi 
 >
 > Rồi anh ta không giả làm luật sư nữa. Tiền của em, anh đang giữ. Em nhận tiền cho anh thêm mười ngày, anh trả lại em đủ ba mươi sáu triệu.
 >
-> Có thể anh ta lại nói dối. Nhưng Thúy vẫn ngồi tính. Trả hết nợ cho sáu người ở xưởng. Xây xong nhà vệ sinh cho mẹ. Và chị Thơm sẽ không bao giờ phải biết.
+> Có thể anh ta lại nói dối. Nhưng Thúy vẫn ngồi tính. Trả hết cho sáu người ở xưởng. Xây xong nhà vệ sinh cho mẹ. Và chị Thơm sẽ không bao giờ phải biết.
 >
 > Mười ngày. Mỗi ngày, lại có một người như Hương.
 >

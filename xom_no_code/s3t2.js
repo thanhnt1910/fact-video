@@ -155,8 +155,7 @@ const CANH = [
 [11, 'Rồi một dòng', (t, u) => man(t, 'do', giaoDien('21:12', 'ĐƠN ĐÔI', '#b5483c', hop(-206, -260, 412, 420, '#fff', 20, 5, '#d3392c') + ['RÚT TIỀN', 'KHÔNG', 'THÀNH CÔNG'].map((s, i) => lan_(H(t, 11, 'Rút tiền không'), chu(0, -190 + i * 52, s, 44, '#d3392c', 800, 'middle'))).join('') + lan_(H(t, 11, 'Bạn đã làm'), chu(0, -14, 'Bạn đã làm sai', 38, DEN, 700, 'middle') + chu(0, 34, 'một thao tác.', 38, DEN, 700, 'middle')) + lan_(H(t, 11, 'Tài khoản tạm'), chu(0, 114, 'TẠM KHÓA', 50, '#d3392c', 800, 'middle'))), { z: 1.16 + .04 * u })],
 [11, 'Cửa phòng mở', (t, u) => mat('chithom', 'phong', t, u, { lo: .3, mieng: 0, nhin: [.2, 0] }, { z: 1.2 }) + apTai('chithom', 960, 1.2 + .1 * u)],
 [11, 'Thúy này thợ', (t, u) => mat('chithom', 'phong', t, u, { lo: .4, noi: .6 * tieng_(t), nhin: [.1, 0] }, { z: 1.3 }) + apTai('chithom', 960, 1.3 + .1 * u)],
-[11, 'thợ đang hỏi', (t, u) => tho(t, u, { noi: .5 * tieng_(t), lo: .5 })],
-[11, 'Sao người ta', (t, u) => mat('chithom', 'phong', t, u, { lo: .6, noi: .6 * tieng_(t), nhin: [0, 0] }, { z: 1.4 }) + apTai('chithom', 960, 1.4 + .1 * u)],
+[11, 'Sao người ta', (t, u) => tho(t, u, { lo: .6, mieng: .1, nhin: [.3, 0] })],
 [11, 'Thúy mở tài', (t, u) => T1(t, u, { lo: 1.7, mieng: .5, nhin: [0, .5], nham: .03 }, { z: 1.5 }, 'phong')],
 [11, 'Mười bảy triệu', (t, u) => taiKhoan(t, H(t, 11, 'không còn một') ? '0 đ' : '17.000.000 đ', '21:14')],
 ];

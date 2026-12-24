@@ -71,7 +71,7 @@ const CANH = [
 [4, 'Nửa tiếng Rồi', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: 1 }), { anh: [760, 780, 420], z: 1.3, phut: 1350 + 55 * u })],
 // 4. Người ôm tiền bỏ trốn
 [5, 'Hương có đọc', (t, u) => mat('huong', 'phongtoi', t, u, { lo: 1.3, mieng: .4, nhin: [0, .5], nham: .05 }, { z: 1.4 })],
-[5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -262, ['LỪA ĐẢO ĐẤY', 'CHỊ ĐỪNG', 'NẠP NỮA'], noi(u, .05, .2), 38, '', 1], ['', -70, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
+[5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -262, ['Lừa đảo đấy,', 'chị đừng', 'nạp nữa.'], noi(u, .05, .2), 38, '', 1], ['', -70, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
 [5, 'Nhóm ấy có', (t, u) => luoi + chanDung('huong', 300, 400, 140, { lo: 1 }, 'Hương') + lan_(H(t, 5, 'Hương là người'), chu(300, 660, 'người thật', 54, '#8fd6a8', 800, 'middle')) + ['vy', 'aphong', 'chanh'].map((ai, i) => chanDung(ai, 780 + i * 390, 400, 140, { lo: .5, mi: Math.max(.25, chop(t + i)) }, TENN[ai])).join('')],
 [5, 'Ba người còn', (t, u) => bonLua(t, u)],
 [5, 'Anh ta cầm', (t, u) => trongLua(t, u, 'chanh', { z: 1.2 })],

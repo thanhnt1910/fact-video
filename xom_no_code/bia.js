@@ -17,6 +17,8 @@ const BIA = {
     ve: () => canNV('vuong', 1130, 800, .74, { lo: .6, mieng: .1, nhin: [.5, 0], xoay: .3 }) + canNV('thao', 1530, 770, 1.15, { lo: 0, mieng: -1, noi: .7, nhin: [-.3, 0] }) + [0, 1, 2].map(i => g(`translate(${1190 + i * 290},${985 + 12 * (i % 2)}) rotate(${-5 + 5 * i})`, manhGiay(0, 0, .52, 0))).join('') },
   21: { nhan: 'VỠ HỤI · TẬP 1', nen: ['#5a3a34', '#e7a850', '#3a2a30'], dong: [['CẦM ĐỦ 30 TRIỆU', '#ffd36a', 112], ['CHỊ RỦ THÊM', KEM, 140], ['17 NGƯỜI', DO, 200]], y: 270,
     ve: () => canNV('hau', 1745, 800, .92, { nhin: [-.6, .1], mi: .1, lo: -.1, mieng: -.9, xoay: -.3 }, -2) + nhan('#a79ab8', .6) + canNV('thao', 1370, 850, 1.25, { nhin: [-.2, 0], mi: .02, lo: .1, mieng: -.9 }, 2) + sangLen(1430, 1050, 800, '#ffcf7e', .25) + [0, 1].map(i => xapTien(1240 + 250 * i, 1000 - 14 * i, M500, '500.000', 9, 1, 1)).join('') },
+  26: { nhan: 'VỠ HỤI · TẬP CUỐI', nen: ['#2e3a3a', '#f0c070', '#1f2a2c'], dong: [['TÌM THẤY BÀ', KEM, 122], ['CHỦ HỤI', '#ffd36a', 164], ['', KEM, 20], ['TIỀN CÒN', KEM, 122], ['36 TRIỆU', DO, 180]], y: 250,
+    ve: () => canNV('hau', 1180, 900, 1.2, { nhin: [.5, .2], mi: .1, lo: 1.3, mieng: .5 }, 3) + canNV('thao', 1620, 1010, 1.5, { xoay: -.2, nhin: [-.6, .1], mi: .1, lo: 1.1, mieng: .2 }, 3) + sangLen(1500, 1100, 900, '#ffcf7e', .3) },
 };
 const moTa = (a, x, y) => a.map(([s, m, c]) => { y += c * 1.2; return `<text x="${x}" y="${y}" font-size="${c}" font-weight="800" fill="${m}" stroke="#06101a" stroke-width="24" paint-order="stroke" stroke-linejoin="round">${s}</text>`; }).join('');
 function khung(t) {

@@ -1,7 +1,16 @@
+   [gemini] khóa …8www hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
    [gemini] dùng gemini-3.8-flash-tts (interactions)
+OK mục 01 (1.)
+OK mục 02 (1b.)
 OK mục 03 (2.)
-CÒN THIẾU: không
-OK mục 03 (2.)
-CÒN THIẾU: không
+OK mục 04 (3.)
+OK mục 05 (4.)
+   [gemini] khóa …fACw hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+OK mục 06 (5.)
+OK mục 07 (6.)
+OK mục 08 (7.)
 OK mục 09 (8.)
+   [gemini] khóa …Ag8A hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+OK mục 10 (9.)
+OK mục 11 (10.)
 CÒN THIẾU: không

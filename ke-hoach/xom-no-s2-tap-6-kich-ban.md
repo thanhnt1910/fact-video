@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 2: Chị Thảo (Vỡ hụi) – Tập 6: "Xới cơm" (tập cuối)
 
-Trạng thái: chờ chủ kênh duyệt. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Mạch tập
 1. Chị Thảo gặp bà Hậu ở bến phà. Bà lại xin chị giữ kín, đúng câu cũ. Lần này chị không giấu.

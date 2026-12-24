@@ -1,4 +1,15 @@
-   [gemini] khóa …8www hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK mục 06 (5.)
-CÒN THIẾU: không
+Traceback (most recent call last):
+  File "/home/runner/work/fact-video/fact-video/demo_gemini.py", line 167, in <module>
+    main()
+  File "/home/runner/work/fact-video/fact-video/demo_gemini.py", line 116, in main
+    xom_no_tap(tap)
+  File "/home/runner/work/fact-video/fact-video/demo_gemini.py", line 80, in xom_no_tap
+    dd = json.loads((out.parent / "dao_dien.json").read_text(encoding="utf-8"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/fact-video/fact-video/assets/xom_no/s2t1/dao_dien.json'

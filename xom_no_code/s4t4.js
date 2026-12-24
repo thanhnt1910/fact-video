@@ -60,7 +60,7 @@ const CANH = [
 [6, 'Giá đã lên', (t, u) => luoi + p('M260,280V800H1700', 'none', '#9fb4bf', 8) + p('M260,400H1700', 'none', '#5d7a86', 5, 'stroke-dasharray="20 16"') + p('M300,400L560,398L700,470L800,700L860,730', 'none', '#ff8f7d', 13) + lan_(noi(u, .1, .4), p('M860,730L1000,600L1160,540L1330,430L1560,400', 'none', '#8fd6a8', 13)) + chu(300, 350, '23 giờ', 50, KEM, 700) + chu(790, 340, '3 giờ 17', 50, '#ffb8a6', 700, 'middle') + lan_(noi(u, .3, .5), chu(1560, 350, '5 giờ', 50, '#8fd6a8', 800, 'middle'))],
 [6, 'Giá quay về', (t, u) => luoi + chuTo('Giá quay về.', 960, 400, 150, '#8fd6a8') + lan_(H(t, 6, 'Tiền thì không', .3), chuTo('Tiền thì không.', 960, 640, 150, '#ff8f7d'))],
 [6, 'Anh lấy cuốn', (t, u) => KH('tiemxe', t, u, { lo: 1, mieng: .2, nhin: [0, .7] }, { z: 1.4 }) + nhan('#8fa0c0', .6)],
-[6, 'Nếu có mức', (t, u) => haiSo(t, H(t, 6, 'anh mất ba', .3), 'dừng ở 3%, mất', '39 triệu', H(t, 6, 'còn chín mươi', .3), 'còn lại', '91 triệu', '#ffb8a6', '#8fd6a8')],
+[6, 'Nếu có mức', (t, u) => luoi + chu(560, 300, 'nếu dừng ở 3%', 62, KEM, 700, 'middle') + lan_(H(t, 6, 'anh mất ba', .3), chuTo('mất 39 triệu', 560, 480, 120, '#ffb8a6')) + lan_(H(t, 6, 'còn chín mươi', .3), chu(1360, 300, 'còn lại', 62, KEM, 700, 'middle') + chuTo('91 triệu', 1360, 480, 130, '#8fd6a8'))],
 [6, 'Đêm qua máy', (t, u) => man(t, 'toi', giaoDien('23:01', 'Mười lần', '#c8871f', hop(-200, -230, 400, 400, '#fff', 24, 6) + chu(0, -130, 'Đặt mức dừng?', 48, DEN, 800, 'middle') + nut(-60, 'ĐẶT', '#2fa36b', 340, 84) + nut(56, 'BỎ QUA', '#8b979c', 340, 84)), { z: 1.3 + .06 * u })],
 [6, 'Và anh bấm', (t, u) => KD(t, u, { lo: 1.2, mieng: .4, nham: .7 }, { z: 1.46 })],
 // 6. Tin mừng của bà Lụa

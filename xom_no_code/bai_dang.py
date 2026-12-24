@@ -173,6 +173,8 @@ Thứ họ cầm trong tay là bí mật của Tùng. Anh tự nhắn cho cả 2
 
 Có người nhắn cố lên. Có người thú thật mình cũng đang vay.
 
+Rồi người đòi nợ gọi lại, vẫn nhỏ nhẹ như trước. Tùng chỉ hỏi một câu: "Anh còn định gọi cho ai?"
+
 🥖 Còn Mai?
 
 Tùng ghi nợ Mai 80 triệu, mỗi tháng trả 4 triệu. Phải 20 tháng mới xong. Mai chưa tha thứ. Nhưng một chiều tan ca, cô bẻ cho anh nửa ổ bánh mì.

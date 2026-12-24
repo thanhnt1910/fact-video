@@ -76,12 +76,12 @@ const keGoi = (t, u, { noi: n = 0, cuoi = 0, z = 1, x = 960, y = 540, ds = [], h
       + `<g clip-path="url(#${id})"><rect x="-170" y="200" width="340" height="250" fill="#070d12" opacity=".96"/><rect x="-170" y="450" width="340" height="50" fill="#070d12" opacity=".5"/></g>` + p('M-162,440 q-20,-240 162,-246 q182,6 162,246 q-10,-110 -60,-140 q-110,30 -200,-6 q-50,40 -64,146z', '#0d1216', L, 8)
       + g('translate(178,520) rotate(12)', hop(-30, -110, 60, 200, '#1b2329', 14, 7) + p('M-46,90 q-16,-110 20,-130 q40,-6 70,10 q30,60 10,130 l60,200 h-150z', '#b98560', L, 8)))
     + ds.map(([a, b], i) => { const k = kep(hi(i)); const mo_ = kep(tat(i)); return g(`translate(${1410 - 26 * k + 60 * mo_},${262 + i * 126}) scale(${1 + .07 * k})`, hop(-350, -54, 700, 110, k ? '#fbe3b4' : '#1d3540', 20, 6, k ? '#d9a514' : L) + `<circle cx="-280" cy="2" r="40" fill="${k ? '#8a4a2a' : '#3b5866'}"/>` + chu(-280, 18, a[0], 44, '#fff', 800, 'middle') + chu(-216, -2, a, 44, k ? DEN : '#9fb6c0', 800) + chu(-216, 42, b, 29, k ? '#8a3a20' : '#6f8a96', 700), `opacity="${1 - .93 * mo_}"`); }).join('')) + gocToi; };
-function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [] }) {
+function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], moTen = 'Căn phòng', tenTap = 'TẬP ' + so }) {
   const noiHet = MOC[MOC.length - 1].kt, tK = noiHet + 1.6, het = tK + 6.4;
   const C = CANH.map(([i, c, f, an]) => [T_(i, c), f, an]).sort((a, b) => a[0] - b[0]); C[0][0] = 0;
   TRE.forEach(([a, b]) => { const c = C.filter(x => x[0] <= a + .3).pop(); if (c && b - c[0] < 6) c[0] = b - .1; });   // giữ cảnh trước tới lúc số liệu hiện, tránh nền trống
   const TH = THE.map(([i, c, d, h, a, b, m]) => { const x = T_(i, c); return [x, x + d, h, a, b, m]; });
-  TH.push([T_(2, 'Căn phòng'), T_(2, 'Căn phòng') + 4.6, 0, 'TẬP ' + so, ten.toUpperCase(), CAT]);
+  TH.push([T_(2, moTen), T_(2, moTen) + 4.6, 0, tenTap, ten.toUpperCase(), CAT]);
   const N = NO.map(([i, c, s]) => [T_(i, c), s]).sort((a, b) => a[0] - b[0]);
   const PD = chiaPhuDe(MOC, new Set([...GHEP_, ...GHEP2])), DM = MOC.slice(1).map((m, i) => (MOC[i].kt + m.bd) / 2);
   const ketThuc = t => '<rect width="1920" height="1080" fill="#040b12"/>' + g('', sangLen(960, 520, 700, '#f07a1a', .2) + chu(960, 420, ket[0], 60, CAT, 800, 'middle') + chu(960, 600, ket[1], ket[1].length > 14 ? 120 : 150, '#ffe9bd', 800, 'middle'), `opacity="${noi(t, tK + .3, tK + 1) * (1 - noi(t, het - 1, het - .1))}"`);

@@ -36,8 +36,8 @@ Ghi `ke-hoach/dang-fb-xom-no/dang.json` rồi đẩy lên nhánh `claude/sleepy-
 - `duyet: true` chỉ ghi khi chủ kênh đã duyệt đúng tập và giờ đó.
 - `xem_truoc: true` chỉ kiểm. Muốn hẹn thật phải ghi `false`.
 
-Tiêu đề lấy dòng đầu của mục "Tiêu đề", nội dung lấy mục "Bài đăng" trong `dang/bai-dang.md`.
-Bình luận ghim và bình luận nguồn chưa tự đăng.
+Lời viết kèm video theo kiểu ngắn như tập 1: dòng đầu của mục "Tiêu đề" trong `dang/bai-dang.md`, dưới là
+`#XomNo #FM93MHz`. Mục "Bài đăng", bình luận ghim và bình luận nguồn không được tự đăng.
 
 Xem các bài đang hẹn: `{"kiem_lich": true}`. Sửa hoặc huỷ bài đã hẹn thì làm trong Meta Business Suite.
 

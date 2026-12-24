@@ -96,7 +96,7 @@ Chủ kênh duyệt bản viết lại này ngày 24/12/2026. Nhân vật hư c�
 > Tùng mở số của Mai. Lần này, anh gõ được hẳn một câu. Em ơi, anh có chuyện này. Ngón tay anh dừng trên nút gửi cho tới khi trời sáng.
 
 ### 11. Mẹ gọi
-> Sáu giờ, điện thoại rung. Trên màn hình là chữ Mẹ. Không phải tin nhắn dọa. Là mẹ gọi thật.
+> Sáu giờ, điện thoại rung. Trên màn hình là chữ Mẹ. Không phải tin nhắn. Là mẹ gọi thật.
 >
 > Tiếng bà rất khẽ, như sợ hàng xóm nghe thấy. Tùng ơi, vừa có người gọi cho mẹ. Cậu ấy nói năng lễ phép lắm.
 >

@@ -1,0 +1,68 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Tin nhắn thứ hai",
+  "bat_dau": 0.0,
+  "ket_thuc": 21.864
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu",
+  "bat_dau": 22.814,
+  "ket_thuc": 52.226
+ },
+ {
+  "n": 3,
+  "muc": "2. Có phải không",
+  "bat_dau": 53.176,
+  "ket_thuc": 91.483
+ },
+ {
+  "n": 4,
+  "muc": "3. Bốn triệu",
+  "bat_dau": 92.433,
+  "ket_thuc": 129.082
+ },
+ {
+  "n": 5,
+  "muc": "4. Nói trước",
+  "bat_dau": 130.032,
+  "ket_thuc": 177.116
+ },
+ {
+  "n": 6,
+  "muc": "5. Bên kia đường",
+  "bat_dau": 178.066,
+  "ket_thuc": 212.596
+ },
+ {
+  "n": 7,
+  "muc": "6. Tiền học phí",
+  "bat_dau": 213.546,
+  "ket_thuc": 251.029
+ },
+ {
+  "n": 8,
+  "muc": "7. Chị Loan",
+  "bat_dau": 251.979,
+  "ket_thuc": 293.33
+ },
+ {
+  "n": 9,
+  "muc": "8. Bốn bức tường",
+  "bat_dau": 294.28,
+  "ket_thuc": 334.416
+ },
+ {
+  "n": 10,
+  "muc": "9. Cốc nước",
+  "bat_dau": 335.366,
+  "ket_thuc": 378.489
+ },
+ {
+  "n": 11,
+  "muc": "10. Người ta được cái gì",
+  "bat_dau": 379.439,
+  "ket_thuc": 418.311
+ }
+]

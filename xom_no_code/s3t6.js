@@ -87,7 +87,7 @@ const CANH = [
 [5, 'Thơm hỏi thế', (t, u) => C1(t, u, { lo: 1.3, noi: .6 * dang(t, 5, 'thế mười giờ', 'Thúy cầm'), nhin: [.3, 0] }, { z: 1.42 })],
 [5, 'Thúy cầm máy', (t, u) => PT(t, u, 1306, ngoi('chithom', 700, t, { dau: { xoay: .4, nhin: [.7, .1], lo: 1.1, mieng: .2 } }) + ngoi('thuy', 1180, t, { ...camNo, dau: { nhin: [-.1, .7], lo: .5, mieng: 0 } }))],
 [5, 'Hắn dọa được', (t, u) => TP(t, u, { lo: .4, noi: .6 * tieng_(t), nhin: [-.2, 0], nham: .05 }, { z: 1.5 })],
-[5, 'Thế là cô', (t, u) => tinSau(t, u, [['Em nói dối.', H(t, 5, 'Em nói dối', .6)], ['Tiền em bị lừa', H(t, 5, 'Tiền em bị', .7)], ['mất rồi.', H(t, 5, 'lừa mất rồi', .5)], ['Em sẽ trả dần,', H(t, 5, 'Em sẽ trả', .7)], ['từng người một.', H(t, 5, 'từng người một', .6)]])],
+[5, 'Thế là cô', (t, u) => tinSau(t, u, [['Em nói dối.', H(t, 5, 'Em nói dối', .6)], ['Tiền em bị lừa', H(t, 5, 'Tiền em bị', .7)], ['mất rồi.', H(t, 5, 'lừa mất rồi', .5)], ['Em sẽ trả,', H(t, 5, 'Em sẽ trả', .7)], ['từng người một.', H(t, 5, 'từng người một', .6)]])],
 [5, 'Mười giờ Quang', (t, u) => man(t, 'do', giaoDien('22:00', 'Số lạ', '#46586a', bong(-206, -240, 380, ['Hết giờ rồi đấy.'], '#f3c4bb', DEN, 1, 42) + (() => { const k = H(t, 5, 'Em tôi nói', .3); return bong(-150, -120, 356, ['Em tôi nói', 'hết rồi.'], '#cfe6f7', DEN, k, 54); })()), { z: 1.12 + .05 * u })],
 [5, 'Ở căn phòng', (t, u) => trongLua(t, u, 'quang', { z: 1.2 })],
 [5, 'Cạnh tên Thúy', (t, u) => soTay(t, u, 1, 1, 1) + lan_(H(t, 5, 'Hắn gạch cả', .3), p('M440,130L1480,800M1480,130L440,800', 'none', '#d3392c', 22, 'stroke-linecap="round"'))],

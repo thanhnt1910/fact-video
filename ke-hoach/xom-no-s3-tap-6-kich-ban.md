@@ -67,7 +67,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi 
 >
 > Thúy cầm máy của mình lên. Hắn dọa được em, vì em còn giấu. Giờ em nói trước hắn.
 >
-> Thế là cô gửi tin nhắn ấy cho sáu người ở xưởng. Em nói dối. Tiền em bị lừa mất rồi. Em sẽ trả dần, từng người một.
+> Thế là cô gửi tin nhắn ấy cho sáu người ở xưởng. Em nói dối. Tiền em bị lừa mất rồi. Em sẽ trả, từng người một.
 >
 > Mười giờ, Quang nhắn, hết giờ rồi đấy. Thơm gõ lại một câu. Em tôi nói hết rồi.
 >

@@ -48,7 +48,7 @@ const CANH = [
 // 4
 [5, 'Chiều Hải nằm', (t, u) => namTho(t, u)],
 [5, 'Mẹ Hải mổ', (t, u) => vongAi(t, u, 'haitho', 'Hải', g('translate(1300,430)', hop(-250, -190, 500, 380, '#f1f3ee', 22, 10) + p('M-44,-150h88v106h106v88h-106v106h-88v-106h-106v-88h106z', '#d9483c', L, 9)) + chu(1300, 730, 'viện phí của mẹ', 68, KEM, 700, 'middle'))],
-[5, 'Bảy thì đặt', (t, u) => vongAi(t, u, 'baytho', 'Bảy', nhan5(1300, 470, 1.6) + chu(1300, 780, 'đầu năm cưới', 68, KEM, 700, 'middle'))],
+[5, 'Bảy thì sang', (t, u) => vongAi(t, u, 'baytho', 'Bảy', nhan5(1300, 470, 1.6) + chu(1300, 780, 'tháng giêng cưới', 68, KEM, 700, 'middle'))],
 [5, 'Còn anh Tư', (t, u) => vongAi(t, u, 'tu', 'Anh Tư', g('translate(1300,430) scale(1.5)', p('M-180,-30L0,-110L180,-30L0,50z', '#23405a', L, 8) + p('M-100,10V90Q0,140 100,90V10', '#2f5577', L, 8) + p('M150,-20V80', 'none', '#ffd36a', 9) + `<circle cx="150" cy="92" r="15" fill="#ffd36a" stroke="${L}" stroke-width="6"/>`) + chu(1300, 730, 'con gái học năm cuối', 68, KEM, 700, 'middle'))],
 [5, 'Mười hai triệu', (t, u) => bangK(t, [['Hải', '12 triệu', 1, '#ffd36a'], ['Bảy', '12 triệu', noi(u, .1, .2), '#ffd36a'], ['Anh Tư', '12 triệu', noi(u, .2, .3), '#ffd36a']])],
 [5, 'Hải quay sang', (t, u) => mat('haitho', 'trotho', t, u, { lo: .5, mieng: 0, noi: .5 * tieng_(t), nhin: [.4, 0] }, { x: 860, z: 1.44 })],

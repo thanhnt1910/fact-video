@@ -75,7 +75,7 @@ Series 3 đã kể chuyện bị kẻ xấu lừa. Series này không có kẻ l
 > Khoa ngồi nhìn hai con số. Đứng sửa máy cả tháng, anh được bảy triệu. Hai hôm vừa rồi, chẳng làm gì, anh được ba triệu.
 
 ### 5. Ngón tay
-> Đêm thứ chín, Khoa nằm nhìn màn hình. Mười lăm triệu. Vừa đúng một cái bàn nâng.
+> Đêm thứ chín, Khoa ngồi nhìn màn hình. Mười lăm triệu. Vừa đúng một cái bàn nâng.
 >
 > Anh đặt ngón tay lên nút bán. Mà ngón tay không chịu bấm. Biết đâu mai còn lên nữa?
 >
@@ -120,7 +120,7 @@ Series 3 đã kể chuyện bị kẻ xấu lừa. Series này không có kẻ l
 >
 > Mười sáu, với hai mươi hai. Khoa vừa lãi mười một triệu. Vậy mà suốt tuần ấy, anh cứ thấy như mình bị mất sáu triệu.
 >
-> Cuối tuần, anh rút nốt một triệu còn thừa trong tài khoản, mua lại. Một triệu thôi, cho đỡ tiếc.
+> Cuối tuần, anh lấy nốt một triệu còn thừa, mua lại. Một triệu thôi, cho đỡ tiếc.
 
 ### 9. Tiếng đồn
 > Ở quán cơm chị Thảo, chuyện cái bàn nâng đi nhanh hơn xe máy. Thằng Khoa con chú Lâm giỏi lắm. Chín ngày, mua được cái máy mười lăm triệu cho bố.

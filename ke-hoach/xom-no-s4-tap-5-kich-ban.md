@@ -58,6 +58,8 @@ Trạng thái: tự kiểm xong, làm luôn theo yêu cầu 24/12/2026. Nhân v�
 > Anh nói, sàn đang bảo trì anh ạ. Để mai nhé anh.
 >
 > Anh Dũng gật đầu, tin ngay. Ra tới cửa, anh còn quay lại. Em cũng giữ sức khỏe nhé. Trông em mệt lắm.
+>
+> Khoa đứng nhìn theo. Anh nhớ hồi mùa xuân, chính anh từng giục người ta rút tiền ra. Bây giờ người ta xin rút, thì anh lại giữ.
 
 ### 5. Một con số
 > Ngày mai, rồi ngày kia. Tới thứ năm, anh Dũng ngồi chờ ở tiệm, bên cạnh chú Lâm.
@@ -71,9 +73,11 @@ Trạng thái: tự kiểm xong, làm luôn theo yêu cầu 24/12/2026. Nhân v�
 > Chú Lâm đặt cái cờ lê xuống. Tháng trước, tôi thấy số trong máy nó nhảy từng phút một. Sao bây giờ, cả tuần nó đứng im?
 >
 > Anh Dũng nhìn lại tấm ảnh. Anh nhìn rất lâu. Rồi anh đứng lên, đi về, quên cả mũ bảo hiểm.
+>
+> Chú Lâm cầm cái mũ, treo lên móc. Bên kia tường, Khoa đang ở trong phòng, đóng cửa. Mười hai triệu của người ta, giờ này anh vẫn còn đủ để trả.
 
 ### 6. Gõ cửa lần hai
-> Đêm ấy, giá xuống. Bốn mươi mốt, còn ba mươi. Rồi hai mươi sáu.
+> Đêm ấy, giá xuống. Bốn mươi mốt, còn ba mươi. Khoa đợi nó lên. Nó xuống tiếp, còn hai mươi sáu.
 >
 > Khoa ngồi trên giường, hai tay ôm điện thoại. Vẫn là câu ấy. Năm phút nữa thôi.
 >
@@ -92,7 +96,7 @@ Trạng thái: tự kiểm xong, làm luôn theo yêu cầu 24/12/2026. Nhân v�
 >
 > Chú Lâm hỏi, thế số tiền này là của ai?
 >
-> Khoa im. Tiền của ứng dụng cho vay.
+> Khoa im. Hai mươi lăm triệu này không phải của anh. Cũng không phải của xóm. Anh nói rất khẽ, con vay trên mạng.
 >
 > Con đi vay, để gỡ cái mất bằng tiền vay. Chú nói chậm, như lúc chú đọc dòng chữ xám. Con không có cái chốt, thì để bố làm cái chốt.
 >

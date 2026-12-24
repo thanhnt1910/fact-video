@@ -89,7 +89,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026, kèm mạch 6 tập. Nhân 
 >
 > Bảy giờ, bà Hậu đi bộ sang, tay ôm cái túi ni lông đen. Bà đặt lên bàn, đếm từng tờ, trước mặt cả quán đang ăn sáng. Đủ ba mươi triệu.
 >
-> Mười một tháng, chị góp vào hai mươi tám triệu. Giờ chị cầm về ba mươi. Dư ra hai triệu, và chưa một lần nào chị phải mở cái hộp bánh quy.
+> Tháng nào có người chịu nhận bớt để lấy sớm, chị được góp ít đi một chút. Nên cả mười một tháng, chị chỉ góp hai mươi tám triệu. Giờ chị cầm về ba mươi. Dư ra hai triệu, và chưa một lần nào chị phải mở cái hộp bánh quy.
 >
 > Chị nắm tay bà Hậu, không nói được câu nào. Bà chỉ bảo, bác đã hứa thì bác làm.
 

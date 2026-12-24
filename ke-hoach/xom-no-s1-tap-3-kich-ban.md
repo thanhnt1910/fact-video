@@ -15,7 +15,7 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 > Căn phòng trọ cuối ngõ này là của Tùng. Anh nợ bảy ứng dụng, tổng cộng bốn mươi triệu. Từ hôm nay, món nợ ấy không còn là chuyện của riêng anh.
 
 ### 2. Câu trả lời cho mẹ
-> Quay lại sáu giờ sáng hôm ấy. Mẹ hỏi, con nợ người ta thật à? Tùng nghe rõ cả tiếng bà thở.
+> Quay lại mấy hôm trước, lúc sáu giờ sáng, mẹ gọi cho Tùng. Bà hỏi, con nợ người ta thật à? Tùng nghe rõ cả tiếng bà thở.
 >
 > Anh trả lời nhanh hơn cả lúc nghĩ. Con có nợ ai đâu. Chắc con bị lấy cắp thông tin, mẹ đừng nghe máy số lạ nữa.
 >

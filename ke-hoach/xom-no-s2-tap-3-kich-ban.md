@@ -25,7 +25,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026, đã đọc giọng và d�
 > Mười bảy người góp hụi vì tin chị. Tháng tám, bà Hậu trả chị hai mươi hai triệu, trước mặt cả quán. Ngay tối ấy, bà xin gửi lại. Chuyện buổi sáng thì cả xóm biết. Chuyện buổi tối, chị vẫn giữ một mình.
 
 ### 2. Đúng hẹn
-> Thợ lợp mái tới, chị Thảo bảo họ về, hẹn hai tháng nữa. Ba cái chậu vẫn nằm dưới nền bếp.
+> Hai mươi hai triệu ấy, chị Thảo định để sửa mái bếp. Mái dột đã lâu, mưa là nước nhỏ xuống nền. Giờ tiền không còn, thợ tới, chị đành bảo họ về, hẹn hai tháng nữa. Ba cái chậu hứng nước vẫn nằm dưới nền bếp.
 >
 > Mùng năm tháng chín, chị ôm tiền góp sang tiệm tạp hóa. Bà Hậu đưa ngay cho chị ba trăm nghìn, đúng như đã hứa. Bà còn gói thêm chục trứng.
 >

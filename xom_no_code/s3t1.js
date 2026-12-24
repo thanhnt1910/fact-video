@@ -48,7 +48,7 @@ const CANH = [
 [4, 'Đúng tháng ấy', (t, u) => quay(960, 540, 1.02 + .05 * u, congXuong(t, D('chithom', 800, t, {}, { lo: .9, mieng: .3 }, 1.15, 1010) + D('thuy', 1110, t, {}, { lo: .9, mieng: .3 }, 1.15, 1010)))],
 [4, 'cắt hết tăng', (t, u) => mayMat(t, u, 'chithom', { lo: .9, nhin: [.3, -.3], mieng: .4 }) + dau3(H(t, 4, 'cắt hết tăng', .3), 1400, 330, 1.1, 'HẾT CA')],
 [4, 'Thơm tính đi', (t, u) => C1(t, u, { lo: .8, noi: .7 * dang(t, 4, 'chắc phải tới', 'Đêm đó'), nhin: [.1, .3] })],
-[4, 'Đêm đó Thúy', (t, u) => toiPhong(t, u, thomNgu + thuyNam(t) + mua_(t, 0), { anh: null, z: 1.25, x: 1000, y: 700 })],
+[4, 'Đêm đó Thúy', (t, u) => toiPhong(t, u, thomNgu + thuyNam(t) + mua_(t, 0), { anh: null, z: 1.25, x: 1000, y: 820 })],
 [4, 'Cô mở lại', (t, u) => dtTin(t, u, 1)],
 [4, 'Tám triệu chia', (t, u) => luoi + chu(960, 340, '8.000.000 đ', 130, KEM, 800, 'middle') + lan_(H(t, 4, 'chia cho'), chu(960, 520, '÷ 500.000 đ mỗi ngày', 90, '#ffd36a', 800, 'middle'))],
 [4, 'Mười sáu ngày', (t, u) => luoi + o16(i => noi(u, i * .03, i * .03 + .1)) + chu(960, 230, '16 ngày', 110, '#ffd36a', 800, 'middle')],

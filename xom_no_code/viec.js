@@ -1,7 +1,7 @@
 // Series 3 "Việc nhẹ": nhân vật, nơi chốn, đồ vật dùng chung các tập (nạp sau hui.js)
 Object.assign(NV, {
   met: { kieu: 'me', da: '#c4906a', da2: '#895c44', toc: '#6f6f70', bong: '#a9abab', moi: '#8a4a3e', ao: '#8a5a74', ao2: '#613d52', quan: '#25272c', nu: 1, be: .7, tayDai: 1, nep: 1 },
-  chithom: { kieu: 'dai', da: '#d29c74', da2: '#9d6850', toc: '#1d1617', bong: '#463638', moi: '#9c4a46', ao: '#7f8fb8', ao2: '#5a688f', quan: '#2f3a4a', nu: 1, be: .76, tayDai: 1 },
+  chithom: { kieu: 'dai', da: '#d29c74', da2: '#9d6850', toc: '#1d1617', bong: '#463638', moi: '#9c4a46', ao: '#4f9a8c', ao2: '#34706a', quan: '#2f3a4a', nu: 1, be: .76, tayDai: 1 },
   ngan: { kieu: 'bob', da: '#ecc3a0', da2: '#bb8c6e', toc: '#2a1a1c', bong: '#5a3a3c', moi: '#c23f4a', ao: '#f3f4f1', ao2: '#c5ccd0', quan: '#23252d', nu: 1, be: .68, tayDai: 1 },
 });
 const TIMN = '#7a4f86';

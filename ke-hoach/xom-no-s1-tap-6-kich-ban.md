@@ -48,6 +48,16 @@ Nhân vật hư cấu, lấy cảm hứng từ các vụ vay app có thật. Ghi
 >
 > Tấm ảnh chữ đỏ cũng được gửi lại vài lần nữa. Nhưng giờ, người nhận được chỉ chụp lại, chuyển cho Tùng, kèm một câu. Thêm bằng chứng này em.
 >
+> Một tối, máy lại reo. Tùng bấm ghi âm, rồi mới nghe.
+>
+> Vẫn cái giọng nhỏ nhẹ ấy. Anh Tùng à, em có đủ số của cả nhà anh đây.
+>
+> Tùng đáp, mẹ tôi biết rồi. Mai biết rồi. Cả xóm cũng biết rồi. Anh còn định gọi cho ai?
+>
+> Đầu dây bên kia im rất lâu. Lần đầu tiên, giọng nói ấy không biết thêm được điều gì về anh.
+>
+> Rồi anh ta tắt máy trước.
+>
 > Dọa một người không còn gì để giấu, hóa ra rất mất công.
 
 ### 6. Mười hai suất cơm

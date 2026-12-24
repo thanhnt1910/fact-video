@@ -54,7 +54,7 @@ const CANH = [
 [5, 'Một số không', (t, u) => '<rect width="1920" height="1080" fill="#05090d"/>' + chuTo('0', 960, 690, 460 + 30 * u, '#fff')],
 [5, 'Tiền không rơi', (t, u) => luoi + p('M300,280V800H1660', 'none', '#9fb4bf', 8) + p('M300,340L1560,770', 'none', '#5d7a86', 8, 'stroke-dasharray="22 16"') + chu(1130, 510, 'anh tưởng', 50, '#9fb4bf', 700) + lan_(H(t, 5, 'Bao nhiêu năm', .3), p('M300,340L640,346L760,372L820,430L850,790L1560,796', 'none', '#ff8f7d', 14) + chu(960, 740, 'sự thật', 50, '#ff8f7d', 800))],
 [5, 'hết trong mười', (t, u) => luoi + chuTo('17 phút', 960, 500, 240, '#ff8f7d')],
-[5, 'Anh không kêu', (t, u) => nhaLam(t, u, ngoi('khoa', 960, t, { dau: { nhin: [0, .6], lo: 1, mieng: .2 } }), { toi: (Math.floor((t - T_(5, 'Anh chỉ bật')) / 1.1) % 2 === 0 && t > T_(5, 'Anh chỉ bật')) ? 0 : 1, lich: '7' })],
+[5, 'Anh không kêu', (t, u) => nhaLam(t, u, ngoi('khoa', 960, t, { dau: { nhin: [0, .6], lo: 1, mieng: .2 } }), { toi: 1 - kep((t - T_(5, 'Anh chỉ bật') - .3) / .6) * (1 - kep((t - T_(5, 'vì không biết') + .1) / .7)), lich: '7' })],
 // 5. Năm giờ sáng
 [6, 'Khoa ngồi yên', (t, u) => trongDem(t, u, ngoi('khoa', 760, t, { ...camNo, dau: { nhin: [0, .7], lo: 1.2, mieng: .3, nham: .4 } }), '7')],
 [6, 'Giá đã lên', (t, u) => luoi + p('M260,280V800H1700', 'none', '#9fb4bf', 8) + p('M260,400H1700', 'none', '#5d7a86', 5, 'stroke-dasharray="20 16"') + p('M300,400L560,398L700,470L800,700L860,730', 'none', '#ff8f7d', 13) + lan_(noi(u, .1, .4), p('M860,730L1000,600L1160,540L1330,430L1560,400', 'none', '#8fd6a8', 13)) + chu(300, 350, '23 giờ', 50, KEM, 700) + chu(790, 340, '3 giờ 17', 50, '#ffb8a6', 700, 'middle') + lan_(noi(u, .3, .5), chu(1560, 350, '5 giờ', 50, '#8fd6a8', 800, 'middle'))],

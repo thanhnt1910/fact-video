@@ -85,3 +85,13 @@ Object.assign(NV, { laixe5: { ...NV.thoson, ao: '#55708a', ao2: '#3b5064' }, ngo
 const banNho5 = (t, u) => banGo('#8f6a45', '#775637') + g(`translate(${f1(960 + 180 * Math.sin(t * 1.8))},520) rotate(${f1(8 * Math.sin(t * 1.8))})`, p('M-230,-90Q-120,-130 0,-100T230,-90L250,70Q110,110 0,80T-240,90z', '#e6e0cf', L, 10) + p('M-190,-40Q0,-70 190,-40M-200,30Q0,0 200,30', 'none', '#b7ab8f', 7)) + gocToi;
 const nhaNho5 = (t, u) => g(`translate(0,-60)`, p('M-430,-160L0,-470L430,-160z', 'none', '#ffd36a', 12, 'stroke-dasharray="30 22"') + p('M-350,-160V220H350V-160', 'none', '#ffd36a', 12, 'stroke-dasharray="30 22"') + p('M-70,220V-10H70V220M-270,-60h130v110h-130zM140,-60h130v110H140z', 'none', '#ffd36a', 9, 'stroke-dasharray="22 16"'));
 const soKyBia = () => hop(-620, -330, 1240, 660, '#fbf8ee', 8, 10) + chu(-560, -200, 'thứ sáu, 27 tháng 11', 80, '#23405a', 700) + chu(-560, -40, '36.000.000 đ', 130, '#a33c2c', 800) + chu(-560, 110, 'đã nhận đủ', 80, '#23405a', 700) + p('M160,190C200,70 240,70 230,180C224,240 180,230 200,170C230,110 280,120 290,180S330,200 350,140S400,200 430,160S500,190 560,120', 'none', '#2b56a8', 14);
+// tập 6: phường, phòng khám, đám cưới, hàng gạch đầu tiên
+const phong6 = (t, u, tuong, nen, vat, nd, z = 1.1, x = 960, y = 640) => quay(x, y, z + .05 * u, `<rect x="-400" y="-400" width="2800" height="1260" fill="${tuong}"/>` + vat + p('M-400,850H2400V1500H-400z', nen, L, 8) + nd) + gocToi;
+const banDai6 = (x, y, w = 900, m = '#8a5c30') => hop(x - w / 2, y, w, 46, m, 6, 9) + hop(x - w / 2 + 30, y + 46, w - 60, 400, '#6e4a28', 4, 9);
+const nenMong6 = (t, u, nd, { z = 1.1, x = 960, y = 660 } = {}) => quay(x, y, z + .05 * u, que(t, p('M300,1010H1620L1700,1130H220z', '#8a6440', L, 9) + p('M330,1000V860M1590,1000V860', 'none', '#7a5230', 16) + p('M330,888H1590', 'none', '#e8483a', 6) + nd)) + gocToi;
+const hangGach6 = (n, x = 420, y = 992) => [...Array(n)].map((_, i) => vienGach(x + i * 136, y, .64)).join('');
+const homMung6 = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, hop(-90, -110, 180, 130, '#c8352c', 12, 9) + hop(-46, -92, 92, 14, '#5e1512', 6, 5) + p('M-14,-46C-34,-70 -60,-40 -14,-12C32,-40 6,-70 -14,-46z', '#ffd36a', L, 5, 'transform="translate(14,4)"'));
+Object.assign(NV, { bacsi6: { ...NV.lien, toc: '#2a2220', ao: '#eef2ee', ao2: '#b9c6c2' }, congan6: { ...NV.canbo, ao: '#5f7a52', ao2: '#435a3a' } });
+Object.assign(NEN, { phong6: ['#c4d3d1', '#9db3b0', '#8aa3a1', '#fff8e8', '#fff3cf'], phuong6: ['#cdbf98', '#a08a5c', '#8c9a78', '#fff3dc', '#fff3cf'], tiec6: ['#c8553d', '#e2a93f', '#9c3a2c', '#ffe6bc', '#ffd98a'] });
+Object.assign(NV, { codau6: { ...NV.hanh, kieu: 'bob', ao: '#c8352c', ao2: '#8f2219' } });
+Object.assign(NEN, { dem6: ['#22384c', '#1a2b3d', '#2c4459', '#6f97b8', '#4d7391'] });

@@ -23,7 +23,7 @@ const CANH = [
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Cuối ngõ có')), 1],
 [2, 'Cuối ngõ có', (t, u) => phongTho(t, u, ['tu', 'phu', 'baytho', 'haitho'].map((a, i) => ngoi(a, 400 + i * 380, t + i, { dau: { lo: .1, mieng: a === 'tu' ? 0 : -.4, nhin: [(1.5 - i) * .3, .1] } }, 1.12)).join(''))],
 [2, 'Phú ba mươi', (t, u) => PH('trotho', t, u, { lo: .2, mieng: -.3 }, { z: 1.4 })],
-[2, 'Chuyện của anh', (t, u) => '<rect width="1920" height="1080" fill="#2f4a45"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + [0, 1, 2, 3].map(i => lan_(noi(u, .3 + i * .1, .36 + i * .1), mia(480 + i * 320, 800, 2.1))).join('') + gocToi],
+[2, 'Chuyện của anh', (t, u) => '<rect width="1920" height="1080" fill="#2f4a45"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + [0, 1, 2, 3].map(i => lan_(i ? noi(u, .15 + i * .15, .21 + i * .15) : 1, mia(480 + i * 320, 800, 2.1))).join('') + gocToi],
 // 2. Ba mươi mốt căn nhà
 [3, 'Phú đã xây', (t, u) => luoi + g('translate(0,-40)', ba31(t, u * 1.4))],
 [3, 'Căn nào anh', (t, u) => PH('congtrinh', t, u, { lo: -.1, mieng: -.6, nhin: [.3, -.3] }, { z: 1.4 })],
@@ -33,7 +33,8 @@ const CANH = [
 [3, 'Hai mẹ con', (t, u) => bepNgoai(t, u, g('translate(0,-120)', ngoi('hanh', 560, t, { dau: { xoay: .3, nhin: [.4, .2], mieng: -.4 } }, 1.1) + ngoi('bong7', 860, t, { dau: { xoay: -.3, nhin: [-.4, -.1], mieng: -.7 } }, .82)))],
 [3, 'Con gái tên', (t, u) => mat('bong7', 'bepque', t, u, { lo: -.2, mieng: -.9, nhin: [0, -.1] }, { z: 1.36 })],
 [3, 'Lần nào gọi', (t, u) => man(t, 'cam', goiVideo('bong7', 'Bống', '20:15', { mieng: -.6, noi: .7 * dang(t, 3, 'Bố xây nhà', 'Hai vợ chồng') }, 'video'), { z: 1.14 + .05 * u })],
-[3, 'Hai vợ chồng', (t, u) => daMo(t, u, [['Đất', H(t, 3, 'Đất có sẵn', .3), 1], ['Thợ', H(t, 3, 'thợ có sẵn', .3), 1], ['Vật liệu', H(t, 3, 'chỉ thiếu vật', .3), 0]])],
+[3, 'Hai vợ chồng', (t, u) => luoi + ['phu', 'hanh'].map((a, i) => chanDung(a, 640 + i * 640, 450, 210, { xoay: i ? -.3 : .3, nhin: [i ? -.4 : .4, 0], mieng: -.3 }, TENN[a])).join('')],
+[3, 'Đất có sẵn', (t, u) => daMo(t, u, [['Đất', 1, 1], ['Thợ', H(t, 3, 'thợ có sẵn', .3), 1], ['Vật liệu', H(t, 3, 'chỉ thiếu vật', .3), 0]])],
 [3, 'Phú dành được', (t, u) => sanGach(t, u, '', { h: 0, z: 1.1 }).replace('</g>', '</g>') + g('translate(960,900)', mong(0, 0, 0, 1.25)) + chuTo('10 triệu', 960, 300, 170, '#ffd36a') + lan_(H(t, 3, 'để đổ cái', .3), chu(960, 400, 'đổ móng trước', 64, KEM, 800, 'middle'))],
 [3, 'Mười triệu ấy', (t, u) => luoi + chanDung('phu', 440, 440, 170, { mieng: -.2 }, 'Phú') + p('M660,440H1240m-44,-44l46,44l-46,44', 'none', '#ffd36a', 13) + phongBi(tron(700, 1160, em(kep(u * 1.5))), 330, .42) + chanDung('khoa', 1480, 440, 170, { mieng: 0 }, 'Khoa')],
 [3, 'Anh muốn nó', (t, u) => haiSo(t, 1, 'gửi', '10 triệu', noi(u, .35, .5), 'mong thành', '15 triệu', KEM, '#8fd6a8')],

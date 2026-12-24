@@ -137,7 +137,7 @@ function canMat(t, u) {                                                         
 
 function xomTrenCao(t, u, cuT) {                                                                           // toàn cảnh xóm, đèn sáng dần, nhãn món nợ
   let s = g(`translate(0,${40 - 30 * u}) `, troi(t, -20 * u)), nhan = '';
-  const no = { '1-3': 'Vay app · 40 triệu', '2-8': 'Vỡ hụi · 200 triệu', '3-2': 'Tiền ảo · 350 triệu', '3-7': 'Lừa qua mạng · 90 triệu', '2-5': 'Vay nóng · 60 triệu' };
+  const no = { '1-3': 'Vay app · 40 triệu', '2-8': 'Vỡ hụi · 200 triệu', '3-2': 'Tiền ảo · 120 triệu', '3-7': 'Lừa qua mạng · 90 triệu', '2-5': 'Vay nóng · 60 triệu' };
   let dem = 0;
   for (let r = 0; r < 6; r++) {
     const y = 560 + r * 104 + r * r * 5, w = 170 + r * 34, k = .35 + r * .16, dx = -120 * u * k - r * 57, m = ['#1f3b49', '#24434f', '#2b4c57', '#30535c', '#365a61', '#3b6065'][r];

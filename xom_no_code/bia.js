@@ -27,6 +27,8 @@ const BIA = {
     ve: () => canNV('lua', 1720, 830, .84, { nhin: [-.6, .1], mi: .1, lo: -.1, mieng: -.9, xoay: -.3 }, -2) + canNV('khoa', 1360, 960, 1.18, { nhin: [.1, .5], mi: .02, lo: 1.5, mieng: .3 }, 2) + sangLen(1430, 1050, 850, '#9fd3ff', .26) },
   45: { nhan: 'LÃI THẬT · TẬP 5', nen: ['#4a3a4a', '#c8874f', '#1d1a26'], dong: [['CÓ 41 TRIỆU', '#ffd36a', 156], ['MÀ VẪN NÓI', KEM, 116], ['“ĐỂ MAI', DO, 176], ['NHÉ ANH”', DO, 176]], y: 252,
     ve: () => canNV('dung', 1720, 830, .84, { nhin: [-.6, .1], mi: .05, lo: 1.1, mieng: .2, xoay: -.3 }, -2) + canNV('khoa', 1360, 960, 1.18, { nhin: [-.4, .5], mi: .05, lo: 1, mieng: .1 }, 2) + sangLen(1430, 1050, 850, '#ffcf7e', .28) },
+  46: { nhan: 'LÃI THẬT · TẬP CUỐI', nen: ['#6a4a34', '#e7a850', '#2f2a30'], dong: [['“THẾ NGƯỜI', KEM, 116], ['MUA SAU CÙNG', '#ffd36a', 130], ['BÁN CHO', KEM, 116], ['AI?”', DO, 240]], y: 252,
+    ve: () => canNV('khoa', 1720, 830, .84, { nhin: [-.6, .1], mi: .05, lo: 1.3, mieng: .3, xoay: -.3 }, -2) + canNV('lam', 1360, 960, 1.18, { nhin: [.1, .1], mi: .05, lo: .5, mieng: .1 }, 2) + sangLen(1430, 1050, 850, '#ffcf7e', .3) },
   36: { nhan: 'VIỆC NHẸ · TẬP CUỐI', nen: ['#6a4a34', '#e7a850', '#2f2a30'], dong: [['“MẸ EM KHÔNG', KEM, 118], ['NẰM VIỆN.', KEM, 118], ['', KEM, 24], ['EM ĐÃ', '#ffd36a', 150], ['NÓI DỐI.”', '#ffd36a', 176]], y: 262,
     ve: () => canNV('chithom', 1650, 900, .98, { nhin: [-.6, .1], mi: .02, lo: 1.2, mieng: .3, xoay: -.3 }, -3) + canNV('thuy', 1290, 990, 1.2, { nhin: [.1, .3], mi: .02, lo: 1.6, mieng: .5 }, 3) + sangLen(1400, 1100, 900, '#ffcf7e', .3) },
   35: { nhan: 'VIỆC NHẸ · TẬP 5', nen: ['#5a3340', '#d98a52', '#2a1f2c'], dong: [['TIỀN VÀO', KEM, 150], ['TÊN CÔ', '#ffd36a', 190], ['', KEM, 24], ['“ĐỒ LỪA ĐẢO”', DO, 132]], y: 290,

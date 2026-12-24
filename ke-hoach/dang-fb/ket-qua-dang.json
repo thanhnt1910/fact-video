@@ -1,93 +1,305 @@
 {
- "xem_truoc": false,
- "hen": [
-  {
-   "tap": "phong-tuc-short/tap-62-do-choi-rom",
-   "gio": "2026-12-25T12:00:00+07:00",
-   "tieu_de": "Bố bảo hồi bé bố giàu nhất xóm, giàu cái gì?",
-   "dung_luong_MB": 19.3,
-   "buoc1_start": {
-    "video_id": "1175492795452756",
-    "loi": null
+ "bai_dang_hen_gio": {
+  "data": [
+   {
+    "id": "1323357070856021_122137916253460812",
+    "message": "Khen em bé béo quá, cả phòng im phăng phắc!\n\nTrộm vía nghĩa là gì mà ai khen em bé cũng phải nói? Bin nghe xong tưởng nhà mình đi ăn trộm.\n\n#nepxua #ongbadan #tromvia #embe #phongtucviet",
+    "scheduled_publish_time": 1798200000,
+    "is_published": false,
+    "created_time": "2026-12-25T12:00:00+0000"
    },
-   "video_id": "1175492795452756",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-25T12:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137916223460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
+   {
+    "id": "1323357070856021_122137916223460812",
+    "message": "Bố bảo hồi bé bố giàu nhất xóm, giàu cái gì?\n\nTài sản là một chùm rơm! Bin tết con gà mà cả nhà đoán mãi không ra con gì.\n\n#nepxua #ongbadan #dochoingayxua #tuoitho #chuyenngayxua",
+    "scheduled_publish_time": 1798174800,
+    "is_published": false,
+    "created_time": "2026-12-25T05:00:00+0000"
+   }
+  ]
+ },
+ "reels": {
+  "data": [
+   {
+    "id": "1911064076998470",
     "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
+     "video_status": "ready",
      "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 19343436
+      "bytes_transferred": 17513179
      },
      "processing_phase": {
-      "status": "in_progress"
+      "status": "complete"
      },
      "publishing_phase": {
-      "status": "not_started"
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-24T12:00:05+0000"
      },
      "copyright_check_status": {
-      "status": "in_progress"
+      "status": "complete",
+      "matches_found": false
      }
     },
-    "id": "1175492795452756"
+    "published": true,
+    "created_time": "2026-12-23T16:05:24+0000"
+   },
+   {
+    "id": "2348582229263061",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 20402607
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-24T05:00:17+0000"
+     },
+     "copyright_check_status": {
+      "status": "complete",
+      "matches_found": false
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-23T16:05:14+0000"
+   },
+   {
+    "id": "2211566086106155",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T09:37:43+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-23T14:00:24+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T12:00:44+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-22T05:00:45+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T12:02:12+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-21T05:00:46+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T12:00:48+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "status": {
+     "video_status": "ready",
+     "uploading_phase": {
+      "status": "complete"
+     },
+     "processing_phase": {
+      "status": "complete"
+     },
+     "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-20T05:01:08+0000"
+     }
+    },
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   }
+  ]
+ },
+ "video_chua_dang": {
+  "data": [
+   {
+    "id": "1911064076998470",
+    "title": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!",
+    "published": true,
+    "created_time": "2026-12-23T16:05:24+0000"
+   },
+   {
+    "id": "2348582229263061",
+    "title": "Leng keng, cả xóm chạy đi tìm dép hỏng?",
+    "published": true,
+    "created_time": "2026-12-23T16:05:14+0000"
+   },
+   {
+    "id": "2211566086106155",
+    "published": true,
+    "created_time": "2026-12-23T09:37:43+0000"
+   },
+   {
+    "id": "1175115375414685",
+    "published": true,
+    "created_time": "2026-12-23T05:19:01+0000"
+   },
+   {
+    "id": "1492081662353057",
+    "published": true,
+    "created_time": "2026-12-21T12:27:29+0000"
+   },
+   {
+    "id": "2663792737427017",
+    "published": true,
+    "created_time": "2026-12-21T12:26:27+0000"
+   },
+   {
+    "id": "1434789793059063",
+    "published": true,
+    "created_time": "2026-12-21T12:02:12+0000"
+   },
+   {
+    "id": "1661559925771566",
+    "published": true,
+    "created_time": "2026-12-19T10:03:49+0000"
+   },
+   {
+    "id": "2010759516571432",
+    "published": true,
+    "created_time": "2026-12-19T10:02:59+0000"
+   },
+   {
+    "id": "4446588438985982",
+    "published": true,
+    "created_time": "2026-12-19T10:01:57+0000"
+   }
+  ]
+ },
+ "video": {
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete",
+    "bytes_transferred": 17513179
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "published",
+    "publish_time": "2026-12-24T12:00:05+0000"
+   },
+   "copyright_check_status": {
+    "status": "complete",
+    "matches_found": false
    }
   },
-  {
-   "tap": "phong-tuc-short/tap-68-trom-via",
-   "gio": "2026-12-25T19:00:00+07:00",
-   "tieu_de": "Khen em bé béo quá, cả phòng im phăng phắc!",
-   "dung_luong_MB": 16.9,
-   "buoc1_start": {
-    "video_id": "1159669596669376",
-    "loi": null
-   },
-   "video_id": "1159669596669376",
-   "buoc2_upload": {
-    "success": true,
-    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
-   },
-   "gio_hen": "2026-12-25T19:00:00+07:00",
-   "buoc3_finish": {
-    "success": true,
-    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-    "post_id": "122137916253460812"
-   },
-   "bia": {
-    "success": true
-   },
-   "trang_thai": {
-    "status": {
-     "video_status": "processing",
-     "processing_progress": 0,
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 16853419
-     },
-     "processing_phase": {
-      "status": "in_progress"
-     },
-     "publishing_phase": {
-      "status": "not_started"
-     },
-     "copyright_check_status": {
-      "status": "in_progress"
-     }
-    },
-    "id": "1159669596669376"
-   }
-  }
- ]
+  "published": true,
+  "created_time": "2026-12-23T16:05:24+0000",
+  "length": 75.633,
+  "id": "1911064076998470"
+ }
 }

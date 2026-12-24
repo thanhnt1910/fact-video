@@ -1,6 +1,6 @@
 # FM 93MHz – XÓM NỢ – Series 3: Thúy (Việc nhẹ) – Tập 4: "Người lấy lại tiền"
 
-Trạng thái: chờ chủ kênh duyệt (24/12/2026). Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
+Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi chú đặt ở bình luận ghim, không đọc trong video.
 
 ## Nhân vật
 - **Thúy**, 24 tuổi, công nhân may. Đã mất 36 triệu, đang nợ sáu người ở xưởng.

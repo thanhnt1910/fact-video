@@ -56,8 +56,8 @@ const CANH = [
 [5, 'hai nhà có', (t, u) => chu9([['10 + 15 = 25', 1, '#9be0ac', 110], ['60 + 40 = 100', H(t, 5, 'có thêm bảy', .3), '#ffb8a6', 120], ['thêm 75 mâm', H(t, 5, 'bảy mươi lăm', .3), '#ffd36a', 150]], 330)],
 [5, 'mà chẳng ai', (t, u) => thongGia(t, u, { lo: .8, mieng: .3, xoay: -.4, nhin: [-.6, .3] }, { lo: .8, mieng: .3, xoay: .4, nhin: [.6, .3] })],
 // 5
-[6, 'Bà Tâm với', (t, u) => nha14(t, u, NGOIT('tam14', 640, t, {}, { xoay: .3, nhin: [.5, .6] }, 1.3, 1010) + NGOIT('dinh14', 1290, t, {}, { xoay: -.3, nhin: [-.5, .6], lo: .6 }, 1.35, 1010) + banN14(960, 1070, soNho14(0, -166, .8, 84), .55), { dem: 1 })],
-[6, 'Sáu mươi mâm mỗi', (t, u) => bang9([['Cỗ 60 mâm × 1,5', '90 triệu', H(t, 6, 'là chín mươi', .1) || .01], ['Rạp, ảnh, ăn hỏi, sơn nhà', '70 triệu', H(t, 6, 'Rạp loa hoa', .3)], ['Tất cả', '160 triệu', H(t, 6, 'Tất cả một', .3), '#ffb8a6']], 270, 'Tính đám cưới')],
+[6, 'Bà Tâm với', (t, u) => nha14(t, u, NGOIT('tam14', 640, t, {}, { xoay: .3, nhin: [.5, .6] }, 1.3, 1010) + NGOIT('dinh14', 1290, t, {}, { xoay: -.3, nhin: [-.5, .6], lo: .6 }, 1.35, 1010) + banN14(960, 1010, soNho14(0, -166, .8, 84), .55), { dem: 1 })],
+[6, 'Sáu mươi mâm mỗi', (t, u) => bang9([['Cỗ 60 mâm × 1,5', '90 triệu', 1], ['Rạp, ảnh, ăn hỏi, sơn nhà', '70 triệu', H(t, 6, 'Rạp loa hoa', .3)], ['Tất cả', '160 triệu', H(t, 6, 'Tất cả một', .3), '#ffb8a6']], 270, 'Tính đám cưới')],
 [6, 'Có sáu mươi', (t, u) => haiSo(t, 1, 'Có', '60 triệu', H(t, 6, 'Thiếu một trăm', .3), 'Thiếu', '100 triệu', '#9be0ac', '#ffb8a6')],
 [6, 'Định toát mồ', (t, u) => DIN('nha14d', t, u, { lo: 1.2, mieng: .4, mohoi: (t * .4) % 1 })],
 [6, 'Nhưng bà Tâm', (t, u) => TAM('nha14d', t, u, { mieng: -.9, ...N_(t) })],
@@ -65,7 +65,7 @@ const CANH = [
 [6, 'Bà gấp sổ', (t, u) => nha14(t, u, D('tam14', 740, t, camSo, { xoay: .3, nhin: [.5, .1], mieng: -.8, ...N_(t) }, 1.3, 1020) + D('dinh14', 1190, t, {}, { xoay: -.3, nhin: [-.5, .1], lo: .7 }, 1.36, 1020), { dem: 1 })],
 [6, 'Còn thừa tám', (t, u) => haiSo(t, 1, 'Tiền mừng', '108', 1, 'Tiền vay', '100', '#ffd36a', '#ffb8a6')],
 [6, 'Phép tính ấy', (t, u) => soMung(t, u, [['60 mâm × 6 người', '360', 1], ['cứ cho', '300 nghìn', 1], ['', '108 triệu', 1]], { tieu: 'Tiền mừng sẽ về', c: 72 })],
-[6, 'Nó chỉ sai', (t, u) => chu9([['CỨ CHO', H(t, 6, 'Cứ cho', .3, 2) || .01, '#ffb8a6', 230]], 580)],
+[6, 'Nó chỉ sai', (t, u) => chu9([['CỨ CHO', H(t, 6, 'Cứ cho', .3, 2) || .01, '#ffb8a6', 230]], 640) + chu(960, 300, '360 người × 300 nghìn = 108 triệu', 84, KEM, 700, 'middle')],
 // 6
 [7, 'Giữa tháng chín', (t, u) => toVay14(t, u, { ky: H(t, 7, 'một trăm triệu', .9) })],
 [7, 'Trả trong hai', (t, u) => haiSo(t, 1, 'Trả trong', '24 tháng', H(t, 7, 'mỗi tháng khoảng', .3), 'Mỗi tháng', '5,3 triệu')],

@@ -36,7 +36,7 @@ const CANH = [
 [4, 'Mẹ cậu ngắm', (t, u) => cGoiNam(t, u, { mieng: -.9 })],
 // 4
 [5, 'Mười bảy triệu', (t, u) => chu9([['17 triệu × 5 tháng', 1, '#ffd36a', 150]], 520)],
-[5, 'Ở nhà bố', (t, u) => bang9([['Trả ngân hàng', '5 triệu', H(t, 5, 'bố mẹ trả', .3)], ['Hàng xóm', 'trả dần', H(t, 5, 'trả dần chỗ', .3)], ['Còn lại', 'cất đi', H(t, 5, 'bà Mận cất', .3), '#9be0ac']], 270)],
+[5, 'Ở nhà bố', (t, u) => bang9([['Trả ngân hàng', '5 triệu', 1], ['Hàng xóm', 'trả dần', H(t, 5, 'trả dần chỗ', .3)], ['Còn lại', 'cất đi', H(t, 5, 'bà Mận cất', .3), '#9be0ac']], 270)],
 [5, 'Nam bắt đầu', (t, u) => phong13(t, u, AN13('nam13k', 960, t, camGiay, { nhin: [0, .6], mieng: -.4 }, 1.5, 990))],
 [5, 'chưa hết năm', (t, u) => bang9([['Năm 1, 2', 'trả hết nợ', 1], ['Năm 3', 'Ngọc đi học', H(t, 5, 'Năm thứ ba', .3), '#9be0ac'], ['', 'mái nhà mới', H(t, 5, 'làm cho nhà', .3), '#9be0ac']], 270)],
 [5, 'Con số nhỏ', (t, u) => NAK('rem13', t, u, { lo: .1, mieng: -.7, nhin: [.3, -.3] })],

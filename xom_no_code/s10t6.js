@@ -75,7 +75,7 @@ const CANH = [
 [7, 'Bà Mận vuốt', (t, u) => canSoDo(t, u)],
 // 7
 [8, 'Về nhà ông', (t, u) => tuongPhan(t, u, DONG35(1, 1, 1), { mo: .5 })],
-[8, 'Hai bố con', (t, u) => bepT(t, u, D('thuan13', 720, t, {}, { xoay: .3, nhin: [.5, -.4], mieng: -.2 }, 1.28, 1030) + D('nam13v', 1500, t, { tayT: [-110, -230], gT: -1 }, { xoay: -.4, nhin: [-.5, -.5] }, 1.3, 1030), { phan: 1 })],
+[8, 'Hai bố con', (t, u) => bepT(t, u, AN13('thuan13', 860, t, {}, { xoay: .3, nhin: [.5, .1], mieng: -.2 }, 1.4, 985) + AN13('nam13v', 1300, t, { tayT: [-34, -80], tayP: [30 + 8 * Math.sin(t * 5), -86], gT: 1, gP: -1, vat: hop(-50, -110, 100, 40, '#fdfaf0', 4, 6) }, { xoay: -.3, nhin: [-.3, .6] }, 1.4, 985), { phan: 1 })],
 [8, 'Ba năm Nam', (t, u) => bang9([['Ba năm gửi về', 'hơn 500 triệu', 1], ['Ngân hàng, chữa lưng, nợ', 'đã trả', H(t, 8, 'Trả ngân hàng', .3), '#ffb8a6'], ['Ngọc học, ăn uống', 'ba năm', H(t, 8, 'nuôi Ngọc học', .3), '#ffb8a6'], ['Còn lại', '190 triệu', H(t, 8, 'Còn lại một', .3), '#9be0ac']], 170)],
 [8, 'Đúng bằng số', (t, u) => haiSo(t, 1, 'Còn lại', '190 triệu', H(t, 8, 'số tiền bỏ', .3), 'Bỏ ra lúc đi', '190 triệu')],
 [8, 'Ông Thuận xóa', (t, u) => tuongPhan(t, u, [['1.260 triệu', 1 - .999 * H(t, 8, 'viết con số', .5), 540, 190, '#d9d2a0'], ['190 triệu', H(t, 8, 'viết con số', 1.4), 560, 230, '#ffe08a']].filter(x => x[1] > .02))],

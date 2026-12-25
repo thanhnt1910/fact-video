@@ -65,7 +65,6 @@ const CANH = [
 [6, 'Tối mười hai', (t, u) => cuaMua(t, u)],
 [6, 'Tháng này con', (t, u) => TXD(t, u, { lo: 1.3, mieng: .2, ...NOI2(t) })],
 [6, 'Tao chỉ có', (t, u) => luoi + g('translate(960,470)', [0, 1, 2, 3].map(i => toTien(-330 + i * 220, 0, -8 + 5 * i, '#c98a9a', '200.000', 2)).join('')) + chuTo('800 nghìn', 960, 800, 110, '#ffd36a')],
-[6, 'Tao tới để', (t, u) => TXD(t, u, { lo: 1, mieng: 0, ...NOI2(t) }, { z: 1.52 })],
 [6, 'Hải cầm tám', (t, u) => HDM(t, u, { lo: .7, mieng: -.2, nhin: [0, .5] })],
 [6, 'Vì lần này', (t, u) => haiSo(t, 1, 'Lần trước', 'nó chặn', H(t, 6, 'nó tới', .3), 'Lần này', 'nó tới', KEM, '#9be0ac')],
 [6, 'Hường hỏi vọng', (t, u) => GD_(t, u, { lo: 0, mieng: -.5, ...NOI2(t) })],

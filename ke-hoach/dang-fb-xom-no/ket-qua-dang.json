@@ -1,41 +1,15 @@
 {
- "xem_truoc": true,
+ "xem_truoc": false,
  "thay": [
-  {
-   "tap": "s1t3",
-   "gio": "2026-12-25T18:00:00+07:00",
-   "video_cu": "1229382083088200",
-   "san_sang": true
-  },
   {
    "tap": "s1t4",
    "gio": "2026-12-26T18:00:00+07:00",
    "video_cu": "1192140716659530",
-   "san_sang": true
-  },
-  {
-   "tap": "s1t5",
-   "gio": "2026-12-27T18:00:00+07:00",
-   "video_cu": "2074505046578330",
-   "san_sang": true
-  },
-  {
-   "tap": "s1t6",
-   "gio": "2026-12-28T18:00:00+07:00",
-   "video_cu": "1884091496110608",
-   "san_sang": true
-  },
-  {
-   "tap": "s2t1",
-   "gio": "2026-12-29T18:00:00+07:00",
-   "video_cu": "1703998874438811",
-   "san_sang": true
-  },
-  {
-   "tap": "s2t2",
-   "gio": "2026-12-30T18:00:00+07:00",
-   "video_cu": "1915111666337507",
-   "san_sang": true
+   "da_xoa_cu": true,
+   "video_id": "1924859898686567",
+   "tieu_de": "Lấy 75 triệu tiền cưới trả nợ, 2 ngày sau họ đòi thêm 35 triệu | Xóm Nợ – Tập 4",
+   "dung_luong_MB": 49.9,
+   "bia": "đã nhận"
   }
  ]
 }

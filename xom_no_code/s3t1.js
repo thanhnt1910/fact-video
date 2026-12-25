@@ -6,7 +6,7 @@ const ngoiDt = (t, x = 900, d = {}) => ngoi('thuy', x, t, { ...camNo, dau: { nhi
 const toiPhong = (t, u, nd, o = {}) => phong(t, u, nd, { den: 0, phut: 1330, anh: [900, 780, 420], ...o });
 const thomNgu = g('translate(1330,930)', p('M-250,40 Q-230,-60 -60,-70 H150 Q250,-60 250,40z', '#5a7f8c', L, 8) + p('M-60,-70 Q-40,0 -90,40M60,-72 Q80,0 40,40', 'none', '#42606b', 6) + `<ellipse cx="236" cy="-24" rx="66" ry="58" fill="#241a18" stroke="${L}" stroke-width="7"/>` + p('M280,-60 q60,30 30,96 q-36,-6 -50,-40z', '#241a18', L, 6) + hop(196, 26, 130, 34, '#d9d3c0', 14, 6));
 const thuyNam = t => g('translate(640,960)', p('M-250,40 Q-230,-60 -60,-70 H150 Q250,-60 250,40z', '#a8763f', L, 8) + p('M-60,-70 Q-40,0 -90,40M60,-72 Q80,0 40,40', 'none', '#7d5530', 6) + hop(200, 30, 170, 36, '#d9d3c0', 14, 6) + g('translate(300,20) rotate(62) scale(.3)', dauNV('thuy', { nhin: [-.6, -.3], lo: 1.1, mieng: .2, mi: Math.max(.15, chop(t)) })));
-const QN = (t, u, nd, z = 1.08, gio = GIO.dem, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio, den: gio === GIO.dem ? 1 : 0 }));
+const QN_1 = (t, u, nd, z = 1.08, gio = GIO.dem, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio, den: gio === GIO.dem ? 1 : 0 }));
 const taiKhoan = (t, so, k = 1, them = '') => man(t, 'luc', giaoDien('22:04', 'Tài khoản', '#1f7a56', chu(0, -210, 'Tiền chung hai chị em', 34, XAM, 700, 'middle') + tien(-110, so, DEN, 56) + them), { z: 1.1 });
 const PHEP = (a, b) => luoi + a + b;
 const CANH = [
@@ -25,7 +25,7 @@ const CANH = [
 [2, 'công nhân may', (t, u) => mayMat(t, u, 'thuy')],
 [2, 'Thúy từng mất', (t, u) => luoi + chanDung('thuy', 520, 450, 190, { lo: .9, mieng: .3, mi: Math.max(.2, chop(t)) }) + g('translate(1270,430)', soHuiNho) + lan_(H(t, 2, 'tin người'), chu(1270, 740, 'mất hơn 11 triệu', 76, '#ffb8a6', 800, 'middle'))],
 [2, 'Cô đã thề', (t, u) => T1(t, u, { lo: .2, mieng: 0, nhin: [0, 0] }, { z: 1.42 }, 'phong')],
-[2, 'Vậy mà lần', (t, u) => QN(t, u, D('thuy', 960, t, { ...camNo }, { nhin: [0, .8], lo: .5 }, 1.18, 1010))],
+[2, 'Vậy mà lần', (t, u) => QN_1(t, u, D('thuy', 960, t, { ...camNo }, { nhin: [0, .8], lo: .5 }, 1.18, 1010))],
 // 2. Cái chum nước
 [3, 'Tin nhắn ấy', (t, u) => dtTin(t, u, H(t, 3, 'Việc nhẹ'))],
 [3, 'Thúy bấm vào', (t, u) => T1(t, u, { lo: .1, mieng: 0, nhin: [0, .5], nham: .4 }, { z: 1.4 }, 'quan') + nhan('#5f7196', .5)],

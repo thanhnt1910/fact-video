@@ -36,7 +36,7 @@ const TP = (t, u, d = {}, o = {}) => mat('thuy', 'phong', t, u, { lo: 1, mieng: 
 const QT = (t, u, d = {}, o = {}) => mat('met', 'que', t, u, { lo: .2, mieng: -.3, nhin: [.1, .1], nham: .15, ...d }, o);
 const CL = (t, u, d = {}, o = {}) => mat('chiloan', 'xuong', t, u, { lo: .4, mieng: 0, nhin: [.1, .1], nham: .15, ...d }, o);
 const tinSau = (t, u, L_, gui = 0) => man(t, 'luc', giaoDien('21:52', '6 người ở xưởng', '#3f6b66', bong(-196, -262, 392, L_.map(x => x[0].slice(0, Math.round(x[0].length * x[1]))), '#cfe6f7', DEN, 1, 40) + nut(170, 'GỬI', '#1f7a56')), { z: 1.1 + .05 * u, nen: '#f3f6f7', ...(gui ? { ng: [40, tron(340, 220, em(kep(u * 2.4)))], nut: kep(u * 2.4 - 1) } : {}) });
-const TN = ['Mẹ em không', 'nằm viện. Em đã', 'nói dối anh chị', 'để mượn tiền.'];
+const TN_1 = ['Mẹ em không', 'nằm viện. Em đã', 'nói dối anh chị', 'để mượn tiền.'];
 const SVC = (t, u, d = {}, o = {}) => mat('sv', 'pho', t, u, { lo: 1.1, mieng: .3, nhin: [.1, .3], nham: .2, ...d }, o);
 const NO8 = [['Chị Loan', '5 triệu'], ['Năm người', '10 triệu'], ['Chị Hương', '3 triệu'], ['Cậu sinh viên', '4 triệu']];
 const banKhai = (t, u, k) => luoi + g(`translate(960,450) rotate(-2) scale(${1 + .05 * u})`, hop(-420, -390, 840, 780, '#fbf8ee', 6, 10) + chu(0, -280, 'TỜ KHAI', 84, DEN, 800, 'middle') + [0, 1, 2, 3, 4].map(i => p(`M-340,${-180 + i * 64}H${[340, 300, 340, 220, 330][i]}`, 'none', '#b9bdb6', 9)).join('') + chu(60, 170, 'Người khai', 44, XAM, 700) + lan_(k, g('translate(190,280) rotate(-5)', chu(0, 0, 'Thúy', 120, '#23405a', 700, 'middle'))));
@@ -44,14 +44,14 @@ const buaTet = (t, u, dM, oM = {}, o = {}, mam = 1) => nhaTet(t, u, ngoi('chitho
 const cocTay = (m = 1) => p('M-20,-34L-15,30H15L20,-34z', '#dcebf0', L, 5) + (m ? p('M-17,-16L-14,27H14L17,-16z', '#8fcbe2', 'none', 0) : '');
 const CANH = [
 // 1. Tin nhắn thứ hai
-[1, 'Mẹ em không', (t, u) => tinSau(t, u, TN.map((s, i) => [s, kep(u * 5 - i * .9)]))],
+[1, 'Mẹ em không', (t, u) => tinSau(t, u, TN_1.map((s, i) => [s, kep(u * 5 - i * .9)]))],
 [1, 'Gần mười giờ', (t, u) => PT(t, u, 1312, ngoi('thuy', 960, t, { ...camNo, dau: { nhin: [0, .8], lo: 1, mieng: .2 } }))],
 [1, 'Người nhận là', (t, u) => luoi + hang6(t, i => noi(u, i * .1, i * .1 + .12), 460)],
 [1, 'Tháng trước cũng', (t, u) => luoi + hang6(t, () => 1, 330) + SAU.map((_, i) => lan_(H(t, 1, 'cô mượn mười', .3), p(`M${235 + i * 290},480L960,640`, 'none', '#5d7f90', 7))).join('') + lan_(H(t, 1, 'cô mượn mười'), chuTo('15 triệu', 960, 780, 150, '#ffd36a'))],
 [1, 'Không ai bắt', (t, u) => TP(t, u, { lo: .6, mieng: 0 }, { z: 1.46 })],
 [1, 'Thật ra có', (t, u) => Q1(t, u, { mieng: -.6 }, { z: 1.42 })],
 [1, 'để tin nhắn', (t, u) => luoi + chu(960, 300, 'giá của sự im lặng', 74, KEM, 700, 'middle') + chuTo('4 triệu', 960, 530, 230, '#ffb8a6')],
-[1, 'Thúy bấm gửi', (t, u) => tinSau(t, u, TN.map(s => [s, 1]), 1)],
+[1, 'Thúy bấm gửi', (t, u) => tinSau(t, u, TN_1.map(s => [s, 1]), 1)],
 // 1b
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Thúy là công')), 1],
 [2, 'Thúy là công', (t, u) => mat('thuy', 'xuong', t, u, { lo: .3, mieng: -.2, nhin: [-.1, 0] }, { x: 1330, z: 1.2 })],

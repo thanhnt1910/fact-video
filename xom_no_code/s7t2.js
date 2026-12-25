@@ -104,7 +104,7 @@ const CANH = [
 [10, 'Rồi bà hỏi', (t, u) => HO('hanhlang', t, u, { lo: .9, mieng: .1, noi: .4 * dang(t, 10, 'Thế hai đứa', 'Linh nhìn Đạt'), nhin: [.4, 0] }, { x: 940, z: 1.52 })],
 [10, 'Linh nhìn Đạt', (t, u) => baMat(t, u, ['dat', 'linh'], i => { const k = H(t, 10, 'Đạt nhìn cái', .3); return i ? { xoay: -.5, nhin: [-.8, 0], lo: .8, mieng: .2 } : { xoay: -.5 * k, nhin: [-.7 * k, -.5 * k], lo: 1, mieng: .3 }; }, 'gac')],
 [10, 'Dạ có chứ', (t, u) => DAT('gac', t, u, { lo: 1.1, mieng: -.4, noi: .5 * dang(t, 10, 'Dạ có chứ', 'Anh nói thế'), nhin: [-.5, .1], mohoi: .6 }, { x: 960, z: 1.48 })],
-[10, 'Tối ấy Linh', (t, u) => soCT(t, u, [['Tiền lương', '17.000.000', 1], ['Ăn, ở, xăng', '11.995.000', 1], ['Trả góp', '5.005.000', 1, '#b5402f'], ['Để ra', '0', H(t, 10, 'thấy không để', .3), '#b5402f']])],
+[10, 'Tối ấy Linh', (t, u) => soCT(t, u, [['Tiền lương', '17.000.000', 1], ['Ăn, ở, mua sắm', '11.995.000', 1], ['Trả góp', '5.005.000', 1, '#b5402f'], ['Để ra', '0', H(t, 10, 'thấy không để', .3), '#b5402f']])],
 [10, 'Cô gấp sổ', (t, u) => LI('gacdem', t, u, { lo: 1, mieng: .2, nhin: [-.5, .3] }, { x: 960, z: 1.44, sl: .4 })],
 [10, 'Mà ngay trong', (t, u) => toGop(t, u, 'TRẢ GÓP', [['Món hàng', '?', 1], ['Người mua', 'Linh', 1]], { ky: em(kep(u * 1.8 - .2)), kys: 1 })],
 [10, 'Đạt cũng vậy', (t, u) => bayTo(t, u, 7, .98)],

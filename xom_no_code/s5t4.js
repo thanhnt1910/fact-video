@@ -79,7 +79,6 @@ const CANH = [
 [8, 'Anh Tư nhìn', (t, u) => TU('congtrinh', t, u, { lo: .7, mieng: .3, nhin: [-.4, .5] }, { x: 1000, z: 1.5 })],
 // 8
 [9, 'Chiều thứ hai', (t, u) => luoi + chanDung('haitho', 500, 440, 210, { lo: 1, mieng: .3 }, 'Hải') + g('translate(1300,410)', hop(-250, -180, 500, 360, '#f1f3ee', 22, 10) + p('M-44,-140h88v96h96v88h-96v96h-88v-96h-96v-88h96z', '#d9483c', L, 9)) + lan_(H(t, 9, 'mỗi tuần đóng', .3), chu(1300, 710, 'tập chân, đóng theo tuần', 62, KEM, 700, 'middle'))],
-[9, 'Hải xin khất', (t, u) => mat('haitho', 'trotho', t, u, { lo: 1.1, mieng: .3, noi: .4 * tieng_(t), nhin: [.2, .3] }, { z: 1.44 })],
 [9, 'Sáng thứ ba', (t, u) => man(t, 'cam', nhanTin('08:10', 'Tiệm vàng', '#a5733f', [['b', -270, ['Anh chưa trả nốt', 'tiền cái nhẫn.'], noi(u, .1, .2)], ['b', -130, ['Hôm nay bên em', 'bán cho khách khác.'], noi(u, .4, .5)]]), { z: 1.14 + .05 * u })],
 [9, 'Bảy bảo thôi', (t, u) => mat('baytho', 'trotho', t, u, { lo: .9, mieng: .3, noi: .4 * tieng_(t), nhin: [-.2, .4] }, { z: 1.46 })],
 [9, 'Tối thứ ba', (t, u) => luoi + chanDung('tu', 500, 440, 210, { lo: .8, mieng: .2 }, 'Anh Tư') + chu(1280, 330, 'học phí, hạn cuối', 62, KEM, 700, 'middle') + chuTo('THỨ SÁU', 1280, 520, 160, '#ffb8a6')],

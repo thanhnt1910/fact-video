@@ -5,6 +5,7 @@ Video khung ngang, dài 6-7 phút nên gửi qua /videos. Đường Reels của 
   {"kiem_token": true}   xem token đúng page, đủ quyền chưa
   {"kiem_lich": true}    xem các bài đang hẹn trên page
   {"xem_truoc": true, "hen": [{"tap": "s1t1", "gio": "2026-12-28T19:00:00+07:00", "duyet": true}]}
+  {"xem_truoc": true, "thay": [{"tap": "s1t3", "duyet": true}]}   gửi lại file mới cho tập đang hẹn, giữ nguyên giờ
 "duyet": true chỉ ghi khi chủ kênh đã duyệt đúng tập và giờ đó. "xem_truoc": true thì chỉ kiểm, không gửi.
 Sổ đã hẹn: da-hen.json. Tập "khong-ro" phải xem tay trên page trước khi hẹn lại.
 Token lấy từ biến môi trường, không in ra nhật ký."""
@@ -38,8 +39,8 @@ def ghi_json(f, o):
     os.replace(tam, f)
 
 
-def goi(url, tok, data=None, tep=None):
-    """GET nếu không có data, POST nếu có. tep = {tên trường: (tên file, loại, bytes)}."""
+def goi(url, tok, data=None, tep=None, kieu=None):
+    """GET nếu không có data, POST nếu có, trừ khi ghi rõ kieu (DELETE). tep = {tên trường: (tên file, loại, bytes)}."""
     dau, than = {'Authorization': 'Bearer ' + tok}, None
     if tep:
         b = uuid.uuid4().hex
@@ -52,7 +53,7 @@ def goi(url, tok, data=None, tep=None):
     elif data is not None:
         than = urllib.parse.urlencode(data).encode()
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, data=than, headers=dau), timeout=300) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, data=than, headers=dau, method=kieu), timeout=300) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         try: loi = json.load(e)['error']['message']
@@ -129,10 +130,11 @@ def tai_video(pid, tok, video):
     return phien, vid
 
 
-def hen_mot(pid, tok, tap, gio, so, luu_so):
+def hen_mot(pid, tok, tap, gio, so, luu_so, truoc_khi_tao=lambda: None):
     (video,), (bia,) = tep_tap(tap)
     tieu_de, noi_dung = doc_bai(tap)
     phien, vid = tai_video(pid, tok, video)
+    truoc_khi_tao()
     # Ghi sổ TRƯỚC bước tạo bài: mất mạng giữa chừng thì lần sau không đăng trùng
     so[tap] = {'gio': gio, 'tinh_trang': 'khong-ro', 'video_id': vid}
     luu_so()
@@ -184,6 +186,55 @@ def hen_nhieu(cfg, pid, tok, now):
     return {'xem_truoc': False, 'hen': kq}, True
 
 
+def xem_bai_cu(tap, so, tok, now):
+    """Bài đang hẹn phải còn trên page, chưa lên sóng, đúng giờ và lời viết như sổ. Trả về danh sách lỗi."""
+    cu = so.get(tap, {})
+    if cu.get('tinh_trang') != 'da-hen' or not cu.get('video_id'): return ['không phải tập đang hẹn trong sổ']
+    loi, gio = [], datetime.fromisoformat(cu['gio'])
+    if gio < now + SOM: loi.append('còn dưới 20 phút là lên sóng, không kịp thay')
+    for ds, ten in zip(tep_tap(tap), ('video .mp4', 'ảnh bìa bia-*.jpg')):
+        if len(ds) != 1: loi.append('cần đúng 1 %s, đang có %d' % (ten, len(ds)))
+    try:
+        v = lay(cu['video_id'], tok, fields='id,published,scheduled_publish_time,description')
+    except TuChoi as e:
+        return loi + ['không đọc được bài cũ: %s' % e]
+    if v.get('published') is not False: loi.append('bài cũ không còn ở trạng thái hẹn')
+    g = str(v.get('scheduled_publish_time') or '')
+    try: g = int(g) if g.isdigit() else int(datetime.strptime(g, '%Y-%m-%dT%H:%M:%S%z').timestamp())
+    except ValueError: g = None
+    if g != int(gio.timestamp()): loi.append('giờ hẹn trên page khác sổ: %s' % v.get('scheduled_publish_time'))
+    if gon(v.get('description')) != gon(doc_bai(tap)[1]): loi.append('lời viết trên page khác file: %s' % (v.get('description') or '')[:200])
+    return loi
+
+
+def thay_nhieu(cfg, pid, tok, now):
+    """Thay file video của tập đang hẹn. Gửi xong file mới rồi mới xoá bài cũ, nên gửi hỏng thì bài cũ còn nguyên."""
+    f = THU_MUC / 'da-hen.json'
+    so, kq = doc_json(f, {}), []
+    for b in cfg['thay']:
+        tap = str(b.get('tap', ''))
+        loi = [] if b.get('duyet') is True else ['chưa duyệt']
+        if tap in [k['tap'] for k in kq]: loi.append('tập ghi hai lần')
+        loi += xem_bai_cu(tap, so, tok, now)
+        kq.append({'tap': tap, 'gio': so.get(tap, {}).get('gio'), 'video_cu': so.get(tap, {}).get('video_id'),
+                   **({'loi': loi} if loi else {'san_sang': True})})
+    hong, xem_truoc = any('loi' in k for k in kq), cfg.get('xem_truoc') is not False
+    if hong or xem_truoc: return {'xem_truoc': xem_truoc, 'thay': kq}, not hong
+    try:
+        for k in kq:
+            del k['san_sang']
+            k['loi'] = ['chưa thay xong']
+
+            def xoa_cu():
+                if not goi(API + k['video_cu'], tok, kieu='DELETE').get('success'): raise KhongRo('chưa xoá được bài cũ')
+                k['da_xoa_cu'] = True
+            k.update(hen_mot(pid, tok, k['tap'], k['gio'], so, lambda: ghi_json(f, so), xoa_cu))
+            del k['loi']
+    except (TuChoi, KhongRo) as e:
+        return {'xem_truoc': False, 'thay': kq, 'loi': '%s: %s' % ('Facebook từ chối' if isinstance(e, TuChoi) else 'Không rõ', e)}, False
+    return {'xem_truoc': False, 'thay': kq}, True
+
+
 def kiem_token(pid, tok):
     toi = lay('me', tok, fields='id,name')
     d = lay('debug_token', tok, input_token=tok).get('data', {})
@@ -209,8 +260,9 @@ def chay(cfg, moi_truong, now):
             ds = lay(pid + '/scheduled_posts', tok, fields='id,message,scheduled_publish_time', limit=50).get('data', [])
             return {'dang_hen': [{'id': p['id'], 'mo_dau': (p.get('message') or '')[:80],
                                   'gio': datetime.fromtimestamp(int(p['scheduled_publish_time']), VN).isoformat()} for p in ds]}, True
+        if 'thay' in cfg: return thay_nhieu(cfg, pid, tok, now)
         if 'hen' in cfg: return hen_nhieu(cfg, pid, tok, now)
-        return {'loi': 'dang.json không có lệnh nào: kiem_token, kiem_lich hoặc hen'}, False
+        return {'loi': 'dang.json không có lệnh nào: kiem_token, kiem_lich, hen hoặc thay'}, False
     except (TuChoi, KhongRo) as e:
         return {'loi': str(e)}, False
 
@@ -219,7 +271,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     cfg = doc_json(THU_MUC / 'dang.json', {})
     if sys.argv[1:] == ['ds-tap']:   # workflow dùng để chỉ tải video của các tập cần hẹn
-        print('\n'.join(b['tap'] for b in cfg.get('hen', []) if re.fullmatch(r's\d+t\d+', str(b.get('tap', '')))))
+        print('\n'.join(b['tap'] for b in cfg.get('hen', []) + cfg.get('thay', []) if re.fullmatch(r's\d+t\d+', str(b.get('tap', '')))))
         return 0
     kq, ok = chay(cfg, os.environ, datetime.now(VN))
     ghi_json(THU_MUC / 'ket-qua-dang.json', kq)

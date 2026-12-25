@@ -27,7 +27,14 @@ class Gia(BaseHTTPRequestHandler):
         elif p.endswith('/debug_token'):
             self.tra({'data': {'is_valid': True, 'type': 'PAGE', 'expires_at': 0, 'scopes': s.quyen}})
         elif p.endswith('/scheduled_posts'): self.tra({'data': s.da_co})
+        elif p.strip('/') in s.video: self.tra(s.video[p.strip('/')])
         else: self.tra({'data': []})
+
+    def do_DELETE(self):
+        s, v = self.server, urllib.parse.urlparse(self.path).path.strip('/')
+        s.nhat_ky.append(('XOA', v))
+        if s.hong == 'xoa': return self.tra({'error': {'message': 'khong cho xoa'}}, 400)
+        del s.video[v]; self.tra({'success': True})
 
     def do_POST(self):
         s, than = self.server, self.rfile.read(int(self.headers['Content-Length']))
@@ -58,6 +65,7 @@ class Thu(unittest.TestCase):
     def setUp(self):
         self.s = s = ThreadingHTTPServer(('127.0.0.1', 0), Gia)
         s.nhat_ky, s.da_co, s.hong, s.da_rot, s.me, s.nhan, s.quyen = [], [], None, False, '111', b'', sorted(d.QUYEN)
+        s.video = {}
         threading.Thread(target=s.serve_forever, kwargs={'poll_interval': 0.02}, daemon=True).start()
         self.t = tempfile.TemporaryDirectory(); g = Path(self.t.name)
         d.API = d.API_VIDEO = 'http://127.0.0.1:%d/' % s.server_port
@@ -126,6 +134,38 @@ class Thu(unittest.TestCase):
         self.assertEqual(self.s.nhan, VIDEO)
         self.s.hong = 'bia'; kq, ok = self.hen(('s1t2', '2026-12-25T19:00:00+07:00'))
         self.assertTrue(ok); self.assertIn('LỖI', kq['hen'][0]['bia'])
+
+    def thay(self, xem_truoc=False, duyet=True, now=NOW, tap='s1t1'):
+        return d.chay({'xem_truoc': xem_truoc, 'thay': [{'tap': tap, 'duyet': duyet}]}, MT, now)
+
+    def dang_hen(self, **o):
+        gio = '2026-12-25T18:00:00+07:00'
+        d.ghi_json(d.THU_MUC / 'da-hen.json', {'s1t1': {'gio': gio, 'tinh_trang': 'da-hen', 'video_id': 'V0'}})
+        self.s.video = {'V0': {'id': 'V0', 'published': False, 'scheduled_publish_time': '2026-12-25T11:00:00+0000',
+                               'description': 'Tên s1t1\n#XomNo #FM93MHz', **o}}
+        return gio
+
+    def test_thay_dung(self):
+        gio = self.dang_hen()
+        self.assertTrue(self.thay(xem_truoc=True)[1]); self.assertEqual(self.pha('start') + self.pha('XOA'), [])
+        kq, ok = self.thay(); self.assertTrue(ok, kq)
+        thu_tu = [p for p, _ in self.s.nhat_ky if p in ('transfer', 'XOA', 'finish')]
+        self.assertEqual(thu_tu, ['transfer'] * 3 + ['XOA', 'finish'])   # gửi xong mới xoá, xoá xong mới tạo
+        self.assertEqual(self.pha('XOA'), ['V0']); self.assertEqual(self.s.nhan, VIDEO)
+        self.assertEqual(int(self.pha('finish')[0]['scheduled_publish_time']), int(datetime.fromisoformat(gio).timestamp()))
+        self.assertEqual(self.so()['s1t1'], {'gio': gio, 'tinh_trang': 'da-hen', 'video_id': 'V1'})
+
+    def test_thay_bi_chan(self):
+        for o in [{'published': True}, {'scheduled_publish_time': '2026-12-25T12:00:00+0000'}, {'scheduled_publish_time': None}, {'description': 'khác'}]:
+            self.dang_hen(**o); self.assertFalse(self.thay()[1], o)
+        self.dang_hen(); self.assertFalse(self.thay(duyet=False)[1]); self.assertFalse(self.thay(tap='s1t2')[1])
+        self.assertFalse(self.thay(now=datetime(2026, 12, 25, 17, 45, tzinfo=d.VN))[1])
+        self.assertEqual(self.pha('start') + self.pha('XOA'), [])
+
+    def test_thay_xoa_hong_thi_giu_bai_cu(self):
+        self.dang_hen(); truoc = self.so(); self.s.hong = 'xoa'
+        kq, ok = self.thay(); self.assertFalse(ok); self.assertIn('loi', kq)
+        self.assertEqual(self.pha('finish'), []); self.assertEqual(self.so(), truoc)
 
     def test_kiem_token(self):
         self.assertTrue(d.chay({'kiem_token': True}, MT, NOW)[1])

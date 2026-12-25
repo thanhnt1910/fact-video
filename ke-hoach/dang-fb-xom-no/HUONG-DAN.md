@@ -42,7 +42,18 @@ Lời viết kèm video theo kiểu ngắn như tập 1: dòng đầu của mụ
 Khi video lên sóng, page tự bình luận câu hỏi cuối cùng của mục "Bài đăng", mỗi video một lần. Lịch chạy nằm ở nhánh
 `main`, file `.github/workflows/binh-luan-fb-xom-no.yml`. Video đăng tay không được tự bình luận.
 
-Xem các bài đang hẹn: `{"kiem_lich": true}`. Sửa hoặc huỷ bài đã hẹn thì làm trong Meta Business Suite.
+Xem các bài đang hẹn: `{"kiem_lich": true}`. Huỷ bài đã hẹn thì làm trong Meta Business Suite.
+
+## Thay video của tập đang hẹn
+
+Sửa video sau khi đã hẹn thì Facebook vẫn giữ file cũ. Đẩy file mới lên trước, rồi ghi:
+
+```json
+{"xem_truoc": true, "thay": [{"tap": "s1t3", "duyet": true}]}
+```
+
+Script kiểm bài cũ trên page (chưa lên sóng, đúng giờ, đúng lời viết), gửi file mới, xoá bài cũ rồi hẹn lại đúng giờ cũ.
+Phải còn ít nhất 20 phút trước giờ đăng. `xem_truoc: true` chỉ kiểm.
 
 ## Script tự chặn
 

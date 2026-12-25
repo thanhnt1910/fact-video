@@ -258,7 +258,12 @@ def chay(cfg, moi_truong, now):
             return {'loi': 'token không thuộc page trong FB_PAGE_ID_XOM_NO'}, False
         if cfg.get('kiem_lich'):
             ds = lay(pid + '/scheduled_posts', tok, fields='id,message,scheduled_publish_time', limit=50).get('data', [])
-            return {'dang_hen': [{'id': p['id'], 'mo_dau': (p.get('message') or '')[:80],
+            video = {}   # trạng thái từng video trong sổ: bài mới gửi có thể chưa hiện trong lịch khi Facebook còn xử lý
+            for t, h in doc_json(THU_MUC / 'da-hen.json', {}).items():
+                if h.get('video_id'):
+                    try: video[t] = lay(h['video_id'], tok, fields='id,published,scheduled_publish_time,length,status')
+                    except TuChoi as e: video[t] = {'loi': str(e)}
+            return {'video': video, 'dang_hen': [{'id': p['id'], 'mo_dau': (p.get('message') or '')[:80],
                                   'gio': datetime.fromtimestamp(int(p['scheduled_publish_time']), VN).isoformat()} for p in ds]}, True
         if 'thay' in cfg: return thay_nhieu(cfg, pid, tok, now)
         if 'hen' in cfg: return hen_nhieu(cfg, pid, tok, now)

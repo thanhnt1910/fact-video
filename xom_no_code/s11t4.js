@@ -13,7 +13,8 @@ const CANH = [
 [1, 'Và trong sân', (t, u) => bonNg(t, u, { lo: 1.3, mieng: .5, mi: 0 }, { lo: 1.3, mieng: .5, mi: 0 }, { mieng: 0, lo: .7 }, { mieng: -.3 })],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Sen về')), 1],
 [2, 'Sen về', (t, u) => SEV('nha14', t, u, { mieng: -.8 })],
-[2, 'Có hai chuyện', (t, u) => bang9([['Giấu Sen 1', 'vay 100 triệu', H(t, 2, 'Định vay một', .3)], ['Giấu Sen 2', '5 chỉ vàng mượn', H(t, 2, 'là vàng mượn', .3), '#ffb8a6']], 340, 'Cả nhà giấu')],
+[2, 'Có hai chuyện', (t, u) => nha14(t, u, D('tam14', 700, t, {}, { xoay: .3, nhin: [.5, 0], lo: .8, mieng: .1 }, 1.26, 1035) + D('dinh14', 1160, t, {}, { xoay: -.3, nhin: [-.5, .2], lo: .9, mieng: .1 }, 1.36, 1035), { son: 1, cu: 0 })],
+[2, 'Định vay một', (t, u) => bang9([['Giấu Sen 1', 'vay 100 triệu', 1], ['Giấu Sen 2', '5 chỉ vàng mượn', H(t, 2, 'là vàng mượn', .3), '#ffb8a6']], 340, 'Cả nhà giấu')],
 [2, 'Còn Sen cũng', (t, u) => canV14(t, u, '28 triệu', H(t, 2, 'Cô đã bán', .3))],
 // 2
 [3, 'Cái máy ấy', (t, u) => quay(960, 560, 1.05 + .05 * u, '<rect x="-300" y="-300" width="2600" height="1800" fill="#33566e"/>' + sangLen(960, 480, 800, '#ffe9b0', .4) + mayCat14(960, 860, 1.35, t, 0)) + gocToi],

@@ -167,6 +167,12 @@ class Thu(unittest.TestCase):
         kq, ok = self.thay(); self.assertFalse(ok); self.assertIn('loi', kq)
         self.assertEqual(self.pha('finish'), []); self.assertEqual(self.so(), truoc)
 
+    def test_gui_lai_bia(self):
+        self.dang_hen(); lenh = {'bia': [{'tap': 's1t1'}]}
+        self.assertEqual(d.chay(lenh, MT, NOW), ({'bia': {'s1t1': 'đã nhận'}}, True)); self.assertEqual(self.pha('BIA'), [b'JPG'])
+        self.s.hong = 'bia'; self.assertFalse(d.chay(lenh, MT, NOW)[1])
+        self.assertEqual(self.pha('start') + self.pha('XOA'), [])
+
     def test_kiem_token(self):
         self.assertTrue(d.chay({'kiem_token': True}, MT, NOW)[1])
         self.s.quyen = ['pages_show_list']; kq, ok = d.chay({'kiem_token': True}, MT, NOW)

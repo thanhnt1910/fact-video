@@ -6,6 +6,7 @@ Video khung ngang, dài 6-7 phút nên gửi qua /videos. Đường Reels của 
   {"kiem_lich": true}    xem các bài đang hẹn trên page
   {"xem_truoc": true, "hen": [{"tap": "s1t1", "gio": "2026-12-28T19:00:00+07:00", "duyet": true}]}
   {"xem_truoc": true, "thay": [{"tap": "s1t3", "duyet": true}]}   gửi lại file mới cho tập đang hẹn, giữ nguyên giờ
+  {"bia": [{"tap": "s1t3"}]}   gửi lại ảnh bìa khi lần hẹn báo bìa lỗi
 "duyet": true chỉ ghi khi chủ kênh đã duyệt đúng tập và giờ đó. "xem_truoc": true thì chỉ kiểm, không gửi.
 Sổ đã hẹn: da-hen.json. Tập "khong-ro" phải xem tay trên page trước khi hẹn lại.
 Token lấy từ biến môi trường, không in ra nhật ký."""
@@ -150,11 +151,15 @@ def hen_mot(pid, tok, tap, gio, so, luu_so, truoc_khi_tao=lambda: None):
     so[tap]['tinh_trang'] = 'da-hen'
     luu_so()
     kq = {'video_id': vid, 'tieu_de': tieu_de, 'dung_luong_MB': round(video.stat().st_size / 1e6, 1), 'bia': 'đã nhận'}
-    try:   # bìa hỏng thì chỉ báo, bài vẫn được hẹn
-        goi(API + vid + '/thumbnails', tok, {'is_preferred': 'true'}, {'source': (bia.name, 'image/jpeg', bia.read_bytes())})
-    except (TuChoi, KhongRo) as e:
-        kq['bia'] = 'LỖI: %s' % e
+    kq['bia'] = gui_bia(tap, vid, tok)   # bìa hỏng thì chỉ báo, bài vẫn được hẹn
     return kq
+
+
+def gui_bia(tap, vid, tok):
+    (bia,) = tep_tap(tap)[1]
+    try: goi(API + vid + '/thumbnails', tok, {'is_preferred': 'true'}, {'source': (bia.name, 'image/jpeg', bia.read_bytes())})
+    except (TuChoi, KhongRo) as e: return 'LỖI: %s' % e
+    return 'đã nhận'
 
 
 def hen_nhieu(cfg, pid, tok, now):
@@ -265,9 +270,13 @@ def chay(cfg, moi_truong, now):
                     except TuChoi as e: video[t] = {'loi': str(e)}
             return {'video': video, 'dang_hen': [{'id': p['id'], 'mo_dau': (p.get('message') or '')[:80],
                                   'gio': datetime.fromtimestamp(int(p['scheduled_publish_time']), VN).isoformat()} for p in ds]}, True
+        if 'bia' in cfg:   # gửi lại ảnh bìa cho tập đã có trong sổ
+            so = doc_json(THU_MUC / 'da-hen.json', {})
+            kq = {b['tap']: gui_bia(b['tap'], so[b['tap']]['video_id'], tok) for b in cfg['bia']}
+            return {'bia': kq}, all(v == 'đã nhận' for v in kq.values())
         if 'thay' in cfg: return thay_nhieu(cfg, pid, tok, now)
         if 'hen' in cfg: return hen_nhieu(cfg, pid, tok, now)
-        return {'loi': 'dang.json không có lệnh nào: kiem_token, kiem_lich, hen hoặc thay'}, False
+        return {'loi': 'dang.json không có lệnh nào: kiem_token, kiem_lich, hen, thay hoặc bia'}, False
     except (TuChoi, KhongRo) as e:
         return {'loi': str(e)}, False
 
@@ -276,7 +285,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     cfg = doc_json(THU_MUC / 'dang.json', {})
     if sys.argv[1:] == ['ds-tap']:   # workflow dùng để chỉ tải video của các tập cần hẹn
-        print('\n'.join(b['tap'] for b in cfg.get('hen', []) + cfg.get('thay', []) if re.fullmatch(r's\d+t\d+', str(b.get('tap', '')))))
+        print('\n'.join(b['tap'] for b in cfg.get('hen', []) + cfg.get('thay', []) + cfg.get('bia', []) if re.fullmatch(r's\d+t\d+', str(b.get('tap', '')))))
         return 0
     kq, ok = chay(cfg, os.environ, datetime.now(VN))
     ghi_json(THU_MUC / 'ket-qua-dang.json', kq)

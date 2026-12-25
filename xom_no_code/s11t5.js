@@ -28,7 +28,7 @@ const CANH = [
 [3, 'Bố con định', (t, u) => haiSo(t, 1, 'Bố định làm', '15 mâm', H(t, 3, 'mới nâng lên', .3), 'Rồi nâng lên', '40 mâm', '#9be0ac', '#ffb8a6')],
 [3, 'Sen nghĩ một', (t, u) => mat('sen14n', 'nhas14', t, u, { lo: .7, mieng: -.9, noi: .25 + .2 * Math.abs(Math.sin(t * 5)), mi: .45 }, { x: 960, z: 1.46, sl: .4 }) + p(`M868,${650 + 60 * ((t * .5) % 1)}q-10,18 0,26q10,-8 0,-26z`, '#cfeaf6', L, 4)],
 [3, 'Mẹ chồng con', (t, u) => chu9([['Vì nhà gái 40', 1, KEM, 100], ['nên nhà trai 60', H(t, 3, 'nên nhà trai', .3), '#ffb8a6', 130]], 440)],
-[3, 'Ba người nhìn', (t, u) => baNg5(t, u, { mieng: .2, lo: .8 }, { mieng: 0, lo: .6, nhin: [Math.sin(t) * .5, 0] }, { mieng: .2, lo: .8 })],
+[3, 'mới phải sáu', (t, u) => baNg5(t, u, { mieng: .2, lo: .8 }, { mieng: 0, lo: .6, nhin: [Math.sin(t) * .5, 0] }, { mieng: .2, lo: .8 })],
 [3, 'Hóa ra hai', (t, u) => luoi + [['Nhà gái', [15, 40], 560], ['Nhà trai', [50, 60], 1360]].map(([a, [b, c], x], i) => { const k = kep(u * 1.5), n = Math.round(tron(b, c, k)); return chu(x, 210, a, 66, KEM, 700, 'middle') + hop(x - 90, 790 - 7 * n, 180, 7 * n, i ? '#ffb8a6' : '#ffd36a', 10, 8) + chuTo(n + ' mâm', x, 755 - 7 * n, 80, KEM); }).join('')],
 // 3
 [4, 'Ở nhà bên', (t, u) => duong14(t, u, D('tam14k', 960, t, {}, { lo: .8, mieng: .2 }, 1.28, 1035))],

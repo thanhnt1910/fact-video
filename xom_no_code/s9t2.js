@@ -16,7 +16,6 @@ const CANH = [
 // 2
 [3, 'Trước khi thấy', (t, u) => xuongM(t, u, D('hai9', 760, t, { tayP: [60, -100], vat: g('translate(62,-112)', hop(-18, -34, 36, 66, '#11181f', 6, 5)) }, { lo: 1, mieng: .3, nhin: [.2, .7] }, 1.35, 1030), { z: 1.12 })],
 [3, 'Đầu tháng tư', (t, u) => tinT(t, u, [['b', -190, ['Mấy hôm nữa nhé.'], 1]], { gio: '23:04', nen: 'toi', z: 1.16 })],
-[3, 'Hải chờ một', (t, u) => luoi + chuTo('chờ', 960, 330, 90, KEM) + [2, 3, 4, 5, 6, 7, 8].map((n, i) => lan_(kep(u * 9 - i), g(`translate(${330 + i * 210},560)`, hop(-86, -90, 172, 190, '#fdfaf0', 12, 8) + hop(-86, -90, 172, 46, C10.do, 12, 0) + chu(0, 66, n, 92, DEN, 800, 'middle')))).join('')],
 [3, 'Anh nhắn lại', (t, u) => tinT(t, u, [['a', -270, ['Toàn ơi, sao rồi mày?'], 1], ['b', -180, ['Cuối tuần tao chuyển.'], H(t, 3, 'cuối tuần tao', .3)], ['b', -60, ['Ngân hàng nghỉ rồi', 'mày ạ.'], H(t, 3, 'Toàn bảo ngân', .3)], ['b', 90, ['Tao đang đi xa.'], H(t, 3, 'Toàn bảo đang', .3)]], nhD)],
 [3, 'Thứ tư máy', (t, u) => man(t, 'toi', goiDen('16:02', 'toan9', 'Toàn').replace('đang gọi...', 'thuê bao không liên lạc được').replace('font-size="32"', 'font-size="26"'), { z: 1.12 + .05 * u })],
 [3, 'Hải dần dần', (t, u) => HX(t, u, { lo: 1, mieng: .2, nhin: [.2, .5] })],
@@ -25,8 +24,7 @@ const CANH = [
 // 3
 [4, 'Hai mươi tám', (t, u) => lichN(t, u, '28', 'THÁNG 4')],
 [4, 'Máy về rồi', (t, u) => cuaMay(t, u, D('bm9', 1420, t, nghe9, { mieng: -.5, ...NOI2(t) }, 1.3, 1020) + mayBao(800, 1000, 1))],
-[4, 'anh tới trả', (t, u) => haiSo(t, 1, 'Phải trả nốt', '50 triệu', H(t, 4, 'Trong sổ tiết', .3), 'Trong sổ còn', '10 triệu', '#ffd36a', '#ffb8a6')],
-[4, 'còn đúng mười', (t, u) => soTK9(t, u, '10.000.000 đ', { m: '#d8402c' })],
+[4, 'Trong sổ tiết', (t, u) => haiSo(t, 1, 'Phải trả nốt', '50 triệu', H(t, 4, 'Trong sổ tiết', .3), 'Trong sổ còn', '10 triệu', '#ffd36a', '#ffb8a6')],
 [4, 'Anh xin khất', (t, u) => cuaMay(t, u, D('hai9r', 480, t, {}, { lo: 1.1, mieng: .3, xoay: .3, ...(t < T_(4, 'Người bán máy') ? NOI2(t) : {}) }, 1.3, 1020) + mayBao(930, 1000, .9) + D('bm9', 1430, t, {}, { lo: .5, xoay: -.3, mieng: .2, ...(t > T_(4, 'Người bán máy') ? NOI2(t) : {}) }, 1.3, 1020))],
 [4, 'Có người khác', (t, u) => cuaMay(t, u, mayBao(930, 1000, .95) + D('bm9', 1430, t, { tayT: [-110, -90] }, { lo: .4, xoay: -.2, ...NOI2(t) }, 1.3, 1020), { z: 1.14, x: 1080, y: 520 })],
 [4, 'Hải ngồi xuống', (t, u) => xuongM(t, u, AN9('hai9', 960, t, {}, { lo: 1.4, mieng: .5, nhin: [0, .7] }, 1.4, 1010), { z: 1.16, y: 640 })],

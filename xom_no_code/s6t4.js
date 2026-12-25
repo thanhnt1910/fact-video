@@ -33,7 +33,6 @@ const CANH = [
 [3, 'Duyên đọc cười', (t, u) => DN('tro12', t, u, { lo: -.3, mieng: -.4, nhin: [.1, .5] }, { x: 960, z: 1.44 })],
 [3, 'Chị nghĩ nó', (t, u) => DN('tro12', t, u, { lo: -.5, mieng: .3, nhin: [.5, 0] }, { x: 960, z: 1.56 })],
 [3, 'Đó là câu', (t, u) => chu9([['“EM BIẾT', 1, KEM, 140], ['NÓ THẾ NÀO”', 1, KEM, 140]], 440)],
-[3, 'Và chị không', (t, u) => tin9(t, u, [['b', -190, ['Em bị một lần rồi,', 'em biết nó thế nào.'], 1, 0, 0, 40]], { gio: '21:44', z: 1.2 })],
 // 3
 [4, 'Ngân hàng xếp', (t, u) => nhom4(t, u, H(t, 4, 'Chậm từ khoảng', .3))],
 [4, 'Hôm rơi xuống', (t, u) => demDen(t, u, 7, 10)],
@@ -61,7 +60,7 @@ const CANH = [
 [6, 'Cô gật đầu', (t, u) => NN('nganhang', t, u, { lo: .8, mieng: .1, noi: .5 * dang(t, 6, 'Dạ em thấy', 'Nhưng lần chậm'), nhin: [-.3, .1] }, { x: 1020, z: 1.42 })],
 [6, 'Nhưng lần chậm', (t, u) => manNH(t, u, [['Đã trả', 'đủ', 1, '#1f7a56'], ['Lần trả chậm', 'vẫn còn ghi', 1, '#c0392b'], ['Vay mua nhà', 'phải chờ', H(t, 6, 'bên em phải', .3), '#c0392b']])],
 [6, 'Chờ bao lâu', (t, u) => DN('nganhang', t, u, { lo: 1.3, mieng: .3, noi: .5 * tieng_(t), nhin: [.4, .1], nham: 0 }, { x: 900, z: 1.5 })],
-[6, 'Dạ thường là', (t, u) => chu9([['KHOẢNG', H(t, 6, 'khoảng một năm', .2), KEM, 190], ['MỘT NĂM', H(t, 6, 'khoảng một năm', .3), '#ffb8a6', 190]], 430) + lan_(1 - H(t, 6, 'khoảng một năm', .2), chanDung('conv', 960, 470, 260, { lo: .9, noi: .4 * tieng_(t), mi: chop(t) }))],
+[6, 'Dạ thường là', (t, u) => chu9([['KHOẢNG', H(t, 6, 'khoảng một năm', .2), KEM, 158], ['MỘT NĂM', H(t, 6, 'khoảng một năm', .3), '#ffb8a6', 158]], 430) + lan_(1 - H(t, 6, 'khoảng một năm', .2), chanDung('conv', 960, 470, 260, { lo: .9, noi: .4 * tieng_(t), mi: chop(t) }))],
 [6, 'Duyên bỗng nhớ', (t, u) => DN('nganhang', t, u, { lo: 1, mieng: .3, nhin: [-.4, -.4] }, { x: 960, z: 1.44 })],
 [6, 'Có cái điện', (t, u) => luoi + chanDung('quy', 560, 470, 270, { lo: 1, mieng: .4, noi: .4 * tieng_(t), mi: chop(t) }, 'hồi đầu xuân') + lan_(H(t, 6, 'nhớ dai thế', .3), chuTo('“nhớ dai”', 1330, 520, 170, '#ffb8a6'))],
 [6, 'Hồi ấy chị', (t, u) => DN('nganhang', t, u, { lo: 1.2, mieng: .5, nhin: [0, .6], nham: .3 }, { x: 960, z: 1.52 })],

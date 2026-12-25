@@ -78,7 +78,6 @@ const CANH = [
 [7, 'Vân thở ra', (t, u) => VA('vien', t, u, { lo: .5, mieng: -.3, noi: .3 * (1 - u), mi: .4 }, { x: 960, z: 1.48 })],
 [7, 'Cô gọi tiếp', (t, u) => goiVan(t, u, BE(1010, t, {}, { lo: .9, mieng: .3, mi: .4 }, .95, 1010), { vx: 740 })],
 [7, 'Năm cuộc gọi', (t, u) => manNho(t, u, 5, 1.14)],
-[7, 'Mười bốn năm', (t, u) => VA('vien', t, u, { lo: 1.2, mieng: .4, nhin: [.1, .5] }, { x: 960, z: 1.52 })],
 [7, 'Cô bắt đầu', (t, u) => khoN(t, u, '', { z: 1.1, toi: .35 })],
 [7, 'Hay là anh', (t, u) => m9('van', { nham: -.05 })('vien', t, u, { lo: 1.5, mieng: .6, nhin: [.2, 0] }, { x: 960, z: 1.6 })],
 // 7

@@ -1,0 +1,90 @@
+// Một chữ cho, tập 4: Câu nói quen. [mục, cụm chữ mở cảnh, vẽ(t,u)]
+const SO = (t, u, d = {}, o = {}) => F_(SON, 'phuong12', t, u, d, o), HP = (t, u, d = {}, o = {}) => F_(HR, 'phuong12', t, u, d, o);
+const phong2 = (t, u, d1 = {}, d2 = {}, tren = '', o1 = {}, o2 = {}) => phuong9(t, u, D('son9', 1150, t, { chan: 'an', tayT: [-60, -52], tayP: [54, -52], ...o1 }, { xoay: -.3, nhin: [-.4, .2], ...d1 }, 1.3, 1030), tren + D('hai9r', 540, t, o2, { lo: 1, mieng: .2, xoay: .3, nhin: [.4, .1], ...d2 }, 1.33, 1090));
+const comNha = (t, u, dN = {}, dH = {}, dG = {}, dM = {}, oN = {}) => nha12(t, u, NB12('nhan9', 520, t, oN, dN, 1.2) + NB12('hai9', 820, t, {}, dH) + NB12('mo9', 1110, t, {}, dM) + NB12('hg9', 1390, t, {}, dG) + banBep(mamC9), { z: 1.1, y: 640 });
+const CANH = [
+// 1
+[1, 'Mười hai giờ', (t, u) => nha12(t, u, NB12('hai9n', 960, t, { tayP: [36, -76], vat: g('translate(38,-88)', hop(-18, -34, 36, 66, '#bfe6f2', 6, 5)) }, { lo: .8, mieng: .5, nhin: [.2, .7] }) + banBep(''), { dem: 1, z: 1.18, y: 660 }) + sangLen(1000, 740, 420, '#bfe6f2', .35)],
+[1, 'Bài viết đã', (t, u) => baiDang(t, u, { chu_: 0 })],
+[1, 'Dưới ảnh là', (t, u) => baiDang(t, u, { chu_: H(t, 1, 'Ai gặp người', .5), z: 1.06 })],
+[1, 'Chỉ cần bấm', (t, u) => luoi + chuTo('1 lần bấm', 960, 340, 130, '#ffd36a') + lan_(H(t, 1, 'cả làng sẽ', .3), chuTo('cả làng biết', 560, 640, 110, KEM)) + lan_(H(t, 1, 'Mẹ Toàn cũng', .3), chuTo('mẹ Toàn cũng biết', 1330, 640, 100, '#ffb8a6'))],
+[1, 'Ngón tay anh', (t, u) => baiDang(t, u, { nut_: 1, z: 1.08 })],
+// 1b
+[2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Hải cho bạn')), 1],
+[2, 'Hải cho bạn', (t, u) => ck12(t, u, 'Hải cho Toàn', { gui: 1 })],
+[2, 'Toàn vay của', (t, u) => quanDong(t, u, '', { z: 1.1 })],
+[2, 'Hải mất cái', (t, u) => bang9([['Cái máy bào', 'mất', 1, '#ffb8a6'], ['Đơn hàng', 'mất', H(t, 2, 'mất đơn hàng', .2), '#ffb8a6'], ['Sự kiên nhẫn', 'sắp mất', H(t, 2, 'và sắp mất', .3)]], 260)],
+// 2
+[3, 'Ý ấy là', (t, u) => F_(QG, 'pho', t, u, { lo: -.5, mieng: .3 })],
+[3, 'Cả tháng nay', (t, u) => xuongM(t, u, D('hai9', 960, t, nghe9, { lo: 1, mieng: .3 }, 1.35, 1030), { dem: 1, z: 1.14 })],
+[3, 'Ông viết đi', (t, u) => F_(QG, 'nha11d', t, u, { lo: -.5, mieng: .3, ...NOI2(t) }, { z: 1.5 })],
+[3, 'Hường cũng bảo', (t, u) => GD_(t, u, { lo: .6, mieng: .2, ...NOI2(t) })],
+[3, 'Mà Hải cũng', (t, u) => HX(t, u, { lo: -.4, mieng: .5, nhin: [.2, .2] })],
+[3, 'Hôm ấy Mơ', (t, u) => xuongM(t, u, D('hai9', 640, t, {}, { lo: 1, mieng: .2, xoay: .3, nhin: [.5, .4] }, 1.33, 1030) + MOD(1040, t, { tayT: [-30, -96], tayP: [30, -96], vat: g('translate(0,-116)', hop(-56, -46, 112, 80, '#fff', 4, 6) + p('M-36,14L-10,-24L14,10L30,-8', 'none', '#5b93a8', 7) + `<circle cx="28" cy="-26" r="9" fill="#f0b93a"/>`) }, { mieng: -.5, lo: .3, xoay: -.2, nhin: [-.4, -.4], ...NOI2(t) }, .94, 1000), { z: 1.14 })],
+[3, 'Anh phải nói', (t, u) => HX(t, u, { lo: 1.2, mieng: .1, nhin: [.2, .4], ...NOI2(t) })],
+[3, 'Con bé gật', (t, u) => F_(MO, 'xuong12', t, u, { lo: .5, mieng: -.5, nhin: [0, .2 + .4 * Math.sin(u * 9)] })],
+[3, 'Chính cái gật', (t, u) => nha12(t, u, NB12('hai9n', 960, t, { tayP: [36, -76], vat: g('translate(38,-88)', hop(-18, -34, 36, 66, '#bfe6f2', 6, 5)) }, { lo: -.2, mieng: .5, nhin: [.2, .7] }) + banBep(''), { dem: 1, z: 1.24, y: 660 }) + sangLen(1000, 740, 420, '#bfe6f2', .35)],
+[3, 'Nhưng rồi anh', (t, u) => giaTui(t, u)],
+[3, 'Hai triệu một', (t, u) => canTui(t, u, 1)],
+[3, 'Anh úp điện', (t, u) => nha12(t, u, NB12('hai9n', 960, t, {}, { lo: 1.2, mieng: .3, mi: .1, nhin: [0, .6] }) + banBep(dtBan(1090, 802, 1)), { dem: 1, z: 1.18, y: 660 }) + sangN()],
+// 3
+[4, 'Sáng hôm sau', (t, u) => phong2(t, u)],
+[4, 'Bác đọc bài', (t, u) => phong2(t, u, { lo: .5, mieng: .2, nhin: [-.1, .7] }, {}, '', { tayT: [-22, -96], tayP: [34, -96], vat: g('translate(4,-108)', hop(-22, -40, 44, 78, '#22313a', 7, 5)) })],
+[4, 'Đừng đăng Nó', (t, u) => SO(t, u, { lo: .7, mieng: .1, ...NOI2(t) })],
+[4, 'Cháu đưa ảnh', (t, u) => haiSo(t, 1, 'Nó nợ tiền', 'Nó sai', H(t, 4, 'thì cháu lại', .3), 'Đăng ảnh chửi', 'Cháu cũng sai', KEM, '#ffb8a6').replace(/font-size="130"/g, 'font-size="108"')],
+[4, 'Hải ngớ ra', (t, u) => HP(t, u, { lo: 1.5, mieng: .5, ...NOI2(t) })],
+[4, 'Bác hỏi thế', (t, u) => SO(t, u, { lo: .5, mieng: .1, ...NOI2(t) })],
+[4, 'Không ạ', (t, u) => HP(t, u, { lo: 1.3, mieng: .4, nhin: [0, .6], ...NOI2(t) })],
+[4, 'Lúc chuyển khoản', (t, u) => SO(t, u, { lo: .4, mieng: .1, ...NOI2(t) }, { z: 1.5 })],
+[4, 'Hải mở ra', (t, u) => ck12(t, u, 'Hải cho Toàn', { gui: 1, z: 1.14 })],
+[4, 'Bác Sơn tháo', (t, u) => phong2(t, u, { kinh: 0, lo: .9, mieng: .2, nhin: [0, .7] }, { lo: 1.3 }, '', { tayT: [-26, -120], tayP: [30 + 6 * Math.sin(t * 8), -118], vat: g('translate(2,-128)', '<circle cx="-22" r="17" fill="#dff1f5" stroke="' + L + '" stroke-width="6"/><circle cx="22" r="17" fill="#dff1f5" stroke="' + L + '" stroke-width="6"/>' + p('M-5,0H5', 'none', L, 6)) })],
+[4, 'Hải cho Toàn', (t, u) => ndCan(t, u, 'Hải cho Toàn')],
+[4, 'Cháu ơi cho', (t, u) => haiSo(t, 1, 'cho', 'VAY', H(t, 4, 'hay là cho', .3), 'hay là cho', 'LUÔN?', '#9be0ac', '#ffb8a6')],
+// 4
+[5, 'Hải toát mồ', (t, u) => HP(t, u, { lo: 1.6, mieng: .6, mohoi: .8, ...NOI2(t) }, { z: 1.52 })],
+[5, 'Chưa chắc Vay', (t, u) => SO(t, u, { lo: .2, mieng: -.1, ...NOI2(t) })],
+[5, 'Nhưng ai đòi', (t, u) => haiSo(t, 1, 'Vay bằng lời nói', 'vẫn tính', H(t, 5, 'thì người ấy', .3), 'Người đòi phải', 'chứng minh', '#9be0ac', '#ffd36a')],
+[5, 'Cháu còn giữ', (t, u) => SO(t, u, { lo: .5, mieng: .1, ...NOI2(t) }, { z: 1.52 })],
+[5, 'Toàn đã chặn', (t, u) => tinT(t, u, [['a', -270, ['Toàn ơi, sao rồi mày?'], 1], ['b', -180, ['Cuối tuần tao chuyển.'], 1], ['a', -90, ['Tuần này được chưa?'], 1], ['b', 0, ['Tao có quên đâu.'], 1]], { gio: '09:12', nen: 'xanh' })],
+[5, 'Bác Sơn kéo', (t, u) => phong2(t, u, { lo: 1, mieng: .1, nhin: [0, .7] }, { nhin: [.5, .3] }, '', { tayT: [-22, -96], tayP: [34, -90 - 10 * Math.abs(Math.sin(t * 5))], vat: g('translate(4,-108)', hop(-22, -40, 44, 78, '#dff1f5', 7, 5)) })],
+[5, 'Mấy hôm nữa', (t, u) => luoi + [['Mấy hôm nữa nhé.', 'Mấy hôm nữa'], ['Cuối tuần tao chuyển.', 'Cuối tuần tao'], ['Tao có quên đâu.', 'Tao có quên']].map(([a, c], i) => lan_(H(t, 5, c, .3), hop(400, 230 + i * 200, 1120, 156, '#fdfaf0', 50, 9) + chu(960, 334 + i * 200, a, 84, DEN, 800, 'middle'))).join('')],
+[5, 'Đây này Người', (t, u) => SO(t, u, { lo: 0, mieng: -.4, ...NOI2(t) })],
+[5, 'Hải nhìn lại', (t, u) => HP(t, u, { lo: 1.2, mieng: .2, nhin: [.1, .6] })],
+[5, 'Hóa ra đó', (t, u) => chu9([['Tin nhắn khất nợ', 1, KEM, 100], ['= giấy tờ duy nhất', H(t, 5, 'thứ giấy tờ', .3), '#9be0ac', 140]], 460)],
+[5, 'Bác dặn cứ', (t, u) => bang9([['1. Giữ máy', 'đừng xóa gì', 1], ['2. Tìm nó, nói chuyện', 'viết giấy', H(t, 5, 'Tìm nó nói', .3)], ['3. Không được nữa', 'ra tòa', H(t, 5, 'Không được nữa', .3)]], 240)],
+// 5
+[6, 'Trưa ấy Hải', (t, u) => cuaXuong(t, u, 0)],
+[6, 'Trước cửa có', (t, u) => cuaXuong(t, u, 1)],
+[6, 'Chị Nhàn chị', (t, u) => CNG(t, u, { mieng: -.7, lo: .2 })],
+[6, 'Mẹ mất sớm', (t, u) => que9(t, u, D('nhan9t', 860, t, { tayP: [96, -100] }, { mieng: -.3, lo: .4, xoay: .3, nhin: [.4, .3] }, 1.25, 1020) + be_(D('hai9b', 1130, t, {}, { lo: .9, mieng: .1, xoay: -.3 }, 1.04, 1020)), { z: 1.1 }) + '<rect width="1920" height="1080" fill="#e8c890" opacity=".18"/>'],
+[6, 'Chị cười Tiện', (t, u) => CNG(t, u, { mieng: -1, lo: .1, ...NOI2(t) })],
+[6, 'Đi hai tiếng', (t, u) => haiSo(t, 1, 'Ngồi xe', '2 tiếng', H(t, 6, 'mà chị bảo', .3), 'Chị bảo', 'tiện đường')],
+[6, 'Hường kéo chị', (t, u) => comNha(t, u, { mieng: -.9 }, { mieng: -.5 }, { mieng: -.7 }, { mieng: -.9 }, { tayP: [130, -76], gP: -1 })],
+[6, 'Chị khen hết', (t, u) => CNG(t, u, { mieng: -.2, lo: 1, nhin: [t > T_(6, 'rồi lại nhìn') ? .7 : -.3, -.4] })],
+[6, 'Hải thấy có', (t, u) => HAD('nha11', t, u, { lo: .8, mieng: .1, nhin: [-.5, 0] })],
+[6, 'Chị cứ định', (t, u) => comNha(t, u, { lo: 1.2, mieng: .2, noi: .3 * tieng_(t) * (u < .4 ? 1 : 0), nhin: [.5, .3] }, { lo: .8, nhin: [-.5, .1] }, { mieng: -.2, nhin: [-.4, .5] }, { mieng: -.4, nhin: [0, .7] })],
+// 6
+[7, 'Ăn xong chị', (t, u) => nha12(t, u, D('nhan9', 960, t, { tayT: [-20 + 12 * Math.sin(t * 3), -90], tayP: [40, -70], gT: 1 }, { lo: 1.2, mieng: .1, nhin: [0, .7] }, 1.4, 1060), { z: 1.16, y: 600 })],
+[7, 'Mái nhà chị', (t, u) => que9(t, u, maiTon(0) + [0, 1, 2].map(i => p(`M${200 + i * 400 + 120 * ((t * .5 + i * .3) % 1)},${260 + i * 50}q80,-30 160,0t160,0`, 'none', '#eef6f6', 8, 'opacity=".6"')).join(''), { z: 1.1 })],
+[7, 'Chị cũng không', (t, u) => CNG(t, u, { lo: .9, mieng: -.3, nhin: [.2, .5], ...NOI2(t) })],
+[7, 'Hải nói thế', (t, u) => HAD('nha11', t, u, { lo: .3, mieng: -.4, ...NOI2(t) })],
+[7, 'Ừ công thì', (t, u) => CNG(t, u, { lo: .9, mieng: -.1, ...NOI2(t) }, { z: 1.5 })],
+[7, 'Chị ngập ngừng', (t, u) => nha12(t, u, NB12('nhan9', 740, t, {}, { lo: 1.3, mieng: .1, nhin: [.1, .7], ...NOI2(t) }, 1.2) + NB12('hai9', 1180, t, {}, { lo: .8, mieng: .1 }) + banBep(batCom(960, 800, .9)), { z: 1.14, y: 640 })],
+[7, 'Không có cũng', (t, u) => CNG(t, u, { lo: 1.2, mieng: -.2, nhin: [-.2, .5], ...NOI2(t) })],
+[7, 'Hải nhớ ra', (t, u) => HAD('nha11', t, u, { lo: 1.6, mieng: .3, nhin: [0, -.2] }, { z: 1.5 })],
+[7, 'Và cái miệng', (t, u) => HAD('nha11', t, u, { lo: .6, mieng: -.3, nhin: [.4, .2], noi: .4 * Math.abs(Math.sin(t * 6)) }, { z: 1.54 })],
+[7, 'Mấy hôm nữa', (t, u) => bo4(t, u, H(t, 7, 'Mấy hôm nữa', 1))],
+// 7
+[8, 'Cả xưởng im', (t, u) => xuongM(t, u, D('nhan9', 520, t, {}, { lo: 1, mieng: .1, xoay: .3, nhin: [.5, .3] }, 1.25, 1010) + D('hai9', 960, t, {}, { lo: 1.5, mieng: .3 }, 1.33, 1030) + D('hg9', 1390, t, { tayT: [-30, -84], tayP: [30, -84], vat: g('translate(0,-92)', [0, 1, 2].map(i => batCom(0, -i * 18, 1)).join('')) }, { lo: 1, mieng: .3, xoay: -.3, nhin: [-.5, 0] }, 1.25, 1020), { z: 1.06 })],
+[8, 'Hải nghe rõ', (t, u) => HX(t, u, { lo: 1.5, mieng: .4, nhin: [0, .3] })],
+[8, 'Vẫn bốn chữ', (t, u) => bo4(t, u)],
+[8, 'Vẫn cái giọng', (t, u) => baMat(t, u, ['toan9', 'hai9'], i => ({ lo: .7, mieng: -.2, xoay: i ? -.2 : .2, nhin: [.3, .2] }), 'xuong12')],
+[8, 'Chị Nhàn gật', (t, u) => CNG(t, u, { lo: 1.3, mieng: -.4, nhin: [0, .3 + .3 * Math.sin(u * 9)], ...NOI2(t) })],
+[8, 'Đó cũng chính', (t, u) => tinT(t, u, [['a', -230, ['Mày cứ thong thả.'], 1], ['a', -110, ['Tao cũng không gấp.'], H(t, 8, 'mà anh vẫn', .3)]], { gio: '17:42', z: 1.16 })],
+[8, 'Hường đặt chồng', (t, u) => nha12(t, u, NB12('hg9', 960, t, {}, { lo: .8, mieng: .4, nhin: [-.5, 0], xoay: -.3 }) + banBep([0, 1, 2, 3].map(i => batCom(1130, 800 - i * 18, 1)).join('')), { z: 1.2, y: 650 })],
+[8, 'Khoản hồi sinh', (t, u) => F_(HG, 'nha11', t, u, { lo: .2, mieng: .5, nhin: [-.3, 0], ...NOI2(t) }, { z: 1.52 })],
+[8, 'Mơ năm nay', (t, u) => xuongM(t, u, MOD(960, t, {}, { lo: .8, mieng: .1 }, 1.15, 1030) + lan_(H(t, 8, 'chín tuổi', .4), chuTo('9 tuổi', 1400, 480, 130, '#ffd36a')), { z: 1.14, go: 0 })],
+];
+const TAP = taoTap({ so: 4, ten: 'Câu nói quen', tenTap: 'MỘT CHỮ CHO · TẬP 4', moTen: 'Hải cho bạn', CANH, ket: ['TẬP 5', 'CON BÒ'], GHEP2: ['bài viết', 'bạn thân', 'lừa đảo', 'nói dối', 'trà chanh', 'máy bào', 'đơn hàng', 'kiên nhẫn', 'coi thường', 'học vẽ', 'túi vải', 'bán gà', 'điện thoại', 'pháp luật', 'tư vấn', 'vi phạm', 'chuyển khoản', 'nội dung', 'mồ hôi', 'mất trắng', 'lời nói', 'công nhận', 'chứng minh', 'tin nhắn', 'màn hình', 'giấy tờ', 'xe hàng', 'đồng hồ', 'mái nhà', 'mùa bão', 'tiền tôn', 'ngập ngừng', 'nhẹ nhàng', 'thong thả'] });
+const TIENG = [['tram', 1, 'Ngón tay anh', -18], ['cham', 3, 'Anh úp điện', -18], ['tram', 4, 'Hải cho Toàn', -18], ['ting', 5, 'Hóa ra đó', -19], ['cham', 7, 'Mấy hôm nữa', -17], ['cham', 8, 'Hường đặt chồng', -17], ['tram', 8, 'Mơ năm nay', -17]];
+const khung = TAP.khung, HET = TAP.HET;

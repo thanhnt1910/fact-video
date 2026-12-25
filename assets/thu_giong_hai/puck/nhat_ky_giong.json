@@ -918,5 +918,13 @@
 "style_var": "C_chuong",
 "thoi_diem": "2026-12-25 16:17:28",
 "du_phong": false
+},
+"c2683001": {
+"nhom": "2683001-2683005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-25 16:22:27",
+"du_phong": false
 }
 }

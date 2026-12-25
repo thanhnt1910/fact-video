@@ -13,7 +13,7 @@ const CANH = [
 [1, 'Mâm cơm đã', (t, u) => banN(t, u, '', longBan(960, 804, 1.5), { z: 1.24, y: 700 })],
 [1, 'Vân ngồi bên', (t, u) => banN(t, u, NB11('van', 1180, t, {}, { lo: .5, mieng: .1, nhin: [0, .3], xoay: 0 }), longBan(720, 804, 1.2), { z: 1.16, y: 650 })],
 [1, 'Nghĩa treo áo', (t, u) => FACE(NHt, 'nha11', t, u, { mieng: -.3, lo: .6, nhin: [-.4, .1], ...NOI(t) })],
-[1, 'Vân mở cái', (t, u) => banN(t, u, NB11('van', 960, t, {}, { lo: .5, mieng: .1, nhin: [0, .8], xoay: 0 }), comNho(960, 800, 1.6), { z: 1.26, y: 650 })],
+[1, 'Vân mở cái', (t, u) => banN(t, u, NB11('van', 960, t, {}, { lo: .5, mieng: .1, nhin: [0, .8], xoay: 0 }), comNho(960, 800, 1.6, 0), { z: 1.26, y: 650 })],
 [1, 'Hộp sạch trơn', (t, u) => hopCom11(t, u, { com: 0, trung: 0 })],
 [1, 'Cô hỏi rất', (t, u) => FACE(VA, 'nha11', t, u, { lo: .4, mieng: 0, nhin: [.1, 0], ...NOI(t, .4) }, { z: 1.54 })],
 // 1b
@@ -71,7 +71,7 @@ const CANH = [
 [6, 'Vậy là bốn', (t, u) => luoi + chu(960, 290, 'Mồng năm hằng tháng', 70, KEM, 700, 'middle') + [7, 8, 9, 10].map((n, i) => lan_(noi(u, i * .12, i * .12 + .12), hop(330 + i * 330, 380, 270, 260, '#143240', 26, 9) + chu(465 + i * 330, 470, 'THÁNG ' + n, 48, KEM, 800, 'middle') + (n < 10 || 1 ? p(`M${405 + i * 330},555l44,44l84,-88`, 'none', '#9be0ac', 20) : ''))).join('')],
 [6, 'Mà chỗ tiền', (t, u) => haiSo(t, 1, 'Đã trả', '6,7 triệu', H(t, 6, 'chưa đủ trả', .3), 'Phí và lãi', 'hơn 7 triệu', '#9be0ac', '#ffb8a6')],
 [6, 'Tiền gốc thì', (t, u) => luoi + chu(960, 300, 'Tiền gốc', 76, KEM, 700, 'middle') + hop(360, 400, 1200, 200, '#143240', 30, 10) + '<rect x="372" y="412" width="1176" height="176" rx="22" fill="#d8553a"/>' + chu(960, 530, 'chưa động tới', 96, '#fff', 800, 'middle')],
-[6, 'Vân gạch chân', (t, u) => saoKe11(t, u, { ngay: '20/9', no: '54.968.000 đ', tt: '2.748.000 đ', z: 1.08, y: 490 }) + g('translate(960,490) rotate(-1.5)', p(`M-60,${318}H${-60 + 610 * noi(u, .1, .5)}`, 'none', '#2f5a9a', 14))],
+[6, 'Vân gạch chân', (t, u) => saoKe11(t, u, { ngay: '20/9', no: '54.968.000 đ', tt: '2.748.000 đ', z: 1.08, y: 490 }) + g('translate(960,490) rotate(-1.5)', p(`M-60,${232}H${-60 + 610 * noi(u, .1, .5)}`, 'none', '#2f5a9a', 14))],
 [6, 'Cô nói em', (t, u) => FACE(VA, 'nha11d', t, u, { lo: .5, mieng: .2, nhin: [0, .3], ...NOI(t) }, { z: 1.52 })],
 [6, 'Hóa ra trả', (t, u) => chu9([['Trả tối thiểu', 1, KEM, 130], ['là nợ được lâu nhất', H(t, 6, 'là nợ được', .3), '#ffb8a6', 130]], 470)],
 // 6
@@ -80,7 +80,7 @@ const CANH = [
 [7, 'Cô lấy ra', (t, u) => banHai(t, u, { lo: 1, mieng: .3, nhin: [.3, .7] }, { lo: .4, mieng: 0, nhin: [-.5, .3] }, { vat: pbNgang(860, 806, 1.7, 2) })],
 [7, 'Ngoài phong bì', (t, u) => banGo('#b98a5c', '#a3764b') + g(`translate(960,560) scale(${1 + .05 * u})`, hop(-520, -290, 1040, 600, '#d9c79c', 10, 10) + hop(-520, -320, 1040, 600, '#f3e3c0', 10, 11) + p('M-512,-312L0,-60L512,-312', 'none', '#b99f6c', 9) + chu(0, 70, 'Để dành', 120, '#2f5a9a', 800, 'middle') + chu(0, 200, 'cho bố nó', 120, '#2f5a9a', 800, 'middle')) + gocToi],
 [7, 'Từ tháng sáu', (t, u) => luoi + [6, 7, 8, 9].map((n, i) => lan_(noi(u, i * .14, i * .14 + .14), hop(330 + i * 330, 330, 270, 260, '#143240', 26, 9) + chu(465 + i * 330, 420, 'THÁNG ' + n, 48, KEM, 800, 'middle') + chu(465 + i * 330, 530, '3 triệu', 66, '#ffd36a', 800, 'middle'))).join('')],
-[7, 'Em định gom', (t, u) => luoi + g('translate(960,760) scale(1.9)', xeCu10(0, 0, 1).replace(/#6f8a8c/g, '#d5604a')) + chu(960, 250, 'xe cho anh đi làm', 84, KEM, 800, 'middle')],
+[7, 'Em định gom', (t, u) => luoi + g('translate(960,860) scale(1.6)', xeCu10(0, 0, 1).replace(/#6f8a8c/g, '#d5604a')) + chu(960, 210, 'xe cho anh đi làm', 84, KEM, 800, 'middle')],
 [7, 'Xe anh đi', (t, u) => FACE(VA, 'nha11d', t, u, { lo: .9, mieng: 0, nhin: [-.2, .2], ...NOI(t) })],
 [7, 'Nghĩa mở ra', (t, u) => banGo('#b98a5c', '#a3764b') + g(`translate(960,${560}) scale(${1 + .04 * u})`, g(`translate(0,${-120 * noi(u, 0, .4)})`, [0, 1, 2, 3, 4].map(i => toTien(-160 + i * 76, -110 - i * 6, -10 + i * 5, i % 2 ? '#6fa3b8' : '#b58f7a', '500.000', 2)).join('')) + PB(0, 120, -2, 'cho bố nó', 2, '#f3e3c0', 2)) + lan_(H(t, 7, 'Mười hai triệu', .3), chuTo('12.000.000 đ', 960, 250, 150, '#ffd36a')) + gocToi],
 [7, 'Anh nhận ra', (t, u) => FACE(NHd, 'nha11d', t, u, { lo: 1.4, mieng: .5, nhin: [0, .8] }, { z: 1.54 })],

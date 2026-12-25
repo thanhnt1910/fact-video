@@ -1,13 +1,13 @@
 // Một chữ cho, tập 4: Câu nói quen. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const SO = (t, u, d = {}, o = {}) => F_(SON, 'phuong12', t, u, d, o), HP = (t, u, d = {}, o = {}) => F_(HR, 'phuong12', t, u, d, o);
-const phong2 = (t, u, d1 = {}, d2 = {}, tren = '', o1 = {}, o2 = {}) => phuong9(t, u, D('son9', 1150, t, { chan: 'an', tayT: [-60, -52], tayP: [54, -52], ...o1 }, { xoay: -.3, nhin: [-.4, .2], ...d1 }, 1.3, 1030), tren + D('hai9r', 540, t, o2, { lo: 1, mieng: .2, xoay: .3, nhin: [.4, .1], ...d2 }, 1.33, 1090));
+const phong2 = (t, u, d1 = {}, d2 = {}, tren = '', o1 = {}, o2 = {}) => phuong9(t, u, D(d1.kinh === 0 ? 'son9k' : 'son9', 1150, t, { chan: 'an', tayT: [-60, -52], tayP: [54, -52], ...o1 }, { xoay: -.3, nhin: [-.4, .2], ...d1 }, 1.3, 1108), tren + D('hai9r', 540, t, o2, { lo: 1, mieng: .2, xoay: .3, nhin: [.4, .1], ...d2 }, 1.33, 1090));
 const comNha = (t, u, dN = {}, dH = {}, dG = {}, dM = {}, oN = {}) => nha12(t, u, NB12('nhan9', 520, t, oN, dN, 1.2) + NB12('hai9', 820, t, {}, dH) + NB12('mo9', 1110, t, {}, dM) + NB12('hg9', 1390, t, {}, dG) + banBep(mamC9), { z: 1.1, y: 640 });
 const CANH = [
 // 1
 [1, 'Mười hai giờ', (t, u) => nha12(t, u, NB12('hai9n', 960, t, { tayP: [36, -76], vat: g('translate(38,-88)', hop(-18, -34, 36, 66, '#bfe6f2', 6, 5)) }, { lo: .8, mieng: .5, nhin: [.2, .7] }) + banBep(''), { dem: 1, z: 1.18, y: 660 }) + sangLen(1000, 740, 420, '#bfe6f2', .35)],
 [1, 'Bài viết đã', (t, u) => baiDang(t, u, { chu_: 0 })],
 [1, 'Dưới ảnh là', (t, u) => baiDang(t, u, { chu_: H(t, 1, 'Ai gặp người', .5), z: 1.06 })],
-[1, 'Chỉ cần bấm', (t, u) => luoi + chuTo('1 lần bấm', 960, 340, 130, '#ffd36a') + lan_(H(t, 1, 'cả làng sẽ', .3), chuTo('cả làng biết', 560, 640, 110, KEM)) + lan_(H(t, 1, 'Mẹ Toàn cũng', .3), chuTo('mẹ Toàn cũng biết', 1330, 640, 100, '#ffb8a6'))],
+[1, 'Chỉ cần bấm', (t, u) => luoi + chuTo('1 lần bấm', 960, 260, 130, '#ffd36a') + lan_(H(t, 1, 'cả làng sẽ', .3), chuTo('cả làng biết', 960, 500, 110, KEM)) + lan_(H(t, 1, 'Mẹ Toàn cũng', .3), chuTo('mẹ Toàn cũng biết', 960, 720, 110, '#ffb8a6'))],
 [1, 'Ngón tay anh', (t, u) => baiDang(t, u, { nut_: 1, z: 1.08 })],
 // 1b
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Hải cho bạn')), 1],
@@ -26,7 +26,7 @@ const CANH = [
 [3, 'Chính cái gật', (t, u) => nha12(t, u, NB12('hai9n', 960, t, { tayP: [36, -76], vat: g('translate(38,-88)', hop(-18, -34, 36, 66, '#bfe6f2', 6, 5)) }, { lo: -.2, mieng: .5, nhin: [.2, .7] }) + banBep(''), { dem: 1, z: 1.24, y: 660 }) + sangLen(1000, 740, 420, '#bfe6f2', .35)],
 [3, 'Nhưng rồi anh', (t, u) => giaTui(t, u)],
 [3, 'Hai triệu một', (t, u) => canTui(t, u, 1)],
-[3, 'Anh úp điện', (t, u) => nha12(t, u, NB12('hai9n', 960, t, {}, { lo: 1.2, mieng: .3, mi: .1, nhin: [0, .6] }) + banBep(dtBan(1090, 802, 1)), { dem: 1, z: 1.18, y: 660 }) + sangN()],
+[3, 'Anh úp điện', (t, u) => nha12(t, u, NB12('hai9n', 960, t, {}, { lo: 1.2, mieng: .3, mi: .1, nhin: [0, .6] }) + banBep(dtNgua(1090, 802, 1)), { dem: 1, z: 1.18, y: 660 }) + sangN()],
 // 3
 [4, 'Sáng hôm sau', (t, u) => phong2(t, u)],
 [4, 'Bác đọc bài', (t, u) => phong2(t, u, { lo: .5, mieng: .2, nhin: [-.1, .7] }, {}, '', { tayT: [-22, -96], tayP: [34, -96], vat: g('translate(4,-108)', hop(-22, -40, 44, 78, '#22313a', 7, 5)) })],

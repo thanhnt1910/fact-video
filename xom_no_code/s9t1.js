@@ -72,7 +72,7 @@ const CANH = [
 // 6
 [7, 'Mồng hai tháng', (t, u) => lichN(t, u, '2', 'THÁNG 4')],
 [7, 'Buổi sáng Hải', (t, u) => canBan(t, u, 0)],
-[7, 'Có tiếng chuông', (t, u) => xuongM(t, u, DIBO('hai9', 960 - 330 * u, t * 1.7, {}, { lo: .9, mieng: -.3, xoay: -.6, nhin: [-.6, .2] }, 1.3, 1020), { o: 1, vat: dtBan_5(170, -212, 1, 1) })],
+[7, 'Có tiếng chuông', (t, u) => xuongM(t, u, DIBO('hai9', 960 - 330 * u, t * 1.7, {}, { lo: .9, mieng: -.3, xoay: -.6, nhin: [-.6, .2] }, 1.3, 1020), { o: 1, vat: dtNgua(170, -212, 1, 1) })],
 [7, 'Là người hỏi', (t, u) => xuongM(t, u, D('hai9', 760, t, nghe9, { lo: .8, mieng: .4 }, 1.35, 1030), { z: 1.16 })],
 [7, 'Buổi trưa anh', (t, u) => man(t, 'toi', giaoDien('12:30', 'Tài khoản điện thoại', '#2f6b9a', chu(0, -110, 'Còn', 44, XAM, 700, 'middle') + tien(-10, '86.000 đ', '#1f7a56', 78) + lan_(H(t, 7, 'Không hết', .3), chu(0, 120, 'vẫn gọi được', 48, '#1f7a56', 800, 'middle'))), { z: 1.1 + .05 * u })],
 [7, 'Buổi chiều anh', (t, u) => { const a = 'Toàn ơi, hôm nay', b = 'Mày ơi, cái khoản hôm trước', k = H(t, 7, 'Toàn ơi hôm', 1), x = H(t, 7, 'Rồi anh xóa', .8), k2 = H(t, 7, 'Mày ơi cái', 1.3), x2 = H(t, 7, 'Lại xóa', .6); return go_(t, u, k2 > 0 ? b.slice(0, Math.round(b.length * k2 * (1 - x2))) : a.slice(0, Math.round(a.length * k * (1 - x)))); }],
@@ -82,7 +82,7 @@ const CANH = [
 // 7
 [8, 'Màn hình hiện', (t, u) => tinT(t, u, [['a', -190, ['Dạo này bác khỏe', 'chưa mày?'], 1]], { gio: '17:43', z: 1.2 }) + lan_(H(t, 8, 'Đã xem', .25), chuTo('Đã xem', 1580, 560, 120, '#ffd36a'))],
 [8, 'Năm phút Mười', (t, u) => luoi + g('translate(960,470)', `<circle r="280" fill="#fdfaf0" stroke="${L}" stroke-width="16"/>` + [...Array(12)].map((_, i) => g(`rotate(${i * 30})`, p('M0,-250V-216', 'none', L, 12))).join('') + g(`rotate(${360 * u})`, p('M0,20V-200', 'none', L, 14)) + g(`rotate(${175 + 30 * u})`, p('M0,16V-130', 'none', L, 20)) + `<circle r="16" fill="${C10.do}"/>`)],
-[8, 'Hường dọn cơm', (t, u) => ban12(t, u, NB12('hai9n', 620, t, {}, { lo: 1.1, mieng: .3, nhin: [.5, .7] }) + NB12('mo9', 960, t) + NB12('hg9', 1300, t, {}, { nhin: [-.6, .3], lo: .7 }), mamC9 + dtBan_5(700, 802, .9))],
+[8, 'Hường dọn cơm', (t, u) => ban12(t, u, NB12('hai9n', 620, t, {}, { lo: 1.1, mieng: .3, nhin: [.5, .7] }) + NB12('mo9', 960, t) + NB12('hg9', 1300, t, {}, { nhin: [-.6, .3], lo: .7 }), mamC9 + dtNgua(700, 802, .9))],
 [8, 'Cô hỏi nó', (t, u) => GD_(t, u, { lo: .9, mieng: .1, ...NOI2(t) })],
 [8, 'Hải nói chắc', (t, u) => HD(t, u, { lo: .9, mieng: .1, nhin: [-.3, .5], ...NOI2(t) })],
 [8, 'Mười một giờ', (t, u) => nha12(t, u, AN9('hai9n', 960, t, { tayP: [60, -90], vat: g('translate(62,-104)', hop(-18, -34, 36, 66, '#bfe6f2', 6, 5)) }, { lo: 1.5, mieng: .4, nhin: [.3, .5] }, 1.4, 1000), { dem: 1, z: 1.24, y: 680 }) + sangLen(1040, 760, 420, '#bfe6f2', .4)],

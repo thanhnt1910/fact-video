@@ -1,55 +1,5 @@
 {
- "xem_truoc": false,
- "thay": [
-  {
-   "tap": "s1t3",
-   "gio": "2026-12-25T18:00:00+07:00",
-   "video_cu": "1229382083088200",
-   "da_xoa_cu": true,
-   "video_id": "2557105118111833",
-   "tieu_de": "42 cuộc gọi đòi nợ trong một buổi trưa, gọi tới người không hề vay | Xóm Nợ – Tập 3",
-   "dung_luong_MB": 46.8,
-   "bia": "đã nhận"
-  },
-  {
-   "tap": "s1t5",
-   "gio": "2026-12-27T18:00:00+07:00",
-   "video_cu": "2074505046578330",
-   "da_xoa_cu": true,
-   "video_id": "30025429263717188",
-   "tieu_de": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5",
-   "dung_luong_MB": 51.8,
-   "bia": "đã nhận"
-  },
-  {
-   "tap": "s1t6",
-   "gio": "2026-12-28T18:00:00+07:00",
-   "video_cu": "1884091496110608",
-   "da_xoa_cu": true,
-   "video_id": "1914958819670449",
-   "tieu_de": "Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)",
-   "dung_luong_MB": 43.7,
-   "bia": "đã nhận"
-  },
-  {
-   "tap": "s2t1",
-   "gio": "2026-12-29T18:00:00+07:00",
-   "video_cu": "1703998874438811",
-   "da_xoa_cu": true,
-   "video_id": "30214950431445719",
-   "tieu_de": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1",
-   "dung_luong_MB": 57.1,
-   "bia": "đã nhận"
-  },
-  {
-   "tap": "s2t2",
-   "gio": "2026-12-30T18:00:00+07:00",
-   "video_cu": "1915111666337507",
-   "da_xoa_cu": true,
-   "video_id": "2319441272786328",
-   "tieu_de": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – Tập 2",
-   "dung_luong_MB": 59.0,
-   "bia": "LỖI: Unsupported post request. Object with ID '2319441272786328' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-  }
- ]
+ "bia": {
+  "s2t2": "đã nhận"
+ }
 }

@@ -27,7 +27,7 @@ const CANH = [
 [3, 'Mẹ cô nói', (t, u) => HIE('nhas14', t, u, { lo: .7, mieng: .1, ...N_(t) })],
 [3, 'Bố con định', (t, u) => haiSo(t, 1, 'Bố định làm', '15 mâm', H(t, 3, 'mới nâng lên', .3), 'Rồi nâng lên', '40 mâm', '#9be0ac', '#ffb8a6')],
 [3, 'Sen nghĩ một', (t, u) => mat('sen14n', 'nhas14', t, u, { lo: .7, mieng: -.9, noi: .25 + .2 * Math.abs(Math.sin(t * 5)), mi: .45 }, { x: 960, z: 1.46, sl: .4 }) + p(`M868,${650 + 60 * ((t * .5) % 1)}q-10,18 0,26q10,-8 0,-26z`, '#cfeaf6', L, 4)],
-[3, 'Mẹ chồng con', (t, u) => chu9([['Vì nhà gái 40', 1, KEM, 100], ['nên nhà trai 60', H(t, 3, 'nên nhà trai', .3), '#ffb8a6', 130]], 440)],
+[3, 'Mẹ chồng con', (t, u) => chu9([['Vì nhà gái 40', 1, KEM, 100], ['nên nhà trai 60', 1, '#ffb8a6', 130]], 440)],
 [3, 'mới phải sáu', (t, u) => baNg5(t, u, { mieng: .2, lo: .8 }, { mieng: 0, lo: .6, nhin: [Math.sin(t) * .5, 0] }, { mieng: .2, lo: .8 })],
 [3, 'Hóa ra hai', (t, u) => luoi + [['Nhà gái', [15, 40], 560], ['Nhà trai', [50, 60], 1360]].map(([a, [b, c], x], i) => { const k = kep(u * 1.5), n = Math.round(tron(b, c, k)); return chu(x, 210, a, 66, KEM, 700, 'middle') + hop(x - 90, 790 - 7 * n, 180, 7 * n, i ? '#ffb8a6' : '#ffd36a', 10, 8) + chuTo(n + ' mâm', x, 755 - 7 * n, 80, KEM); }).join('')],
 // 3
@@ -57,7 +57,7 @@ const CANH = [
 [5, 'Rồi mới nhận', (t, u) => mat('tam14k', 'bat14', t, u, { nhin: [0, .8], mi: .5, lo: .9, mieng: .2 }, { x: 960, z: 1.46, sl: .4 }) + g('translate(960,300) scale(1.72)', p('M-250,0L0,-190L250,0Q0,66 -250,0z', '#efe0b0', L, 8) + p('M-170,-24Q0,24 170,-24M-100,-80Q0,-44 100,-80', 'none', '#c9b47a', 6))],
 [5, 'Là mẹ chồng', (t, u) => SEK('bat14', t, u, { mi: 0, lo: 1.5, mieng: .5 }, { z: 1.55 })],
 [5, 'Ông Lộc nấu', (t, u) => ruaBat(t, u, D('loc14', 700, t, {}, { xoay: .3, nhin: [.5, .1], lo: .7, ...N_(t) }, 1.36, 1035) + D('sen14k', 1160, t, {}, { xoay: -.3, nhin: [-.5, .1], lo: 1.2, mieng: .3 }, 1.28, 1035))],
-[5, 'Đám nào bà', (t, u) => bang9([['Rửa bát, một buổi', '250 nghìn', H(t, 5, 'mỗi buổi hai', .3) || .01], ['Gom mua lại', 'cái lắc 2 chỉ', H(t, 5, 'Bà bảo đang', .3)]], 340)],
+[5, 'Đám nào bà', (t, u) => bang9([['Rửa bát, một buổi', '250 nghìn', 1], ['Gom mua lại', 'cái lắc 2 chỉ', H(t, 5, 'Bà bảo đang', .3)]], 340)],
 [5, 'Bà dặn tôi', (t, u) => LOC('bat14', t, u, { lo: .9, mieng: .1, ...N_(t) })],
 [5, 'Sen đứng nép', (t, u) => ruaBat(t, u, RUA('tam14k', 1360, t, {}, { non: 1 }), { truoc: p('M-100,-100H560Q600,500 540,1200H-100z', '#4f6b80', L, 12) + D('sen14k', 600, t, {}, { xoay: .4, nhin: [.6, .1], lo: 1.4, mieng: .4 }, 1.36, 1080) })],
 [5, 'Hai bàn tay', (t, u) => banTay14(t, u)],

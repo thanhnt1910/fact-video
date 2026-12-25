@@ -97,7 +97,7 @@ Trạng thái: không chờ duyệt kịch bản. Nguồn và mức chắc: xem 
 ### 8. Căn hộ có cây bàng
 > Cũng trong tháng tám, Thành giao hàng tới một khu tập thể cũ. Trên tầng ba, có bà cụ muốn bán nhà để về ở với con gái.
 >
-> Tối ấy anh chở vợ tới xem. Hai phòng nhỏ, tường bong vài chỗ. Nhưng phòng trong có cửa sổ, mở ra là chạm vào cành bàng. Nắng chiều rọi qua lá, in lên nền gạch cũ, lung linh như mặt nước.
+> Anh chở vợ tới xem. Hai phòng nhỏ, tường bong vài chỗ. Nhưng phòng trong có cửa sổ, mở ra là chạm vào cành bàng. Nắng chiều rọi qua lá, in lên nền gạch cũ, lung linh như mặt nước.
 >
 > Bà cụ nói giá, sáu trăm triệu. Cuối năm bà mới dọn, nên đầu tháng mười một đặt cọc cũng được.
 >

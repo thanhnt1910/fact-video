@@ -8,7 +8,7 @@ const demC = (t, u, L_, m = '#ffd36a') => luoi + L_.map(([s, c, k], i) => lan_(k
 const CANH = [
 // 1
 [1, 'Mồng tám tháng', (t, u) => giuong9(t, u, { d: { lo: .8 } })],
-[1, 'Duyên mở điện', (t, u) => nh9(t, u, [[-150, ['Không có giao dịch', 'mới'], 1, '#e8f3ee', DEN, 42]], { gio: '23:00', nen: 'toi', z: 1.14 })],
+[1, 'Duyên mở điện', (t, u) => nh9(t, u, [[-150, ['Không có giao dịch', 'mới'], 1, '#e8f3ee', DEN, 38]], { gio: '23:00', nen: 'toi', z: 1.14 })],
 [1, 'Sáu tháng qua', (t, u) => bang9([['Sáu tháng qua', 'đủ', 1, '#8fd6a8'], ['Mỗi tháng', '4,3 triệu', H(t, 2 - 1, 'bốn triệu ba', .3)], ['Hôm nay', 'chưa thấy', H(t, 1, 'Hôm nay chưa', .3), '#ffb8a6']], 220)],
 [1, 'Thành nằm cạnh', (t, u) => giuong9(t, u, { d: { nhin: [-.5, .2], lo: .8 }, h: { mi: .25, nhin: [.7, .1], noi: .4 * tieng_(t) } })],
 [1, 'Duyên úp điện', (t, u) => mat('duyen', 'dem', t, u, { lo: .7, mieng: 0, noi: .4 * dang(t, 1, 'Không có gì', ''), nhin: [-.5, .1] }, { x: 1000, sl: .3 })],
@@ -20,8 +20,8 @@ const CANH = [
 [2, 'Quý hứa tháng', (t, u) => QN('pho', t, u, { lo: .4, mieng: -.6, noi: .5 * dang(t, 2, 'tháng nào em', 'Sáu tháng đầu') }, { x: 1000 })],
 [2, 'Sáu tháng đầu', (t, u) => luoi + [...Array(6)].map((_, i) => lan_(noi(u, .02 + i * .07, .1 + i * .07), hop(270 + i * 235, 380, 200, 220, '#143240', 24, 8) + chu(370 + i * 235, 460, 'tháng ' + (i + 4), 44, KEM, 700, 'middle') + p(`M${330 + i * 235},530l28,30l54,-62`, 'none', '#8fd6a8', 20))).join('')],
 // 2
-[3, 'Đầu tháng tư', (t, u) => quanTS(t, u, D('thanh', 620, t, { tayT: [-60, -240], tayP: [40, -246], gT: 1, gP: -1, }, { nhin: [0, -.7], mieng: -.3 }, 1.25, 960), { vai: 1 })],
-[3, 'Thành trèo lên', (t, u) => quanTS(t, u, g('translate(700,1000)', p('M-90,0L-50,-420M90,0L50,-420', 'none', L, 26) + p('M-90,0L-50,-420M90,0L50,-420', 'none', '#c98f4c', 14) + [0, 1, 2, 3].map(i => p(`M${-82 + i * 8},${-70 - i * 96}H${82 - i * 8}`, 'none', '#c98f4c', 16)).join('')) + D('thanh', 700, t, { tayT: [-70, -250], tayP: [64, -256 + 8 * Math.sin(t * 4)], gT: 1, gP: -1 }, { nhin: [.2, -.6] }, 1.05, 700), { vai: 1, z: 1.12, x: 800, y: 560 })],
+[3, 'Đầu tháng tư', (t, u) => quanTS(t, u, D('thanh', 620, t, { tayT: [-110, -335], tayP: [96, -338], gT: -1, gP: 1 }, { nhin: [0, -.7], mieng: -.3 }, 1.25, 960), { vai: 1 })],
+[3, 'Thành trèo lên', (t, u) => quanTS(t, u, g('translate(700,1000)', p('M-90,0L-50,-420M90,0L50,-420', 'none', L, 26) + p('M-90,0L-50,-420M90,0L50,-420', 'none', '#c98f4c', 14) + [0, 1, 2, 3].map(i => p(`M${-82 + i * 8},${-70 - i * 96}H${82 - i * 8}`, 'none', '#c98f4c', 16)).join('')) + D('thanh', 700, t, { tayT: [-110, -330], tayP: [100, -334 + 8 * Math.sin(t * 4)], gT: -1, gP: 1 }, { nhin: [.2, -.6] }, 1.05, 700), { vai: 1, z: 1.12, x: 800, y: 560 })],
 [3, 'Mẹ ngồi gấp', (t, u) => trongTS(t, u, D('me9b', 620, t, { chan: 'an', tayT: [-30, -60], tayP: [30, -60 - 14 * Math.abs(Math.sin(t * 3))], gT: 1, gP: -1 }, { nhin: [0, .7], mieng: -.6 }, 1.3, 1040) + hop(420, 770, 440, 34, '#b9803f', 6, 8) + p('M640,804V1000', 'none', L, 24) + hop(690, 716, 110, 54, '#fdfaf0', 4, 6) + hop(480, 740, 80, 30, '#f3d9dc', 4, 5), { z: 1.2, x: 760, y: 660 })],
 [3, 'Tấm biển còn', (t, u) => quanTS(t, u, '', { vai: 1, z: 1.2, y: 420 })],
 [3, 'Quý kéo chị', (t, u) => quanTS(t, u, D('quy', 780, t, { tayP: [92, -90], gP: -1 }, { xoay: .3, mieng: -.8, nhin: [.4, 0] }, 1.35, 1030) + D('duyen', 1040, t, { tayT: [-92, -90], gT: 1 }, { nham: 1, mi: 1, mieng: -.4, lo: .4 }, 1.35, 1030), { vai: 1, y: 600 })],
@@ -38,8 +38,7 @@ const CANH = [
 [4, 'Cốc đầu tiên', (t, u) => banGo('#58a588', '#4a8f75') + cocTS(960, 900, 3.6 + .15 * u) + gocToi],
 [4, 'Cậu mang ra', (t, u) => quanTS(t, u, D('quy', 800, t, { tayP: [104, -130], gP: -1, vat: cocTS(116, -96, .5) }, { xoay: .4, nhin: [.5, 0], mieng: -.8 }, 1.35, 1030) + D('duyen', 1130, t, { tayT: [-40, -80], gT: 1 }, { xoay: -.3, nhin: [-.5, .3], mieng: -.8, lo: .7 }, 1.35, 1030))],
 [4, 'Thành chưa uống', (t, u) => quanTS(t, u, D('thanh', 960, t, { tayP: [40, -150], tayT: [-14, -130], gP: -1, gT: 1, vat: cocTS(14, -112, .5) }, { nhin: [0, .7], lo: .7, mieng: .1 }, 1.5, 1060), { z: 1.2, y: 640 })],
-[4, 'nhai mãi mấy', (t, u) => TN('quants', t, u, { lo: .9, mieng: .15 * Math.sin(t * 7), noi: .16 + .14 * Math.sin(t * 8), nhin: [.6 * Math.sin(t * 1.4), -.3], nham: 0 }, { x: 960, z: 1.46 })],
-[4, 'cái này nuốt', (t, u) => TN('quants', t, u, { lo: 1.2, mieng: .2, noi: .6 * tieng_(t), nhin: [.4, 0], nham: 0 }, { x: 900, z: 1.46 })],
+[4, 'nhai mãi mấy', (t, u) => TN('quants', t, u, { lo: .9, mieng: .15 * Math.sin(t * 7), noi: t > T_(4, 'cái này nuốt') ? .6 * tieng_(t) : .16 + .14 * Math.sin(t * 8), nhin: [.6 * Math.sin(t * 1.4), -.3], nham: 0 }, { x: 960, z: 1.46 })],
 [4, 'Mấy đứa học', (t, u) => baMat(t, u, ['na', 'bong7', 'cna'], (i, x) => ({ mieng: -1, noi: .6 * tieng_(t + i), nham: .5, lo: .5 }), 'quants')],
 [4, 'Hôm ấy bán', (t, u) => demC(t, u, [['200 CỐC', 0, 0], ['200 CỐC', 0, 1], ['', 0, 0]])],
 [4, 'Tối cả nhà', (t, u) => trongTS(t, u, AN9('thanh', 330, t, { tayP: [40, -70 - 20 * Math.sin(t * 2)] }, { mieng: -.5, nhin: [.2, .7] }) + AN9('duyen', 680, t, { tayT: [-40, -70 + 14 * Math.sin(t * 3)] }, { mieng: -.8, nhin: [.2, .7] }) + AN9('me9b', 1120, t, {}, { mieng: -.9 }) + AN9('quy', 1480, t, {}, { mieng: -.9, nhin: [-.4, .5] }) + [...Array(14)].map((_, i) => toTien(740 + (i * 97) % 420, 990 + (i * 37) % 70, -20 + (i * 23) % 40, ['#c9a45c', '#8fae7a', '#c9705c'][i % 3], ['10.000', '20.000', '50.000'][i % 3], .5)).join(''), { dem: 1, z: 1.1 })],
@@ -95,7 +94,7 @@ const CANH = [
 // 8
 [9, 'Cũng trong tháng', (t, u) => duongXe(t, u)],
 [9, 'Trên tầng ba', (t, u) => canHo(t, u, D('bacu', 760, t, { tayP: [90, -120], gP: -1 }, { mieng: -.5, xoay: .2, nhin: [.4, 0] }, 1.25, 1010) + D('thanh', 1240, t, { tayT: [-40, -96], tayP: [40, -96], gT: 1, gP: -1, vat: hop(-60, -150, 120, 90, '#c98f5a', 4, 6) + p('M0,-150V-60', 'none', '#e6ddc0', 10) }, { xoay: -.3, nhin: [-.4, -.2], mieng: -.2 }, 1.3, 1010))],
-[9, 'Tối ấy anh', (t, u) => canHo(t, u, D('thanh', 1130, t, {}, { xoay: -.2, nhin: [-.3, -.4], mieng: -.5 }, 1.25, 1010) + D('duyen', 800, t, {}, { nhin: [.2, -.5], lo: .8, mieng: -.4 }, 1.25, 1010))],
+[9, 'Anh chở vợ', (t, u) => canHo(t, u, D('thanh', 1130, t, {}, { xoay: -.2, nhin: [-.3, -.4], mieng: -.5 }, 1.25, 1010) + D('duyen', 800, t, {}, { nhin: [.2, -.5], lo: .8, mieng: -.4 }, 1.25, 1010))],
 [9, 'Hai phòng nhỏ', (t, u) => canHo(t, u, '', { z: 1.2, x: 1250, y: 520 })],
 [9, 'Nhưng phòng trong', (t, u) => canHo(t, u, '', { z: 1.45, y: 380 })],
 [9, 'Nắng chiều rọi', (t, u) => canHo(t, u, '', { z: 1.35, y: 800 })],

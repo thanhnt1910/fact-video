@@ -1,0 +1,1 @@
+NOW=2.2;tia('#ffeccc','#b87a3a',540,1100,.42);chauM(650,1710,1.5,'#cfe6ee',()=>{mgQ(-110,-230,.95,0,{eye:'open',mouth:'smile',r:-.15});mgQ(90,-230,.95,0,{eye:'wide',mouth:'o',r:.15})});NG('bac',190,1730,1.6,1,'wide','o',{armsFront:1,hf:[150,-250],hb:[90,-200]});pop('BÀ NGÂM CỦI À?',9,0,540,240,140,'#fff',-.03);pop('SUỐT CẢ TUẦN!',9,0,540,400,146,'#ffd23c',-.03);

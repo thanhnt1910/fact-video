@@ -31,3 +31,7 @@ Người viết đã biết sẵn cả câu chuyện nên tự điền phần th
 ## Không cần chờ duyệt kịch bản (chủ kênh yêu cầu 24/12/2026, chỉ áp dụng cho Xóm Nợ)
 - Viết kịch bản xong, tự kiểm theo file này, rồi đọc giọng và dựng video luôn. Không dừng lại hỏi duyệt kịch bản.
 - Vẫn phải làm đủ bước tự kiểm, và khi gửi video thì báo rõ đã sửa gì, chi tiết nào chưa có nguồn chắc.
+
+## Độ dài không cố định (chủ kênh yêu cầu 25/12/2026, chỉ áp dụng cho Xóm Nợ)
+- Không ép mỗi tập 6 phút hay 6–7 phút. Độ dài theo câu chuyện: đủ ý, đủ chi tiết thì dừng; tập cần nhiều cảnh thì để dài hơn. Không độn cho dài, không cắt cho ngắn.
+- Series 6 đã viết xong trước yêu cầu này nên giữ nguyên.

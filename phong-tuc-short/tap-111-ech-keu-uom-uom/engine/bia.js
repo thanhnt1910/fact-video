@@ -1,0 +1,1 @@
+NOW=2.25;AO(.4,{dem:1,trang:0,px:900,rx:440},()=>{});echX(790,1600,1.35,{ma:1});NG('ba',260,1740,1.95,1,'happy','big',{armsFront:1,hf:[110,-170],hb:[60,-150],hold:()=>chumX(40,10,.45,{eye:'vui',mouth:'big'})});nhan('UÔM UÔM',800,1180,1.1,'#ffe169');pop('ẾCH KÊU ẦM ẦM',9,0,540,240,144,'#fff',-.03);pop('BÀ ĐI LẤY CHUM?',9,0,540,396,130,'#ffd23c',-.03);

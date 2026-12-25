@@ -4,7 +4,7 @@ const phongTam = (t, u) => quay(960, 540, 1.03 + .05 * u, R9 + '2200" fill="#9fb
 const tinTrang = (t, u, k1 = 1, k2 = 1, z = 1.16) => tin9(t, u, [['b', -270, ['Anh Đạt ơi, tháng', 'này anh chuyển', 'cho em nhé'], k1, 0, 0, 42], ['b', -40, ['Vẫn 1.500.000 ạ'], k2, '#fff3cf', '#a33c2c', 46]], { gio: '23:04', ten: 'Trang', z });
 const quet = (t, x, o = {}, d = {}) => D('linh', x, t, { tayT: [-10, -130 + 6 * Math.sin(t * 3)], tayP: [56, -84 + 6 * Math.sin(t * 3)], gT: 1, gP: -1, vat: g(`rotate(${6 * Math.sin(t * 3)})`, p('M-34,-196L130,196', 'none', L, 16) + p('M-34,-196L130,196', 'none', '#c79a5b', 8) + p('M104,176L176,214L150,262L82,232z', '#e2b04a', L, 7)), ...o }, { nhin: [.2, .7], ...d }, 1.25, 1040);
 const thoCat = (t, x, dd = {}) => ghe10(x + 190, 1010, 1) + D('khach', x + 190, t, { chan: 'an', tayT: [-40, -30], tayP: [40, -30] }, { nhin: [0, .1] }, 1.05, 985) + D('thocat', x, t, { tayP: [120, -214 + 5 * Math.sin(t * 7)], gP: -1, vat: keoBep(134, -226 + 5 * Math.sin(t * 7), 70, .6) }, { xoay: .4, nhin: [.6, .1], mieng: -.2, ...dd }, 1.3, 1060);
-const DK = (t, u, ten, o = {}) => toGop(t, u, 'ĐĂNG KÝ LỚP CẮT TÓC', [['Học phí', '18.000.000 đ', 1], ['Mỗi tháng', '1.500.000 đ', 1, '#b5402f'], ['Khai giảng', 'giữa tháng 10', 1], ['Học viên', ten, 1, '#1f4f9a']], o);
+const DK = (t, u, ten, o = {}) => toGop(t, u, 'ĐĂNG KÝ LỚP CẮT TÓC', [['Học phí', '18.000.000 đ', 1], ['Mỗi tháng', '1.500.000 đ', 1, '#b5402f'], ['Khai giảng', 'giữa tháng 10', 1], ['Học viên', ten, 1, '#1f4f9a']], { ng: 'Người đóng', ...o });
 const CANH = [
 // 1
 [1, 'Cuối tháng tám', (t, u) => phongTam(t, u)],
@@ -18,7 +18,7 @@ const CANH = [
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Đạt lắp điều')), 1],
 [2, 'Đạt lắp điều', (t, u) => luoi + chanDung('dat', 620, 460, 250, { mieng: -.6, mi: chop(t) }, 'Đạt, lắp điều hòa') + lan_(H(t, 2, 'Linh gội đầu', .3), chanDung('linh', 1300, 460, 250, { mieng: -.6, mi: chop(t + 1) }, 'Linh, gội đầu'))],
 [2, 'Mới cưới nửa', (t, u) => gac(t, u, hai10(t, { mieng: -.2, lo: .4 }, { mieng: -.2, lo: .4 }))],
-[2, 'Mỗi tháng đóng', (t, u) => haiSo(t, 1, 'Năm món', '5 triệu', H(t, 2, 'mà chưa ai', .3), 'mỗi tháng', 'chưa ai cộng', '#ffd36a', '#ffb8a6')],
+[2, 'Mỗi tháng đóng', (t, u) => haiSo(t, 1, 'Năm món, mỗi tháng', '5 triệu', H(t, 2, 'mà chưa ai', .3), 'Tổng cộng', 'chưa ai cộng', '#ffd36a', '#ffb8a6')],
 [2, 'Rồi sang tháng', (t, u) => bayTo(t, u, 7, .92)],
 // 2
 [3, 'Tháng bảy Linh', (t, u) => phoDung(t, 5200, GIO.nang, D('linh', 640, t, { tayP: [60, -40], vat: g('translate(66,-34)', hop(-40, 0, 80, 60, '#5aa79a', 8, 6) + p('M-20,0Q0,-34 20,0', 'none', L, 7)) }, { xoay: .4, nhin: [.7, 0], mieng: -.5 }, 1.25, 1000) + D('dat', 1260, t, { tayT: [-30, -80], tayP: [30, -80] }, { xoay: .3, nhin: [.5, .4], lo: .9, mieng: .3 }, 1.3, 1010), u, 1.06)],
@@ -61,7 +61,7 @@ const CANH = [
 [5, 'Cô bảo em ăn', (t, u) => LI('gacdem', t, u, { lo: .9, mieng: -.6, noi: .4 * tieng_(t), nhin: [-.4, .2] }, { x: 980, z: 1.46, sl: .4 })],
 [5, 'Trong tủ lạnh', (t, u) => '<rect width="1920" height="1080" fill="#22303f"/>' + quay(960, 540, 1.02 + .05 * u, hop(420, -60, 1080, 1300, '#dfe9ec', 40, 14) + hop(480, 0, 960, 1300, '#fff8dc', 20, 8) + `<circle cx="960" cy="60" r="44" fill="#fffbe6" stroke="#e8d79a" stroke-width="6"/>` + p('M484,420H1436M484,860H1436', 'none', '#a9bcc4', 14) + g('translate(720,410) scale(2.2)', hop(-28, -120, 56, 120, '#7fb5c8', 12, 5) + hop(-14, -146, 28, 28, '#4f7f98', 5, 4)) + [1040, 1190].map(x => `<ellipse cx="${x}" cy="796" rx="52" ry="64" fill="#f3e2c4" stroke="${L}" stroke-width="8"/>`).join('')) + sangLen(960, 80, 900, '#fff3c0', .5) + gocToi],
 // 5
-[6, 'Rồi tới đêm', (t, u) => demG(t, u, NG10('linh', 760, t, {}, { xoay: .4, nhin: [.7, -.1], lo: .6, mieng: .1 }, 1.15) + D('dat', 1200, t, { tayP: [50, -186], gP: -1, vat: p('M-70,-196Q0,-170 70,-196L60,-110Q40,-96 34,-150Q0,-146 -34,-150Q-40,-96 -60,-110z', '#8fb6c8', L, 6) }, { xoay: -.3, nhin: [-.5, .3] }, 1.25, 1010), { z: 1.1 })],
+[6, 'Rồi tới đêm', (t, u) => demG(t, u, NG10('linh', 760, t, {}, { xoay: .4, nhin: [.7, -.1], lo: .6, mieng: .1 }, 1.15) + D('dat', 1200, t, { tayP: [46, -128], gP: -1, vat: p('M18,-206Q44,-222 66,-204L72,-92H22z', '#8fb6c8', L, 6) + p('M24,-108H70', 'none', '#e8f1f3', 6) }, { xoay: -.3, nhin: [-.5, .3] }, 1.25, 1010), { z: 1.1 })],
 [6, 'Linh hỏi giọng', (t, u) => LI('gacdem', t, u, { lo: .3, mieng: 0, noi: .4 * dang(t, 6, 'Trang là ai', 'Đạt giật mình'), nhin: [.3, 0], nham: .05 }, { x: 940, z: 1.5, sl: .4 })],
 [6, 'Đạt giật mình', (t, u) => demG(t, u, NG10('linh', 760, t, {}, { xoay: .4, nhin: [.7, -.1], lo: .6, mieng: .1 }, 1.15) + g(`translate(1330,${tron(700, 985, kep(u * 4))})`, p('M-90,-10Q-40,-44 10,-20Q60,-46 96,-6Q20,24 -90,-10z', '#8fb6c8', L, 7)) + D('dat', 1200, t, { tayT: [-50, -120], tayP: [50, -130], gT: 1, gP: -1 }, { lo: 1.3, mieng: .5, nhin: [-.5, .2], xoay: -.3, nham: 0 }, 1.25, 1010), { z: 1.1 })],
 [6, 'Anh nghĩ tới', (t, u) => lopToc(t, u, ghe10(960, 1010, 1.25, 'LINH'), { z: 1.1 }) + '<rect width="1920" height="1080" fill="#fff4d0" opacity=".14"/>'],
@@ -69,7 +69,7 @@ const CANH = [
 [6, 'Linh gật đầu', (t, u) => LI('gacdem', t, u, { lo: .7, mieng: .1, nhin: [.2, .4] }, { x: 960, z: 1.44, sl: .4 })],
 [6, 'Công ty của', (t, u) => luoi + [...Array(11)].map((_, i) => { const a = ['dat', 'tho', 'baytho', 'haitho', 'giaohang', 'thoson', 'tu', 'nvdm', 'thanh', 'phu', 'chuthau'][i]; return chanDung(a, i < 6 ? 260 + i * 280 : 400 + (i - 6) * 280, i < 6 ? 300 : 590, 112, { mi: chop(t + i), mieng: -.4 }); }).join('') + lan_(H(t, 6, 'Không có ai', .3), chuTo('không ai tên Trang', 960, 850, 110, '#ffb8a6'))],
 [6, 'Cô không hỏi', (t, u) => LI('gacdem', t, u, { lo: 1.1, mieng: .3, nhin: [.5, .3] }, { x: 960, z: 1.5, sl: .3 })],
-[6, 'Đêm ấy cô', (t, u) => '<rect width="1920" height="1080" fill="#3a4558"/>' + mayGiat(1330, 1010, 2.6, t) + g('translate(590,840) rotate(-68)', hop(-240, -220, 480, 250, '#e8ead8', 60, 11)) + g('translate(620,760) rotate(74) scale(.86)', dauNV('linh', { mi: Math.max(.05, chop(t)), lo: 1.1, mieng: .3, nhin: [0, -.4] })) + nhan('#7f92b8', .8) + sangLen(1300, 300, 800, '#cfe0f4', .3) + gocToi],
+[6, 'Đêm ấy cô', (t, u) => '<rect width="1920" height="1080" fill="#3a4558"/>' + mayGiat(1330, 1010, 2.6, t) + g('translate(640,880) rotate(-16)', hop(-240, -220, 480, 250, '#e8ead8', 60, 11)) + g('translate(620,760) rotate(74) scale(.86)', dauNV('linh', { mi: Math.max(.05, chop(t)), lo: 1.1, mieng: .3, nhin: [0, -.4] })) + nhan('#7f92b8', .8) + sangLen(1300, 300, 800, '#cfe0f4', .3) + gocToi],
 // 6
 [7, 'Đạt cũng có', (t, u) => DAT('gac', t, u, { lo: .9, mieng: .2, nhin: [.3, .5] }, { x: 940, z: 1.44 })],
 [7, 'Hôm trước anh', (t, u) => bienLai10(t, u, [['Người nộp', 'Linh', 1], ['Số tiền', '747.000 đ', H(t, 7, 'Nộp tiền bảy', .25), '#b5402f'], ['Nội dung', '.........', H(t, 7, 'Không ghi mua', .25)]])],
@@ -107,5 +107,5 @@ const CANH = [
 [9, 'Em ơi mất', (t, u) => chu9([['“Em ơi, mất rồi.”', 1, '#ffb8a6', 190]], 560)],
 ];
 const TAP = taoTap({ so: 3, ten: 'Người tên Trang', tenTap: 'KHÔNG ĐỒNG · TẬP 3', moTen: 'Mới cưới nửa', CANH, ket: ['TẬP 4', 'BẢY TỜ GIẤY'], GHEP2: ['trả góp', 'tủ lạnh', 'máy giặt', 'điều hòa', 'gội đầu', 'tiệm tóc', 'vợ chồng', 'phần trăm', 'xe máy', 'điện thoại', 'đồ nghề', 'dụng cụ', 'cửa hàng', 'đồng nghiệp', 'biên lai', 'học phí', 'khai giảng', 'đăng ký', 'bất ngờ', 'hối hận', 'sinh nhật', 'danh bạ', 'phòng tắm', 'cục nóng', 'tất niên', 'giảm cân', 'máy khoan', 'máy hút'] });
-const TIENG = [['rung', 1, 'Điện thoại của'], ['tram', 1, 'Tên người gửi', -18], ['sot_giay', 3, 'Mỗi tháng bảy', -20], ['sot_giay', 4, 'Đạt điền tên', -20], ['tram', 6, 'Không có ai', -19], ['sot_giay', 7, 'Hôm trước anh', -20], ['tram', 7, 'Vậy là trong', -19], ['tram', 9, 'Linh nghĩ anh', -20], ['rung', 9, 'Rồi một buổi'], ['tram', 9, 'Em ơi mất', -16]];
+const TIENG = [['rung', 1, 'Điện thoại của'], ['tram', 1, 'Tên người gửi', -18], ['sot_giay', 3, 'Mỗi tháng bảy'], ['sot_giay', 4, 'Đạt điền tên'], ['tram', 6, 'Không có ai', -19], ['sot_giay', 7, 'Hôm trước anh'], ['tram', 7, 'Vậy là trong', -19], ['tram', 9, 'Linh nghĩ anh', -20], ['rung', 9, 'Rồi một buổi'], ['tram', 9, 'Em ơi mất', -16]];
 const khung = TAP.khung, HET = TAP.HET;

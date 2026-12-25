@@ -22,8 +22,8 @@ const CANH = [
 [3, 'Mơ sinh thiếu', (t, u) => vien11(t, u, longKinh(1000, 830, 1.25, t) + D('hai9t', 520, t, {}, { lo: 1.5, mieng: .5, xoay: .3, nhin: [.5, .4] }, 1.3, 1030))],
 [3, 'Hải chạy khắp', (t, u) => phoDung(t, 5200 + 700 * u, GIO.mua, DIBO('hai9t', 960, t * 2, {}, { lo: 1.4, mieng: .5, xoay: .3 }, 1.35, 1030), u, 1.06)],
 [3, 'Anh gọi về', (t, u) => vien11(t, u, D('hai9t', 960, t, nghe9, { lo: 1.3, mieng: .3 }, 1.4, 1040))],
-[3, 'Sáng hôm sau', (t, u) => congVien9(t, u, D('nhan9t', 960, t, { tayT: [-30, -90], tayP: [30, -90], vat: goiB9(0, -96) }, { lo: .5, mieng: -.4 }, 1.4, 1030))],
-[3, 'tiền gói trong', (t, u) => banGo('#a9b4b8', '#98a3a7') + g(`translate(960,560) scale(${2.6 + .12 * u})`, goiB9(0, 0)) + gocToi],
+[3, 'Sáng hôm sau', (t, u) => congVien9(t, u, D('nhan9t', 1440, t, { tayT: [-30, -90], tayP: [30, -90], vat: goiB9(0, -96) }, { lo: .5, mieng: -.4 }, 1.4, 1030))],
+[3, 'tiền gói trong', (t, u) => banGo('#a9b4b8', '#98a3a7') + g(`translate(960,560) scale(${5 + .2 * u})`, goiB9(0, 0)) + gocToi],
 [3, 'Anh hỏi chị', (t, u) => baMat(t, u, ['hai9t', 'nhan9t'], i => i ? { lo: .1, mieng: -.7, ...(t > T_(3, 'Chị bảo chị') ? NOI2(t) : {}) } : { lo: 1.1, mieng: .2, ...(t < T_(3, 'Chị bảo chị') ? NOI2(t) : {}) }, 'pho')],
 [3, 'Anh hứa ra', (t, u) => F_(m9('hai9t', { nham: .06 }), 'pho', t, u, { lo: .8, mieng: -.3, khoc: .3, ...NOI2(t) })],
 [3, 'Ra Tết con', baThang(t => [['Ra Tết', 'con ốm', 1], ['Mùa hè', 'thuê xưởng', H(t, 3, 'Hè thuê xưởng', .2)], ['Năm sau', 'mua cưa', H(t, 3, 'Năm sau mua', .2)]])],
@@ -61,7 +61,6 @@ const CANH = [
 [6, 'Bác hàng xóm', (t, u) => chuongBo(t, u, D('bh9', 1560, t, { tayT: [-60, -110], gT: 1 }, { lo: .3, mieng: 0, xoay: -.4, nhin: [-.6, 0], ...NOI2(t) }, 1.25, 1000) + p('M1330,1040V700M1500,1040V700M1680,1040V700M1850,1040V700M1290,780H2000M1290,900H2000', 'none', L, 26) + p('M1330,1040V700M1500,1040V700M1680,1040V700M1850,1040V700M1290,780H2000M1290,900H2000', 'none', '#b98a5c', 14) + D('hai9', 560, t, {}, { lo: 1.2, mieng: .3, xoay: .4, nhin: [.6, 0] }, 1.33, 1030), { z: 1.04 })],
 [6, 'Bán vội lúc', (t, u) => demBo(t, u)],
 [6, 'vừa đúng mười', (t, u) => luoi + g('translate(560,700)', conBo(0, 0, 1.2)) + p('M960,560H1080M1040,515L1088,560L1040,605', 'none', KEM, 14) + chuTo('15 triệu', 1420, 590, 150, '#ffd36a')],
-[6, 'Khóc suốt', (t, u) => F_(m9('nhan9t', { nham: .06 }), 'nha11d', t, u, { lo: 1.4, mieng: .8, khoc: 1, mi: .4 })],
 [6, 'Chị có sẵn', (t, u) => chu9([['"Chị có sẵn."', 1, KEM, 170], ['chín năm trước', H(t, 6, 'Chín năm trước', .3), '#ffd36a', 90]], 470)],
 // 6
 [7, 'Hải ngồi xuống', (t, u) => que9(t, u, ngoiBac(t, { lo: 1.4, mieng: .3, nhin: [.4, .2], ...NOI2(t) }, { lo: .8, mieng: 0 }), { z: 1.24, y: 700 })],

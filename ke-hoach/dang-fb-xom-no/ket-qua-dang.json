@@ -26,16 +26,17 @@
    "scheduled_publish_time": "2026-12-26T11:00:00+0000",
    "length": 381.25,
    "status": {
-    "video_status": "processing",
-    "processing_progress": 0,
+    "video_status": "ready",
     "uploading_phase": {
      "status": "complete"
     },
     "processing_phase": {
-     "status": "in_progress"
+     "status": "complete"
     },
     "publishing_phase": {
-     "status": "not_started"
+     "status": "complete",
+     "publish_status": "scheduled",
+     "publish_time": "2026-12-26T11:00:00+0000"
     }
    }
   },
@@ -140,6 +141,11 @@
    "id": "1446876605168526_122125246011530019",
    "mo_dau": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5\n#XomNo #FM93MHz",
    "gio": "2026-12-27T18:00:00+07:00"
+  },
+  {
+   "id": "1446876605168526_122125369509530019",
+   "mo_dau": "Lấy 75 triệu tiền cưới trả nợ, 2 ngày sau họ đòi thêm 35 triệu | Xóm Nợ – Tập 4\n",
+   "gio": "2026-12-26T18:00:00+07:00"
   },
   {
    "id": "1446876605168526_122125244607530019",

@@ -103,7 +103,7 @@ const CANH = [
 [8, 'Bà nhìn ra', (t, u) => duong14(t, u, '')],
 [8, 'chỗ mấy cái', (t, u) => san14(t, u, '', { loc: 2, y: 860, z: 1.35 })],
 [8, 'Cháu thử nghĩ', (t, u) => TAM('san14', t, u, { mieng: -.4, nhin: [-.2, 0], ...N_(t) })],
-[8, 'Hôm ấy mà', (t, u) => duong14(t, u, [['muoi14t', 460], ['nga14e', 760], ['chithom', 1060], ['lua', 1360]].map(([a, x], i) => D(a, x, t, { tayT: [-60, -215], gT: -1 }, { mieng: -.6 }, 1.14, 1035) + o14(x - 64, 690, 1.1, ['#4f7fae', '#c8505a', '#e8b23a', '#5f8f6a'][i])).join(''), { mua: 1 })],
+[8, 'Hôm ấy mà', (t, u) => duong14(t, u, [['muoi14t', 460], ['nga14e', 760], ['chithom', 1060], ['lua', 1360]].map(([a, x], i) => D(a, x, t, { tayT: [-60, -190], gT: -1 }, { mieng: -.6 }, 1.14, 1035) + o14(x - 64, 740, 1.1, ['#4f7fae', '#c8505a', '#e8b23a', '#5f8f6a'][i])).join(''), { mua: 1 })],
 [8, 'Bà lại cầm', (t, u) => viTrung(t, u)],
 [8, 'Bấy nhiêu người', (t, u) => mam6(t, u, { mieng: -1 })],
 ];

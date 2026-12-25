@@ -1,1 +1,10 @@
-{"kiem_lich":  true}
+{
+ "xem_truoc": false,
+ "thay": [
+  {"tap": "s1t3", "duyet": true},
+  {"tap": "s1t5", "duyet": true},
+  {"tap": "s1t6", "duyet": true},
+  {"tap": "s2t1", "duyet": true},
+  {"tap": "s2t2", "duyet": true}
+ ]
+}

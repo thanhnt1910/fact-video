@@ -17,14 +17,14 @@ const NV = {
   letan: { kieu: 'me', da: '#e4b68e', da2: '#b58262', toc: '#241a18', bong: '#4d3a34', moi: '#c0504a', ao: '#7c3f4c', ao2: '#5a2b37', quan: '#2b2430', nu: 1, be: .72, tayDai: 1 },
 };
 function dauNV(ai, { nhin = [0, .1], mi = .2, lo = 0, mieng = 0, noi: mm = 0, gio = 0, xoay = 0, mu = '', mohoi = 0, doi = 0 } = {}) {
-  const c = NV[ai], id = 'e' + (_id++), mo = 1 - kep(mi), X = xoay * 26, nu = c.nu;
+  const c = NV[ai], id = 'e' + (_id++), mo = 1 - kep(mi), X = xoay * 26, nu = c.nu || c.tre;
   const mat = nu ? 'M-128,-250 C-134,-165 -126,-104 -96,-54 C-68,-12 -34,16 0,18 C34,16 68,-12 96,-54 C126,-104 134,-165 128,-250 C124,-345 -124,-345 -128,-250Z'
     : 'M-134,-250 C-140,-160 -133,-98 -104,-50 C-80,-12 -42,24 0,26 C42,24 80,-12 104,-50 C133,-98 140,-160 134,-250 C130,-345 -130,-345 -134,-250Z';
   const mot = (x, i) => {
-    const h = (nu ? 40 : 34) * mo, [a, b] = nhin;
+    const h = (c.tre ? 46 : nu ? 40 : 34) * mo, [a, b] = nhin;
     if (mo < .14) return p(`M${x - 34},-152 Q${x},${doi ? -172 : -138} ${x + 34},-152`, 'none', L, 8);
     return `<clipPath id="${id}${i}"><path d="M${x - 35},-153 Q${x},${-153 - h} ${x + 35},-153 Q${x},${-153 + h * .75} ${x - 35},-153Z"/></clipPath><g clip-path="url(#${id}${i})"><rect x="${x - 40}" y="-205" width="80" height="90" fill="#efe6d6"/><circle cx="${x + a * 13}" cy="${-156 + b * 9}" r="${nu ? 18 : 17}" fill="${c.moMat && i ? '#8b9ca2' : '#2a1a14'}"/><circle cx="${x + a * 13 - 5}" cy="${-162 + b * 9}" r="5" fill="#fff" opacity=".88"/></g>`
-      + p(`M${x - 38},-151 Q${x},${-155 - h} ${x + 38},-151`, 'none', L, nu ? 9 : 8) + (nu && c.nep !== 2 ? p(i ? `M${x + 36},-153 l13,-9` : `M${x - 36},-153 l-13,-9`, 'none', L, 7) : '');
+      + p(`M${x - 38},-151 Q${x},${-155 - h} ${x + 38},-151`, 'none', L, nu ? 9 : 8) + (nu && !c.tre && c.nep !== 2 ? p(i ? `M${x + 36},-153 l13,-9` : `M${x - 36},-153 l-13,-9`, 'none', L, 7) : '');
   };
   const may = (x, d) => p(`M${x - 38 * d},${-200 + 7 * lo} Q${x - 4 * d},${-215 - 2 * lo} ${x + 36 * d},${-197 - 17 * lo}`, 'none', c.nep && !nu ? '#5b5f60' : c.toc == '#a7a9a6' ? '#7d7f7c' : c.toc, nu ? 9 : 14);
   let sau = '', truoc = '';

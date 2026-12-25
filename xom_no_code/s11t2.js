@@ -36,7 +36,7 @@ const CANH = [
 // 3
 [4, 'Còn một thứ', (t, u) => hopVang(t, u, { kieng: 0, lac: 0, chuT: 'Vàng', k: H(t, 4, 'Vàng', .3) })],
 [4, 'Nhà gái gọi', (t, u) => HIE('nhas14', t, u, { mieng: -.3, ...N_(t) })],
-[4, 'để bên này', (t, u) => nhaS(t, u, D('hien14', 960, t, { tayP: [70, -232], gP: 1, vat: '' }, { mieng: -.3, xoay: .1, ...N_(t) }, 1.36, 1035))],
+[4, 'để bên này', (t, u) => nhaS(t, u, D('hien14', 960, t, nghe9, { mieng: -.3, xoay: .1, ...N_(t) }, 1.36, 1035))],
 [4, 'Bà Tâm đáp', (t, u) => TAM('nha14', t, u, { mieng: -.2, lo: .3, ...N_(t) })],
 [4, 'Đặt máy xuống', (t, u) => nha14(t, u, NGOIT('tam14', 960, t, {}, { lo: 1.1, mieng: .4, nhin: [0, .6] }, 1.4, 1010), { son: 1, cu: 0 })],
 [4, 'Nhà bà không', (t, u) => hopVang(t, u, { kieng: 0, lac: 0 })],

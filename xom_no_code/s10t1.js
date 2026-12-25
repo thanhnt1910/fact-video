@@ -19,7 +19,7 @@ const CANH = [
 [2, 'Vợ ông bà', (t, u) => bepT(t, u, D('man13', 760, t, { tayT: [-110, -120], gT: -1 }, { mieng: -.6, lo: 0 }, 1.3, 1030), { phan: 0 })],
 [2, 'Con trai lớn', (t, u) => NAM('nhaT', t, u, { mieng: -.4, lo: .1 })],
 [2, 'Họ vay tiền', (t, u) => sanBay(t, u, D('nam13k', 760, t, {}, { mieng: -.3, xoay: .3, nhin: [.5, -.2] }, 1.3, 1030) + vali13(930, 1030, 1))],
-[2, 'Và chuyện bắt', (t, u) => tuongPhan(t, u, [['35 × 36', H(t, 2, 'phép nhân', 1.2) + .01, 600, 260]])],
+[2, 'Và chuyện bắt', (t, u) => tuongPhan(t, u, [['35 × 36', .3 + H(t, 2, 'Và chuyện bắt', 1.6), 600, 260]])],
 // 2
 [3, 'Hồi ấy là', (t, u) => lichN(t, u, '3 giờ', 'THÁNG 2', '').replace('font-size="400"', 'font-size="200"')],
 [3, 'Nam làm ở', (t, u) => xuongDa(t, u, DAC('nam13b', 520 + 620 * u, t))],

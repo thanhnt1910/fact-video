@@ -1,10 +1,1 @@
-{
- "xem_truoc": false,
- "hen": [
-  {"tap": "s1t4", "gio": "2026-12-26T18:00:00+07:00", "duyet": true},
-  {"tap": "s1t5", "gio": "2026-12-27T18:00:00+07:00", "duyet": true},
-  {"tap": "s1t6", "gio": "2026-12-28T18:00:00+07:00", "duyet": true},
-  {"tap": "s2t1", "gio": "2026-12-29T18:00:00+07:00", "duyet": true},
-  {"tap": "s2t2", "gio": "2026-12-30T18:00:00+07:00", "duyet": true}
- ]
-}
+{"kiem_lich": true}

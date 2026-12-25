@@ -53,7 +53,7 @@ Trạng thái: viết sẵn ngày 25/12/2026, chưa đọc giọng, chưa dựng
 >
 > Vân gật đầu, chia tiếp. Rồi cô lại rút ra ba triệu, cất riêng vào ngăn trên cùng của tủ quần áo. Cô khóa lại, cười một mình.
 >
-> Nghĩa nhìn thấy, mà không hỏi. Anh đang có chuyện giấu vợ, nên không dám hỏi vợ giấu chuyện gì.
+> Nghĩa nhìn thấy, mà không hỏi. Anh đang có chuyện giấu vợ, nên không dám hỏi vợ.
 
 ### 5. Buổi đi chơi
 > Giữa tháng tám, một buổi trưa, Nghĩa ngồi ở cái ghế đá quen, gần hồ nước. Anh mở hộp cơm. Vẫn có miếng trứng cuộn.

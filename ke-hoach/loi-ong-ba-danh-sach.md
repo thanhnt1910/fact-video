@@ -84,9 +84,31 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 71. Đánh lư đồng bằng khế (tập 98)
 72. Luộc gà không nứt da (tập 99)
 73. Thả bánh chưng xuống giếng (tập 100)
+74. Mài dao vào trôn bát (tập 101, đã có kịch bản, chưa thu giọng)
+75. Thái hành cay mắt (tập 102, đã có kịch bản, chưa thu giọng)
+76. Rán mỡ cho bát nước (tập 103, đã có kịch bản, chưa thu giọng)
+77. Gọt khoai sọ ngứa tay (tập 104, đã có kịch bản, chưa thu giọng)
+78. Ngâm ốc nước gạo (tập 105, đã có kịch bản, chưa thu giọng)
+79. Lạc rang chưa giòn (tập 106, đã có kịch bản, chưa thu giọng)
+80. Nấc cụt (tập 107, đã có kịch bản, chưa thu giọng)
+81. Đồng bạc đen sì (tập 108, đã có kịch bản, chưa thu giọng)
+82. Cơn đằng đông (tập 109, đã có kịch bản, chưa thu giọng)
+83. Ráng mỡ gà (tập 110, đã có kịch bản, chưa thu giọng)
+84. Ếch kêu uôm uôm (tập 111, đã có kịch bản, chưa thu giọng)
+85. Ngày tháng mười chưa cười đã tối (tập 112, đã có kịch bản, chưa thu giọng)
+86. Vặt lá đào trước Tết (tập 113, đã có kịch bản, chưa thu giọng)
+87. Bát thịt đông (tập 114, đã có kịch bản, chưa thu giọng)
+88. Riềng lót nồi cá kho (tập 115, đã có kịch bản, chưa thu giọng)
+89. Bánh chưng xanh từ trong ra (tập 116, đã có kịch bản, chưa thu giọng)
+90. Mứt bí ngâm nước vôi (tập 117, đã có kịch bản, chưa thu giọng)
+91. Măng khô ngâm cả tuần (tập 118, đã có kịch bản, chưa thu giọng)
+92. Rán cá không dính chảo (tập 119, đã có kịch bản, chưa thu giọng)
+93. Bọt nồi nước xương (tập 120, đã có kịch bản, chưa thu giọng)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
 Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua cổng A. Chủ kênh chọn thứ tự; không chọn thì mình tự chọn tập kế theo nguyên tắc ít trùng nhóm với tập vừa làm. Mục đã trùng với tập đã làm thì bỏ khỏi danh sách khi kiểm `phong-tuc-short/`.
 
 Loạt 64 đến 73 là kinh nghiệm ông bà, chủ kênh duyệt 12:38 ngày 23/12/2026. Để dành, chưa duyệt: 10 chủ đề phong tục (đốt vía, thôi nôi, mời cơm, phần cỗ, cắt tóc đầu tháng, nhuộm răng, trả nợ trước Tết, cúng giao thừa ngoài sân, mùng một Tết cha, bao lì xì). Chủ kênh thấy phong thủy, tuổi mệnh chưa hợp, tạm không làm.
+
+Loạt 74 đến 93 (tập 101 đến 120): chủ kênh yêu cầu viết kịch bản 14:03 ngày 25/12/2026 trong lúc Gemini hết hạn mức; chủ đề do Claude chọn, chờ chủ kênh xem. Loại vì nguồn yếu: canh mỡ không bốc khói, chân chạn kê bát nước, thử nước mắm bằng hạt cơm, ngô treo gác bếp, khoai lang để héo mới ngọt.

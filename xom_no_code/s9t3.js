@@ -20,7 +20,7 @@ const CANH = [
 // 2
 [3, 'Hôm ấy là', (t, u) => HR3(t, u, { lo: 1, mieng: .3, nhin: [.3, .2] })],
 [3, 'Hóa ra năm', (t, u) => hopLop(t, u, { dau_: () => ({ lo: 1, mieng: .3 }) })],
-[3, 'Họ bắt đầu', (t, u) => bang9([['Người thứ nhất', '30 triệu', H(t, 3, 'Ba mươi hai', .2)], ['Người thứ hai', '25 triệu', H(t, 3, 'hai mươi lăm', .2)], ['Người thứ ba', '20 triệu', H(t, 3, 'hai mươi mười', .2)], ['Người thứ tư', '12 triệu', H(t, 3, 'mười hai tám', .2)], ['Cô lớp phó', '8 triệu', H(t, 3, 'tám Tất cả', .2)]], 160)],
+[3, 'Họ bắt đầu', (t, u) => luoi + chu(960, 110, 'Ai cho vay bao nhiêu?', 64, CAT, 800, 'middle') + g('translate(192,24) scale(.8)', bang9([['Người thứ nhất', '30 triệu', H(t, 3, 'Ba mươi hai', .2)], ['Người thứ hai', '25 triệu', H(t, 3, 'hai mươi lăm', .2)], ['Người thứ ba', '20 triệu', H(t, 3, 'hai mươi mười', .2)], ['Người thứ tư', '12 triệu', H(t, 3, 'mười hai tám', .2)], ['Cô lớp phó', '8 triệu', H(t, 3, 'tám Tất cả', .2)]], 160).replace(luoi, ''))],
 [3, 'Tất cả là', (t, u) => chu9([['Năm người: 95 triệu', 1, KEM, 100], ['Thêm Hải: 40 triệu', H(t, 3, 'Thêm bốn mươi', .3), KEM, 100], ['= 135 triệu', H(t, 3, 'là một trăm', .3), '#ffb8a6', 170]], 330)],
 [3, 'Cô lớp phó', (t, u) => LF(t, u, { lo: .7, mieng: .1, nhin: [.2, 0], ...NOI2(t) })],
 [3, 'Mẹ tôi mổ tim', (t, u) => luoi + [['Mẹ mổ tim', 520, 360, 'Mẹ tôi mổ tim'], ['Mẹ mổ khớp', 1400, 360, 'Mẹ tôi mổ khớp'], ['Con nằm viện', 520, 660, 'Con tôi nằm'], ['Mẹ mổ mắt', 1400, 660, 'Mẹ tôi mổ mắt']].map(([a, x, y, c]) => lan_(H(t, 3, c, .25), hop(x - 330, y - 110, 660, 190, '#fdfaf0', 40, 10) + p(`M${x - 40},${y + 76}L${x - 80},${y + 140}L${x + 30},${y + 76}z`, '#fdfaf0', 'none', 0) + chu(x, y + 16, a, 84, DEN, 800, 'middle'))).join('')],

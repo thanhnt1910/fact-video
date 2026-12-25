@@ -1,0 +1,11 @@
+{
+ "chung": "Native Vietnamese male storyteller, Northern (Hanoi) accent, host of a late-night radio show, telling an intimate real-life drama. Act the story, do not read it: warm, human, emotionally involved, natural rises and falls in pitch, pace and intensity. Same narrator, same distance to the microphone, same overall loudness throughout. Voice clear and strong enough for a phone speaker, every syllable and tone finished, never whispered, never a news-reader, never theatrical shouting. Moderate storytelling pace, around 3.4 syllables per second, with real pauses only where they carry feeling. Read the whole text exactly once, from the first sentence to the last, then stop.",
+ "1b.": "Continue seamlessly from the previous scene: the same low, grave, quiet-hearted narrator, low pitch, unhurried. NOT a greeting, a slogan or an announcement; no brightness, no presenter tone. The last sentence quiet, with a hint of irony. Read the text exactly once; do not repeat any sentence.",
+ "1.": "Festive, then a cold turn; the last line quiet and grave. Read the text exactly once; do not repeat any sentence.",
+ "2.": "Wry repetition of the sales line, each time a little heavier. Read the text exactly once; do not repeat any sentence.",
+ "3.": "A sister's reluctance, a promise; the last short sentence ominous. Read the text exactly once; do not repeat any sentence.",
+ "4.": "Mother and daughter at night, tender, practical wisdom. Read the text exactly once; do not repeat any sentence.",
+ "5.": "Rain, cold, ceremony; the bride's whisper sincere; unease at the end. Read the text exactly once; do not repeat any sentence.",
+ "6.": "Slow dread, counting; aching loneliness in the last lines. Read the text exactly once; do not repeat any sentence.",
+ "7.": "Kindness of the bride in the rain; hidden shame of the mother; last lines flat and tired. Read the text exactly once; do not repeat any sentence."
+}

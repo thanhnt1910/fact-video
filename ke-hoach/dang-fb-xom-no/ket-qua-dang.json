@@ -1,156 +1,55 @@
 {
- "video": {
-  "s1t3": {
-   "id": "1229382083088200",
-   "published": false,
-   "scheduled_publish_time": "2026-12-25T11:00:00+0000",
-   "length": 370.291,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-25T11:00:00+0000"
-    }
-   }
-  },
-  "s1t4": {
-   "id": "1924859898686567",
-   "published": false,
-   "scheduled_publish_time": "2026-12-26T11:00:00+0000",
-   "length": 381.25,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-26T11:00:00+0000"
-    }
-   }
-  },
-  "s1t5": {
-   "id": "2074505046578330",
-   "published": false,
-   "scheduled_publish_time": "2026-12-27T11:00:00+0000",
-   "length": 373.583,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-27T11:00:00+0000"
-    }
-   }
-  },
-  "s1t6": {
-   "id": "1884091496110608",
-   "published": false,
-   "scheduled_publish_time": "2026-12-28T11:00:00+0000",
-   "length": 394.875,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-28T11:00:00+0000"
-    }
-   }
-  },
-  "s2t1": {
-   "id": "1703998874438811",
-   "published": false,
-   "scheduled_publish_time": "2026-12-29T11:00:00+0000",
-   "length": 394.791,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-29T11:00:00+0000"
-    }
-   }
-  },
-  "s2t2": {
-   "id": "1915111666337507",
-   "published": false,
-   "scheduled_publish_time": "2026-12-30T11:00:00+0000",
-   "length": 444.833,
-   "status": {
-    "video_status": "ready",
-    "uploading_phase": {
-     "status": "complete"
-    },
-    "processing_phase": {
-     "status": "complete"
-    },
-    "publishing_phase": {
-     "status": "complete",
-     "publish_status": "scheduled",
-     "publish_time": "2026-12-30T11:00:00+0000"
-    }
-   }
-  }
- },
- "dang_hen": [
+ "xem_truoc": false,
+ "thay": [
   {
-   "id": "1446876605168526_122125246467530019",
-   "mo_dau": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – ",
-   "gio": "2026-12-30T18:00:00+07:00"
+   "tap": "s1t3",
+   "gio": "2026-12-25T18:00:00+07:00",
+   "video_cu": "1229382083088200",
+   "da_xoa_cu": true,
+   "video_id": "2557105118111833",
+   "tieu_de": "42 cuộc gọi đòi nợ trong một buổi trưa, gọi tới người không hề vay | Xóm Nợ – Tập 3",
+   "dung_luong_MB": 46.8,
+   "bia": "đã nhận"
   },
   {
-   "id": "1446876605168526_122125246317530019",
-   "mo_dau": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1\n#Xom",
-   "gio": "2026-12-29T18:00:00+07:00"
+   "tap": "s1t5",
+   "gio": "2026-12-27T18:00:00+07:00",
+   "video_cu": "2074505046578330",
+   "da_xoa_cu": true,
+   "video_id": "30025429263717188",
+   "tieu_de": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5",
+   "dung_luong_MB": 51.8,
+   "bia": "đã nhận"
   },
   {
-   "id": "1446876605168526_122125246149530019",
-   "mo_dau": "Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)\n#XomNo #FM9",
-   "gio": "2026-12-28T18:00:00+07:00"
+   "tap": "s1t6",
+   "gio": "2026-12-28T18:00:00+07:00",
+   "video_cu": "1884091496110608",
+   "da_xoa_cu": true,
+   "video_id": "1914958819670449",
+   "tieu_de": "Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)",
+   "dung_luong_MB": 43.7,
+   "bia": "đã nhận"
   },
   {
-   "id": "1446876605168526_122125246011530019",
-   "mo_dau": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5\n#XomNo #FM93MHz",
-   "gio": "2026-12-27T18:00:00+07:00"
+   "tap": "s2t1",
+   "gio": "2026-12-29T18:00:00+07:00",
+   "video_cu": "1703998874438811",
+   "da_xoa_cu": true,
+   "video_id": "30214950431445719",
+   "tieu_de": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1",
+   "dung_luong_MB": 57.1,
+   "bia": "đã nhận"
   },
   {
-   "id": "1446876605168526_122125369509530019",
-   "mo_dau": "Lấy 75 triệu tiền cưới trả nợ, 2 ngày sau họ đòi thêm 35 triệu | Xóm Nợ – Tập 4\n",
-   "gio": "2026-12-26T18:00:00+07:00"
-  },
-  {
-   "id": "1446876605168526_122125244607530019",
-   "mo_dau": "42 cuộc gọi đòi nợ trong một buổi trưa, gọi tới người không hề vay | Xóm Nợ – Tậ",
-   "gio": "2026-12-25T18:00:00+07:00"
+   "tap": "s2t2",
+   "gio": "2026-12-30T18:00:00+07:00",
+   "video_cu": "1915111666337507",
+   "da_xoa_cu": true,
+   "video_id": "2319441272786328",
+   "tieu_de": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – Tập 2",
+   "dung_luong_MB": 59.0,
+   "bia": "LỖI: Unsupported post request. Object with ID '2319441272786328' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
   }
  ]
 }

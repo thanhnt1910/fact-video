@@ -27,7 +27,7 @@ const CANH = [
 [3, 'Dắt xe lên', (t, u) => luoi + xeTrenBan(t, 880, 880, 1.25, em(H(t, 3, 'cả chiếc xe', 1.4))) + D('tho', 1420, t, { tayT: [-110, -110], gT: 1 }, { xoay: -.4, nhin: [-.6, .3], lo: 0 }, 1.25, 900)],
 [3, 'Khoa thấy một', (t, u) => mat('khoa', 'tiemxe', t, u, { lo: .1, mieng: -.2, nhin: [.5, .1] }, { x: 1300, z: 1.24 })],
 [3, 'Mười lăm triệu', (t, u) => luoi + chuTo('15 triệu', 960, 330, 200, '#ffd36a') + lan_(H(t, 3, 'mới dành được', .3), hop(360, 520, 1200, 90, '#1c2f3b', 20, 8) + hop(360, 520, 1200 / 3 * em(H(t, 3, 'mới dành được', 1)), 90, '#2fa36b', 20, 8) + chu(560, 700, 'Khoa có 5 triệu', 56, '#8fd6a8', 800, 'middle'))],
-[3, 'Lương anh trừ', (t, u) => luoi + [...Array(10)].map((_, i) => lan_(H(t, 3, 'mỗi tháng để', .3), g(`translate(${420 + (i % 5) * 270},${330 + Math.floor(i / 5) * 230})`, hop(-105, -90, 210, 180, '#f4ead6', 12, 7) + hop(-105, -90, 210, 50, '#c2503f', 12, 7) + chu(0, 40, '+1 triệu', 44, DEN, 800, 'middle')))).join('') + lan_(H(t, 3, 'còn mười tháng', .3), chu(960, 790, 'còn 10 tháng nữa', 76, '#ffd36a', 800, 'middle'))],
+[3, 'Lương anh trừ', (t, u) => luoi + [...Array(10)].map((_, i) => lan_(noi(t, 90 + i * .25, 90.3 + i * .25), g(`translate(${420 + (i % 5) * 270},${330 + Math.floor(i / 5) * 230})`, hop(-105, -90, 210, 180, '#f4ead6', 12, 7) + hop(-105, -90, 210, 50, '#c2503f', 12, 7) + chu(0, 40, '+1 triệu', 44, DEN, 800, 'middle')))).join('') + lan_(H(t, 3, 'còn mười tháng', .3), chu(960, 790, 'còn 10 tháng nữa', 76, '#ffd36a', 800, 'middle'))],
 // 3. Không có ai lừa
 [4, 'Bàn bên cạnh', (t, u) => tiemDT(t, u, oBan('khoa', 700, t) + oBan('tien', 1280, t, { nhin: [-.4, 0], lo: -.1, mieng: -.8 }))],
 [4, 'Dạo ấy Tiến', (t, u) => tiemDT(t, u, oBan('khoa', 640, t, { nhin: [.6, 0] }) + oBan('tien', 1280, t, { nhin: [0, 0], lo: -.2, mieng: -1 }), { truoc: [0, 1, 2, 3].map(i => lan_(noi(u, .1 + i * .1, .2 + i * .1), g(`translate(${820 + i * 90},786) scale(1.1)`, p('M-26,-86L-18,0H18L26,-86z', ['#d9a87a', '#c7a0cf', '#e6b86a', '#b98f6a'][i], L, 5) + hop(-31, -98, 62, 15, '#fff', 5, 5) + p('M6,-98L18,-140', 'none', '#c2503f', 7)))).join('') })],
@@ -52,7 +52,7 @@ const CANH = [
 [5, 'Sang ngày thứ', (t, u) => manGia(t, u, '12:05', '6.000.000 đ', GIA9.slice(0, 7), 1, { ve: em(kep(u * 1.8)) })],
 [5, 'Ngày thứ năm', (t, u) => manGia(t, u, '07:10', '9.000.000 đ', GIA9.slice(0, 9), 1, { ve: .8 + .2 * em(kep(u * 1.8)), z: 1.16 })],
 [5, 'Khoa ngồi nhìn', (t, u) => KH('tiemdt', t, u, { lo: .1, mieng: 0, nhin: [.1, .6] }, { z: 1.44 })],
-[5, 'Đứng sửa máy', (t, u) => haiSo(t, H(t, 5, 'anh được bảy', .3), 'đứng làm cả tháng', '7 triệu', H(t, 5, 'anh được ba', .3), 'hai hôm, chẳng làm gì', '3 triệu')],
+[5, 'Đứng sửa máy', (t, u) => haiSo(t, H(t, 5, 'Đứng sửa máy', .3), 'đứng làm cả tháng', '7 triệu', H(t, 5, 'anh được ba', .3), 'hai hôm, chẳng làm gì', '3 triệu')],
 // 5. Ngón tay
 [6, 'Đêm thứ chín', (t, u) => trongDem(t, u, ngoi('khoa', 960, t, { ...camNo, dau: { nhin: [0, .8], lo: .3, mieng: 0 } }))],
 [6, 'Mười lăm triệu', (t, u) => manGia(t, u, '23:40', '15.000.000 đ', GIA9.slice(0, 10), 1, { ve: .85 + .15 * u, ban: 1 })],

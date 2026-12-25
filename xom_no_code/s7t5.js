@@ -19,7 +19,8 @@ const CANH = [
 [2, 'Đạt và Linh', (t, u) => gac(t, u, hai10(t, { mieng: -.3 }, { mieng: -.3 }))],
 [2, 'Mỗi tháng đóng', (t, u) => haiSo(t, 1, 'Mỗi tháng đóng', 'hơn 7 triệu', H(t, 2, 'bằng cả lương', .3), 'Lương của Linh', '7 triệu', '#ffb8a6', KEM)],
 [2, 'Rồi Đạt mất', (t, u) => gocCay(t, u, omThang(1140, t), { z: 1.18, x: 1080, y: 680 })],
-[2, 'Đêm qua lần', (t, u) => luoi + chu(960, 330, 'CÒN PHẢI TRẢ', 80, KEM, 800, 'middle') + lan_(H(t, 2, 'Còn phải trả', .3), chuTo('HƠN 83 TRIỆU', 960, 600, 220, '#ffb8a6'))],
+[2, 'Đêm qua lần', (t, u) => mayTinh(t, u, ['642.000', '1.179.000', '2.891.000', '4.153.000', '5.005.000', '6.505.000', '7.252.000'][Math.min(6, Math.floor(u * 8))], { nho: 'cộng dồn' })],
+[2, 'Còn phải trả', (t, u) => luoi + chu(960, 330, 'CÒN PHẢI TRẢ', 80, KEM, 800, 'middle') + chuTo('HƠN 83 TRIỆU', 960, 600, 220, '#ffb8a6')],
 // 2
 [3, 'Lớp học nhỏ', (t, u) => lopToc(t, u, ghe10(960, 1010, 1.25, 'LINH'), { z: 1.02 + .5 * H(t, 3, 'Trên một cái', 1.2), y: 574 + 130 * H(t, 3, 'Trên một cái', 1.2) })],
 [3, 'Cô đứng nhìn', (t, u) => lop5(t, u, D('linh', 660, t, {}, { xoay: .5, nhin: [.6, .3], lo: .9, mieng: .2 }, 1.35, 1060))],

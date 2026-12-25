@@ -4,6 +4,7 @@ Nghe thử giọng Gemini TTS: đọc 4 cảnh đầu video Bạch tuộc bằng
 Kết quả: demo/gemini-<giọng>.mp3
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -74,6 +75,9 @@ def xom_no(voices, cam_xuc=False):
 def xom_no_tap(spec):
     """Đọc trọn một tập, mỗi mục "### " một lần gọi: "xom-no-tap:<kịch bản .md>|<giọng>|<thư mục ra>|<mục đọc lại: 03,07>"
     Chỉ dẫn cảm xúc: dao_dien.json ở thư mục cha của <thư mục ra>. Mục đã có file thì bỏ qua (chạy lại để đọc tiếp phần thiếu)."""
+    # hết lượt mọi khóa: chỉ chờ một nhịp hơn 1 phút (phòng giới hạn theo phút) rồi dừng
+    os.environ["GEMINI_DUNG_KHI_HET"] = "1"
+    gemini_tts.MAX_WAIT = 100
     md, voice, out, redo = (spec.split("|") + [""] * 3)[:4]
     out = ROOT / out
     out.mkdir(parents=True, exist_ok=True)
@@ -99,6 +103,11 @@ def xom_no_tap(spec):
         except Exception as e:
             print(f"LỖI mục {k}: {e}", flush=True)
             thieu.append(k)
+            if any(c in str(e) for c in ("429", "hết lượt", "RESOURCE_EXHAUSTED")):
+                print("HẾT LƯỢT GEMINI: dừng, đợi reset rồi đọc tiếp phần thiếu", flush=True)
+                thieu += [f"{j:02d}" for j in range(i + 1, len(muc) + 1)
+                          if (f"{j:02d}" in lai if lai else not (out / f"{j:02d}.mp3").exists())]
+                break
             continue
         w = out / f"{k}.wav"
         w.write_bytes(wav)

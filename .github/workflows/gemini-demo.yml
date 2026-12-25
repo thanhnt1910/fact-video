@@ -7,9 +7,14 @@ on:
         description: "Danh sách giọng Gemini (vd: Sulafat,Aoede,Kore). Để trống = mặc định"
         required: false
         default: ""
+      khoi_phuc:
+        description: "Mã lượt chạy bị ngắt: lấy lại các mục giọng đã đọc (vd: 51726001368|assets/xom_no/s7t3/fenrir)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   demo:
@@ -25,6 +30,16 @@ jobs:
           for i in 1 2 3; do command -v ffmpeg > /dev/null && break; timeout 150 sudo apt-get install -y -qq ffmpeg > /dev/null || timeout 90 sudo apt-get update -qq || true; done
           command -v ffmpeg || python -m pip install -q imageio-ffmpeg && { command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }
           timeout 150 python -m pip install -q numpy
+      - name: Lấy lại giọng của lượt bị ngắt
+        if: inputs.khoi_phuc != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KP: ${{ inputs.khoi_phuc }}
+        run: |
+          D="${KP#*|}"
+          gh run download "${KP%%|*}" -n giong-gemini -D /tmp/cu
+          mkdir -p "$D"; cp -n /tmp/cu/"$D"/*.mp3 "$D"/ || true
+          rm -rf /tmp/cu; ls -la "$D"
       - name: Tạo file nghe thử
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -53,6 +68,7 @@ jobs:
           path: |
             demo/xom_no
             assets/xom_no
+            !assets/xom_no/**/*.mp4
             logs/gemini-demo.txt
           retention-days: 7
       - name: Gửi Telegram

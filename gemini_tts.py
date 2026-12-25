@@ -124,6 +124,8 @@ def synth(text, style, voice, key=None, log=print):
         raise RuntimeError("Chưa có GEMINI_API_KEY")
     order = ([_WORKING["way"]] if "way" in _WORKING else []) + \
             [("i", m) for m in MODELS_NEW] + [("g", m) for m in MODELS_OLD]
+    if os.environ.get("GEMINI_DUNG_KHI_HET"):   # hết lượt thì dừng hẳn, không đổi sang mô hình khác (giọng sẽ lệch)
+        order = order[:1]
     errs = []
     for way in order:
         kind, model = way

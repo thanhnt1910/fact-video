@@ -2,9 +2,9 @@
 const NHd = m9('nghian', { nham: .12 });
 const trongDt = g('translate(4,-108)', hop(-24, -36, 48, 74, '#1b2a33', 7, 5) + hop(-18, -28, 36, 58, '#bfe0ee', 3));
 const cho2 = { quat: 1, dem: 1, z: 1.16, y: 640 };
-const haiCD = (t, u, a, b, ka, kb, o = {}) => banGo('#fdfaf0', '#dcd7c4') + g(`scale(1)`, lan_(ka, chu(300, 330, 'Đã trả', 70, XAM, 700) + chu(300, 470, a, 130, '#2f7a56', 800)) + lan_(kb, chu(300, 670, 'Đang nợ', 70, XAM, 700) + chu(300, 850, b, 190, '#c03a2c', 800))) + (kb > 0 ? g(`translate(1560,760) scale(${.9 * kb})`, p('M0,60V-120M-50,-70L0,-130L50,-70', 'none', '#c03a2c', 26)) : '') + gocToi;
+const haiCD = (t, u, a, b, ka, kb, o = {}) => banGo('#fdfaf0', '#dcd7c4') + g(`scale(1)`, lan_(ka, chu(300, 330, 'Đã trả', 70, XAM, 700) + chu(300, 470, a, 130, '#2f7a56', 800)) + lan_(kb, chu(300, 670, 'Đang nợ', 70, XAM, 700) + chu(300, 830, b, 140, '#c03a2c', 800))) + (kb > 0 ? g(`translate(1620,820) scale(${.9 * kb})`, p('M0,60V-120M-50,-70L0,-130L50,-70', 'none', '#c03a2c', 26)) : '') + gocToi;
 const voi = (x, y, k = 1, m = '#aab6ba') => g(`translate(${x},${y}) scale(${k})`, p('M-120,-20H0Q50,-20 50,40V60', 'none', L, 62) + p('M-120,-20H0Q50,-20 50,40V60', 'none', m, 42) + hop(-60, -96, 60, 44, m, 8, 8) + p('M-70,-104H10', 'none', L, 20));
-const beNuoc = (t, u, vao, ra, day) => '<rect width="1920" height="1080" fill="#e9e2cc"/>' + p('M0,930H1920V1080H0z', '#b9a07a', L, 9) + g(`translate(960,540) scale(${1 + .04 * u})`, p(`M-400,${330 - 460 * day}H400V350H-400z`, '#7fc0d8', 'none', 0) + p(`M-400,${330 - 460 * day + 8 * Math.sin(t * 3)}Q-200,${318 - 460 * day} 0,${330 - 460 * day}T400,${330 - 460 * day}`, 'none', '#4f93b0', 10) + p(`M-400,-190V360H400V-190`, 'none', L, 26) + p(`M-400,-190V360H400V-190`, 'none', '#a9a495', 12) + voi(-330, -290, vao) + p(`M${-330 + 50 * vao},${-240 + 0}V${320 - 460 * day}`, 'none', '#7fc0d8', 34 * vao) + g('translate(520,290)', voi(0, 0, ra) + p(`M${50 * ra},60V130`, 'none', '#7fc0d8', 34 * ra)) + chu(-330, -400, 'vòi chảy vào', 58, DEN, 800, 'middle') + chu(560, 170, 'vòi chảy ra', 58, DEN, 800, 'middle')) + gocToi;
+const beNuoc = (t, u, vao, ra, day) => '<rect width="1920" height="1080" fill="#e9e2cc"/>' + p('M0,930H1920V1080H0z', '#b9a07a', L, 9) + g(`translate(960,540) scale(${1 + .04 * u})`, p(`M-400,${330 - 460 * day}H400V350H-400z`, '#7fc0d8', 'none', 0) + p(`M-400,${330 - 460 * day + 8 * Math.sin(t * 3)}Q-200,${318 - 460 * day} 0,${330 - 460 * day}T400,${330 - 460 * day}`, 'none', '#4f93b0', 10) + p(`M-400,-190V360H400V-190`, 'none', L, 26) + p(`M-400,-190V360H400V-190`, 'none', '#a9a495', 12) + voi(-330, -290, vao) + p(`M${-330 + 50 * vao},${-240 + 0}V${320 - 460 * day}`, 'none', '#7fc0d8', 34 * vao) + g('translate(520,290)', voi(0, 0, ra) + p(`M${50 * ra},60V130`, 'none', '#7fc0d8', 34 * ra)) + chu(-190, -330, 'vòi chảy vào', 58, DEN, 800) + chu(620, 130, 'vòi chảy ra', 58, DEN, 800, 'middle')) + gocToi;
 const ruaBat = (t, u, day = 0, nd = '') => quay(960, 560, 1.06 + .05 * u, R9 + '1340" fill="#cdd6bb"/>' + [...Array(7)].map((_, i) => p(`M${-300 + i * 340},-300V700`, 'none', '#bac4a6', 5)).join('') + p('M-500,700H2500V1700H-500z', '#a5733f', L, 9) + voi(960, 320, 1.5) + p(`M1035,410V${640 - 20 * day}`, 'none', '#7fc0d8', 34) + (nd || '') + `<path d="M560,620H1400L1320,900H640z" fill="#dfe9ec" stroke="${L}" stroke-width="12"/><ellipse cx="980" cy="620" rx="420" ry="${44}" fill="#8fd0de" stroke="${L}" stroke-width="10"/>` + [[780, 610], [900, 624], [1160, 612], [1100, 630], [850, 634]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="26" fill="#fff" opacity=".8"/>`).join('') + (day ? [600, 760, 1200, 1350].map((a, i) => p(`M${a},640q${10 * Math.sin(t * 3 + i)},${120 * day} 0,${420 * day}`, 'none', '#8fd0de', 34)).join('') : '')) + gocToi;
 const pv = (t, u, ai, o = {}) => quay(960, 590, 1.08 + .05 * u, R9 + '1340" fill="#cfd8dc"/>' + hop(300, 190, 360, 300, '#a9d6e0', 4, 11) + p('M480,190V490', 'none', L, 7) + p('M-500,820H2500V1700H-500z', '#9aa4a6', L, 8) + D('nghia', 600, t, { chan: 'an', tayT: [-40, -40], tayP: [44, -40] }, { xoay: .4, nhin: [.6, 0], lo: .8, mieng: .1, ...o.n }, 1.3, 1080) + D(ai, 1320, t, { chan: 'an', tayT: [-50, -60], tayP: [50, -60], vat: hop(-44, -110, 88, 66, '#fdfaf0', 3, 5) }, { xoay: -.4, nhin: [-.6, .1], ...o.p }, 1.25, 1080) + hop(420, 830, 1100, 46, '#7d5636', 8, 10) + p('M500,876V1200M1440,876V1200', 'none', L, 26)) + gocToi;
 const goi = (t, d = {}, o = {}) => ngoiGhe(860, t, { ...nghe9, ...o }, { xoay: -.1, nhin: [-.3, .1], ...d });
@@ -37,14 +37,15 @@ const CANH = [
 [3, 'Hóa ra nói', (t, u) => chu9([['Nói dối', 1, KEM, 150], ['mệt như đi làm', H(t, 3, 'cũng mệt như', .3), '#ffd36a', 130], ['không có chủ nhật', H(t, 3, 'Mà lại không', .3), '#ffb8a6', 120]], 340)],
 // 3
 [4, 'Tháng ấy anh', (t, u) => haiSo(t, 1, 'Đơn đã nộp', '23', H(t, 4, 'Có bốn nơi', .3), 'Gọi phỏng vấn', '4')],
-[4, 'Nơi thứ nhất', (t, u) => pv(t, u, 'gd', { p: { lo: .3, mieng: .3, noi: .4 * tieng_(t) } })],
+[4, 'Nơi thứ nhất', (t, u) => pv(t, u, 'pv1', { p: { lo: .3, mieng: .3, noi: .4 * tieng_(t) } })],
 [4, 'Nơi thứ hai', (t, u) => haiSo(t, 1, 'Lương họ trả', '9 triệu', H(t, 4, 'hôm sau họ', .3), 'Hôm sau', 'có người', KEM, '#ffb8a6')],
-[4, 'Nơi thứ ba', (t, u) => pv(t, u, 'coxoi', { p: { mieng: -.9, noi: .4 * tieng_(t) }, n: { lo: .2, mieng: -.6 } })],
+[4, 'Nơi thứ ba', (t, u) => pv(t, u, 'pv3', { p: { mieng: -.9, noi: .4 * tieng_(t) }, n: { lo: .2, mieng: -.6 } })],
 [4, 'rồi không bao', (t, u) => cvien11(t, u, ngoiGhe(860, t, { tayT: [-20, -92], tayP: [26, -92], gT: 1, gP: -1, vat: trongDt }, { nhin: [0, .7], lo: 1, mieng: .2 }), { z: 1.3, y: 700, x: 880 })],
-[4, 'Nơi thứ tư', (t, u) => pv(t, u, 'nv', { p: { lo: .1, mieng: -.3 } })],
-[4, 'Ba mươi sáu', (t, u) => m9('nv')('vien', t, u, { lo: .2, mieng: -.2, noi: .5 * tieng_(t), nhin: [-.2, 0] }, { x: 960, z: 1.46 })],
+[4, 'Nơi thứ tư', (t, u) => pv(t, u, 'pv4', { p: { lo: .1, mieng: -.3 } })],
+[4, 'Ba mươi sáu', (t, u) => m9('pv4')('vien', t, u, { lo: .2, mieng: -.2, noi: .5 * tieng_(t), nhin: [-.2, 0] }, { x: 960, z: 1.46 })],
 [4, 'Nghĩa nói tôi', (t, u) => NGH('vien', t, u, { lo: .9, mieng: H(t, 4, 'Nói xong anh', .3) * .4 - .3, noi: .5 * dang(t, 4, 'tôi khỏe lắm', 'Nói xong anh'), nhin: [.2, .7 * H(t, 4, 'Nói xong anh', .3)] }, { x: 960, z: 1.5 })],
-[4, 'Có một điều', (t, u) => haiSo(t, 1, 'Trợ cấp thất nghiệp', '3 tháng', H(t, 4, 'nên mỗi tháng', .3), 'Mỗi tháng nhận', '3,6 triệu', '#9be0ac')],
+[4, 'Có một điều', (t, u) => cvien11(t, u, ngoiGhe(860, t, { tayT: [-34, -76], tayP: [34, -76], vat: hop(-44, -130, 88, 70, '#fdfcf6', 3, 5) + p('M-30,-112H30M-30,-92H16', 'none', '#aab3b0', 5) }, { nhin: [0, .7], lo: .5, mieng: -.3 }), { z: 1.2, y: 680, x: 880 })],
+[4, 'và được duyệt', (t, u) => haiSo(t, 1, 'Trợ cấp thất nghiệp', '3 tháng', H(t, 4, 'nên mỗi tháng', .3), 'Mỗi tháng nhận', '3,6 triệu', '#9be0ac')],
 // 4
 [5, 'Ngày hai mươi', (t, u) => cvien11(t, u, ngoiGhe(860, t, { tayT: [-34, -76], tayP: [34, -76], vat: hop(-44, -130, 88, 70, '#fdfcf6', 3, 5) + hop(-44, -130, 88, 14, '#1f5a86', 2) }, { nhin: [0, .7], lo: .8, mieng: .1 }), { z: 1.2, y: 680, x: 880 })],
 [5, 'Anh nhẩm lại', (t, u) => bang9([['Nợ cũ', '9.000.000', 1], ['Đã trả', '− 450.000', H(t, 5, 'Đã trả bốn', .3), '#9be0ac'], ['Rút tiền + phí', '15.600.000', H(t, 5, 'Rút mười lăm', .3)], ['Xăng, cơm', '2.000.000', H(t, 5, 'Thêm hai triệu', .3)]], 200)],
@@ -65,7 +66,7 @@ const CANH = [
 [6, 'Dạ ba mươi', (t, u) => luoi + chuTo('30%', 960, 560, 340, '#ffb8a6') + chuTo('một năm', 960, 740, 110)],
 [6, 'Anh có cần', (t, u) => TD11(t, u, { mieng: -.9 }, { z: 1.5 })],
 [6, 'Nghĩa bảo không', (t, u) => cvien11(t, u, ngoiGhe(860, t, {}, { lo: 1.2, mieng: .4, nhin: [.6, 0] }), { z: 1.04 + .1 * u })],
-[6, 'Số tối thiểu', (t, u) => saoKe11(t, u, { ngay: '20/6', no: '26.671.000 đ', tt: '1.334.000 đ', khoanh: 1, z: 1.12, y: 470 })],
+[6, 'Số tối thiểu không', (t, u) => saoKe11(t, u, { ngay: '20/6', no: '26.671.000 đ', tt: '1.334.000 đ', khoanh: 1, z: 1.12, y: 470 })],
 [6, 'Nó chỉ là', (t, u) => chu9([['Ít nhất', 1, KEM, 150], ['để chưa ai gọi đòi', H(t, 6, 'để người ta', .3), '#ffb8a6', 120]], 440)],
 // 6
 [7, 'Biết rồi thì', (t, u) => NHd('nha11', t, u, { lo: .6, mieng: 0, nhin: [.1, 0] }, { x: 960, z: 1.46 })],

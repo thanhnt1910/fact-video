@@ -63,7 +63,7 @@ const CANH = [
 [5, 'Quý nhìn mười', (t, u) => trongTS(t, u, D('quy', 1330, t, nghe9, { nhin: [-.6, .3], lo: 1.1, mieng: .3 }, 1.35, 940) + quayTrong)],
 [5, 'vẫn ổn chị', (t, u) => QN('quants', t, u, { lo: 1.1, mieng: -.4, noi: .5 * tieng_(t), nhin: [-.5, .3] }, { x: 960, z: 1.5 })],
 // 5
-[6, 'Quý bấm bụng', (t, u) => trongTS(t, u, D('quy', 960, t, {}, { nhin: [-.5, -.2], lo: .8 }, 1.3, 1010), { z: 1.14 })],
+[6, 'Quý bấm bụng', (t, u) => bang9([['Tháng bảy', 'nghỉ hè', H(t, 6, 'Quý bấm bụng', .3), '#ffb8a6'], ['Tháng tám', 'nghỉ hè', H(t, 6, 'Quý bấm bụng', .3), '#ffb8a6'], ['Tháng chín', 'học sinh về?', H(t, 6, 'học sinh về', .3), '#8fd6a8']], 220)],
 [6, 'Cuối tháng tám', (t, u) => quanTS(t, u, D('quy', 700, t, { tayP: [90, -150 + 50 * Math.sin(t * 3)], gP: -1, vat: g(`translate(96,${f1(-170 + 50 * Math.sin(t * 3))})`, hop(-10, -10, 20, 70, '#a5733f', 4, 6) + hop(-34, -40, 68, 34, '#58a588', 5, 6)) }, { xoay: .5, nhin: [.6, 0], mieng: -.3 }, 1.3, 1010), { z: 1.12 })],
 [6, 'nhập đầy một', (t, u) => luoi + hop(470, 130, 980, 720, '#dfe8ea', 16, 14) + [0, 1, 2].map(r => [...Array(9)].map((_, i) => hop(510 + i * 102, 190 + r * 220, 84, 150, '#fdfdf8', 8, 7) + hop(510 + i * 102, 240 + r * 220, 84, 56, '#5b93a8', 0) + chu(552 + i * 102, 278 + r * 220, 'SỮA', 28, '#fff', 800, 'middle')).join('') + hop(490, 344 + r * 220, 940, 16, '#8fa3a8', 3, 6)).join('')],
 [6, 'Đêm trước ngày', (t, u) => trongTS(t, u, D('quy', 760, t, { tayT: [-70 + 40 * Math.sin(t * 3), -30], gT: 1 }, { nhin: [-.4, .7], lo: .5, mieng: -.2, xoay: -.3 }, 1.25, 1000), { dem: 1, z: 1.14 })],
@@ -85,7 +85,7 @@ const CANH = [
 [8, 'Hôm ấy mẹ', (t, u) => MN('nhame', t, u, { lo: .3, mieng: -.4, nhin: [-.2, .1] }, { x: 1000, z: 1.42 })],
 [8, 'Mọi khi mẹ', (t, u) => luoi + chanDung('me9b', 620, 460, 270, { mieng: -.4, mi: chop(t) }, 'mọi khi') + chanDung('me9', 1300, 460, 270, { mieng: -.3, mi: chop(t + 1) }, 'hôm giỗ')],
 [8, 'Duyên khen mẹ', (t, u) => DN('nhame', t, u, { lo: .2, mieng: -.9, noi: .5 * tieng_(t), nhin: [.4, 0] }, { x: 900, z: 1.42 })],
-[8, 'Mẹ cười đưa', (t, u) => nhaMe(t, u, D('me9', 960, t, { tayP: [44, -216 + 16 * Math.sin(t * 2.5)], gP: -1, sauTay: 0 }, { mieng: -.4, nhin: [-.4, .5], lo: .7 }, 1.55, 1080), { lich: 0, z: 1.14 })],
+[8, 'Mẹ cười đưa', (t, u) => nhaMe(t, u, D('me9', 960, t, { kP: [120, -150], tayP: [50, -222 + 16 * Math.sin(t * 2.5)], gP: -1, sauTay: 0 }, { mieng: -.4, nhin: [-.4, .5], lo: .7 }, 1.55, 1080), { lich: 0, z: 1.14 })],
 [8, 'Quý ngồi cạnh', (t, u) => QN('nhame', t, u, { lo: .9, mieng: .2, nhin: [-.3, .5], nham: .3 }, { x: 1040, z: 1.44 })],
 [8, 'Duyên hỏi sao', (t, u) => baMat(t, u, ['duyen', 'quy', 'me9'], (i, x) => i === 0 ? { lo: .8, mieng: .1, noi: .5 * dang(t, 8, 'sao gầy thế', 'Cậu bảo') } : i === 1 ? { lo: .9, mieng: -.3, noi: .5 * dang(t, 8, 'em thức khuya', 'Cả nhà cùng') } : { nhin: [0, .8], lo: .9, mieng: .1 }, 'nhame')],
 [8, 'Cả nhà cùng', (t, u) => nhaMe(t, u, caNha9(t, { me: { mieng: -.8 }, du: { mieng: -.9 }, th: { mieng: -.7 }, qu: { mieng: -.7, lo: .8 } }, 'me9'), { lich: '16', z: 1.16 })],

@@ -58,7 +58,7 @@ const CANH = [
 [5, 'Quý không dám', (t, u) => QN('nhame', t, u, { lo: 1.2, mieng: .4, nhin: [.1, .8], nham: .3 }, { x: 960, z: 1.46 })],
 [5, 'Vì tiền ấy', (t, u) => luoi + bong9(480, 470, 1.8) + p('M660,470H1010', 'none', '#ffd36a', 16) + p('M980,430l44,40l-44,40', 'none', '#ffd36a', 16) + cocTS(1400, 640, 2.4, .6) + g('translate(1400,470)', p('M-170,-170L170,170', 'none', '#e2553f', 26))],
 [5, 'Và mẹ từ', (t, u) => MN('que', t, u, { lo: .5, mieng: -.3, nhin: [.3, .1] }, { x: 960, z: 1.42 })],
-[5, 'Hôm giỗ chị', (t, u) => nhaMe(t, u, AN9('duyen', 700, t, { tayP: [90, -110], gP: -1 }, { xoay: .4, mieng: -.8, noi: .4 * tieng_(t), nhin: [.5, 0] }, 1.35, 980) + AN9('me9', 1120, t, { tayT: [-40, -200], gT: 1 }, { xoay: -.2, mieng: -.2, lo: .8, nhin: [.2, .6] }, 1.35, 980), { lich: 0 }) + '<rect width="1920" height="1080" fill="#c9954a" opacity=".22"/>'],
+[5, 'Hôm giỗ chị', (t, u) => nhaMe(t, u, AN9('duyen', 700, t, { tayP: [90, -110], gP: -1 }, { xoay: .4, mieng: -.8, noi: .4 * tieng_(t), nhin: [.5, 0] }, 1.35, 980) + AN9('me9', 1120, t, { kT: [-118, -146], tayT: [-46, -216], gT: 1 }, { xoay: -.2, mieng: -.2, lo: .8, nhin: [.2, .6] }, 1.35, 980), { lich: 0 }) + '<rect width="1920" height="1080" fill="#c9954a" opacity=".22"/>'],
 [5, 'Duyên hỏi sao', (t, u) => DN('que', t, u, { lo: 1.2, mieng: .4, noi: .5 * tieng_(t), nhin: [.4, .1], nham: .1 }, { x: 880, z: 1.5 })],
 [5, 'Mẹ lau tay', (t, u) => sanMe(t, u, D('me9', 960, t, { tayT: [-30 + 16 * Math.sin(t * 7), -50], tayP: [30 + 16 * Math.sin(t * 7), -46], gT: 1, gP: -1 }, { lo: 1.2, mieng: .4, nhin: [0, .8] }, 1.5, 1060), { z: 1.2, y: 660 })],
 [5, 'Người bảo con', (t, u) => MN('que', t, u, { lo: 1.4, mieng: .4, noi: .5 * tieng_(t), nhin: [-.3, .5], nham: .25 }, { x: 1000, z: 1.48 })],

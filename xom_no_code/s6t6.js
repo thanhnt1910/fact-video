@@ -86,7 +86,7 @@ const CANH = [
 [8, 'Hai chị em', (t, u) => doiBong(t, u, .95, { nho: .62 })],
 [8, 'Đôi cũ người', (t, u) => luoi + lan_(.35, bong9(480, 500, 2) + bong9(760, 500, 2)) + bong9(1210, 520, 1) + bong9(1390, 520, 1) + chu(620, 740, 'đôi cũ', 60, XAM, 700, 'middle') + chu(1300, 740, 'đôi mới', 60, '#ffd36a', 700, 'middle')],
 [8, 'Mẹ mắng tiền', (t, u) => MN('nhame', t, u, { lo: -.3, mieng: .1, noi: .5 * dang(t, 8, 'tiền đâu mà', 'Mắng xong mẹ'), nhin: [-.4, .1], nham: .05 }, { x: 1000, z: 1.46 })],
-[8, 'Mắng xong mẹ', (t, u) => nhaMe(t, u, hop(1130, 330, 330, 430, '#8c5a3a', 14, 10) + hop(1160, 360, 270, 370, '#cfe6ec', 6, 5) + g('translate(1295,600) scale(.5)', dauNV('me9b', { mieng: -.7, mi: chop(t), nhin: [-.2, 0] })) + D('me9b', 800, t, { tayP: [60, -210], gP: -1 }, { xoay: .5, nhin: [.6, 0], mieng: -.7 }, 1.35, 1010), { lich: 0, z: 1.12 })],
+[8, 'Mắng xong mẹ', (t, u) => nhaMe(t, u, hop(1130, 330, 330, 430, '#8c5a3a', 14, 10) + hop(1160, 360, 270, 370, '#cfe6ec', 6, 5) + g('translate(1295,600) scale(.5)', dauNV('me9b', { mieng: -.7, mi: chop(t), nhin: [-.2, 0] })) + D('me9b', 800, t, { kP: [122, -146], tayP: [56, -224], gP: -1 }, { xoay: .5, nhin: [.6, 0], mieng: -.7 }, 1.35, 1010), { lich: 0, z: 1.12 })],
 [8, 'Rồi mẹ búi', (t, u) => mat('me9b', 'nhame', t, u, { lo: .1, mieng: -.9, nhin: [.1, 0], nham: .15 }, { x: 960, z: 1.6 })],
 // 8
 [9, 'Sang đầu năm', (t, u) => lichNam(t, u)],

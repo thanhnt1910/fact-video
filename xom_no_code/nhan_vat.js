@@ -75,9 +75,9 @@ function ik([ax, ay], [bx, by], l1, l2, h) {                                    
 }
 const f1 = x => x.toFixed(1), ban_ = (c, [x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="19" fill="${c.da}" stroke="${L}" stroke-width="4"/>` + p(`M${f1(x - 8)},${f1(y - 7)} l10,-6`, 'none', c.da2, 5);
 // tay/chân: đích [x,y]; 'gt','gp' hướng gập; vat = svg vẽ trước ngực, dưới bàn tay
-function nguoi(ai, { tayT = [-92, -28], tayP = [92, -28], gT = 1, gP = -1, chanT = [-36, 218], chanP = [36, 218], cT = 1, cP = -1, chan = '', tho = 0, nghieng = 0, be = 1, vat = '', dau: d = {}, cuoi = 0, gay = 1, sauTay = 0, dai = 112 } = {}) {
+function nguoi(ai, { tayT = [-92, -28], tayP = [92, -28], gT = 1, gP = -1, chanT = [-36, 218], chanP = [36, 218], cT = 1, cP = -1, chan = '', tho = 0, nghieng = 0, be = 1, vat = '', dau: d = {}, cuoi = 0, gay = 1, sauTay = 0, dai = 112, kP, kT } = {}) {
   const c = NV[ai], w = c.be * be, ty = -tho * 3, v = [72 * w / .83, -188 + ty], day = 44 * gay;
-  const tay = (s, dich, h, m) => { const goc = [s * v[0], v[1]], [k, b] = ik(goc, dich, 84, 82, h), A = `M${f1(goc[0])},${f1(goc[1])} L${f1(k[0])},${f1(k[1])}`;
+  const tay = (s, dich, h, m) => { const goc = [s * v[0], v[1]], [k, b] = (s > 0 ? kP : kT) ? [[(s > 0 ? kP : kT)[0], (s > 0 ? kP : kT)[1] + ty], dich] : ik(goc, dich, 84, 82, h), A = `M${f1(goc[0])},${f1(goc[1])} L${f1(k[0])},${f1(k[1])}`;
     return c.tayDai ? [chi(`${A} L${f1(b[0])},${f1(b[1])}`, 38 * gay, m), ban_(c, b)] : [chi(`${A} L${f1(b[0])},${f1(b[1])}`, 27, c.da) + chi(`M${f1(goc[0])},${f1(goc[1])} L${f1(tron(goc[0], k[0], .72))},${f1(tron(goc[1], k[1], .72))}`, 42, m), ban_(c, b)]; };
   const ch = (s, dich, h) => { const goc = [s * 32 * be, -4], [k, b] = ik(goc, dich, dai, dai, h); return chi(`M${f1(goc[0])},${f1(goc[1])} L${f1(k[0])},${f1(k[1])} L${f1(b[0])},${f1(b[1])}`, 48 * gay, c.quan) + p(`M${f1(b[0] - 24)},${f1(b[1] + 12)} q4,-26 26,-24 q30,4 36,24 z`, '#2a333b', L, 5); };
   let cn = '';

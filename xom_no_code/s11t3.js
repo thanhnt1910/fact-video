@@ -43,7 +43,7 @@ const CANH = [
 [4, 'Con gái bác', (t, u) => soMung(t, u, [['Con bác Mười cưới', '300.000', 1]], { c: 64 })],
 [4, 'Giờ bác ấy', (t, u) => TAT('buong14', t, u, { lo: .1, mieng: .5, ...N_(t) }, { z: 1.55 })],
 [4, 'Sen nói chắc', (t, u) => SEM('buong14', t, u, { lo: .8, mieng: .1, nhin: [-.4, .1], ...N_(t) })],
-[4, 'Quên gì mà', (t, u) => soMung(t, u, [['Bác Mười', '300.000', 1, H(t, 4, 'Bà gạch một', .3) > .5 ? '−' : ' ']], { c: 90, y: 560, z: 1.25 }) + (H(t, 4, 'gạch một nét', .5) > 0 ? p(`M240,${330}L${240 + 700 * H(t, 4, 'gạch một nét', .5)},${318 - 8 * H(t, 4, 'gạch một nét', .5)}`, 'none', '#c8443a', 22) : '')],
+[4, 'Quên gì mà', (t, u) => soMung(t, u, [['Bác Mười', '300.000', 1, H(t, 4, 'Bà gạch một', .3) > .5 ? '−' : ' ']], { c: 90, y: 560, z: 1.25 }) + (H(t, 4, 'gạch một nét', .5) > 0 ? p(`M190,${288}L${190 + 580 * H(t, 4, 'gạch một nét', .5)},${276 - 8 * H(t, 4, 'gạch một nét', .5)}`, 'none', '#c8443a', 22) : '')],
 [4, 'tới mức rách', (t, u) => banGo('#7a5a44', '#664936') + g(`translate(960,480) scale(${1.1 + .06 * u})`, hop(-760, -360, 1520, 740, '#f0e6cc', 4, 9) + chu(0, 40, 'Bác Mười', 190, '#2a3f78', 800, 'middle') + p('M-520,-20L-300,-34L-120,-10L60,-34L240,-6L520,-26L500,10L250,34L70,8L-110,34L-310,6L-510,16z', '#7a5a44', '#a9854f', 7) + p('M-600,-6L640,-24', 'none', '#c8443a', 12, 'opacity=".6"')) + gocToi],
 [4, 'Sen nhìn vết', (t, u) => SEM('buong14', t, u, { lo: 1, mieng: .3, nhin: [0, .6] })],
 [4, 'Chiều nay lúc', (t, u) => cong14(t, u, D('muoi14', 1040, t, { tayT: [-28, -80], tayP: [28, -80], gT: 1, gP: -1, vat: capLong(0, -30, .62) }, { xoay: -.3, nhin: [-.4, .4], lo: 1, mieng: .1 }, 1.32, 1035) + CD(620, t, {}, { xoay: .3, nhin: [.5, 0], mieng: -.6 }, 1.25, 1035, { hoa: 0, bun: 1 })) + muaRoi14(t)],
@@ -97,7 +97,7 @@ const CANH = [
 [8, 'Bước ra khỏi', (t, u) => duong14(t, u, DIBO('sen14', 760 + 380 * u, t, {}, { mieng: -1, mi: .1 }, 1.4, 1035))],
 [8, 'Lần đầu tiên', (t, u) => SEN('san14', t, u, { mieng: -.9, nhin: [.2, -.2] })],
 [8, 'Cô không biết', (t, u) => canV14(t, u, '2 chỉ', 1)],
-[8, 'sáu ngày nữa', (t, u) => chu9([['Hạn trả vàng', 1, KEM, 90], ['còn 6 ngày', 1, '#ffb8a6', 190]], 450)],
+[8, 'sáu ngày nữa', (t, u) => chu9([['Hạn trả vàng', 1, KEM, 90], ['còn 6 ngày', 1, '#ffb8a6', 150]], 450)],
 ];
 const TAP = taoTap({ so: 3, ten: 'Đêm mở phong bì', tenTap: 'SỔ MỪNG · TẬP 3', moTen: 'Để cưới', CANH, ket: ['TẬP 4', 'MÓN QUÀ'], GHEP2: ['tân hôn', 'chú rể', 'cô dâu', 'mẹ chồng', 'kính lão', 'quyển sổ', 'phong bì', 'dừng lại', 'bà Hậu', 'ông Tân', 'cô Liên', 'bà Tâm', 'tặc lưỡi', 'dấu trừ', 'dấu cộng', 'chậm dần', 'nửa buổi', 'chị Thảo', 'rửa bát', 'bác Mười', 'nắn nót', 'dốc ngược', 'lắc lắc', 'đỏ mặt', 'con gái', 'cái vỏ', 'vết rách', 'cặp lồng', 'nửa đêm', 'hai mẹ con', 'reo lên', 'trả lời', 'ông Lộc', 'nấu cỗ', 'hiền lành', 'tiền gà', 'sáng lên', 'cắt nhôm', 'khoản vay', 'ngẩn ra', 'cẩn thận', 'quay mặt', 'ngón tay', 'quấn băng', 'làm thêm', 'vết thương', 'lao vào', 'ngăn kéo', 'mẹ đẻ', 'làm vốn', 'tiệm vàng', 'cô chủ', 'móng cưới', 'khăn tay', 'nhẹ bẫng', 'khỏi cửa'] });
 const TIENG = [['sot_giay', 4, 'Quên gì mà']];

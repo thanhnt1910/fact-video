@@ -9,6 +9,8 @@ const hoaDon4 = (t, u) => banGo('#8f86a8', '#7d7496') + g(`translate(620,520) ro
 const goiVan = (t, u, nd = '', o = {}) => vien11(t, u, D('van', o.vx ?? 700, t, o.nghe === 0 ? {} : nghe9, { lo: 1, mieng: .3, xoay: -.1, nhin: [-.2, .1], ...o.d }, 1.32, 1030) + nd, { dem: 0, z: o.z || 1.1 });
 const manNho = (t, u, n, z = 1.1) => man(t, 'toi', goiDen('13:' + (20 + n), 'nghia', 'Bố Bin').replace('đang gọi...', 'không trả lời') + lan_(1, hop(-190, 130, 380, 96, '#c0392b', 30, 0) + chu(0, 194, n + ' cuộc gọi', 48, '#fff', 800, 'middle')), { z: z + .05 * u });
 const nhaLien = (t, u, nd = '', o = {}) => nha11(t, u, g('translate(960,930) scale(1.25)', p('M-380,40H380L440,110H-440z', '#c9b98f', L, 9) + hop(-330, -46, 200, 90, '#fff', 30, 8) + g('translate(-210,0) rotate(-90) scale(.42)', dauNV('bin', { mi: chop(t), lo: 1, mieng: .4, ...o.d }) + hop(-76, -330, 152, 60, '#fff', 14, 7)) + p(`M-150,40Q-140,${-60 - 4 * Math.sin(t * 2.4)} 0,-54T350,0V60H-150z`, '#7f9ac0', L, 9)) + nd, { tu: 0, quat: 0, z: o.z || 1.14, y: 660 });
+// cận cảnh Bin nằm trên gối, tay mẹ đặt lên trán rồi vuốt lại cái khăn
+const soTran = (t, u) => { const d = 7 * Math.sin(t * 2.2), h = em(kep(u * 2.2)); return quay(960, 540, 1.02 + .05 * u, R9 + '1340" fill="#c99a6b"/>' + p('M-200,240H2120M-200,860H2120', 'none', '#a97a50', 8) + hop(330, 120, 1040, 640, '#f3efe2', 120, 11) + p('M420,190Q850,150 1280,190', 'none', '#cfc8b4', 8) + g('translate(850,770) scale(1.6)', dauNV('bin', { mi: 1, lo: 1, mieng: .1 }) + g(`translate(0,-222) rotate(${d * .1}) scale(1.08)`, p('M-92,-78Q0,-116 92,-78L96,-30Q0,-60 -96,-30z', '#fdfdf6', L, 7) + p('M-80,-54Q0,-86 80,-54', 'none', '#bcd3da', 5))) + p('M-200,1500V900Q300,770 850,800T2120,900V1500z', '#5f86a8', L, 11) + p('M200,960Q500,900 800,930M1000,930Q1400,900 1700,980', 'none', '#456a8a', 9) + tayX(tron(1240, 950, h) + d, tron(150, 330, h), 'van', { k: .95, r: -8 })) + gocToi; };
 const CANH = [
 // 1
 [1, 'Chúc mừng anh', (t, u) => TI_5(t, u)],
@@ -87,7 +89,7 @@ const CANH = [
 [8, 'Mẹ tới chỗ', (t, u) => VA('nha11', t, u, { lo: .8, mieng: -.2, noi: .5 * tieng_(t), nhin: [-.1, .5] }, { x: 960, z: 1.48 })],
 [8, 'Thằng bé mở', (t, u) => m9('bin', { nham: -.1 })('nha11', t, u, { lo: 1.5, mieng: .5, nhin: [.2, 0], xoay: .18 * Math.sin(t * 6) }, { x: 960, z: 1.52 }) + le(960, 1.52, t)],
 [8, 'Mẹ đừng tới', (t, u) => BI('nha11', t, u, { lo: 1.6, mieng: .7, noi: .5 * tieng_(t), nhin: [.2, 0] }, { x: 960, z: 1.6 }) + le(960, 1.6, t)],
-[8, 'Vân sờ trán', (t, u) => nhaLien(t, u, AN9('van', 480, t, { tayP: [130, -96], gP: -1 }, { xoay: .4, nhin: [.6, .4], lo: 1, mieng: .1, noi: .4 * dang(t, 8, 'mẹ về ngay') }, 1.2, 990), { d: { lo: 1.4, mi: .3 }, z: 1.24 })],
+[8, 'Vân sờ trán', (t, u) => soTran(t, u)],
 // 8
 [9, 'Vân chưa bao', (t, u) => phoDung(t, 7600 + 600 * u, GIO.nang, xeCu10(960, 1000, 1.12).replace(/#6f8a8c/g, '#b0607a') + g('translate(900,868) scale(1.12)', nguoi('van', { chanT: [70, 90], chanP: [90, 90], tayT: [120, -80], tayP: [130, -80], dau: { mu: '#d98a72', xoay: .5, nhin: [.6 * Math.sin(t), 0], lo: .9, mieng: .2 } })), 0, 1.08)],
 [9, 'Hai giờ chiều', (t, u) => congTy(t, u, LUNG('van', 720, t, 1.25, 1040), { co: 1, z: 1.08 })],

@@ -77,7 +77,7 @@ const CANH = [
 [6, 'Hôm ấy cái', (t, u) => dongHo16(t, u, '360.000 đ', 'vẫn đủ một ngày')],
 [6, 'Nhưng trong đầu', (t, u) => dongHo16(t, u, 'đứng im', '', 1)],
 [6, 'Anh ngủ một', (t, u) => BIEN6(t, u, NAM6(t), { z: 1.16, y: 720 })],
-[6, 'Lúc anh mở', (t, u) => BIEN6(t, u, NAM6(t, { mi: .15 }) + G6(470, t, { dai: 60, chanT: [-34, 112], chanP: [34, 112], ...NO6, tayP: [120, -120], gP: 1 }, { nhin: [.4, .5], mieng: -.6 }, .95, 960, 'gao16b') + g('translate(596,800) rotate(24)', p('M-120,20Q0,-30 120,20Q0,50 -120,20zM-60,6Q-54,-66 0,-66T60,6Q0,24 -60,6z', '#f0d79a', L, 8)))],
+[6, 'Lúc anh mở', (t, u) => BIEN6(t, u, NAM6(t, { mi: .15 }) + G6(470, t, { dai: 60, chanT: [-34, 112], chanP: [34, 112], ...NO6, tayP: [128, -30], gP: 1 }, { nhin: [.4, .5], mieng: -.6 }, .95, 960, 'gao16b') + g('translate(668,752) rotate(14)', p('M-120,20Q0,-30 120,20Q0,50 -120,20zM-60,6Q-54,-66 0,-66T60,6Q0,24 -60,6z', '#f0d79a', L, 8)))],
 // 6
 [7, 'Sáng thứ hai', (t, u) => bai16(t, u, D('thai16', 700, t, { tayP: [104, -86], gP: 1, vat: g('translate(112,-96) scale(.34)', hop(-20, -60, 160, 120, '#2b3238', 34, 14)) }, { xoay: .4, nhin: [.5, .1], mieng: -.3 }, 1.36, 1035) + D('k16c', 1040, t, {}, { xoay: -.4, nhin: [-.5, .1], mieng: -.5 }, 1.3, 1035), { taxi: 0 })],
 [7, 'Người mua lái', (t, u) => duong16(t, u, { x0: 700, x1: 1900 })],

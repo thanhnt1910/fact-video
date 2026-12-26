@@ -44,6 +44,7 @@ const buaTet = (t, u, dM, oM = {}, o = {}, mam = 1) => nhaTet(t, u, ngoi('chitho
 const cocTay = (m = 1) => p('M-20,-34L-15,30H15L20,-34z', '#dcebf0', L, 5) + (m ? p('M-17,-16L-14,27H14L17,-16z', '#8fcbe2', 'none', 0) : '');
 const NOI_ = [[/haiChi|PT\(/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
 const GIU = { 'Nhưng đủ xây': [1, 2, 6, 10, 11], 'Tuần sau mẹ': [1, 2, 6, 10, 11], 'Tiền thưởng Tết': [0, 1, 2, 6, 8, 10, 11], 'Đêm ba mươi': [0, 1, 2, 6, 8, 10, 11] };
+const DEM_ = /^(Bà không để|Chỉ có hai|Câu ấy Thúy)/;
 const CANH = [
 // 1. Tin nhắn thứ hai
 [1, 'Mẹ em không', (t, u) => tinSau(t, u, TN_1.map((s, i) => [s, kep(u * 5 - i * .9)]))],
@@ -98,18 +99,18 @@ const CANH = [
 [6, 'Lần trước Thúy', (t, u) => mat('thuy', 'pho', t, u, { lo: 1, mieng: .2, nhin: [.4, 0] }, { z: 1.36 })],
 [6, 'Lần này Thơm', (t, u) => luoi + g(`translate(960,470) scale(${1.1 + .08 * u})`, p('M-900,190 L-120,70 L-90,-60 L-900,-20z', NV.chithom.ao, L, 12) + p('M900,210 L140,80 L110,-60 L900,0z', NV.thuy.ao, L, 12) + p('M-150,-66 Q-20,-110 90,-50 Q130,0 96,60 Q0,120 -150,76z', NV.thuy.da, L, 11) + p('M-160,-60 Q-60,-120 30,-70 L64,-40 Q80,-14 50,-6 Q74,16 42,32 Q56,56 22,62 Q24,90 -20,84 L-160,72z', NV.chithom.da, L, 11) + p('M-10,-36H46M-14,2H46M-16,34H36', 'none', NV.chithom.da2, 6)) + nhan('#ffe9c4', .5) + gocToi],
 [6, 'Thúy đưa ra', (t, u) => luoi + [['Thúy đưa ra', 'tin nhắn'], ['biên lai cả', 'biên lai'], ['cả bảy triệu', '7 triệu']].map(([c, s], i) => bat(H(t, 6, c, .3), 420 + i * 540, 430, hop(-220, -250, 440, 500, '#fbf8ee', 14, 10) + [0, 1, 2, 3].map(j => p(`M-160,${-170 + j * 60}H${[160, 110, 160, 60][j]}`, 'none', '#b9bdb6', 10)).join('') + chu(0, 170, s, 58, i === 2 ? '#d3392c' : DEN, 800, 'middle'))).join('')],
-[6, 'Cô hỏi em', (t, u) => mat('thuy', 'pho', t, u, { lo: 1.4, noi: .6 * tieng_(t), nhin: [.2, 0] }, { z: 1.46 })],
-[6, 'Anh công an', (t, u) => mat('canbo', 'phong', t, u, { lo: .2, mieng: 0, noi: .6 * tieng_(t), nhin: [-.1, 0] }, { z: 1.4 })],
-[6, 'Không ai bảo', (t, u) => mat('thuy', 'pho', t, u, { lo: .8, mieng: 0, nhin: [.1, .3] }, { z: 1.4 })],
+[6, 'Cô hỏi em', (t, u) => mat('thuy', 'congso', t, u, { lo: 1.4, noi: .6 * tieng_(t), nhin: [.2, 0] }, { z: 1.46 })],
+[6, 'Anh công an', (t, u) => mat('canbo', 'congso', t, u, { lo: .2, mieng: 0, noi: .6 * tieng_(t), nhin: [-.1, 0] }, { z: 1.4 })],
+[6, 'Không ai bảo', (t, u) => mat('thuy', 'congso', t, u, { lo: .8, mieng: 0, nhin: [.1, .3] }, { z: 1.4 })],
 [6, 'Nhưng lúc ký', (t, u) => banKhai(t, u, H(t, 6, 'tay cô không', .5))],
 // 6. Tiền học phí
 [7, 'Trong bảy triệu', (t, u) => luoi + chuTo('7 triệu', 960, 250, 170, '#ffd36a') + lan_(H(t, 7, 'ba triệu là'), chanDung('huong', 560, 520, 130, { lo: .8 }, 'Hương') + chu(560, 770, '3 triệu', 74, KEM, 800, 'middle')) + lan_(H(t, 7, 'Còn bốn triệu'), `<circle cx="1360" cy="520" r="130" fill="#2b5668" stroke="${CAT}" stroke-width="7"/>` + chu(1360, 572, '?', 150, CAT, 800, 'middle') + chu(1360, 770, '4 triệu', 74, KEM, 800, 'middle'))],
 [7, 'Mấy hôm sau', (t, u) => congCA(t, u, D('sv', 900, t, {}, { xoay: .1, nhin: [.1, .5], lo: 1.1, mieng: .3 }, 1.2, 1070))],
 [7, 'Cậu lấy tiền', (t, u) => SVC(t, u, {}, { z: 1.44 })],
-[7, 'Thúy ngồi lặng', (t, u) => T1(t, u, { lo: 1.4, mieng: .3, nhin: [0, .3], nham: .1 }, { z: 1.46 }, 'phong')],
+[7, 'Thúy ngồi lặng', (t, u) => T1(t, u, { lo: 1.4, mieng: .3, nhin: [0, .3], nham: .1 }, { z: 1.46 }, 'congso')],
 [7, 'Hồi ở trong', (t, u) => man(t, 'tim', giaoDien('12:20', 'Nhóm đơn đôi (4)', '#3f6b66', `<circle cx="-186" cy="-200" r="28" fill="#8f86c8" stroke="${L}" stroke-width="5"/>` + bong(-148, -240, 350, ['Chị ơi, em lỡ', 'nộp tiền học phí', 'vào rồi.'], '#fff', DEN, noi(u, .05, .2), 40)), { z: 1.1 + .06 * u })],
 [7, 'Vy không có', (t, u) => luoi + chanDung('vy', 560, 430, 190, { lo: .8, mieng: .3, mi: Math.max(.25, chop(t)) }, 'Vy') + `<circle cx="560" cy="430" r="194" fill="#7d8990" opacity="${.88 * H(t, 7, 'Vy không có', .6)}"/>` + chu(560, 760, 'không có thật', 64, '#ffb8a6', 800, 'middle') + lan_(H(t, 7, 'Nhưng cậu này'), chanDung('sv', 1360, 430, 190, { lo: 1.1, mieng: .3, mi: Math.max(.25, chop(t + 2)) }) + chu(1360, 760, 'có thật', 64, '#8fd6a8', 800, 'middle'))],
-[7, 'Bốn triệu ấy', (t, u) => T1(t, u, { lo: .7, mieng: 0, nhin: [.1, .5] }, { z: 1.4 }, 'phong')],
+[7, 'Bốn triệu ấy', (t, u) => T1(t, u, { lo: .7, mieng: 0, nhin: [.1, .5] }, { z: 1.4 }, 'congso')],
 [7, 'Cô vẫn mở', (t, u) => soNo6(t, u, NO8.map(([a, b], i) => [a, b, i < 3 ? 1 : H(t, 7, 'viết thêm tên', .8)]))],
 [7, 'Cộng cả sáu', (t, u) => luoi + chu(960, 300, 'tổng cộng còn nợ', 74, KEM, 700, 'middle') + lan_(H(t, 7, 'là hai mươi', .3), chuTo('22 triệu', 960, 540, 230, '#ffb8a6'))],
 // 7. Chị Loan

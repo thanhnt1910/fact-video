@@ -96,7 +96,7 @@ const CANH = [
 // 7. Phong bì của chị Loan
 [8, 'Sáu người cùng', (t, u) => luoi + hang6(t, i => noi(u, i * .1, i * .1 + .2), 440)],
 [8, 'Cả sáu đều', (t, u) => luoi + hang6(t, () => 1, 400) + SAU.slice(0, 5).map((_, i) => lan_(H(t, 8, 'mỗi người hai'), chu(235 + i * 290, 620, '2 triệu', 56, '#ffd36a', 800, 'middle'))).join('')],
-[8, 'Người thứ sáu', (t, u) => mat('chiloan', 'xuong', t, u, { lo: .1, mieng: -.5, nhin: [.1, 0] }) + chu(960, 170, 'chị Loan', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
+[8, 'Người thứ sáu', (t, u) => mat('chiloan', 'xuong', t, u, { lo: .1, mieng: -.5, nhin: [.1, 0] }) + chu(960, 105, 'chị Loan', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
 [8, 'Chị kéo Thúy', (t, u) => cauThang(t, u, D('chiloan', 700, t, { tayP: [96, -90], gP: 1, vat: phongBiT(100, -110, .5, -6) }, { xoay: .4, nhin: [.6, .1], lo: .4 }, 1.2, 1010) + D('thuy', 1110, t, { tayT: [-60, -70] }, { xoay: -.4, nhin: [-.5, .3], lo: 1.2 }, 1.2, 1010))],
 [8, 'Năm triệu tiền', (t, u) => luoi + phongBiT(620, 480, 1.6, -5) + chuTo('5 triệu', 1290, 420, 160, '#ffd36a') + lan_(H(t, 8, 'đóng học cho'), chu(1290, 570, 'tiền học của con', 66, KEM, 700, 'middle'))],
 [8, 'Thúy bảo để', (t, u) => mat('thuy', 'xuong', t, u, { lo: 1.2, noi: .6 * dang(t, 8, 'để em viết', 'Chị Loan gạt'), nhin: [-.3, 0] })],

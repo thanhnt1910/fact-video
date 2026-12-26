@@ -14,6 +14,7 @@ const quanCom = (t, u, dT = {}, dC = {}, tayC = {}) => NEP(t, u, D('thuy', 700, 
 const tho = (t, u, o = {}) => mat('tho', 'que', t, u, { lo: .3, mieng: 0, nhin: [0, 0], ...o }, { x: 960, z: 1.3 }) + apTai('tho', 960, 1.3 + .1 * u);
 const vayQuanh = (t, k) => ['aphong', 'chanh', 'vy'].map((ai, i) => lan_(k(i), chanDung(ai, [400, 960, 1520][i], 430, 170, { lo: 1.4, mieng: .7, noi: .4 * tieng_(t + i), mi: Math.max(.25, chop(t + i)), nhin: [0, .3] }, ['Phong', 'Hạnh', 'Vy'][i]))).join('');
 const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
+const SANG_ = /^(Sáng hôm sau|Thúy đáp nghỉ)/;
 const CANH = [
 // 1. Ba người khóc
 [1, 'Trong nhóm chat', (t, u) => bonNguoi(t, i => noi(u, i * .12, i * .12 + .2), () => 0, 'NHÓM ĐƠN ĐÔI')],
@@ -49,8 +50,8 @@ const CANH = [
 [4, 'Tiền vẫn không', (t, u) => T1(t, u, { lo: 1.2, mieng: .3, nhin: [0, .5], nham: .05 }, { z: 1.44 })],
 [4, 'Thay vào đó', (t, u) => man(t, 'tim', giaoDien('23:10', 'Nhóm đơn đôi (4)', '#3f6b66', hop(-190, -240, 380, 56, '#d5dde0', 28) + chu(0, -202, 'Ngân đã thêm Thúy', 30, XAM, 700, 'middle') + lan_(H(t, 4, 'đã có sẵn'), [['aphong', -120], ['chanh', 0], ['vy', 120]].map(([ai, x]) => g(`translate(${x},-80)`, canNV_o(ai, 50)) + chu(x, 6, TENN[ai], 32, DEN, 800, 'middle')).join(''))), { z: 1.12 + .06 * u })],
 [4, 'Anh Phong lái', (t, u) => mat('aphong', 'pho', t, u, { lo: 0, mieng: -.7, nhin: [0, 0] }) + chu(960, 200, 'Phong · lái xe tải', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
-[4, 'Chị Hạnh ở', (t, u) => mat('chanh', 'phong', t, u, { lo: .1, mieng: -.6, nhin: [0, 0] }) + chu(960, 200, 'Hạnh · nuôi con nhỏ', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
-[4, 'Vy là sinh', (t, u) => mat('vy', 'congso', t, u, { lo: 0, mieng: -.8, nhin: [0, 0] }) + chu(960, 200, 'Vy · sinh viên', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
+[4, 'Chị Hạnh ở', (t, u) => mat('chanh', 'phong', t, u, { lo: .1, mieng: -.6, nhin: [0, 0] }) + chu(960, 105, 'Hạnh · nuôi con nhỏ', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
+[4, 'Vy là sinh', (t, u) => mat('vy', 'congso', t, u, { lo: 0, mieng: -.8, nhin: [0, 0] }) + chu(960, 105, 'Vy · sinh viên', 70, '#fff', 800, 'middle', `stroke="${L}" stroke-width="12" paint-order="stroke"`)],
 [4, 'Ai cũng chào', (t, u) => NHOM(t, u, '23:12', [['aphong', -270, ['Chào em gái!'], 1], ['chanh', -150, ['Chị cũng vừa', 'trúng đơn đôi nè.'], noi(u, .15, .3)], ['vy', 30, ['Em cũng vậy!'], noi(u, .45, .6)]])],
 [4, 'Lúc này Ngân', (t, u) => luoi + chanDung('ngan', 960, 430, 230, { mieng: -.6, lo: .1, noi: .5 * tieng_(t), mi: Math.max(.2, chop(t)) }, 'Ngân')],
 [4, 'Đơn đôi thì', (t, u) => bonNguoi(t, () => 1, i => Math.floor(3.2 * noi(t, T_(4, 'Cả nhóm phải'), T_(4, 'rồi bốn người'))), 'cả nhóm phải xong 3 lượt')],

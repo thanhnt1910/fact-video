@@ -41,7 +41,7 @@ const CANH = [
 [4, 'Chín trăm triệu', (t, u) => giayChu(t, u, [['Lô 14', -120, 90, XAM], ['900 triệu', 120, 200, '#c8402c']])],
 [4, 'Anh Vinh nuốt', (t, u) => VI('rap15', t, u, { mi: 0, lo: 1.1, mieng: .3 })],
 [4, 'Đúng lúc ấy', (t, u) => rap15(t, u, D('vinh15', 420, t, {}, { xoay: .5, nhin: [.6, 0], mi: 0 }, 1.34, 1035) + DIBO('phuoc15t', 1240 - 260 * em(u), t, KEP, { xoay: -.6, nhin: [-.5, .1] }, 1.34, 1035))],
-[4, 'Áo sơ mi', (t, u) => rap15(t, u, D('phuoc15t', 960, t, KEP, { mieng: 0 }, 1.34, 1035), { x: 1000, y: 740, z: 1.35 })],
+[4, 'Áo sơ mi', (t, u) => rap15(t, u, D('phuoc15t', 960, t, KEP, { mieng: 0 }, 1.34, 1035), { x: 1000, y: 640, z: 1.22 })],
 [4, 'Ông ta chỉ', (t, u) => soDo15(t, u, { coc: [3, 7, 9, 2, 11], hi: 14, z: 1.12 }) + tayVoi(1530, 760 + 20 * Math.sin(t * 2), .9, 160, '#9f6843')],
 [4, 'Lô mười bốn còn', (t, u) => PHT('rap15', t, u, { lo: .1, mieng: -.1, ...N_(t) })],
 // 4

@@ -1,0 +1,76 @@
+// Lần cuối, tập 1: Cuốn sổ dưỡng già
+const AN1 = (t, u, b = {}, c = {}, h = {}, o = {}, oh = {}) => AN17(t, u, [['bao17', 480, b], ['cuc17', 1440, c], ['huy17', 960, { xoay: -.2, nhin: [-.3, .1], ...h }, oh]], '', o);
+const BEP1 = (t, u, b = {}, c = {}, o = {}) => bep17(t, u, D7('cuc17', 720, t, {}, { xoay: .3, nhin: [.5, .1], lo: .8, ...c }, 1.26) + D7('bao17', 1120, t, {}, { xoay: -.3, nhin: [-.5, .1], lo: .4, ...b }), o);
+const BANK1 = (t, u, a, z = 1) => quay(960, 580, 1.05 * z + .05 * u, nhaBank(t, a).replace(gocToi, '')) + gocToi;
+const CANH = [
+[1, 'Nhà ông thợ', (t, u) => nha17(t, u, D7('bao17', 640, t, {}, { xoay: .3, nhin: [.5, -.2] }), { dh: 0, z: 1.04 })],
+[1, 'Chỉ còn một', (t, u) => vetCan(t, u)],
+[1, 'Ba mươi bảy', (t, u) => quay(960, 540, 1, vetCan(t, u).replace(gocToi, '')) + lan_(H(t, 1, 'treo một cái', .8), g('', quaLac(960, 104, 2, t), 'opacity=".55"')) + gocToi],
+[1, 'Nó ra khỏi', (t, u) => BA17('n17', t, u, { lo: .5, nhin: [.3, -.3] })],
+[1, 'Lần này là', (t, u) => chu15([['Lần này', 1, KEM, 120], ['là lần cuối.', 1, '#ffd36a', 190]])],
+[2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Ông Bảo sáu')), 1],
+[2, 'Ông Bảo sáu', (t, u) => tho17(t, u)],
+[2, 'Vợ ông là', (t, u) => cho17(t, u)],
+[2, 'Cả đời hai', (t, u) => cap17(t, u, ['bao17', { mieng: -.3 }], ['cuc17', { mieng: -.5 }])],
+[2, 'Món nợ trong', (t, u) => HU17('tro17', t, u, { lo: .9, nhin: [0, .5] })],
+[2, 'Nhưng người trả', (t, u) => cap17(t, u, ['bao17', { lo: .8, nhin: [.1, .5] }], ['cuc17', { lo: .8, nhin: [-.1, .5] }], { z: 1.2, x: 830, y: 560 })],
+// 2
+[3, 'Cái đồng hồ', (t, u) => nha17(t, u, D7('bao17', 700, t, {}, { xoay: .4, nhin: [.6, -.3], mieng: -.5 }) + D7('cuc17', 420, t, {}, { xoay: .4, nhin: [.6, -.2], mieng: -.7 }, 1.24))],
+[3, 'Chủ nhật nào', (t, u) => lacCan(t, u, { tay: 1 })],
+[3, 'Hồi nhỏ Huy', (t, u) => nha17(t, u, be_(AN9('hai9b', 1290, t, { nham: .05 }, { nhin: [0, -.6], mieng: -.5 }, 1.05, 1000)), { z: 1.1, x: 1200 })],
+[3, 'Ông dạy con', (t, u) => daoRang(t, u)],
+[3, 'Nó lỡ một', (t, u) => daoRang(t, u, { lech: 1 })],
+[3, 'Chủ nhật đầu', (t, u) => cua16(t, u, DIBO('huy17', 420 + 300 * u, t, {}, { xoay: .5 }, 1.3, 1035))],
+[3, 'Huy hai mươi', (t, u) => HU17('n17', t, u, { mieng: -.4, lo: .1 })],
+[3, 'Hôm ấy Huy', (t, u) => AN1(t, u, { mieng: -.2 }, { mieng: -.7 }, { mieng: -1, noi: .4 * tieng_(t), lo: 0 })],
+[3, 'mà bát cơm', (t, u) => banGo('#a5733f', '#8f6233') + g(`translate(960,560) scale(${3.6 + .2 * u})`, `<ellipse cy="14" rx="74" ry="14" fill="#00000030"/>` + com17(0, 10, 1.05)) + gocToi],
+[3, 'Ông Bảo ngồi', (t, u) => BA17('n17', t, u, { lo: .3, nhin: [.5, .1] })],
+[3, 'Ông thấy có', (t, u) => AN1(t, u, { lo: .5, nhin: [.5, .1] }, { mieng: -.3 }, { mieng: -.5, nhin: [0, .7], lo: .7 }, { z: 1.25, x: 760, y: 620 })],
+// 3
+[4, 'Ông đặt đũa', (t, u) => BA17('n17', t, u, { lo: .3, ...N_(t), nhin: [.4, .1] })],
+[4, 'Huy cúi mặt', (t, u) => HU17('n17', t, u, { lo: 1, nhin: [0, .9], mieng: .4 })],
+[4, 'Con nghỉ việc', (t, u) => HU17('n17', t, u, { lo: 1, nhin: [0, .6], ...N_(t) }, { z: 1.46 })],
+[4, 'Con bán giày', (t, u) => HT17(t, u, { mieng: -.2, lo: .2 }, { n: 2, dem: 0 })],
+[4, 'Tháng đầu Huy', (t, u) => nh9(t, u, [[-60, ['Đơn mới: 1 đôi giày'], 1, '#fff', DEN, 40], [30, ['Đơn mới: 2 đôi giày'], kep(u * 3), '#fff', DEN, 40]], { so: '+ 3.200.000 đ', ten: 'Tiệm giày Huy', m: '#d98a3c', nen: 'cam' })],
+[4, 'Huy định bụng', (t, u) => HU17('tro17', t, u, { mieng: -.7, lo: 0, nhin: [.3, -.3] })],
+[4, 'Rồi khách thưa', (t, u) => HT17(t, u, { mieng: .2, lo: .7 }, { n: 4 })],
+[4, 'Huy vay tiền', (t, u) => moi17(t, u, [['Vay nhanh', -180, 1, 52], ['Tiền nhập hàng', -90, 1, 44], ['Tiền quảng cáo', -10, H(t, 4, 'vay tiếp', .3), 44]], { so: '60 TRIỆU' })],
+[4, 'Giày thì vẫn', (t, u) => tro17(t, u, AN9('huy17m', 960, t, {}, { lo: .9, nhin: [-.5, -.2] }, 1.3, 1010), { n: 8 })],
+[4, 'Huy nói rất', (t, u) => AN1(t, u, { lo: .9 }, { lo: 1.2, mieng: .4 }, { lo: 1.1, nhin: [0, .8], mieng: .3 })],
+[4, 'Con nợ sáu', (t, u) => chu15([['NỢ 60 TRIỆU', 1, '#ffb8a6', 180], ['lãi 3% một tháng', H(t, 4, 'Lãi một tháng', .2), KEM, 100]])],
+// 4
+[5, 'Bà Cúc kéo', (t, u) => BEP1(t, u)],
+[5, 'Nhà có một', (t, u) => soCan(t, u, '200.000.000 đ')],
+[5, 'Tiền bánh cuốn', (t, u) => cho17(t, u, { mieng: -.2 })],
+[5, 'Bà gọi nó', (t, u) => soCan(t, u, '200.000.000 đ', { z: 1.14 })],
+[5, 'để sau này', (t, u) => CU17('bep17', t, u, { lo: .7, nhin: [.3, .2] })],
+[5, 'Cuốn sổ ấy', (t, u) => nha17(t, u, D7('bao17', 640, t, {}, { xoay: .3, mieng: .3, ...N_(t) }) + D7('ha17', 1020, t, {}, { xoay: -.3, lo: .6, nhin: [-.5, .3] }, 1.27))],
+[5, 'Bây giờ ông', (t, u) => BA17('bep17', t, u, { lo: .2, gian: .5, ...N_(t) })],
+[5, 'Bà Cúc nói', (t, u) => CU17('bep17', t, u, { lo: 1.2, ...N_(t), nhin: [.4, 0] })],
+[5, 'Ngoài kia Huy', (t, u) => bep17(t, u, D7('huy17', 900, t, { tayT: [-36, -60], tayP: [40, -60], gT: 1, gP: -1, chan: 'an' }, { nhin: [0, .8], lo: .8 }, 1.3, 1070) + chau10(900, 960, 1.3, t), { noi_: 0 })],
+[5, 'Ông Bảo nhìn', (t, u) => BA17('bep17', t, u, { lo: .9, mieng: .2, nhin: [.6, .1] })],
+[5, 'Thôi được Lần', (t, u) => BA17('bep17', t, u, { lo: .8, ...N_(t), nhin: [0, .2] }, { z: 1.5 })],
+// 5
+[6, 'Sáng thứ hai', (t, u) => nganHang(t, u, D7('cuc17', 480, t, { chan: 'an' }, { lo: .7, xoay: .3, nhin: [.4, .4] }, 1.24, 1060) + D7('bao17', 780, t, { chan: 'an' }, { lo: .5, xoay: .3, nhin: [.5, .3] }, 1.28, 1060) + D7('huy17', 1080, t, { chan: 'an' }, { lo: .9, nhin: [0, .7] }, 1.28, 1060))],
+[6, 'Rút trước hạn', (t, u) => soCan(t, u, '200.000.000 đ', { gach: 'rút 60.000.000 đ', so2: 'còn 140.000.000 đ', k: H(t, 6, 'còn một trăm', .3) })],
+[6, 'Huy trả nợ', (t, u) => moi17(t, u, [['ĐÃ TRẢ XONG', -150, 1, 58, '#1f8a4c'], ['60.000.000 đ', -50, 1, 60]], { gio: '09:40' }).replace('VAY NGAY', 'ĐÓNG')],
+[6, 'Nó nắm tay', (t, u) => BANK1(t, u, D7('cuc17', 560, t, { tayP: [96, -70], gP: 1 }, { xoay: .4, mieng: -.3, lo: .6 }, 1.24, 1020) + D7('huy17', 830, t, { tayT: [-110, -66], gT: -1 }, { xoay: -.4, nhin: [-.5, .2], ...N_(t), lo: .6 }, 1.28, 1020))],
+[6, 'Ra tới cổng', (t, u) => BANK1(t, u, D7('bao17', 560, t, {}, { xoay: .4, nhin: [.5, 0] }, 1.28, 1020) + D7('huy17', 960, t, {}, { xoay: -.4, nhin: [-.5, .1], mieng: -.2 }, 1.28, 1020))],
+[6, 'Còn nữa không', (t, u) => BA17('ngoai17', t, u, { lo: .6, ...N_(t), nhin: [.4, 0] }, { z: 1.46 })],
+[6, 'Huy cười Hết', (t, u) => HU17('ngoai17', t, u, { mieng: -.9, lo: .1, nhin: [.5, .3], ...N_(t) })],
+[6, 'Tay nó cứ', (t, u) => coTay(t, u)],
+[6, 'Cái đồng hồ', (t, u) => nha17(t, u, D7('bao17', 640, t, { tayP: [104, -66], gP: 1 }, { xoay: .4, mieng: -.6 }) + D7('huy17t', 1000, t, { tayT: [-104, -66], gT: -1, vat: hop(-150, -86, 60, 34, '#c8402c', 6, 5) }, { xoay: -.4, mieng: -.9, nhin: [-.5, .4] }, 1.24))],
+// 6
+[7, 'Tối Huy ngồi', (t, u) => HT17(t, u, { lo: .7 }, { n: 8 })],
+[7, 'Một chỗ vay', (t, u) => moi17(t, u, [['Nhắc nợ', -170, 1, 52, '#c8402c'], ['Khoản vay của anh', -80, 1, 42]], { gio: '21:32', ten: 'Vay Nhanh', m: '#5a4a9a', so: '35 TRIỆU' }).replace('VAY NGAY', 'TRẢ NỢ')],
+[7, 'Khoản này Huy', (t, u) => HU17('tro17', t, u, { lo: 1, nhin: [0, .6], mieng: .3 })],
+[7, 'Sáng nay ở', (t, u) => BANK1(t, u, D7('bao17', 560, t, {}, { xoay: .4, nhin: [.5, 0], ...N_(t) }, 1.28, 1020) + D7('huy17', 960, t, {}, { xoay: -.4, nhin: [-.4, .5], lo: .7 }, 1.28, 1020))],
+[7, 'Nhưng lúc đó', (t, u) => CU17('ngoai17', t, u, { lo: .7, nhin: [0, .8], mieng: -.1 })],
+[7, 'Nên Huy bảo', (t, u) => HU17('tro17', t, u, { lo: 1.1, nhin: [-.2, .4], mieng: .4 }, { z: 1.46 })],
+[7, 'Con số thật', (t, u) => haiSo(t, 1, 'Đã khai', '60', H(t, 7, 'Là chín mươi', .2) || .01, 'Nợ thật', '95 triệu', KEM, '#ffb8a6')],
+[7, 'Điện thoại lại', (t, u) => HT17(t, u, { lo: .8, mieng: .1 }, { n: 8, z: 1.24, x: 960, y: 700 })],
+[7, 'Chúc mừng anh', (t, u) => moi17(t, u, [['CHÚC MỪNG', -200, 1, 58, '#c63d33'], ['Khách hàng uy tín', -110, H(t, 7, 'Anh là khách', .2), 46], ['Được vay tới', 10, H(t, 7, 'Từ hôm nay', .2), 42]], { gio: '21:40', so: H(t, 7, 'tám mươi triệu', .1) > .5 ? '80 TRIỆU' : '' })],
+];
+const TAP = taoTap({ so: 1, ten: 'Cuốn sổ dưỡng già', tenTap: 'LẦN CUỐI · TẬP 1', moTen: 'Ông Bảo sáu', CANH, ket: ['TẬP 2', 'KHÁCH HÀNG UY TÍN'], GHEP2: ['ông thợ', 'đồng hồ', 'vết trắng', 'cánh tay', 'quả lắc', 'câu nói', 'lần cuối', 'ông bảo', 'bà cúc', 'bánh cuốn', 'món nợ', 'con trai', 'chị hà', 'con gái', 'lên dây', 'chủ nhật', 'chân tường', 'tích tắc', 'ở trọ', 'bát cơm', 'còn nguyên', 'lỡ một', 'một nhịp', 'nghỉ việc', 'bán giày', 'quảng cáo', 'cửa sổ', 'tiết kiệm', 'dưỡng già', 'ốm đau', 'sửa nhà', 'lắc đầu', 'rửa bát', 'cái lưng', 'tiền lãi', 'xoay xoay', 'dây đồng', 'nhắc nợ', 'túi áo', 'vuốt phẳng', 'uy tín', 'khách hàng', 'chúc mừng', 'sáu mươi', 'chín mươi', 'ba mươi lăm'] });
+const TIENG = [];
+const khung = TAP.khung, HET = TAP.HET;

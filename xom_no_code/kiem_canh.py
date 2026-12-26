@@ -4,14 +4,14 @@ Báo: (1) màn hình tối sập rồi sáng lại (mắt thấy là nháy); (2)
 Mã thoát 1 nếu có (1), (2) hoặc (3)."""
 import sys, subprocess, json, numpy as np
 f = sys.argv[1]; W, H = 96, 54
-r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'scale={W}:{H}:flags=area', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True).stdout
+r = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '2', '-skip_loop_filter', 'all', '-i', f, '-vf', f'scale={W}:{H}:flags=area', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True).stdout
 v = np.frombuffer(r, np.uint8).reshape(-1, H, W, 3)[:, :44]; n = len(v)                      # bỏ vùng phụ đề
-m = np.array([x.mean() for x in v]); dt = np.array([np.abs(v[i + 1].astype(np.int16) - v[i]).mean() for i in range(n - 1)])
+m = v.mean((1, 2, 3)); dt = np.array([np.abs(v[i + 1].astype(np.int16) - v[i]).mean() for i in range(n - 1)])
 toi = []
 for i in range(12, n - 60):
     w = m[i - 8:i + 9]
     if m[i] == w.min() and m[i] < 45 and m[i - 8:i - 4].max() - m[i] > 12 and m[i + 5:i + 9].max() - m[i] > 12 and (not toi or i - toi[-1] > 12): toi.append(i)
-nen = [np.median(dt[max(0, i - 12):i + 13]) for i in range(n - 1)]
+nen = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(dt, 12, mode='edge'), 25), axis=1)
 cat, i = [], 6
 while i < n - 6:                                                                              # chuyển cảnh: cắt thẳng hoặc hòa hình tối đa 8 khung
     a, b = v[i - 5].astype(np.int16), v[i + 5].astype(np.int16)

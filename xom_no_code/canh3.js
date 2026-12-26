@@ -88,7 +88,7 @@ function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], m
   const PD = chiaPhuDe(MOC, new Set([...GHEP_, ...GHEP2])), DM = [];
   C.forEach(c => c[3] = c[0]);   // c[3]: mốc gốc theo lời đọc, dùng để tính nhịp máy quay
   MOC.slice(1).forEach((m, i) => { const giua = (MOC[i].kt + m.bd) / 2, c = C.find(x => x[0] > giua - .3 && x[0] < m.bd + .6); if (c) { c[0] = giua; DM.push(giua); } });   // cảnh mới vào đúng lúc màn tối nhất; không có cảnh mới thì không làm tối (tránh nháy rồi hiện lại cảnh cũ)
-  const ketThuc = t => '<rect width="1920" height="1080" fill="#040b12"/>' + g('', sangLen(960, 520, 700, '#f07a1a', .2) + chu(960, 420, ket[0], 60, CAT, 800, 'middle') + chu(960, 600, ket[1], ket[1].length > 20 ? 96 : ket[1].length > 14 ? 120 : 150, '#ffe9bd', 800, 'middle'), `opacity="${noi(t, tK + .3, tK + 1) * (1 - noi(t, het - 1, het - .1))}"`);
+  const ketThuc = t => '<rect width="1920" height="1080" fill="#040b12"/>' + (SONG ? nenDong(t, 3).replaceAll('#8fd3e8', '#ffb45e').replaceAll('#2f7f9a', '#5a2f12') : '') + g('', sangLen(960, 520, 700, '#f07a1a', .2) + chu(960, 420, ket[0], 60, CAT, 800, 'middle') + chu(960, 600, ket[1], ket[1].length > 20 ? 96 : ket[1].length > 14 ? 120 : 150, '#ffe9bd', 800, 'middle'), `opacity="${noi(t, tK + .3, tK + 1) * (1 - noi(t, het - 1, het - .1))}"`);
   const khung = t => {
     let i = C.length - 1; while (i && C[i][0] > t) i--; const b = C[i + 1] ? C[i + 1][0] : tK, u = kep((t - C[i][3]) / ((C[i + 1] ? C[i + 1][3] : tK) - C[i][3])), cuoi = t >= tK;
     const n = N.filter(x => x[0] <= t).pop(), coNo = n && n[1] && !C[i][2] && !cuoi;

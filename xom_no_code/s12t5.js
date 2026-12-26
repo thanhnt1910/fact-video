@@ -12,7 +12,7 @@ const CANH = [
 [1, 'Lần này người', (t, u) => rap15(t, u, D('vinh15t', 960, t, KEP, { lo: .9, mieng: .3 }, 1.4, 1035))],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Hơn một năm')), 1],
 [2, 'Hơn một năm', (t, u) => hem15(t, u, D('vinh15', 860, t, {}, {}, 1.36, 1035) + D('loan15', 1220, t, {}, {}, 1.26, 1035), { mia_: 0, xb: 380 })],
-[2, 'vay năm trăm', (t, u) => soDo15(t, u, { hi: 14, coc: [3, 7, 9, 2], gia: 'Vay 500 triệu' })],
+[2, 'lô đất vì', (t, u) => soDo15(t, u, { hi: 14, coc: [3, 7, 9, 2], gia: 'Vay 500 triệu' })],
 [2, 'Sau anh mới', (t, u) => rap15(t, u, '', { vo: 1, z: 1.12, y: 560 })],
 [2, 'Cô Thoa hàng', (t, u) => TH5('hem15', t, u, { lo: .9, mieng: .3, nhin: [0, .3] })],
 [2, 'Còn lô đất', (t, u) => dong15(t, u, '', { cao: 1.3, z: 1.08 })],
@@ -71,7 +71,7 @@ const CANH = [
 [6, 'níu tay chồng', (t, u) => rap15(t, u, TRE2(620, 920, t, { lo: .8 }, { xoay: -.5, nhin: [-.6, 0], lo: 1, ...N_(t) }, CAMPB, { tayT: [-190, -90], gT: 1 }) + D('vinh15t', 1340, t, KEP, { xoay: -.4, nhin: [-.5, 0], lo: 1 }, 1.36, 1035))],
 [6, 'Anh Vinh nghe', (t, u) => mat('loan15', 'rap15', t, u, { mi: 0, lo: 1, ...N_(t) }, { x: 960, z: 1.46, sl: .4 }) + '<rect width="1920" height="1080" fill="#e9d6a8" opacity=".22"/>'],
 // 6
-[7, 'Anh mở miệng', (t, u) => VIT('rap15', t, u, { lo: .9, mieng: .1, ...N_(t) })],
+[7, 'Anh mở miệng', (t, u) => rap15(t, u, D('vinh15t', 960, t, KEP, { lo: .9, mieng: .1, ...N_(t) }, 1.36, 1035), { x: 960, y: 620, z: 1.16 })],
 [7, 'Hai cháu xuống', (t, u) => rap15(t, u, TRE2(480, 780, t, { xoay: .4, nhin: [.5, 0], mi: 0 }, { xoay: .4, nhin: [.5, 0], mi: 0 }) + D('vinh15t', 1220, t, KEP, { xoay: -.4, nhin: [-.5, 0], lo: .5, ...N_(t) }, 1.36, 1035))],
 [7, 'Anh chồng ngẩn', (t, u) => T5A('rap15', t, u, { mi: 0, lo: .5, mieng: -.1, ...N_(t) })],
 [7, 'Anh Vinh lấy', (t, u) => anhNgap(t, u, 1.08)],

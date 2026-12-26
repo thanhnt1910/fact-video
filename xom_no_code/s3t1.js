@@ -9,6 +9,7 @@ const thuyNam = t => g('translate(640,960)', p('M-250,40 Q-230,-60 -60,-70 H150 
 const QN_1 = (t, u, nd, z = 1.08, gio = GIO.dem, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio, den: gio === GIO.dem ? 1 : 0 }));
 const taiKhoan = (t, so, k = 1, them = '') => man(t, 'luc', giaoDien('22:04', 'Tài khoản', '#1f7a56', chu(0, -210, 'Tiền chung hai chị em', 34, XAM, 700, 'middle') + tien(-110, so, DEN, 56) + them), { z: 1.1 });
 const PHEP = (a, b) => luoi + a + b;
+const GIU = { 'Người ta trả': [0] };
 const CANH = [
 // 1. Nhà vệ sinh dãy trọ
 [1, 'Mười hai giờ', (t, u) => wcTro(t, u, sangLen(820, 740, 380, '#8fdcf2', .5) + thuyWc(t), { x: 960, y: 580 })],
@@ -102,7 +103,7 @@ const CANH = [
 [9, 'Ngày thứ năm', (t, u) => luoi + chu(960, 190, 'NGÀY THỨ NĂM', 70, CAT, 800, 'middle') + [['Ngày thứ năm', 'bấm tim', '+100.000'], ['lãi một trăm', 'đơn 500.000', '+150.000'], ['lãi hai trăm', 'đơn 800.000', '+250.000']].map(([c, a, b], i) => lan_(H(t, 9, c), chu(430, 340 + i * 130, a, 74, KEM, 700) + chu(1490, 340 + i * 130, b, 80, '#8fd6a8', 800, 'end'))).join('') + p('M430,660H1490', 'none', KEM, 6, `opacity="${H(t, 9, 'Cô cộng lại')}"`) + lan_(H(t, 9, 'đúng năm trăm'), chuTo('500.000 đ', 960, 790, 130, '#ffd36a'))],
 [9, 'Y như tin', (t, u) => bangNhau6(t, u, 'tin nhắn hứa', '500.000 đ', 'ngày thứ năm', '500.000 đ')],
 [9, 'Thúy ra ngoài', (t, u) => quay(960, 580, 1.1 + .05 * u, pho(t, 3300, GIO.dem, { bong: 1 }) + D('thuy', 960, t, { ...goTai('thuy') }, { nhin: [.2, -.2], lo: 0, mieng: -.9, noi: .6 * tieng_(t) }, 1.22, 960)) + gocToi],
-[9, 'Đầu dây bên', (t, u) => HAIO6(t, u, 'thuy', 'met', { lo: 0, mieng: -.6 }, { mieng: -1, lo: 0, noi: .5 * tieng_(t) }, 'dem', 'que', goTai('thuy'), goTai('met'))],
+[9, 'Đầu dây bên', (t, u) => HAIO6(t, u, 'thuy', 'met', { lo: 0, mieng: -.6 }, { mieng: -1, lo: 0, noi: .5 * tieng_(t) }, 'dem', 'phongtoi', goTai('thuy'), goTai('met'))],
 [9, 'Con bé này', (t, u) => mat('met', 'que', t, u, { lo: .1, mieng: -1, noi: .7 * tieng_(t), nhin: [0, 0] }, { z: 1.44 })],
 // 9. Câu của Thơm
 [10, 'Lúc quay vào', (t, u) => PHONGTRO(t, u, ngoi('chithom', 960, t, { ...camNo, dau: { nhin: [0, .8], lo: .9, mieng: .1 } }))],

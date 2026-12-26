@@ -5,7 +5,7 @@ const GIU = { 'Mây tám tuổi': [0, 1, 2, 6, 10, 11], 'Rồi nó nhặt': [0, 
 const CANH = [
 [1, 'Mây tám tuổi', (t, u) => MAY('dong15', t, u, { mieng: -.4 })],
 [1, 'Nên hôm ấy', (t, u) => dong15(t, u, D('vinh15', 620, t, { tayP: [160, -120], gP: 1 }, { xoay: .4, mieng: -.6 }, 1.36, 1035) + MADI(980 + 220 * u, t, {}, { mieng: -.9 }), { z: 1.04 })],
-[1, 'nằm xuống cỏ', (t, u) => `<rect width="1920" height="1080" fill="#7fb05c"/>` + co15_(t, 160, 40) + co15_(t, 520, 30) + chanDung('may15', 960, 470, 290, { mieng: -1, mi: .1 }) + co15_(t, 1000, 40) + gocToi],
+[1, 'nằm xuống cỏ', (t, u) => `<rect width="1920" height="1080" fill="#7fb05c"/>` + co15_(t, 160, 40) + co15_(t, 520, 30) + g(`translate(900,620) rotate(${-68 + 2 * Math.sin(t * 1.4)}) scale(1.75)`, nguoi('may15', { tayT: [-150, -196 + 8 * Math.sin(t * 2)], tayP: [150, -196 - 8 * Math.sin(t * 2)], gT: 1, gP: -1, dau: { mieng: -1, mi: .1 } })) + co15_(t, 1000, 40) + gocToi],
 [1, 'Anh Vinh cười', (t, u) => VI('dong15', t, u, { mieng: -.8 })],
 [1, 'Rồi anh nhìn', (t, u) => dong15(t, u, MA(1000, t, {}, { mieng: -.8 }), { tuong: 1 })],
 [1, 'Trên tường có', (t, u) => vetBun(t, u, 1)],

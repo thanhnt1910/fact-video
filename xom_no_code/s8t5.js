@@ -39,7 +39,7 @@ const CANH = [
 [3, 'Công viên', (t, u) => cvien11(t, u, '', { z: 1.16 })],
 [3, 'Gầm cầu Vân', (t, u) => gamCau(t, u, D('nghia', 960, t, {}, { lo: 1.2, mieng: .4, nhin: [0, .4] }, 1.25, 1010), { z: 1.1 })],
 [3, 'Vân quay mặt', (t, u) => FACE(VA, 'nha11', t, u, { lo: 1.1, mieng: .4, nhin: [.8, .2], xoay: .5 * noi(u, .05, .4) }, { z: 1.52 })],
-[3, 'Cô nhớ ra', (t, u) => quay(960, 560, 1.08 + .05 * u, R9 + '1340" fill="#cfd9c0"/>' + hop(420, 130, 1080, 560, '#8fa9b5', 6, 14, '#8a6242') + `<clipPath id="cs${_id}"><rect x="428" y="138" width="1064" height="544"/></clipPath><g clip-path="url(#cs${_id++})">${mua11(t)}</g>` + p('M960,130V690M420,410H1500', 'none', '#8a6242', 12) + p('M-500,860H2500V1700H-500z', '#c9a27c', L, 8) + D('van', 960, t, {}, { lo: .3, mieng: -.4, nhin: [.3, -.1] }, 1.35, 1060)) + gocToi],
+[3, 'Cô nhớ ra', (t, u) => quay(960, 560, 1.08 + .05 * u, R9 + '1340" fill="#cfd9c0"/>' + hop(420, 130, 1080, 560, '#8fa9b5', 6, 14, '#8a6242') + `<clipPath id="cs${_id}"><rect x="428" y="138" width="1064" height="544"/></clipPath><g clip-path="url(#cs${_id++})">${mua11(t)}</g>` + p('M960,130V690M420,410H1500', 'none', '#8a6242', 12) + p('M-500,860H2500V1700H-500z', '#c9a27c', L, 8) + D('van', 960, t, {}, { lo: .3, mieng: -.4, nhin: [.3, -.1] }, 1.35, 1130) + hop(560, 850, 800, 44, '#a5733f', 8, 9) + hop(600, 894, 720, 400, '#8a5c34', 0, 8) + hop(1080, 812, 170, 38, '#e9e2cf', 4, 6)) + gocToi],
 [3, 'còn mừng thầm', (t, u) => khoN(t, u, NGD(960, t, {}, { mieng: -.4 }), { z: 1.1 })],
 // 3
 [4, 'Rồi Vân giận', (t, u) => FACE(VA, 'nha11', t, u, { lo: -.7, mieng: .5, nhin: [-.1, .1] }, { z: 1.56 })],

@@ -66,3 +66,4 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 - **Lời kể nhắc món đồ nào thì khung phải thấy món đồ ấy** (điện thoại úp xuống chiếu, mâm cơm nguội, chiếc xe). Góc phóng gần hay làm mất đồ, phải soi mắt.
 - **Giờ trong lời kể phải khớp cửa sổ:** cảnh đêm thì ra đêm ở mọi góc, cảnh ban ngày thì ra ngày.
 - **Người đang nói phải thấy mặt.** Người ngồi làm việc phải có bàn hoặc máy che phần chân, không để thân cụt lơ lửng.
+- **Tư thế trong hình phải đúng động từ trong lời kể** (26/12/2026): lời nói nằm, ngồi, quỳ, ôm, dắt thì hình phải vẽ đúng dáng ấy (nằm dùng `namDT13`, ngồi bệt dùng `chan: 'xep'`). Trước khi xuất, lọc mọi câu có động từ tư thế rồi soi từng ảnh. Cảnh "đặt xuống", "cầm lên" phải có tay chuyển động, không để đứng hình.

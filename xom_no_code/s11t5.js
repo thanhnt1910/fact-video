@@ -47,7 +47,7 @@ const CANH = [
 [4, 'Nhưng cái nơ', (t, u) => nha14(t, u, mayCat14(960, 1010, 1.2, t, 1, 0), { dem: 1, son: 1, cu: 0, trung: 0, x: 960, y: 600, z: 1.25 })],
 // 4
 [5, 'Chủ nhật giữa', (t, u) => rap(t, u, D('sen14k', 960, t, {}, { mieng: -.2 }, 1.28, 1035), { sk: 0, n: 5 })],
-[5, 'ngồi vào một', (t, u) => rap(t, u, D('chithom', 560, t, {}, { xoay: .3, mieng: -.7 }, 1.15, 980) + D('sen14k', 960, t, {}, { mieng: -.4 }, 1.18, 980) + D('cn', 1360, t, {}, { xoay: -.3, mieng: -.7, ...N_(t) }, 1.15, 980) + mamCo(960, 900, 1.4), { sk: 0, ban: 0 })],
+[5, 'ngồi vào một', (t, u) => rap(t, u, D('chithom', 560, t, {}, { xoay: .3, mieng: -.7 }, 1.15, 1130) + D('sen14k', 960, t, {}, { mieng: -.4 }, 1.18, 1130) + D('cn', 1360, t, {}, { xoay: -.3, mieng: -.7, ...N_(t) }, 1.15, 1130) + mamCo(960, 900, 2.1), { sk: 0, ban: 0 })],
 [5, 'Trời rét căm', (t, u) => SEK('rap14', t, u, { lo: .6, mieng: .1, nhin: [.4, .2] })],
 [5, 'Sen chạy ra', (t, u) => ruaBat(t, u, DIBO('sen14k', 460 + 400 * u, t, {}, { lo: .4 }, 1.28, 1035))],
 [5, 'Sau rạp là', (t, u) => ruaBat(t, u, RUA('hau14', 470, t, {}, { z: 1.02 }) + RUA('lien', 960, t, {}, { z: 1.02 }) + RUA('tam14k', 1470, t, {}, { z: 1.02, non: 1 }))],

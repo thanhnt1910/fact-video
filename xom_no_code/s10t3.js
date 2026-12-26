@@ -41,7 +41,7 @@ const CANH = [
 [5, 'chưa hết năm', (t, u) => bang9([['Năm 1, 2', 'trả hết nợ', 1], ['Năm 3', 'Ngọc đi học', H(t, 5, 'Năm thứ ba', .3), '#9be0ac'], ['', 'mái nhà mới', H(t, 5, 'làm cho nhà', .3), '#9be0ac']], 270)],
 [5, 'Con số nhỏ', (t, u) => NAK('rem13', t, u, { lo: .1, mieng: -.7, nhin: [.3, -.3] })],
 [5, 'Lực thì sốt', (t, u) => haiSo(t, 1, 'Lương hai người', 'bằng nhau', H(t, 5, 'anh vay nhiều', .3), 'Lực vay', '200 triệu', KEM, '#ffb8a6')],
-[5, 'Đêm anh nằm', (t, u) => phong13(t, u, AN13('luc13k', 1050, t, dtCam, { nhin: [0, .6], lo: 1.2, mieng: .3 }, 1.45, 990) + sangLen(1050, 700, 330, '#8fd0ff', .5), { x: 1050, z: 1.2, y: 660 })],
+[5, 'Đêm anh nằm', (t, u) => phong13(t, u, namDT13('luc13k', 1085, 922, t, { k: 1.1, chan: '#6d8f6a', da: '#9a6844', lo: 1.2, mieng: .3 }), { x: 1050, z: 1.2, y: 660 })],
 [5, 'Con anh ba', (t, u) => haiDau(t, u, 'conv', 'luc13k', { mieng: .1, lo: .6, doi: 1, ...N_(t) }, { lo: 1.3, mieng: -.1 })],
 // 5
 [6, 'Đầu tháng tư', (t, u) => xuongCom(t, u, CN13('nam13x', 760, t, {}, { doi: 1, nhin: [0, .5] }) + CN13('luc13x', 1200, t, {}, { doi: 1, nhin: [0, .5] }), { chay: t < T_(6, 'băng chuyền dừng') ? 1 : 0 })],

@@ -62,7 +62,7 @@ const CANH = [
 [7, 'Con bé lồng', (t, u) => gocT(t, u, D('ngoc13n', 1540, t, { tayP: [116, -240], gP: 1 }, { xoay: .3, nhin: [.5, -.5], mieng: -.8, lo: .1 }, 1.08, 1000), { khung: 1, x: 1600 })],
 [7, 'Nam khen em', (t, u) => cGoiNha(t, u, { ngoc: { mieng: -1 }, bo: { mieng: -.8 }, me: { mieng: -.8 } }, { khung: 1 })],
 [7, 'Cậu còn chụp', (t, u) => cGoiNam(t, u, { mieng: -.9, nhin: [0, .3] })],
-[7, 'Đêm ấy nằm', (t, u) => phong13(t, u, AN13('nam13k', 660, t, dtCam, { nhin: [0, .6], mieng: -.4 }, 1.4, 990) + sangLen(660, 700, 300, '#8fd0ff', .4), { luc_: 0 })],
+[7, 'Đêm ấy nằm', (t, u) => phong13(t, u, namDT13('nam13k', 795, 922, t, { k: 1.1, mieng: -.4 }), { luc_: 0 })],
 [7, 'Cậu phóng to', (t, u) => tamKinh(t, u * 2, .12, { z: .9 + .12 * u })],
 [7, 'Và cậu thấy', (t, u) => tamKinh(t, u, .2 + .8 * em(kep(u * 1.3)), { z: 1.02 })],
 // 7

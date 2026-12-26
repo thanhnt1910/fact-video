@@ -98,7 +98,7 @@ const CANH = [
 [7, 'Thơm nằm ngay', (t, u) => toiPhong(t, u, thomNgu + ngoi('thuy', 760, t, { dau: { xoay: .5, nhin: [.8, .3], lo: 1.1, mieng: .2 } }), { anh: [760, 780, 380], z: 1.22, phut: 1435 })],
 [7, 'Nhưng Thúy lại', (t, u) => T1(t, u, { lo: 1.2, mieng: .3, nhin: [-.3, .5], nham: .25 }, { z: 1.48 })],
 // 7. Kẻ lừa nào chẳng nói thế
-[8, 'Trưa hôm sau', (t, u) => diDem6(t, u, 'thuy', { lo: 1, xoay: .2 }, ['#b9c9c2', '#c9b58f', '#8f9a86'])],
+[8, 'Trưa hôm sau', (t, u) => sauKho(t, u, D('thuy', 760, t, nghe9, { nhin: [.4, .1], lo: 1, xoay: .2, mieng: .1 }, 2, 1330), 1.3, 1060)],
 [8, 'Thúy đợi chị', (t, u) => TX(t, u, { lo: 1, noi: .6 * dang(t, 8, 'em cũng bị', 'Hương cười') }, { z: 1.36 })],
 [8, 'Hương cười nhạt', (t, u) => HAIO6(t, u, 'thuy', 'huong', { lo: 1.1, mieng: .3 }, { lo: .4, mieng: -.2, noi: .7 * dang(t, 8, 'Kẻ lừa nào', 'Thúy hiểu') }, 'xuong', 'quan', goTai('thuy'), goTai('huong'))],
 [8, 'Thúy hiểu có', (t, u) => TX(t, u, { lo: .7, mieng: .1, nhin: [.2, .3] }, { z: 1.46 })],

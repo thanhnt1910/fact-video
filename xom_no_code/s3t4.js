@@ -68,7 +68,7 @@ const CANH = [
 [5, 'Cô nhắn cho', (t, u) => LQ(t, u, '17:20', [['a', -250, ['Hay em báo công', 'an, anh nhé?'], 1, null, null, 40], ['b', -100, ['Báo bây giờ là', 'tiền bị giữ', 'cả năm.'], H(t, 5, 'Báo bây giờ', .3), '#fff', DEN, 40], ['b', 90, ['Để anh làm, một', 'tuần là xong.'], H(t, 5, 'Em để anh', .3), '#ffe9bd', DEN, 40]])],
 [5, 'Câu ấy là', (t, u) => Q1(t, u, { mieng: -.7, nhin: [.1, .3] }, { z: 1.48 })],
 [5, 'Bị lừa thì', (t, u) => luoi + chu(960, 260, 'bị lừa', 70, KEM, 700, 'middle') + chuTo('báo càng sớm', 960, 440, 150, '#8fd6a8') + lan_(H(t, 5, 'càng có cơ'), chu(960, 610, 'càng có cơ may giữ được tiền', 72, KEM, 800, 'middle'))],
-[5, 'Nhưng Thúy đang', (t, u) => diDem6(t, u, 'thuy', { lo: 1.3, mieng: .3, xoay: -.2 }, ['#c98f6a', '#e8b98a', '#7a5a4c'])],
+[5, 'Nhưng Thúy đang', (t, u) => quay(960, 560, 1.12 - .06 * u, nenN('pho', 3, t) + sanN(mSan('pho'), 800) + `<ellipse cx="${960 + 60 * u}" cy="${tron(1050, 930, u)}" rx="110" ry="18" fill="#000" opacity=".25"/>` + LUNG('thuy', 960 + 60 * u + 6 * Math.sin(t * 5), t, 1.45 - .5 * u, tron(1050, 930, u) - 7 * Math.abs(Math.sin(t * 5)))) + gocToi],
 // 5. Vy quay lại
 [6, 'Tối đó một', (t, u) => VYC(t, u, '20:15', [['b', -220, ['Chị Thúy ơi,', 'em Vy đây.'], H(t, 6, 'Chị Thúy ơi', .3), '#fff', DEN, 46]])],
 [6, 'Vy là cô', (t, u) => luoi + chanDung('vy', 960, 430, 220, { lo: .8, mieng: .1, mi: Math.max(.2, chop(t)) }, 'Vy')],

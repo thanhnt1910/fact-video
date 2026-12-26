@@ -71,3 +71,7 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 - **Vật che ở tiền cảnh (mép cửa gỗ, rèm, chậu cây) chỉ dùng trong nhà** (26/12/2026): không để mép cửa che giữa cánh đồng, ngoài phố, trong màn hình điện thoại hay hình minh họa. Soi riêng các góc 3, 5, 7, 12, 15.
 - **Nơi chốn của cận mặt cũng phải khớp lời kể** (27/12/2026): cảnh trong phòng mà nền ra ngoài đường, sáng mà nền trời tối thì khai trong tập `DOI_ = [[/^(cụm)/, 'khóa nền']]` (đổi nơi) hoặc `DEM_ = /^(cụm)/` (cửa sổ đêm). Lưng người và người trong khung cửa không dùng cho câu đang nói.
 - **Không hình nào đứng im:** cảnh bảng số, đồ vật tự phóng rất chậm (`canh3.js`). `kiem_canh.py` còn báo "đứng yên" thì sửa rồi mới giao.
+
+## Hai phép kiểm thêm trước khi xuất (27/12/2026)
+- `node xom_no_code/dung.js xom_no_code/<tập>.js rung`: máy quay không được lắc giữa hai khung liền nhau. Độ lắc nhẹ của máy quay không được tính từ vị trí đang lia (`cx`), nếu không hình rung từng khung.
+- `node xom_no_code/dung.js xom_no_code/<tập>.js chu`: chữ và con số cần đọc không bị mép khung cắt (biển hiệu phố xá, đống giấy nhiều tờ thì bỏ qua được). `chu thu '[số cảnh]'` in các góc giữ đủ chữ. Góc 3, 5, 7 có cánh cửa, chậu cây, rèm phía trước: không dùng cho cảnh có chữ.

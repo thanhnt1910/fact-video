@@ -1,6 +1,7 @@
 // Bốn cái cọc, tập 3: Phòng con ở đây
 const HAIDONG = (t, u, x2, a = {}, b = {}, nd = '', o = {}) => dong15(t, u, D('vinh15', 620, t, {}, { xoay: .4, nhin: [.5, .1], ...a }, 1.36, 1035) + nd + D('can15', x2, t, {}, { xoay: -.4, nhin: [-.5, .1], ...b }, 1.28, 1035), o);
 const MIA2 = (t, u, a = {}, b = {}, c = {}, o = {}) => hem15(t, u, D('vinh15', 560, t, { tayT: [-20, -90], gT: 1, vat: lyMia(0, -66, .5) }, a, 1.36, 1035) + D('loan15', 880, t, {}, { xoay: .3, nhin: [.5, 0], ...b }, 1.26, 1035) + D('thoa15', 1180, t, {}, { xoay: -.3, nhin: [-.5, 0], ...c }, 1.26, 1035), { xb: 200, xm_: 1580, ...o });
+const GIU = { 'Mây tám tuổi': [0, 1, 2, 6, 10, 11], 'Rồi nó nhặt': [0, 1, 2, 6, 10, 11] };
 const CANH = [
 [1, 'Mây tám tuổi', (t, u) => MAY('dong15', t, u, { mieng: -.4 })],
 [1, 'Nên hôm ấy', (t, u) => dong15(t, u, D('vinh15', 620, t, { tayP: [160, -120], gP: 1 }, { xoay: .4, mieng: -.6 }, 1.36, 1035) + MADI(980 + 220 * u, t, {}, { mieng: -.9 }), { z: 1.04 })],
@@ -49,7 +50,7 @@ const CANH = [
 [5, 'Ông hỏi thật', (t, u) => CAN('dong15', t, u, { mieng: -.2, ...N_(t) })],
 [5, 'Anh Vinh nói', (t, u) => HAIDONG(t, u, 1130, { lo: .8, ...N_(t) }, { mieng: .1 }, conBo(1560, 960, .8))],
 [5, 'Tính theo giá', (t, u) => haiSo(t, 1, 'Ông Cẩn bán, 100 m²', '75 triệu', 1, 'Anh Vinh mua', '900 triệu', '#9be0ac', '#ffb8a6')],
-[5, 'Ông không nói', (t, u) => dong15(t, u, conBo(1160, 985, 1.02) + D('can15', 800, t, { tayP: [130, -150 + 10 * Math.sin(t * 5)] }, { xoay: .4, nhin: [.5, .3], lo: .6, mieng: .2 }, 1.3, 1035))],
+[5, 'Ông không nói', (t, u) => quay(960, 560, 1.05 + .05 * u, S_('#a9d8dc', '#cfe6c0', hop(-400, 640, 2800, 900, '#8fb86a', 0, 9)) + conBo(900, 1080, 2)) + tayX(1250, 560 + 26 * Math.sin(t * 6), 'can15', { k: 1.1, r: -12 }) + gocToi],
 [5, 'Anh Vinh chỉ', (t, u) => dong15(t, u, D('vinh15', 760, t, { tayP: [160, -130], gP: 1 }, { xoay: .5, nhin: [.6, .1], lo: .8, ...N_(t) }, 1.36, 1035) + D('can15', 420, t, {}, { xoay: .4, nhin: [.6, 0] }, 1.28, 1035), { tuong: 1 })],
 [5, 'Năm nào chẳng', (t, u) => CAN('dong15', t, u, { mieng: -.1, ...N_(t) })],
 [5, 'Có nước đọng', (t, u) => dong15m(t, u)],

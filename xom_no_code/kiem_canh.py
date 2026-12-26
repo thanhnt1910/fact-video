@@ -18,6 +18,9 @@ while i < n - 6:                                                                
     if np.abs(a - b).mean() > 7 and dt[i - 1:i + 2].max() > 1.6 and dt[i - 1:i + 2].max() > 3 * nen[i]:
         j = i + int(np.argmax(dt[i:i + 6])); cat.append(j + 1); i = j + 12
     else: i += 1
+def cung_canh(j):                                                                             # chỉ con số/chữ ở giữa nhảy, viền và nền y nguyên, không tối đi: vẫn là một cảnh đang chạy, không phải chuyển cảnh
+    d = np.abs(v[j - 4].astype(np.int16) - v[j + 4]).mean(2); return (d > 20).mean() < .16 and max(d[:4].mean(), d[-4:].mean(), d[:, :6].mean(), d[:, -6:].mean()) < 2.5 and abs(m[j - 4] - m[j + 4]) < 3
+cat = [j for j in cat if not cung_canh(j)]
 c = sorted(set([0] + cat + [x for x in toi if all(abs(x - y) > 10 for y in cat)] + [n])); sh = [(a, b) for a, b in zip(c, c[1:]) if b - a > 14]
 K = [v[(a + b) // 2].astype(np.float32) for a, b in sh]
 def khac(x, y):                                                                               # so cả khi máy quay lệch nhẹ

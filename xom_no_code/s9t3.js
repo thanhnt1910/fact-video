@@ -4,6 +4,7 @@ const PV1 = m9('pv1', { nham: .1 }), PV3 = m9('pv3', { nham: .1 });
 const cui = { lo: 1.1, mieng: .3, nhin: [0, .8] };
 const sauXe = (t, u, tui = 1, nd = '') => que9(t, u, xeMay9(760, 1010, 1.4) + chuoi(560, 770, .95) + (tui ? tuiV9(660, 800, .5) : '') + nd);
 const damLan = (t, u, k1, k2) => trungDoi(t, u, k1, { up: k2 });
+const NOI_ = [[/\/\*nha\*\//, 'nha11']];
 const CANH = [
 // 1
 [1, 'Buổi họp lớp', (t, u) => hopLop(t, u, { dau_: (i, X) => t < T_(1, 'ơ sao năm') ? { lo: 0, mieng: -.8 } : { lo: .5, mieng: .1, ...(i === 2 ? { noi: .5 * tieng_(t) } : {}) } })],
@@ -50,14 +51,14 @@ const CANH = [
 [6, 'Bà giữ anh', (t, u) => nha12(t, u, NB12('bat9', 740, t, {}, { mieng: -.6 }) + NB12('hai9r', 1180, t, {}, { lo: .9, mieng: .1 }) + banBep(batCom(800, 800, .9) + batCom(1120, 800, .9) + diaRau(960, 800)), { z: 1.12, y: 640 })],
 [6, 'Bà luộc một', (t, u) => trungDoi(t, u, H(t, 6, 'cắt làm đôi', .6))],
 [6, 'Một nửa bà', (t, u) => trungDoi(t, u, 1, { up: 1, chi_: 0 })],
-[6, 'Để phần thằng', (t, u) => BA(t, u, { lo: .5, mieng: -.4, nhin: [-.4, 0], ...NOI2(t) })],
-[6, 'Hải hỏi dạo', (t, u) => HQ(t, u, { lo: 1, mieng: .1, ...NOI2(t) })],
-[6, 'Bà cười Bác', (t, u) => BA(t, u, { lo: 0, mieng: -1, ...NOI2(t) })],
+[6, 'Để phần thằng', (t, u) => /*nha*/ BA(t, u, { lo: .5, mieng: -.4, nhin: [-.4, 0], ...NOI2(t) })],
+[6, 'Hải hỏi dạo', (t, u) => /*nha*/ HQ(t, u, { lo: 1, mieng: .1, ...NOI2(t) })],
+[6, 'Bà cười Bác', (t, u) => /*nha*/ BA(t, u, { lo: 0, mieng: -1, ...NOI2(t) })],
 [6, 'Rồi bà hạ', (t, u) => nha12(t, u, NB12('bat9', 800, t, { tayP: [36, -250], gP: 1 }, { mieng: -.7, nhin: [.6, 0], ...NOI2(t) }) + NB12('hai9r', 1160, t, {}, { lo: 1.1, mieng: .2, nhin: [-.5, .2] }) + banBep(batCom(800, 800, .9) + batCom(1120, 800, .9)), { z: 1.2, y: 640 })],
 [6, 'Nó bảo quán', (t, u) => quanTC(t, u, ['pv1', 'lp9', 'pv3', 'lx2', 'qg9'].map((a, i) => D(a, 330 + i * 290, t + i, {}, { mieng: -.8, lo: 0 }, 1.1, 1010 + 14 * (i % 2))).join(''), { z: 1.04 }) + '<rect width="1920" height="1080" fill="#fff3cf" opacity=".22"/>'],
-[6, 'Con ở gần', (t, u) => BA(t, u, { lo: .5, mieng: -.6, nhin: [.3, 0], ...NOI2(t) }, { z: 1.5 })],
-[6, 'Hải nhai miếng', (t, u) => HQ(t, u, { lo: 1.4, mieng: .3, nhin: [0, .6], noi: .18 + .15 * Math.sin(t * 7) })],
-[6, 'Anh nói đông', (t, u) => HQ(t, u, { lo: 1.3, mieng: -.3, ...NOI2(t) }, { z: 1.54 })],
+[6, 'Con ở gần', (t, u) => /*nha*/ BA(t, u, { lo: .5, mieng: -.6, nhin: [.3, 0], ...NOI2(t) }, { z: 1.5 })],
+[6, 'Hải nhai miếng', (t, u) => /*nha*/ HQ(t, u, { lo: 1.4, mieng: .3, nhin: [0, .6], noi: .18 + .15 * Math.sin(t * 7) })],
+[6, 'Anh nói đông', (t, u) => /*nha*/ HQ(t, u, { lo: 1.3, mieng: -.3, ...NOI2(t) }, { z: 1.54 })],
 // 6
 [7, 'Lúc anh về', (t, u) => sauXe(t, u, H(t, 7, 'với một cái', .4), D('bat9', 1240, t, { tayT: [-110, -110] }, { mieng: -.5, xoay: -.3, nhin: [-.5, .2] }, 1.25, 1020))],
 [7, 'Con đưa hộ', (t, u) => canTui(t, u, 0, '', ['#b98a5c', '#a3764b'])],

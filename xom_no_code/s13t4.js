@@ -14,7 +14,8 @@ const CANH = [
 [1, 'Và ghế sau', (t, u) => BSE6('xe16d', t, u, { nhin: [-.5, 0], lo: .4 })],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Người ngủ gật')), 1],
 [2, 'Người ngủ gật', (t, u) => bai16(t, u, D('thai16m', 960, t, {}, {}, 1.36, 1035))],
-[2, 'Để biết vì', (t, u) => haiSo(t, H(t, 2, 'thì quay lại', .2) || .01, 'Quay lại', 'tháng 4', H(t, 2, 'lúc anh nhận', .2) || .01, 'Có tin nhắn của', 'ngân hàng', KEM, '#ffb8a6')],
+[2, 'Để biết vì', (t, u) => xe16(t, u, { mi: .4, lo: .4 }, { ai: 'thai16m', dem: 1 })],
+[2, 'thì quay lại', (t, u) => haiSo(t, 1, 'Quay lại', 'tháng 4', H(t, 2, 'lúc anh nhận', .2) || .01, 'Có tin nhắn của', 'ngân hàng', KEM, '#ffb8a6')],
 // 2
 [3, 'Tin nhắn báo', (t, u) => nh9(t, u, [[-60, ['Số tiền phải trả', 'kỳ tháng 4'], 1, '#fff', DEN, 42]], { so: H(t, 3, 'Chín triệu một', .2) ? '9.100.000 đ' : '' })],
 [3, 'Anh Thái tưởng', (t, u) => TA('bai16', t, u, { mi: 0, lo: .8, mieng: .3, nhin: [0, .5] })],

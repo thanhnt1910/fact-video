@@ -1,6 +1,6 @@
 # doi_trung.py <tập…>: hai cảnh cùng phông cùng khung, chỉ khác món đồ/tư thế, vẫn là "một cảnh hiện hai lần".
 # Tìm các cặp ấy (trung vị độ lệch điểm ảnh rất nhỏ) rồi đổi khung máy của một cảnh, giữ nguyên hành động. Chạy sau chon_goc.
-import json, os, sys, numpy as np
+import json, os, re, sys, numpy as np
 from PIL import Image
 S = os.environ.get('XN_TAM', '/tmp/claude-0/s/109112141039/scratchpad/v/tap') + '/'
 KHUNG = [1, 2, 3, 4, 5, 7, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]          # đổi khung máy của chính bức vẽ gốc
@@ -10,6 +10,9 @@ def giong(a, b):
 for t in sys.argv[1:]:
     V = json.load(open(f'{S}{t}/goc/ds.json')); f = f'xom_no_code/{t}_goc.json'; G = json.load(open(f))
     for x in V: x['v'] = [v for v in x['v'] if v not in x.get('cat', [])]
+    ma = open(f'xom_no_code/{t}.js').read().split('\n')      # người đang nói thì phải thấy mặt: không quay lưng, không bóng đen
+    noi = {x['cum'] for x in V for l in ma if f"'{x['cum']}'" in l and '=>' in l and re.search(r'\bnoi:|NOI\(', l)}
+    for x in V: x['v'] = [v for v in x['v'] if v != 25 and not (x['loai'] == 'mat' and x['cum'] in noi and v in (23, 29))]
     mat = [x['cum'] for x, g in zip(V, G) if g not in x['v']]; G = [g if g in x['v'] else 0 for x, g in zip(V, G)]      # góc cắt đầu người: trả về hình gốc rồi chọn lại
     co = [len(x["v"]) > 4 for x in V]; R = [anh(t, x, g) if g in x['v'] else None for x, g in zip(V, G)]; doi = 0; con = []
     def dem(i, a): return sum(1 for j, r in enumerate(R) if j != i and r is not None and co[j] and giong(a, r))

@@ -3,7 +3,9 @@
 name: Tự bình luận Reels Nếp Xưa
 on:
   schedule:
-    - cron: '7,27,47 * * * *'
+    # Giờ Việt Nam: 8:17, 10:17, 11:17 cho bài 12:00; 15:17, 16:17, 18:17 cho bài 19:00; 20:17 bù nếu lỡ.
+    # Mỗi lượt chờ sẵn tối đa 5 tiếng, nên chỉ cần một lượt trước giờ đăng chạy được. Đổi khung đăng thì đổi giờ ở đây.
+    - cron: '17 1,3,4,8,9,11,13 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/binh-luan-fb.yml']

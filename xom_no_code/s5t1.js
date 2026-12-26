@@ -7,6 +7,7 @@ const goiVideo = (ai, ten, gio, d = {}, tt = 'đang gọi…') => goiAi(ai, gio,
 const daMo = (t, u, dong) => luoi + dong.map(([a, k, ok], i) => lan_(k, hop(420, 190 + i * 210, 1080, 160, ok ? '#2a5a4a' : '#6b3430', 26, 8) + chu(490, 296 + i * 210, a, 80, '#fff', 800) + chu(1420, 300 + i * 210, ok ? 'có sẵn' : 'thiếu', 70, ok ? '#8fd6a8' : '#ffb8a6', 800, 'end'))).join('');
 const caQuan = (t, u, d = {}) => NEP(t, u, D('vuong', 420, t, {}, { xoay: .5, nhin: [.6, 0], lo: 0, mieng: -.5 }, 1.1, 1010) + D('phu', 960, t, {}, { lo: .5, mieng: -.2, nhin: [0, .4], ...d }, 1.2, 1010) + D('thao', 1440, t, {}, { xoay: -.4, nhin: [-.6, 0], lo: 0, mieng: -.6 }, 1.15, 1010), { quay: 0, z: 1.1 });
 const aoDoi = (x, y, m, ten) => g(`translate(${x},${y}) scale(1.7)`, p('M-60,-90L-120,-50L-94,-4L-66,-20V100H66V-20L94,-4L120,-50L60,-90Q0,-54 -60,-90z', m, L, 7) + chu(0, 40, ten, 40, '#fff', 800, 'middle'));
+const DEM_ = /^(Phú bảo ừ)/;
 const CANH = [
 // 1. Sáng thứ hai
 [1, 'Bảy giờ sáng', (t, u) => congTrinh(t, u, baTho(t), { z: 1.06 })],

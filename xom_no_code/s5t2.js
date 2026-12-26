@@ -1,19 +1,21 @@
 // Trận sau, tập 2: Thứ hai tính sổ. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const loLang = { lo: .9, mieng: .3 };
-const longBan = (t, d = {}, x = 960) => D('long', x, t, { tayT: [-60, -70], tayP: [60, -70] }, { mieng: -.6, nhin: [0, .3], ...d }, 1.2, 1010) + banNho(x, 860, soNam(x, 858));
+const longBan5 = (t, d = {}, x = 960) => D('long', x, t, { tayT: [-60, -70], tayP: [60, -70] }, { mieng: -.6, nhin: [0, .3], ...d }, 1.2, 1010) + banNho(x, 860, soNam(x, 858));
 const demTien_5 = (t, u, n, c, { ch = '', k = 1 } = {}) => banGo('#8a6440', '#755233') + xap(700, 640, n) + lan_(k, chuTo(c, 1330, 480, 160, '#ffd36a') + (ch ? chu(1330, 590, ch, 56, KEM, 700, 'middle') : '')) + gocToi;
 const ketQua = (t, u, L_, o = {}) => luoi + L_.map(([a, b, k, m = '#ffb8a6'], i) => lan_(k, hop(400, 170 + i * 170, 1120, 136, '#143240', 24, 8) + chu(460, 262 + i * 170, a, 62, KEM, 700) + chu(1460, 264 + i * 170, b, 76, m, 800, 'end'))).join('') + (o.them || '');
 const mayDem = (t, u, z = 1.12) => quay(960, 640, z + .06 * u, '<rect x="-400" y="-400" width="2800" height="1240" fill="#4d4133"/>' + p('M-400,840H2400V1500H-400z', '#3d3229', L, 8) + hop(180, 170, 260, 240, '#16243a', 6, 11) + p('M310,170V410', 'none', L, 8) + `<circle cx="390" cy="230" r="26" fill="#ffe9bd"/>` + D('hanh', 860, t, { tayT: [40, -90 + 6 * Math.sin(t * 9)], tayP: [110, -90 - 6 * Math.sin(t * 9)] }, { xoay: .3, nhin: [.4, .6], lo: .3, mieng: .1 }, 1.25, 1010) + hop(760, 860, 560, 400, '#5a4330', 4, 9) + hop(720, 830, 640, 40, '#8a5c30', 6, 9) + p('M940,830V700H1160V640H1220V830H1150V740H1000V830z', '#2b3238', L, 8) + p(`M980,700V${800 + 14 * Math.sin(t * 26)}`, 'none', '#cfd8da', 7) + p('M1220,820Q1330,770 1420,830L1400,900Q1300,860 1210,850z', '#c98a5a', L, 7) + [0, 1, 2, 3, 4].map(i => hop(1470, 800 - i * 44, 260, 40, ['#c98a8a', '#8fb0b5', '#d9b45c'][i % 3], 8, 6)).join('')) + sangLen(1060, 660, 620, '#ffcf7e', .4) + gocToi;
 const quanTrong = (t, u, d = {}) => quanLong(t, u, '<rect x="640" y="140" width="640" height="370" rx="14" fill="#0d1418"/>' + `<path d="M860,480 Q880,330 960,320 Q1040,330 1060,480z" fill="#26343a"/><circle cx="960" cy="300" r="52" fill="#26343a"/>` + NGHE('phu', 960, t, {}, { lo: .9, mieng: .3, nhin: [0, -.5], ...d }, 1.25, 960), { ts: '1 – 2', ph: 90, z: 1.14 }) + '<rect width="1920" height="1080" fill="#0a1420" opacity=".25"/>';
 const phongKhuya = (t, u, nd, o = {}) => phongTho(t, u, ngoi('phu', 780, t, { dau: { lo: .9, mieng: .2, xoay: .3, nhin: [.5, .5], ...(o.d || {}) }, ...(o.o || {}) }, 1.22) + nd, { z: 1.16, toi: 0, ...o });
+const DOI_ = [[/^(Họ ngồi cúi|Anh ta gọi|Người ngồi ghế|Đếm hai|triệu Đếm|Anh ta bảo|Lạ một|Long không bao|Cậu ta cũng|Long vẫn|Cậu kia|Long đáp thế|Phú không có$|Long quay sang|Trên em)/, 'hem15']];
+const DEM_ = /^(Anh hỏi đủ)/;
 const CANH = [
 // 1
 [1, 'Bảy giờ sáng', (t, u) => quanSang(t, u, boThu2(t), { z: 1.04 })],
 [1, 'Không ai gọi', (t, u) => '<rect width="1920" height="1080" fill="#3f5a53"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + [0, 1, 2, 3].map(i => mia(480 + i * 320, 800, 1.9, 0, 0)).join('') + gocToi],
 [1, 'Họ ngồi cúi', (t, u) => baMat(t, u, ['hangca', 'thoson', 'giaohang'], { lo: .9, mieng: .3, nhin: [0, .6], xoay: 0 }, 'quannuoc')],
-[1, 'Long ngồi ở', (t, u) => quanSang(t, u, longBan(t), { z: 1.16 })],
+[1, 'Long ngồi ở', (t, u) => quanSang(t, u, longBan5(t), { z: 1.16 })],
 [1, 'Anh ta gọi', (t, u) => LO_(t, u, { noi: .5 * tieng_(t), nhin: [-.4, .1] }, { x: 1040, z: 1.42 })],
-[1, 'Ai được gọi', (t, u) => quanSang(t, u, longBan(t, { xoay: -.3, nhin: [-.5, 0] }, 1240) + D('hangca', 700, t, { tayP: [130, -120], gP: -1, vat: g('translate(140,-130) scale(.45)', toTien(0, 0, -6, M5, '500.000', 1)) }, { xoay: .3, nhin: [.5, .2], ...loLang }, 1.18, 1010), { z: 1.14 })],
+[1, 'Ai được gọi', (t, u) => quanSang(t, u, longBan5(t, { xoay: -.3, nhin: [-.5, 0] }, 1240) + D('hangca', 700, t, { tayP: [130, -120], gP: -1, vat: g('translate(140,-130) scale(.45)', toTien(0, 0, -6, M5, '500.000', 1)) }, { xoay: .3, nhin: [.5, .2], ...loLang }, 1.18, 1010), { z: 1.14 })],
 [1, 'Người ngồi ghế', (t, u) => PH('quannuoc', t, u, { lo: .8, mieng: .2, nhin: [-.3, .1] }, { z: 1.44 })],
 [1, 'Trong túi anh', (t, u) => banGo('#7d858a', '#6c7479') + phongBiT(700, 480, 1.7, -4) + lan_(1, chanDung('bong7', 1330, 440, 210, { mieng: -.7 }, 'Bống')) + gocToi],
 // 1b
@@ -25,7 +27,7 @@ const CANH = [
 // 2
 [3, 'Trận đầu tiên', (t, u) => tvTo(t, u, { ts: '0 – 0', ph: 3 })],
 [3, 'Trước đó Phú', (t, u) => banGo('#8a6440', '#755233') + xanh200(960 - 500 * em(kep(u)), 470, -4, 1.7) + chanDung('phu', 1440, 440, 200, { lo: .8, mieng: .3, nhin: [-.5, .1] }) + gocToi],
-[3, 'Giờ anh chỉ', (t, u) => quanLong(t, u, longBan(t, { xoay: -.3, nhin: [-.4, .2] }, 1200) + D('phu', 680, t, {}, { xoay: .4, nhin: [.6, 0], mieng: -.2, noi: .5 * tieng_(t) }, 1.2, 1010), { ts: '0 – 0', ph: 1, z: 1.12 })],
+[3, 'Giờ anh chỉ', (t, u) => quanLong(t, u, longBan5(t, { xoay: -.3, nhin: [-.4, .2] }, 1200) + D('phu', 680, t, {}, { xoay: .4, nhin: [.6, 0], mieng: -.2, noi: .5 * tieng_(t) }, 1.2, 1010), { ts: '0 – 0', ph: 1, z: 1.12 })],
 [3, 'Mọi lần anh', (t, u) => haiSo(t, 1, 'mọi lần', '300 nghìn', H(t, 3, 'ba triệu', .3), 'tối ấy', '3 triệu', KEM, '#ffd36a')],
 [3, 'Nói xong chính', (t, u) => PH('quannuoc', t, u, { lo: 1, mieng: .1, nham: 0, nhin: [.3, .1] }, { z: 1.48 })],
 [3, 'Ba triệu là', (t, u) => luoi + [...Array(7)].map((_, i) => lan_(noi(u, i * .06, .06 + i * .06), g(`translate(${360 + i * 200},380)`, `<circle r="58" fill="#ffb93f" stroke="${L}" stroke-width="8"/>` + [...Array(8)].map((_, j) => p('M0,-74V-94', 'none', '#ffb93f', 11, `transform="rotate(${j * 45})"`)).join('')))).join('') + chuTo('7 ngày nắng', 960, 680, 130, '#ffd36a')],
@@ -77,7 +79,7 @@ const CANH = [
 [7, 'Thắng một trận', (t, u) => luoi + [[520, 90, 1], [960, 150, 0], [1400, 150, 0]].map(([x, r, ok], i) => lan_(noi(u, i * .18, .1 + i * .18), `<circle cx="${x}" cy="450" r="${r}" fill="${ok ? '#2a7a54' : '#a33c2c'}" stroke="${L}" stroke-width="9"/>` + (ok ? p(`M${x - 38},454l28,30l54,-64`, 'none', '#fff', 18) : p(`M${x - 56},394l112,112m0,-112l-112,112`, 'none', '#fff', 26)))).join('')],
 [7, 'Tuần đầu anh', (t, u) => ketQua(t, u, [['Tuần thứ nhất', '−3 triệu', 1], ['Tuần thứ hai', '−4 triệu', H(t, 7, 'Tuần thứ hai', .3)], ['Tuần thứ ba', '−5 triệu', H(t, 7, 'Tuần thứ ba', .3)]])],
 [7, 'Cứ thua là', (t, u) => PH('quannuoc', t, u, { lo: .8, mieng: .3, nham: .05, nhin: [.2, -.2] }, { z: 1.5 })],
-[7, 'Hết lương rồi', (t, u) => quanSang(t, u, longBan(t, { xoay: -.3, nhin: [-.4, 0] }, 1220) + D('phu', 700, t, { tayT: [-30, -80], tayP: [30, -80], gT: 1, gP: -1 }, { xoay: .3, nhin: [.5, .3], ...loLang }, 1.2, 1010), { z: 1.12 })],
+[7, 'Hết lương rồi', (t, u) => quanSang(t, u, longBan5(t, { xoay: -.3, nhin: [-.4, 0] }, 1220) + D('phu', 700, t, { tayT: [-30, -80], tayP: [30, -80], gT: 1, gP: -1 }, { xoay: .3, nhin: [.5, .3], ...loLang }, 1.2, 1010), { z: 1.12 })],
 [7, 'Long không bao', (t, u) => LO_(t, u, { mieng: -.9, nham: .28, noi: .4 * dang(t, 7, 'chỗ anh em', 'Chỉ có điều'), nhin: [-.2, .1] }, { x: 1060, z: 1.42 })],
 [7, 'Chỉ có điều', (t, u) => soLong(t, u, 'Phú', [['ba tuần', '12.000.000', 1], ['tiền chờ', '1.000.000', H(t, 7, 'Một triệu tiền', .3), '#a33c2c'], ['tiền chờ', '1.000.000', H(t, 7, 'Khất hai lần', .3), '#a33c2c']], { but: [760, 840] })],
 [7, 'Phú cộng lại', (t, u) => luoi + chanDung('phu', 470, 450, 190, { lo: 1.2, mieng: .5, nham: .05 }, 'Phú') + chuTo('14 triệu', 1250, 520, 200, '#ffb8a6')],

@@ -10,6 +10,8 @@ const dep6 = (t, u) => banGo('#6f7a7c', '#626d6f') + g('translate(700,520) rotat
 const tiec6 = (t, u, nd, z = 1.08) => quay(960, 640, z + .05 * u, '<rect x="-400" y="-400" width="2800" height="1260" fill="#e8b48a"/>' + [...Array(15)].map((_, i) => p(`M${-400 + i * 200},-400L${-300 + i * 200},130L${-200 + i * 200},-400z`, i % 2 ? '#d9483c' : '#f2c14e', L, 6)).join('') + g('translate(960,300)', '<circle r="130" fill="#d9483c" stroke="' + L + '" stroke-width="9"/>' + chu(0, 36, 'HỶ', 110, '#ffd36a', 800, 'middle')) + p('M-400,850H2400V1500H-400z', '#a5714a', L, 8) + nd) + nhan('#ffe3b4') + gocToi;
 const nhin4 = (t, u, k) => haiChieu(t, u, k, 1.0);
 const batCom6 = (x, y, k) => g(`translate(${x},${y}) scale(${k})`, p('M-150,-40Q-140,90 0,96Q140,90 150,-40z', '#eef2ee', L, 9) + `<ellipse cy="-40" rx="150" ry="40" fill="#fff" stroke="${L}" stroke-width="8"/>` + p('M-110,-40Q0,-130 110,-40z', '#fbf8ee', L, 7));
+const DOI_ = [[/^(Phú bảo em|Hải đáp ai|Anh Tư đứng|Không cốc nào)/, 'que']];
+const DEM_ = /^(Anh nói bằng|Không ai cầm|Hải nhìn con)/;
 const CANH = [
 // 1
 [1, 'Tối chủ nhật', (t, u) => quanLong(t, u, NGHE('phu', 760, t, { tayP: [96, -106], gP: -1, vat: g('translate(104,-112) rotate(-30)', p('M-8,-44H8V34L0,52L-8,34z', '#c8553d', L, 5)) }, { lo: .9, mieng: .2, nhin: [.3, .5] }, 1.25, 970) + D('long', 1240, t, { tayT: [-96, -100], gT: 1 }, { xoay: -.4, nhin: [-.6, .1], mieng: -.7 }, 1.15, 1010), { tv: 0, z: 1.14 })],

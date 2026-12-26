@@ -5,6 +5,8 @@ const bangK5 = (L_, y = 170) => luoi + L_.map(([a, b, k, m = '#ffb8a6'], i) => l
 const HAI5 = (nen, t, u, d = {}, o = {}) => mat('haitho', nen, t, u, { lo: 0, mieng: .1, nhin: [.3, 0], ...d }, o);
 const BONG5 = (t, x, y, d = {}, z = .82) => D('bong7', x, t, { tayT: [-40, -112], tayP: [40, -112], gT: 1, gP: -1, vat: vienGach(0, -124, .46) }, d, z, y);
 const nangGian = (t, u) => congTrinh(t, u, hop(680, 830, 760, 34, '#b98a4e', 4, 9) + p('M760,864V1030M1360,864V1030', 'none', '#b98a4e', 26) + THO('haitho', 1050, t, { tayT: [-120, -150 + 22 * Math.sin(t * 2.2)], gT: 1, vat: vienGach(-128, -168 + 22 * Math.sin(t * 2.2), .34) }, { xoay: -.5, nhin: [-.6, .1], mieng: -.2 }, 1.02, 830), { z: 1.12 });
+const DOI_ = [[/^(Lúc ấy anh|Phú cúi đầu|Hải hỏi anh|Anh lấy tiền|Phú đáp nhà|Anh Tư biết)/, 'nganhang'], [/^(Bống không khóc|Người lái xe)/, 'que'], [/^(Anh ta lau|Phú bảo chú|Long cười Em|Rồi anh ta|Thứ hai không|Lưng Phú lạnh)/, 'hem15'], [/^(Mẹ hỏi con|Con bé bảo$)/, 'cabinn']];
+const DEM_ = /^(Phú nằm một|Ba người nằm|Bảy vốn hay)/;
 const CANH = [
 // 1
 [1, 'Sáng thứ sáu', (t, u) => quay(960, 680, 1.06 + .05 * u, que(t, xeTaiGach(tron(760, 1180, em(kep(u * 1.6))), 1000, 0, 400 * em(kep(u * 1.6)), 1.02) + chongG(330, 1000, 8, .85))) + gocToi],

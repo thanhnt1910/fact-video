@@ -10,6 +10,8 @@ const xemBong = (t, u, o = {}) => quanLong(t, u, NGHE('tu', 330, t, {}, { xoay: 
 const banThang = (t, u) => '<rect width="1920" height="1080" fill="#4a9a55"/>' + quay(960, 540, 1.02 + .08 * u, [0, 1, 2, 3, 4, 5].map(i => `<rect x="${-100 + i * 400}" y="-100" width="200" height="1300" fill="#3f8a4a"/>`).join('') + p('M1500,120V800', 'none', '#f3f7ef', 16) + p('M1500,120H1800V800H1500', 'none', L, 26) + p('M1500,120H1800V800H1500', 'none', '#f3f7ef', 14) + [...Array(7)].map((_, i) => p(`M${1540 + i * 42},126V794`, 'none', '#dfe9dc', 4)).join('') + [...Array(12)].map((_, i) => p(`M1506,${170 + i * 54}H1796`, 'none', '#dfe9dc', 4)).join('') + g('translate(900,560) scale(2.3)', `<ellipse cy="60" rx="50" ry="14" fill="#000" opacity=".25"/>` + hop(-34, -30, 68, 84, '#f1f3ee', 16, 8) + `<circle cy="-54" r="27" fill="#c98e63" stroke="${L}" stroke-width="8"/>`) + (() => { const k = kep(u * 1.25), x = k < .45 ? tron(150, 830, k / .45) : tron(830, 1620, (k - .45) / .55), y = k < .45 ? tron(260, 520, k / .45) : tron(520, 700, (k - .45) / .55); return quaBong(x, y, 52); })()) + gocToi;
 const oPhut = (t, u, s, phu = '') => luoi + `<circle cx="960" cy="450" r="260" fill="#10222c" stroke="#ffd36a" stroke-width="14"/>` + chuTo(s, 960, 530, 210, '#ffd36a') + (phu ? chu(960, 820, phu, 66, KEM, 700, 'middle') : '');
 Object.assign(NV, { cauthu: { ...NV.tho, da: '#c9966c', da2: '#8f6249', toc: '#2a211c', ao: '#eef0ea', ao2: '#b9bfb9', quan: '#33507a' } });
+const DOI_ = [[/^(Nợ Long|Phú thở ra|Trước anh nợ|Nhỡ Long|Nhỡ công|Anh ta bảo$)/, 'hem15']];
+const DEM_ = /^(Tối thứ sáu$|Phú bảo đủ|Đấy là lần|Phú nghĩ tới|Phú muốn nói|Nhưng anh nghĩ)/;
 const CANH = [
 // 1
 [1, 'Bảy giờ kém', (t, u) => chayCT(t, u)],

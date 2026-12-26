@@ -3,7 +3,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const [, , canh, che, a, b] = process.argv, G = path.resolve(__dirname, '..'), F = 'file://' + G + '/assets/fonts/be-vietnam-pro-';
 const ur = [['latin', 'U+0-FF'], ['latin-ext', 'U+100-101,U+104-10F,U+112-127,U+12A-167,U+16A-19F,U+1B1-2FF'], ['vietnamese', 'U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-323,U+1EA0-1EF9,U+20AB']];
 const font = [700, 800].flatMap(w => ur.map(([s, u]) => `@font-face{font-family:B;font-weight:${w};src:url(${F}${s}-${w}-normal.woff2);unicode-range:${u}}`)).join('');
-const DU = process.env.SONG || che === 'goc' || che === 'kiem' || fs.existsSync(canh.replace('.js', '_goc.json')) || /s(?:14|1[5-9]|[2-9]\d)t\d/.test(canh);   // nạp đủ thư viện, cảnh sống và đạo diễn tự động
+const DU = process.env.SONG || che === 'goc' || che === 'dau' || che === 'kiem' || fs.existsSync(canh.replace('.js', '_goc.json')) || /s(?:14|1[5-9]|[2-9]\d)t\d/.test(canh);   // nạp đủ thư viện, cảnh sống và đạo diễn tự động
 const micro = fs.readFileSync(G + '/assets/bia/FM93/micro.svg', 'utf8').replace(/<\/?svg[^>]*>/g, '').replace(/<!--.*?-->/g, '');
 (async () => {
   const tam = path.join(G, 'output', '_xom_no_code'); fs.mkdirSync(tam, { recursive: true });

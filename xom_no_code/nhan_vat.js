@@ -83,7 +83,9 @@ const khuyuTuNhien = (s, goc, dich, h) => {
   const w = mem_(-dich[1], 108, 162) * mem_(-Math.hypot(dich[0] - goc[0], dich[1] - goc[1]), -128, -88), n = kep((-dich[1] - 190) / 60);
   return [[tron(k[0], goc[0] + s * tron(48, 60, n), w), tron(k[1], goc[1] + tron(58, 38, n), w)], b]; };
 // tay/chân: đích [x,y]; 'gt','gp' hướng gập; vat = svg vẽ trước ngực, dưới bàn tay
+let DIEN = [];   // những người đã vẽ trong cảnh đang dựng (goc.js dùng để dựng lại góc khác)
 function nguoi(ai, { tayT = [-92, -28], tayP = [92, -28], gT = 1, gP = -1, chanT = [-36, 218], chanP = [36, 218], cT = 1, cP = -1, chan = '', tho = 0, nghieng = 0, be = 1, vat = '', dau: d = {}, cuoi = 0, gay = 1, sauTay = 0, dai = 112, kP, kT } = {}) {
+  DIEN.push([ai, d]);
   if (SONG) { const h = [...ai].reduce((a, x) => a + x.charCodeAt(0), 0) * 1.7, noi_ = d.noi || 0, S = Math.sin, c0 = NV[ai]; d = { ...d };
     nghieng += 1.1 * S(T_NOW * .8 + h); cuoi += 2.4 * S(T_NOW * .63 + h * 2) + (noi_ > .05 ? 2.6 * S(T_NOW * 4.3) : 0); d.nhin = [(d.nhin || [0, .1])[0] + .18 * S(T_NOW * .5 + h), (d.nhin || [0, .1])[1] + .1 * S(T_NOW * .37 + h)];
     if (!vat && noi_ > .05 && tayP[1] > -62) { const a = .42 + .4 * S(T_NOW * 2.1 + h), q = c0.be / .83; kP = [104 * q, -112]; tayP = [104 * q + 74 * Math.cos(a), -112 - 80 * S(a)]; }   // người đang nói thì có cử chỉ tay

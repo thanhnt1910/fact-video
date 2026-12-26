@@ -79,9 +79,11 @@ const keGoi = (t, u, { noi: n = 0, cuoi = 0, z = 1, x = 960, y = 540, ds = [], h
     + ds.map(([a, b], i) => { const k = kep(hi(i)); const mo_ = kep(tat(i)); return g(`translate(${1410 - 26 * k + 60 * mo_},${262 + i * 126}) scale(${1 + .07 * k})`, hop(-350, -54, 700, 110, k ? '#fbe3b4' : '#1d3540', 20, 6, k ? '#d9a514' : L) + `<circle cx="-280" cy="2" r="40" fill="${k ? '#8a4a2a' : '#3b5866'}"/>` + chu(-280, 18, a[0], 44, '#fff', 800, 'middle') + chu(-216, -2, a, 44, k ? DEN : '#9fb6c0', 800) + chu(-216, 42, b, 29, k ? '#8a3a20' : '#6f8a96', 700), `opacity="${1 - .93 * mo_}"`); }).join('')) + gocToi; };
 // nền bảng số: đốm sáng trôi, vệt sáng quét chậm để màn hình không đứng im
 const nenDong = (t, k) => sangLen(960 + 700 * Math.sin(t * .35 + k), 420 + 160 * Math.cos(t * .28 + k), 760, '#2f7f9a', .38) + [...Array(26)].map((_, i) => { const f = (t * (.05 + .05 * ngau(i + k)) + ngau(i * 3 + k)) % 1; return `<circle cx="${1920 * ngau(i + 7 * k) + 40 * Math.sin(t * .6 + i)}" cy="${1120 - 1240 * f}" r="${3 + 6 * ngau(i + 40)}" fill="#8fd3e8" opacity="${.34 * Math.sin(f * Math.PI)}"/>`; }).join('');
+let CANH_DANG = () => null;
+const noiMa = f => { const s = String(f); for (const [r, n] of [...(typeof NOI_ !== 'undefined' ? NOI_ : []), ...(typeof NOI_CHUNG !== 'undefined' ? NOI_CHUNG : [])]) if (r.test(s)) return n; return ''; };   // nơi chốn (khóa NEN) của cảnh rộng, để dựng lại góc khác cùng nơi; tập khai thêm bằng const NOI_ = [[/PHONGTRO/, 'phong'], ...]
 function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], moTen = 'Căn phòng', tenTap = 'TẬP ' + so }) {
   const noiHet = MOC[MOC.length - 1].kt, tK = noiHet + 1.6, het = tK + 6.4;
-  const C = CANH.map(([i, c, f, an]) => [T_(i, c), f, an, 0, c]).sort((a, b) => a[0] - b[0]); C[0][0] = 0;
+  const C = CANH.map(([i, c, f, an]) => [T_(i, c), f, an, 0, c, noiMa(f)]).sort((a, b) => a[0] - b[0]); C[0][0] = 0;
   TRE.forEach(([a, b]) => { const c = C.filter(x => x[0] <= a + .3).pop(); if (c && b - c[0] < 6) c[0] = b - .1; });   // giữ cảnh trước tới lúc số liệu hiện, tránh nền trống
   const TH = THE.map(([i, c, d, h, a, b, m]) => { const x = T_(i, c); return [x, x + d, h, a, b, m]; });
   TH.push([T_(2, moTen), T_(2, moTen) + 4.6, 0, tenTap, ten.toUpperCase(), CAT]);
@@ -93,7 +95,7 @@ function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], m
   const khung = t => {
     let i = C.length - 1; while (i && C[i][0] > t) i--; const b = C[i + 1] ? C[i + 1][0] : tK, u = kep((t - C[i][3]) / ((C[i + 1] ? C[i + 1][3] : tK) - C[i][3])), cuoi = t >= tK;
     const n = N.filter(x => x[0] <= t).pop(), coNo = n && n[1] && !C[i][2] && !cuoi;
-    T_NOW = t; const ve1 = j => { const c = C[j], e = C[j + 1]; let r = c[1](t, kep((t - c[3]) / ((e ? e[3] : tK) - c[3]))); if (SONG) r = doiGoc(r, GOC[j] || 0, t, kep((t - c[3]) / ((e ? e[3] : tK) - c[3])), j); return r; };
+    T_NOW = t; const ve1 = j => { DIEN = []; CANH_DANG = c_ => C[j]; const c = C[j], e = C[j + 1]; let r = c[1](t, kep((t - c[3]) / ((e ? e[3] : tK) - c[3]))); if (SONG) r = doiGoc(r, GOC[j] || 0, t, kep((t - c[3]) / ((e ? e[3] : tK) - c[3])), j); return r; };
     let s = SONG ? (() => { const HOA = .2, x = cuoi ? t - tK : t - C[i][0]; let r = cuoi ? ketThuc(t) : ve1(i); if ((cuoi || i) && x < HOA) r = ve1(cuoi ? i : i - 1) + g('', r, `opacity="${em(x / HOA)}"`); return r + '<rect y="820" width="1920" height="260" fill="url(#chan)"/>'; })() : cuoi ? ketThuc(t) : C[i][1](t, u) + '<rect y="820" width="1920" height="260" fill="url(#chan)"/>';
     if (!cuoi) s += TH.map(([a, z, h, x, y, m]) => the(t, 90, (coNo ? 150 : 90) + h * 172, x, y, m, a, z)).join('');
     if (coNo) { const w = 60 + n[1].length * 22.5; s += g('translate(90,60)', hop(0, 0, w, 66, '#07121a', 12, 0, L, 'fill-opacity=".9"') + hop(0, 0, 9, 66, DO, 2) + `<text x="30" y="46" font-size="36" font-weight="800" fill="${DO}">${n[1]}</text>`, `opacity="${noi(t, n[0], n[0] + .3)}"`); }

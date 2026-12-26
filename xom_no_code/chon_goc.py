@@ -20,6 +20,7 @@ def phat(i, a, s):
         d = M[i, j][a, s[j]] if i > j else M[j, i][s[j], a]
         ng = NG + (6 if abs(i - j) == 1 else 0)
         if d < ng: e += (ng - d) ** 2 * (1 if d < NG else .15)
+        if c.get('ho') and c['ho'] == V[j].get('ho') and v < 20 and V[j]['v'][s[j]] < 20: e += 45      # cùng nơi, cùng người: đổi góc máy chưa đủ, ưu tiên dựng lại góc khác hẳn
         if V[j]['loai'] == c['loai'] and V[j]['v'][s[j]] == v and (v or c['loai'] != 'rong'): e += 14 / (1 if abs(i - j) < 12 else 2)
     return e
 random.seed(3); best = None
@@ -36,3 +37,7 @@ for lan in range(6):
 s = best[1]; json.dump([V[i]['v'][s[i]] for i in range(n)], open(ra, 'w'))
 gan = sorted((round(float(M[i, j][s[i], s[j]]), 1), V[j]['cum'], V[i]['cum']) for i, j in M if M[i, j][s[i], s[j]] < 11)
 print('góc:', ' '.join(f"{V[i]['loai'][0]}{V[i]['v'][s[i]]}" for i in range(n))); print('còn quá gần:', len(gan)); [print('  ', *g) for g in gan]
+H = {}
+for i, c in enumerate(V):
+    if c.get('ho') and c['v'][s[i]] < 20: H.setdefault(c['ho'], []).append(c['cum'])
+print('cùng nơi, cùng người, cùng chữ (nên thay hình bằng tay):'); [print('  ', k[:46], '→', ' / '.join(x)) for k, x in H.items() if len(x) > 1]

@@ -51,7 +51,6 @@ const CANH = [
 [5, 'Đêm thứ tư', (t, u) => BAN5(t, u, { mieng: .1 }, 0)],
 [5, 'Một tháng trừ', (t, u) => VK5(t, u, [['Còn sau xăng, ăn', '21 triệu', 1], ['Tiền cái xe', '− 11 triệu', H(t, 5, 'Trừ tiền cái', .2), '#ffb8a6'], ['Còn', '10 triệu', H(t, 5, 'Còn mười triệu', .2), '#9be0ac']])],
 [5, 'Mười sáu tiếng', (t, u) => VK5(t, u, [['Mỗi ngày', '16 tiếng', 1], ['Mỗi tháng', '30 ngày', H(t, 5, 'ba mươi ngày', .2)], ['Cộng', '480 tiếng', H(t, 5, 'Bốn trăm tám', .2), '#ffd36a']])],
-[5, 'Anh chia', (t, u) => TA('nha16d', t, u, { nhin: [.1, .7], lo: .6, mieng: .1 })],
 [5, 'Hai mươi mốt nghìn đồng', (t, u) => VK5(t, u, [['10 triệu : 480 tiếng', '', 1], ['Một giờ', '21.000 đ', 1, '#ffb8a6']])],
 [5, 'Rồi anh tính', (t, u) => kho16(t, u, D('thai16', 520, t, {}, {}, 1.36, 1035))],
 [5, 'Mười một triệu hai', (t, u) => VK5(t, u, [['Lương lái xe tải', '11 triệu', 1], ['Mỗi tháng', '208 tiếng', H(t, 5, 'hai trăm lẻ', .2)], ['Một giờ', '53.000 đ', H(t, 5, 'Năm mươi ba nghìn đồng', .2), '#9be0ac']])],

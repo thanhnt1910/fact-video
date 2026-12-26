@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Bức tranh",
+  "bat_dau": 0.0,
+  "ket_thuc": 17.158
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 18.108,
+  "ket_thuc": 38.231
+ },
+ {
+  "n": 3,
+  "muc": "2. Ngày thứ nhất",
+  "bat_dau": 39.181,
+  "ket_thuc": 76.746
+ },
+ {
+  "n": 4,
+  "muc": "3. Ngày thứ ba",
+  "bat_dau": 77.696,
+  "ket_thuc": 113.258
+ },
+ {
+  "n": 5,
+  "muc": "4. Tiền công một giờ",
+  "bat_dau": 114.208,
+  "ket_thuc": 163.331
+ },
+ {
+  "n": 6,
+  "muc": "5. Không phải thua",
+  "bat_dau": 164.281,
+  "ket_thuc": 211.303
+ },
+ {
+  "n": 7,
+  "muc": "6. Ngày thứ năm",
+  "bat_dau": 212.253,
+  "ket_thuc": 252.13
+ }
+]

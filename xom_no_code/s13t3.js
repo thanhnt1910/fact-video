@@ -6,6 +6,8 @@ const VIEN3 = (t, u, nd = '', o = {}) => vien11(t, u, giuong16(1040, 900, 1.25, 
 const dtVo = (t, u) => app16(t, u, '22:0' + (3 + Math.floor(kep(u * 1.2, 0, .99) * 3)), 'Cuộc gọi nhỡ', g('translate(0,-120)', canNV_o('hien16', 100)) + chu(0, 60, 'Hiên', 64, DEN, 800, 'middle') + chu(0, 124, `gọi nhỡ (${1 + Math.floor(kep(u * 1.2, 0, .99) * 3)})`, 46, '#c8402c', 800, 'middle'));
 const goi3 = { tayP: [57, -250], kP: [122, -152], vat: nghe9.vat };
 const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'vien16d']];
+// cận cảnh: tay bé Gạo vuốt trên nệm ghế sau, phía trên là ô kính có nước mưa chảy
+const soGhe = (t, u) => { const c = 'k' + (_id++), x = tron(1240, 760, em(kep(u * 1.25))) + 6 * Math.sin(t * 2); return quay(960, 540, 1.02 + .05 * u, R9 + '1340" fill="#18232f"/>' + `<clipPath id="${c}"><path d="M170,60Q190,20 260,20H1660Q1730,20 1750,60L1810,430Q1815,480 1760,480H160Q105,480 110,430z"/></clipPath><g clip-path="url(#${c})">` + R9 + '700" fill="#22364c"/>' + [...Array(9)].map((_, i) => `<circle cx="${(i * 260 - t * 70 % 260) + 60}" cy="${190 + 130 * ngau(i)}" r="${34 + 30 * ngau(i + 7)}" fill="${i % 3 ? '#ffd98a' : '#ff9a76'}" opacity=".32"/>`).join('') + [...Array(26)].map((_, i) => { const y = (ngau(i + 3) * 520 + t * (90 + 120 * ngau(i))) % 560 - 40, X = 130 + i * 66; return p(`M${X},${y - 90}q${8 * Math.sin(i)},50 0,90`, 'none', '#a9cbe0', 7, 'stroke-linecap="round" opacity=".55"') + `<circle cx="${X}" cy="${y}" r="9" fill="#cfe6f4" opacity=".8"/>`; }).join('') + '</g>' + p('M170,60Q190,20 260,20H1660Q1730,20 1750,60L1810,430Q1815,480 1760,480H160Q105,480 110,430z', 'none', L, 16) + p('M-200,600Q960,540 2120,600V1500H-200z', '#3d5272', L, 11) + p('M380,585L330,1300M960,570V1300M1540,585L1590,1300', 'none', '#2c3d58', 9) + p('M-200,640Q960,580 2120,640', 'none', '#5b7396', 7, 'stroke-dasharray="26 18"') + tayX(x, 770, 'gao16', { k: .82, r: 16 })) + gocToi; };
 const CANH = [
 [1, 'Mười một giờ', (t, u) => duong16(t, u, { dem: 1, mua: 1 })],
 [1, 'Điện thoại của', (t, u) => xe16(t, u, { nhin: [.5, .4] }, { dem: 1, mua: 1, dt_: 2, dung: 1 })],
@@ -59,7 +61,7 @@ const CANH = [
 [5, 'Chị mở cửa', (t, u) => gheSau16(t, u)],
 [5, 'Trong xe chỉ', (t, u) => xe16(t, u, { lo: 1.2, mieng: .4 }, { dem: 1, mua: 1, dt_: 2, sau: [['hien16', 1230, .78, { nhin: [0, .7], lo: 1 }]] })],
 [5, 'Đi được một', (t, u) => gheSau16(t, u, {}, { mi: .35, lo: .4 }, { z: 1.4, x: 1040, y: 800 })],
-[5, 'Con bé sờ', (t, u) => gheSau16(t, u, { lo: .8 }, { mi: .3, nhin: [.4, -.2] }, { z: 1.1 })],
+[5, 'Con bé sờ', (t, u) => soGhe(t, u)],
 [5, 'rồi thì thào', (t, u) => GO('xe16d', t, u, { mi: .4, mieng: -.1 }, { goc: 8 })],
 [5, 'Con được đi', (t, u) => GO('xe16d', t, u, { mi: .3, mieng: -.4, ...N_(t) }, { goc: 8, z: 1.48 })],
 [5, 'Anh Thái cầm', (t, u) => TA('xe16d', t, u, { lo: 1.5, mieng: .7, nhin: [0, -.1], mi: .3 })],

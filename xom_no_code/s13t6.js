@@ -53,7 +53,7 @@ const CANH = [
 [5, 'Năm giờ sáng', (t, u) => bai16(t, u, D('thai16m', 960, t, {}, { lo: .4 }, 1.36, 1035), { dem: 1 })],
 [5, 'Hôm nay anh', (t, u) => cua16(t, u, BE16(t, 860, { mieng: -.4 }, { mi: .9, mieng: 0 }, 'thai16v', 'gao16'), { dem: 1 })],
 [5, 'Con bé còn', (t, u) => GO('nha16d', t, u, { mi: .8, mieng: .1 }, { goc: 8 })],
-[5, 'Nhưng thấy cửa', (t, u) => GO('nha16', t, u, { mi: 0, mieng: -.9, nhin: [.4, 0] })],
+[5, 'Nhưng thấy cửa', (t, u) => GO('xe16d', t, u, { mi: 0, mieng: -.9, nhin: [.4, 0] })],
 [5, 'Nó trèo vào', (t, u) => GS6(t, u, { mieng: -.6 })],
 [5, 'Rồi nó mở', (t, u) => quay(960, 540, 1.05 + .05 * u, R9 + '1700" fill="#b39367"/>' + p('M960,-200V1300', 'none', '#8f724c', 9) + to10(960, 480 - 170 * kep(u * 1.8), 2.2, -4) + viNho(960, 640, 2.8)) + gocToi],
 [5, 'Anh Thái hỏi', (t, u) => TAV('xe16', t, u, { mieng: -.2, nhin: [.4, .1], ...N_(t) })],

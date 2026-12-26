@@ -106,10 +106,10 @@ const CANH = [
 [9, 'chở nhau đi', (t, u) => phoDung(t, 5200 + 700 * u, GIO.dem, xeCu10(960, 1000, 1.15) + g('translate(830,850) scale(1.1)', nguoi('van', { chanT: [70, 90], chanP: [90, 90], tayT: [70, -110], tayP: [80, -110], dau: { mu: '#d98a72', xoay: .4, nhin: [.5, 0], lo: 1, mieng: .3 } })) + g('translate(930,866) scale(1.15)', nguoi('nghia', { chanT: [70, 90], chanP: [90, 90], tayT: [120, -80], tayP: [130, -80], dau: { mu: '#4f7f98', xoay: .6, nhin: [.6, 0], lo: 1, mieng: .2 } })), 0, 1.08)],
 [9, 'Con ngõ tối', (t, u) => cuon11(t, u, DIBO('nghia', 560 + 90 * u, t, {}, { xoay: .4, nhin: [.6, 0], lo: 1.1, mieng: .3 }, 1.28, 1040) + DIBO('van', 330 + 90 * u, t + .4, {}, { xoay: .4, nhin: [.6, 0], lo: 1.1, mieng: .3 }, 1.24, 1030), { hoi: 0, sang: 0, z: 1.06 })],
 [9, 'Nghĩa đập cửa', (t, u) => cuon11(t, u, LUNG('nghia', 900, t, 1.35, 1050, { go: 1 }) + D('van', 1330, t, {}, { xoay: -.3, nhin: [-.6, 0], lo: 1.1, mieng: .3 }, 1.26, 1040), { hoi: 0, sang: 0, z: 1.14 })],
-[9, 'Anh gọi vào', (t, u) => FACE(m9('nghia', { nham: .12 }), 'nha11d', t, u, { lo: 1.4, mieng: .4, nhin: [.4, 0] }, { z: 1.5 })],
+[9, 'Anh gọi vào', (t, u) => FACE(m9('nghia', { nham: .12 }), 'ngo11', t, u, { lo: 1.4, mieng: .4, nhin: [.4, 0] }, { z: 1.5 })],
 [9, 'Bên trong cửa', (t, u) => cuon11(t, u, '', { hoi: 0, sang: 1, z: 1.3 + .1 * u, y: 700 })],
 [9, 'Và có một', (t, u) => posCan(t, u, '', { sang: .5 + .5 * Math.sin(t * 5) > .5 ? 1 : 0 }) + '<rect width="1920" height="1080" fill="#0c1220" opacity=".55"/>'],
-[9, 'Nghĩa đã nghe', (t, u) => FACE(m9('nghia', { nham: .1 }), 'nha11d', t, u, { lo: 1.5, mieng: .5, mohoi: 1, nhin: [.4, 0] }, { z: 1.56 })],
+[9, 'Nghĩa đã nghe', (t, u) => FACE(m9('nghia', { nham: .1 }), 'ngo11', t, u, { lo: 1.5, mieng: .5, mohoi: 1, nhin: [.4, 0] }, { z: 1.56 })],
 [9, 'Đó là tiếng', (t, u) => cuon11(t, u, LUNG('nghia', 800, t, 1.3, 1040) + LUNG('van', 1120, t, 1.26, 1040), { hoi: 0, sang: 1, z: 1.12 })],
 ];
 const TAP = taoTap({ so: 5, ten: 'Mười hai triệu trong tủ', tenTap: 'SỐ TỐI THIỂU · TẬP 5', moTen: 'Bốn tháng nay', CANH, ket: ['TẬP CUỐI', 'PHONG BÌ THẬT'], GHEP2: ['phong bì', 'công viên', 'công ty', 'tín dụng', 'hộp cơm', 'mâm cơm', 'lồng bàn', 'đầu gối', 'gầm cầu', 'ổ khóa', 'sao kê', 'hóa đơn', 'mầm non', 'viện phí', 'tối thiểu', 'quần áo', 'để dành', 'phần trăm', 'mã mở', 'chủ tiệm', 'điện thoại', 'im lặng', 'cửa cuốn', 'cột điện', 'cuộc gọi', 'hạ sốt', 'quẹt thẻ', 'ánh đèn', 'áo mưa'] });

@@ -7,7 +7,7 @@ Nhân vật, mạch cả series và sổ tiền: xem `xom-no-s13-tap-1-kich-ban.
 ## Lời kể
 
 ### 1. Cây cầu
-> Bốn giờ năm mươi sáng, trên một cây cầu vắng. Chiếc ô tô chạy thẳng, đều, đúng làn.
+> Bốn giờ năm mươi phút, trên một cây cầu vắng. Chiếc ô tô chạy thẳng, đều, đúng làn.
 >
 > Người lái xe hai tay vẫn đặt trên vô lăng. Trông thì giống như đang lái.
 >

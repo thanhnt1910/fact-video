@@ -2,6 +2,7 @@
 const T1 = (t, u, d = {}, o = {}, n = 'phongtoi') => mat('thuy', n, t, u, { lo: .8, mieng: .1, nhin: [-.1, .1], nham: .15, ...d }, o);
 const C1 = (t, u, d = {}, o = {}, n = 'phong') => mat('chithom', n, t, u, { lo: .7, mieng: .1, nhin: [.1, .1], nham: .15, ...d }, o);
 const TH = (t, u, d = {}, o = {}) => mat('thao', 'quan', t, u, { lo: .5, mieng: 0, nhin: [.1, .1], nham: .15, ...d }, o);
+const buocDi = t => { const a = Math.sin(t * 6), b = Math.max(0, Math.cos(t * 6)), c = Math.max(0, -Math.cos(t * 6)); return { chanT: [-20 + 46 * a, 218 - 22 * b], chanP: [20 - 46 * a, 218 - 22 * c], tayT: [-70 - 16 * a, -26], tayP: [70 - 16 * a, -26] }; };
 const ngoiDt = (t, x = 900, d = {}) => ngoi('thuy', x, t, { ...camNo, dau: { nhin: [0, .8], lo: .6, mieng: .1, ...d } });
 const toiPhong = (t, u, nd, o = {}) => phong(t, u, nd, { den: 0, phut: 1350, anh: [900, 780, 420], ...o });
 const thomNgu = g('translate(1330,930)', p('M-250,40 Q-230,-60 -60,-70 H150 Q250,-60 250,40z', '#5a7f8c', L, 8) + p('M-60,-70 Q-40,0 -90,40M60,-72 Q80,0 40,40', 'none', '#42606b', 6) + `<ellipse cx="236" cy="-24" rx="66" ry="58" fill="#241a18" stroke="${L}" stroke-width="7"/>` + p('M280,-60 q60,30 30,96 q-36,-6 -50,-40z', '#241a18', L, 6) + hop(196, 26, 130, 34, '#d9d3c0', 14, 6));
@@ -46,7 +47,7 @@ const CANH = [
 [3, 'Thơm nghe có', (t, u) => MA_s3t3('chithom', 'phong', t, u, { lo: .2, noi: .5 * dang(t, 3, 'Anh thông cảm', 'Người thợ cười'), mieng: -.2 }, { z: 1.3 }) + apTai('chithom', 960, 1.3 + .1 * u)],
 [3, 'Người thợ cười', (t, u) => tho(t, u, { mieng: -.8, lo: 0, noi: .6 * (t > T_(3, 'Cùng làng cả') ? tieng_(t) : 0) })],
 // 3. Cái nhà vệ sinh cũ
-[4, 'Sáng hôm sau', (t, u) => nhaQue(t, u, D('tho', 1160 - 260 * u, t, { tayP: [70, -60], gP: 1, vat: buaTay(0) }, { xoay: .2, nhin: [.4, 0], mieng: -.4, lo: 0 }, 1.1, 980) + wcDo(1600, 850, .9))],
+[4, 'Sáng hôm sau', (t, u) => nhaQue(t, u, D('tho', 1160 - 260 * u, t, { ...buocDi(t), tayP: [70, -60], gP: 1, vat: buaTay(0) }, { xoay: .2, nhin: [.4, 0], mieng: -.4, lo: 0 }, 1.1, 980) + wcDo(1600, 850, .9))],
 [4, 'Anh dỡ cái', (t, u) => LUNG1(t, u, nenNgoai(...NEN.que.slice(0, 3), 1, t), 'tho', wcDo(1330, 960, 2.1, u < .45), { x: 640, y: 780, z: 1.2 })],
 [4, 'Rồi anh đào', (t, u) => nhaQue(t, u, mong(1300, 960, 0, 1.1 * em(kep(.3 + u * 2))) + D('tho', 830, t, { tayP: [74, -80 + 20 * Math.sin(t * 4)], gP: 1 }, { xoay: .4, nhin: [.6, .5] }, 1.15, 1000) + gach(480, 1000, 3, .8), 1.1)],
 [4, 'Mẹ gọi lên', (t, u) => man(t, 'cam', goiAi('met', '11:20', 'Mẹ', '00:14', songAm(t, 190, '#ffd36a'), { mieng: -.9, lo: 0 }), { z: 1.1 })],

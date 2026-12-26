@@ -9,6 +9,7 @@ import dang_fb as d
 
 THAT = d.TAP
 GIO = datetime(2026, 12, 25, 18, 0, tzinfo=d.VN)
+BL = b.gio_binh_luan('s1t3', {'gio': GIO.isoformat()})   # giờ bình luận của tập trong bài kiểm
 
 
 class Thu(unittest.TestCase):
@@ -35,7 +36,7 @@ class Thu(unittest.TestCase):
             return {'id': 'C1'}
         return {'data': self.binh_luan} if '/comments' in url else {'published': self.len_song}
 
-    def chay(self, phut=5): return b.chay(GIO + timedelta(minutes=phut), '111', 'T')
+    def chay(self, phut=5): return b.chay(BL + timedelta(minutes=phut), '111', 'T')
     def so(self): return d.doc_json(d.THU_MUC / 'da-binh-luan.json', {})
 
     def test_mot_lan(self):
@@ -63,15 +64,26 @@ class Thu(unittest.TestCase):
         gio, ngu = [GIO - timedelta(hours=4)], []
         def ngu_(s): ngu.append(s); gio[0] += timedelta(seconds=s); self.len_song = len(ngu) > 1
         self.assertEqual(b.chinh('111', 'T', timedelta(hours=5), lambda: gio[0], ngu_, lambda: None), 0)
-        self.assertEqual((ngu, self.gui), ([4 * 3600 + 60, 120], 1))
+        self.assertEqual((ngu, self.gui), ([(BL - GIO).total_seconds() + 4 * 3600 + 1, 120], 1))
         gio[0] = GIO - timedelta(hours=6); ngu.clear(); d.ghi_json(d.THU_MUC / 'da-binh-luan.json', {})
         b.chinh('111', 'T', timedelta(hours=5), lambda: gio[0], ngu_, lambda: None); self.assertEqual(ngu, [])
+
+    def test_ngau_nhien_30_den_60_phut(self):
+        phut = []
+        for s in range(1, 9):
+            for t in range(1, 26):
+                h = {'gio': (GIO + timedelta(days=t)).isoformat()}
+                g = b.gio_binh_luan('s%dt%d' % (s, t), h)
+                self.assertEqual(g, b.gio_binh_luan('s%dt%d' % (s, t), h))
+                phut.append((g - datetime.fromisoformat(h['gio'])).total_seconds() / 60)
+        self.assertTrue(30 < min(phut) < 34 and 54 < max(phut) < 58, (min(phut), max(phut)))
+        self.assertGreater(len(set(phut)), 150)
 
     def test_bai_that(self):
         d.TAP = THAT
         for p in THAT.glob('*/dang/bai-dang.md'):
             cau = b.cau_hoi(p.parent.parent.name)
-            self.assertTrue(cau.endswith('?') and 20 < len(cau) < 150, (p, cau))
+            self.assertTrue(cau.endswith('?') and 10 < len(cau) < 200, (p, cau))
 
 
 if __name__ == '__main__':

@@ -39,8 +39,12 @@ Ghi `ke-hoach/dang-fb-xom-no/dang.json` rồi đẩy lên nhánh `claude/sleepy-
 Lời viết kèm video theo kiểu ngắn như tập 1: dòng đầu của mục "Tiêu đề" trong `dang/bai-dang.md`, dưới là
 `#XomNo #FM93MHz`. Mục "Bài đăng", bình luận ghim và bình luận nguồn không được tự đăng.
 
-Khi video lên sóng, page tự bình luận câu hỏi cuối cùng của mục "Bài đăng", mỗi video một lần. Lịch chạy nằm ở nhánh
-`main`, file `.github/workflows/binh-luan-fb-xom-no.yml`. Video đăng tay không được tự bình luận.
+Sau khi video lên 30 đến 60 phút, page tự bình luận câu hỏi cuối cùng của mục "Bài đăng", mỗi video một lần, mỗi tập
+một giờ khác nhau. Lịch chạy nằm ở nhánh `main`, file `.github/workflows/binh-luan-fb-xom-no.yml`. Video đăng tay không
+được tự bình luận.
+
+Lịch chạy giống Nếp Xưa: gọi GitHub 20 phút một lần, lượt nào còn cách giờ bình luận dưới 5 tiếng thì chờ sẵn. GitHub hay bỏ
+lượt, nếu không có lượt nào chờ sẵn thì bình luận lên trễ.
 
 Xem các bài đang hẹn: `{"kiem_lich": true}`. Huỷ bài đã hẹn thì làm trong Meta Business Suite.
 

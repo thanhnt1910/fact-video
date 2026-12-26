@@ -13,7 +13,7 @@ const CANH = [
 [1, 'Trong nhà ấm', (t, u) => banGo('#a5733f', '#8f6233') + g(`translate(960,520) scale(${1.5 + .06 * u})`, p('M-90,40Q-126,-80 0,-92Q126,-80 90,40z', '#8a4a3a', L, 11) + p('M90,-40L170,-78', 'none', L, 24) + p('M90,-40L170,-78', 'none', '#8a4a3a', 12) + p('M-92,-50q-80,8 -56,64', 'none', L, 14) + `<circle cy="-104" r="15" fill="#8a4a3a" stroke="${L}" stroke-width="8"/>` + [-440, -270, 290, 460].map((a, i) => lan_(kep(u * 5 - i * .7), g(`translate(${a},40) scale(1.7)`, coc6(0).replace(/M(-?\d+),(\d+)/g, (m, x, y) => `M${x},${y - 794}`).replace(/L(-?\d+),(\d+)/g, (m, x, y) => `L${x},${y - 794}`)))).join('')) + gocToi],
 [1, 'Cái chén thứ', (t, u) => KH6(t, u, { lo: .8 }, { lo: .8 })],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Ba lần ông')), 1],
-[2, 'Ba lần ông', (t, u) => cap17(t, u, ['bao17', { lo: .8 }], ['cuc17c', { lo: .9 }], { dh: 0, may: 0 })],
+[2, 'Ba lần ông', (t, u) => nha17(t, u, D7('bao17', 900, t, {}, { lo: .8, nhin: [.4, .3] }) + D7('cuc17c', 1230, t, {}, { lo: .9, nhin: [-.3, .3] }, 1.26), { dh: 0, may: 0, ban: 0 })],
 [2, 'Tới lần thứ', (t, u) => cc17(t, u, NC('bao17', 760, t, {}, { lo: .5, xoay: -.4, nhin: [-.5, 0] }) + NC('huy17m', 380, t, {}, { lo: 1, nhin: [.5, 0] }))],
 [2, 'Và lần đầu', (t, u) => HUM17('ngoai17', t, u, { lo: 1.3, ...N_(t) })],
 [2, 'Hai trăm sáu', (t, u) => chu17([['CÒN NỢ', 1, KEM, 90], ['260 TRIỆU', 1, '#ffb8a6', 190]])],

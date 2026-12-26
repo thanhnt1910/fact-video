@@ -7,6 +7,7 @@ const banChao = (t, u, dh = {}, dt_ = {}, vat = '') => benPha(t, u, D('hau', 101
 const NHOM_2 = (t, u, truoc, o = {}) => NEP(t, u, truoc + ['dung', 'tho', 'thom', 'cn', 'lien'].map((ai, i) => LUNG(ai, [170, 470, 770, 1500, 1780][i], t + i, 1.12, 1080)).join(''), { quay: 0, ...o }) + nhan('#93a0c4', .25);
 const CONG = (t, truoc) => truSo(t, truoc).replace('CÔNG AN PHƯỜNG', 'BỆNH VIỆN MẮT');
 const O36 = (s = '') => luoi + hop(530, 250, 860, 330, 'none', 22, 10, '#ffd36a', 'stroke-dasharray="30 20"') + tuiDen(690, 390, 1.5).replace('#262a33', '#58687a').replace(/#1a1d24/g, '#58687a') + chuTo('36 triệu', 1100, 460, 130, '#ffd36a') + s;
+const DEM_ = /^(chị biết tiệm|Chị xin trả|Rồi chị quay|Em hỏi biết|Vì chị sợ|Thúy không bảo|Ông Vượng bảo|Na hỏi nhỡ|Chị đáp thì|Tiền xây nhà)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Bát cháo
 [1, 'Năm giờ sáng', (t, u) => benPha(t, u, D('hau', 480, t, { tayP: [96, -56 + 14 * Math.sin(t * 2.2)] }, { xoay: .3, nhin: [.4, .6], lo: .3, mieng: 0 }, 1.12, 1000) + D('khach', 1180, t, {}, { xoay: -.4, nhin: [-.5, .3], lo: .2, mieng: 0 }, 1.1, 1000))],

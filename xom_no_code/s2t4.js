@@ -5,6 +5,8 @@ const trongRong = (t, u, truoc = '', sau = '', o = {}) => quay(960 + (o.dx || 0)
 const QN_2 = (t, u, nd, z = 1.08, gio = GIO.ngay, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio }));
 const luaCoi = (t, x, y, k = 1.18, d = {}) => g(`translate(${x},${y}) scale(${k})`, nguoi('lua', { chan: 'coi', tayT: [-20, -60 + 8 * Math.sin(t * 2)], tayP: [40, -44], gT: 1, tho: Math.sin(t * 1.6), dau: { nhin: [.1, .7], lo: .6, mieng: 0, mi: Math.max(.3, chop(t)), ...d } }));
 const hop17 = (k, tien = 0) => N17.map((ai, i) => { const a = noi(k, i / 20, i / 20 + .12), x = 240 + (i % 9) * 180, y = i < 9 ? 270 : 500; return a > 0 ? bat(a, x + (i < 9 ? 0 : 90), y, chanDung(ai, 0, 0, 62, { mieng: -.1, lo: .5, mi: .2 }) + (tien ? lan_(noi(tien, i / 20, i / 20 + .12), toTien(0, 88, -4 + 8 * ngau(i), M100, '100.000', .5)) : '')) : ''; }).join('');
+const DEM_ = /^(Họ cũng mất|Chị Thảo ngừng)/;   // buổi tối: cửa sổ phải là đêm
+const DOI_ = [[/^(Bà Lụa vẫn|Ông gọi công)/, 'ngo11']];   // nơi chốn khớp lời kể
 const CANH = [
 // 1. Hơn hai trăm mảnh giấy
 [1, 'Hơn hai trăm', (t, u) => quay(960, 540, 1.02 + .1 * u, bienGiay(i => noi(u, i * .02, i * .02 + .12))) + nhan('#fff0d2') + gocToi],
@@ -23,11 +25,11 @@ const CANH = [
 // 2. Cửa không khóa
 [3, 'Năm giờ sáng', (t, u) => { const a = T_(3, 'cùng quay sang'); return quay(960, 560, 1.03 + .12 * em(u), cuaCuon(t, damDong(t, tre => kep((t - a - .1 - tre) * 2.4), 0, 1e-3 + kep((t - a) * 2.4)))); }],
 [3, 'Bà Lụa vẫn', (t, u) => mat('lua', 'rang', t, u, { lo: 1.4, mieng: .5, nhin: [0, 0], nham: .1, noi: .7 * dang(t, 3, 'Tiền mổ mắt', 'Chị Thảo bảo') }, { z: 1.48 })],
-[3, 'Chị Thảo bảo', (t, u) => thaoM(t, u, { lo: 1.4, noi: .6 * dang(t, 3, 'con không biết', 'Mấy tháng nay') }, { z: 1.46 }, 'rang')],
+[3, 'Chị Thảo bảo', (t, u) => mat('thao', 'ngo11', t, u, { lo: 1.4, noi: .6 * dang(t, 3, 'con không biết', 'Mấy tháng nay') }, { z: 1.46 }, 'rang')],
 [3, 'Mấy tháng nay', (t, u) => luoi + chanDung('thao', 520, 460, 190, { lo: 1.3, mieng: .3, mi: Math.max(.2, chop(t)) }, 'Chị Thảo') + chuTo('“Con không biết.”', 1230, 420, 110) + lan_(H(t, 3, 'câu thật đầu'), chu(1230, 560, 'câu thật đầu tiên', 74, '#8fd6a8', 800, 'middle'))],
 [3, 'Anh Dũng cúi', (t, u) => quay(960, 580, 1.08 + .08 * u, cuaCuon(t, LUNG('dung', 960, t, 1.1, 1000), { gio: GIO.rang, rung: 1 }))],
 [3, 'Nó chạy lên', (t, u) => quay(960, 560, 1.04 + .05 * u, cuaCuon(t, LUNG('dung', 700, t, 1.1, 1000) + LUNG('lien', 1240, t, 1.05, 1000), { gio: GIO.rang, mo: em(kep(u * 1.7)) + .001, ke: .1 }))],
-[3, 'Đập cửa từ', (t, u) => baMat(t, u, ['dung', 'lien', 'tho'], { lo: 1.3, mieng: .7, nham: .1 }, 'rang')],
+[3, 'Đập cửa từ', (t, u) => baMat(t, u, ['dung', 'lien', 'tho'], { lo: 1.3, mieng: .7, nham: .1 }, 'ngo11')],
 [3, 'Cửa không khóa', (t, u) => quay(960, 540, 1.0 + .08 * u, '<rect x="-100" y="-100" width="2200" height="1300" fill="#7f8f95"/>' + [...Array(14)].map((_, i) => p(`M-100,${i * 84}H2100`, 'none', '#64747a', 9)).join('') + hop(-100, 640, 2200, 120, '#5f6e74', 0, 10) + p('M880,640v-90q0,-80 80,-80q80,0 80,80v90', 'none', L, 40) + p('M880,640v-90q0,-80 80,-80q80,0 80,80v90', 'none', '#c9ced0', 22) + `<ellipse cx="960" cy="700" rx="90" ry="30" fill="#10181d" stroke="${L}" stroke-width="9"/>` + chu(960, 370, 'ổ khóa để trống', 64, KEM, 800, 'middle')) + nhan(GIO.rang[2]) + gocToi],
 [3, 'Nhà còn gì', (t, u) => trongRong(t, u)],
 // 3. Ngày mười chín

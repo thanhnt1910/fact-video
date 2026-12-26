@@ -5,6 +5,7 @@ const bongH = (x, y, r, s = '?', c = 150) => `<circle cx="${x}" cy="${y}" r="${r
 const cot5 = (x, day, cao, rong, m, s, ten) => hop(x - rong / 2, day - cao, rong, cao, m, 10, 9) + chu(x, day - cao - 30, s, 72, KEM, 800, 'middle') + chu(x, day + 62, ten, 44, KEM, 700, 'middle');
 const docL = (t, u, nd = '', o) => bepHau(t, u, D('thao', 560, t, { tayT: [-34, -84], tayP: [34, -84], vat: g('translate(0,-100) scale(.16)', toVan(0, 0, 1, [[1, 'Nhà Tư…']], {})) }, { nhin: [.1, .7], lo: 1, mieng: .2, noi: .5 * tieng_(t) }, 1.25, 1010) + D('ca', 1450, t, { tayT: [-30, -76], tayP: [34, -80 + 5 * Math.sin(t * 7)], vat: g('translate(0,-92) scale(.9)', xapGiay) }, { xoay: -.3, nhin: [-.2, .6], lo: .3, mieng: 0 }, 1.25, 1010) + nd, o);
 const vang19 = (t, k, o = {}) => vong25(t, { mat: () => 1, hien: i => i >= 2 && i < 8 ? 1 - noi(k, (i - 2) / 7, (i - 2) / 7 + .14) : 1, ...o });
+const DEM_ = /^(Chị Thảo nói|Chỉ có cháu|Ông gấp tờ|mà cô không)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Chị Hoa
 [1, 'Chị Hoa có', (t, u) => sapVai(t, u, '', D('hoa', 900, t, {}, { lo: 0, mieng: -1, nhin: [0, 0] }, 1.2, 960))],

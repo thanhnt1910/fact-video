@@ -1,23 +1,75 @@
-# Page FM 93MHz tự bình luận câu hỏi ngắn dưới video Xóm Nợ vừa lên sóng (18:00 mỗi ngày).
+# Page FM 93MHz tự bình luận câu hỏi ngắn dưới video Xóm Nợ, sau khi video lên 30 đến 60 phút.
 # File này nằm ở main vì GitHub chỉ chạy lịch định kỳ từ nhánh chính; mã và sổ nằm ở claude/sleepy-hamilton-44obo2.
+# Lịch định kỳ của GitHub hay trễ hoặc bỏ lượt, nên mỗi lượt tự đặt lượt sau, chờ 3 giờ bằng environment cho-3-gio
+# (Settings > Environments, Wait timer 180). Lịch định kỳ chỉ để nối lại khi chuỗi bị đứt.
 name: Tự bình luận video Xóm Nợ
 on:
   schedule:
-    # 13:23 đến 23:23 giờ Việt Nam. Lượt chạy sớm sẽ chờ sẵn tới 18:00.
-    - cron: '23 6-16 * * *'
+    - cron: '23 * * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/binh-luan-fb-xom-no.yml']
   workflow_dispatch:
-concurrency:
-  group: binh-luan-fb-xom-no
-  cancel-in-progress: false
+    inputs:
+      cho:
+        description: Ghi true để chờ 3 giờ rồi mới chạy
+        default: 'false'
 permissions:
-  contents: write
+  contents: read
 jobs:
+  cho:
+    if: inputs.cho == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: cho-3-gio
+    steps:
+      - run: echo "Đã chờ xong"
+
+  noi-chuoi:
+    needs: cho
+    if: ${{ !cancelled() && needs.cho.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: noi-chuoi-xom-no
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/sleepy-hamilton-44obo2
+          persist-credentials: false
+          sparse-checkout: |
+            /ke-hoach/dang-fb-xom-no/
+            /xom_no_code/dang_fb.py
+            /xom_no_code/binh_luan_fb.py
+          sparse-checkout-cone-mode: false
+      - name: Đặt lượt sau
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ "$(python3 xom_no_code/binh_luan_fb.py con-viec)" = co ] || { echo "Không còn tập chờ bình luận, dừng chuỗi"; exit 0; }
+          # Không có bộ hẹn giờ thì không đặt, nếu không các lượt sẽ gọi nhau liên tục
+          PHUT=$(gh api "repos/$GH_REPO/environments/cho-3-gio" --jq '[.protection_rules[]? | select(.type=="wait_timer") | .wait_timer] | add // 0' 2>/dev/null) || PHUT=0
+          [ "$PHUT" -ge 60 ] 2>/dev/null || { echo "::warning::Chưa có environment cho-3-gio với Wait timer 180, bình luận có thể trễ"; exit 0; }
+          DANG_CHO=$(gh run list --workflow binh-luan-fb-xom-no.yml --status waiting --json databaseId --jq length)
+          [ "$DANG_CHO" = 0 ] || { echo "Đã có lượt đang chờ"; exit 0; }
+          gh workflow run binh-luan-fb-xom-no.yml --ref main -f cho=true
+          sleep 20   # để lượt kế tiếp trong hàng thấy lượt vừa đặt
+          echo "Đã đặt lượt sau, chờ $PHUT phút"
+
   binh-luan:
+    needs: cho
+    if: ${{ !cancelled() && needs.cho.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
+    permissions:
+      contents: write
+    concurrency:
+      group: binh-luan-fb-xom-no
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:

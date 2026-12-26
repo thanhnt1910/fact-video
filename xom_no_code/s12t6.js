@@ -59,7 +59,7 @@ const CANH = [
 [5, 'Còn anh trả', (t, u) => VIR('nha15', t, u, { lo: 1, mieng: .1, ...N_(t) }, { z: 1.54 })],
 [5, 'Cô Thoa nhìn', (t, u) => THR('nha15', t, u, { lo: .8, mieng: .1, nhin: [-.4, 0] })],
 [5, 'Con trai cô', (t, u) => bang9([['Con trai cô Thoa', 'vào đại học', 1], ['Buổi tối', 'chạy bàn', H(t, 5, 'tối đi chạy', .2)]], 340)],
-[5, 'Cô đếm lấy', (t, u) => banGo('#a97f55', '#956d46') + xap(560, 540, 3, M5, '500.000', 1.2) + xap(1360, 540, 3, M5, '500.000', 1.2) + chuTo('15 triệu', 560, 270, 110, '#9be0ac') + chuTo('15 triệu', 1360, 270, 110, KEM) + chu(560, 760, 'cô Thoa nhận', 60, KEM, 700, 'middle') + chu(1360, 760, 'đẩy lại', 60, KEM, 700, 'middle') + gocToi],
+[5, 'Cô đếm lấy', (t, u) => banGo('#a97f55', '#956d46') + (() => { const a = em(H(t, 5, 'Cô đếm lấy', .9)), b = em(H(t, 5, 'đẩy lại mười', .9)), xa = 960 - 400 * a, xb = 960 + 400 * b, r = 6 * Math.sin(t * 2.2); return xap(xb, 540 + r, 3, M5, '500.000', 1.2) + xap(xa, 540 - r, 3, M5, '500.000', 1.2) + g('', chuTo('15 triệu', xa, 270 - r, 110, '#9be0ac') + chu(xa, 760, 'cô Thoa nhận', 60, KEM, 700, 'middle'), `opacity="${kep(a * 2 - 1)}"`) + g('', chuTo('15 triệu', xb, 270 + r, 110, KEM) + chu(xb, 760, 'đẩy lại', 60, KEM, 700, 'middle'), `opacity="${kep(b * 2 - 1)}"`); })() + gocToi],
 [5, 'Em lấy một', (t, u) => THR('nha15', t, u, { lo: .3, mieng: -.3, ...N_(t) }, { z: 1.52 })],
 [5, 'Sáng hôm sau', (t, u) => hem15(t, u, DIBO('loan15r', 760, t, {}, { xoay: .4, nhin: [.5, 0], mi: 0 }, 1.26, 1035), { xb: 360, xm_: 1360 })],
 [5, 'Cái xe nước', (t, u) => hem15(t, u, D('loan15r', 760, t, {}, { xoay: .3, nhin: [.5, 0], mieng: -.7 }, 1.26, 1035) + D('thoa15r', 1040, t, {}, { xoay: -.2, nhin: [-.4, 0], mieng: -.5 }, 1.26, 1035), { xb: 330, xm_: 1500, chay: 1 })],

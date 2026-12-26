@@ -76,6 +76,8 @@ const keGoi = (t, u, { noi: n = 0, cuoi = 0, z = 1, x = 960, y = 540, ds = [], h
       + `<g clip-path="url(#${id})"><rect x="-170" y="200" width="340" height="250" fill="#070d12" opacity=".96"/><rect x="-170" y="450" width="340" height="50" fill="#070d12" opacity=".5"/></g>` + p('M-162,440 q-20,-240 162,-246 q182,6 162,246 q-10,-110 -60,-140 q-110,30 -200,-6 q-50,40 -64,146z', '#0d1216', L, 8)
       + g('translate(178,520) rotate(12)', hop(-30, -110, 60, 200, '#1b2329', 14, 7) + p('M-46,90 q-16,-110 20,-130 q40,-6 70,10 q30,60 10,130 l60,200 h-150z', '#b98560', L, 8)))
     + ds.map(([a, b], i) => { const k = kep(hi(i)); const mo_ = kep(tat(i)); return g(`translate(${1410 - 26 * k + 60 * mo_},${262 + i * 126}) scale(${1 + .07 * k})`, hop(-350, -54, 700, 110, k ? '#fbe3b4' : '#1d3540', 20, 6, k ? '#d9a514' : L) + `<circle cx="-280" cy="2" r="40" fill="${k ? '#8a4a2a' : '#3b5866'}"/>` + chu(-280, 18, a[0], 44, '#fff', 800, 'middle') + chu(-216, -2, a, 44, k ? DEN : '#9fb6c0', 800) + chu(-216, 42, b, 29, k ? '#8a3a20' : '#6f8a96', 700), `opacity="${1 - .93 * mo_}"`); }).join('')) + gocToi; };
+// nền bảng số: đốm sáng trôi, vệt sáng quét chậm để màn hình không đứng im
+const nenDong = (t, k) => sangLen(960 + 700 * Math.sin(t * .35 + k), 420 + 160 * Math.cos(t * .28 + k), 760, '#2f7f9a', .38) + [...Array(26)].map((_, i) => { const f = (t * (.05 + .05 * ngau(i + k)) + ngau(i * 3 + k)) % 1; return `<circle cx="${1920 * ngau(i + 7 * k) + 40 * Math.sin(t * .6 + i)}" cy="${1120 - 1240 * f}" r="${3 + 6 * ngau(i + 40)}" fill="#8fd3e8" opacity="${.34 * Math.sin(f * Math.PI)}"/>`; }).join('');
 function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], moTen = 'Căn phòng', tenTap = 'TẬP ' + so }) {
   const noiHet = MOC[MOC.length - 1].kt, tK = noiHet + 1.6, het = tK + 6.4;
   const C = CANH.map(([i, c, f, an]) => [T_(i, c), f, an]).sort((a, b) => a[0] - b[0]); C[0][0] = 0;
@@ -90,13 +92,14 @@ function taoTap({ so, ten, CANH, THE = [], NO = [], ket, GHEP2 = [], TRE = [], m
   const khung = t => {
     let i = C.length - 1; while (i && C[i][0] > t) i--; const b = C[i + 1] ? C[i + 1][0] : tK, u = kep((t - C[i][3]) / ((C[i + 1] ? C[i + 1][3] : tK) - C[i][3])), cuoi = t >= tK;
     const n = N.filter(x => x[0] <= t).pop(), coNo = n && n[1] && !C[i][2] && !cuoi;
-    let s = cuoi ? ketThuc(t) : C[i][1](t, u) + '<rect y="820" width="1920" height="260" fill="url(#chan)"/>';
+    T_NOW = t; const ve1 = j => { const c = C[j], e = C[j + 1]; let r = c[1](t, kep((t - c[3]) / ((e ? e[3] : tK) - c[3]))); if (SONG && r.startsWith(luoi)) r = luoi + nenDong(t, j) + r.slice(luoi.length); return r; };
+    let s = SONG ? (() => { const HOA = .2, x = cuoi ? t - tK : t - C[i][0]; let r = cuoi ? ketThuc(t) : ve1(i); if ((cuoi || i) && x < HOA) r = ve1(cuoi ? i : i - 1) + g('', r, `opacity="${em(x / HOA)}"`); return r + '<rect y="820" width="1920" height="260" fill="url(#chan)"/>'; })() : cuoi ? ketThuc(t) : C[i][1](t, u) + '<rect y="820" width="1920" height="260" fill="url(#chan)"/>';
     if (!cuoi) s += TH.map(([a, z, h, x, y, m]) => the(t, 90, (coNo ? 150 : 90) + h * 172, x, y, m, a, z)).join('');
     if (coNo) { const w = 60 + n[1].length * 22.5; s += g('translate(90,60)', hop(0, 0, w, 66, '#07121a', 12, 0, L, 'fill-opacity=".9"') + hop(0, 0, 9, 66, DO, 2) + `<text x="30" y="46" font-size="36" font-weight="800" fill="${DO}">${n[1]}</text>`, `opacity="${noi(t, n[0], n[0] + .3)}"`); }
     const d = PD.find(x => t >= x[0] && t < x[1]);
     if (d) s += `<text x="960" y="1000" text-anchor="middle" font-size="54" font-weight="800" fill="${KEM}" stroke="#06101a" stroke-width="11" paint-order="stroke" stroke-linejoin="round">${d[2]}</text>`;
     s += g('translate(1662,44)', `<g style="filter:drop-shadow(0 0 5px #06101a)"><svg width="54" height="84" viewBox="400 100 400 630">${MICRO}</svg><text x="62" y="56" font-size="31" font-weight="800" fill="${CAT}">FM 93 MHz</text></g>`, 'opacity=".9"');
-    const den = Math.max(1 - noi(t, 0, .5), noi(t, het - .5, het), .9 * kep(1 - Math.abs(t - tK) / .3), ...DM.map(c => .85 * kep(1 - Math.abs(t - c) / .22)));
+    const den = Math.max(1 - noi(t, 0, .5), noi(t, het - .5, het), ...(SONG ? [0] : [.9 * kep(1 - Math.abs(t - tK) / .3), ...DM.map(c => .85 * kep(1 - Math.abs(t - c) / .22))]));
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${DINH}${s}<rect width="1920" height="1080" fill="#040b12" opacity="${den}"/></svg>`; };
   return { khung, HET: het, NOI_HET: noiHet, PHU_DE: PD, C };
 }

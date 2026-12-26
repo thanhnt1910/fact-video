@@ -35,3 +35,13 @@ Người viết đã biết sẵn cả câu chuyện nên tự điền phần th
 ## Độ dài không cố định (chủ kênh yêu cầu 25/12/2026, chỉ áp dụng cho Xóm Nợ)
 - Không ép mỗi tập 6 phút hay 6–7 phút. Độ dài theo câu chuyện: đủ ý, đủ chi tiết thì dừng; tập cần nhiều cảnh thì để dài hơn. Không độn cho dài, không cắt cho ngắn.
 - Series 6 đã viết xong trước yêu cầu này nên giữ nguyên.
+
+## Một cảnh không xuất hiện hai lần trong cùng một video (chủ kênh yêu cầu 26/12/2026, áp dụng mọi video từ nay)
+- **Mỗi cảnh trong một video là một khung hình riêng.** Không dùng lại cùng bố cục, cùng góc máy, cùng cận mặt cho hai chỗ khác nhau, kể cả khi đổi nét mặt hay phóng to một chút.
+- Cùng một nơi hoặc cùng một người thì phải đổi ít nhất hai trong bốn thứ: góc máy (toàn cảnh, qua vai, sau lưng, từ trên xuống, cận tay), người trong khung, hành động, ánh sáng và nền.
+- Bảng chữ số cũng tính là cảnh: mỗi bảng một cách trình bày (cột, ô gạch dần, thanh, số chạy).
+- **Lời kể nói hành động thì hình phải có hành động đó** (gắp cá, rót trà, vặn kim, nhét tiền vào túi). Không để người đứng yên trong khi lời kể đang tả việc.
+- Không để hình đứng yên quá 2,5 giây: người thở, nghiêng đầu, đưa tay khi nói; máy quay trôi nhẹ; bảng số có nền chuyển động.
+- **Không tối màn giữa video.** Chuyển cảnh bằng cắt có hòa hình 0,2 giây (`SONG = 1` trong `xom_no_code/song.js`). Tối màn 0,4 giây ở chỗ chuyển đoạn làm người xem thấy nháy.
+- **Kiểm bắt buộc trước khi giao:** `python xom_no_code/kiem_canh.py <video.mp4>`. Phải sạch cả ba mục: tối sập, chen ngắn, trùng cảnh. Mục đứng yên phải trống, trừ thẻ kết. Công cụ báo trùng thì mở hai khung ra xem, rồi vẽ lại một cảnh; không giao video còn cảnh trùng.
+- Mẫu chuẩn: `xom_no_code/s14t6.js` (Lần cuối, tập cuối).

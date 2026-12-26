@@ -7,7 +7,7 @@ const sangLen = (cx, cy, r, m, a) => { const i = 's' + (_id++); return `<radialG
 const gocToi = '<rect width="1920" height="1080" fill="url(#goc)"/>';
 const chu = (x, y, s, c, m = KEM, w = 700, a = 'start', them = '') => `<text x="${x}" y="${y}" font-size="${c}" font-weight="${w}" fill="${m}" text-anchor="${a}" ${them}>${s}</text>`;
 const hop = (x, y, w, h, m, r = 14, v = 0, s = L, them = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${m}" ${v ? `stroke="${s}" stroke-width="${v}"` : ''} ${them}/>`;
-const quay = (cx, cy, z, s, r = 0) => g(`translate(960,540) scale(${z}) rotate(${r}) translate(${-cx},${-cy})`, s);
+const quay = (cx, cy, z, s, r = 0) => g(`translate(960,540) scale(${z}) rotate(${r}) translate(${-cx - (SONG ? 12 * Math.sin(T_NOW * .33 + cx) : 0)},${-cy - (SONG ? 5 * Math.sin(T_NOW * .41) : 0)})`, s);
 const grad = (a, b) => { const i = 'g' + (_id++); return [`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`, `url(#${i})`]; };
 
 const BIEN = ['TẠP HÓA', 'PHỞ', '', 'NHÀ THUỐC', 'CẮT TÓC', '', 'CÀ PHÊ', 'BÁN VẢI', '', 'BÁNH MÌ'];

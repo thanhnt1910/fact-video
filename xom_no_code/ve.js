@@ -1,5 +1,6 @@
 // Bộ vẽ Xóm Nợ bằng code (SVG): nhân vật có khớp, cảnh nhiều lớp, máy quay thật. Hàm khung(t) trả về SVG 1920x1080.
 const L = '#0a161f', DA = '#cf9468', DA2 = '#8d5a43', AO = '#31506f', AO2 = '#1e344b', QUAN = '#232b36', TOC = '#12161c';
+let SONG = 0, T_NOW = 0;                                                                                 // SONG = 1 (bật trong song.js): người, máy quay luôn cử động nhẹ, chuyển cảnh hòa hình
 const CAT = '#dcbd8c', KEM = '#f4ead6', DO = '#e8604c';
 const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const em = x => { x = kep(x); return x * x * (3 - 2 * x); };

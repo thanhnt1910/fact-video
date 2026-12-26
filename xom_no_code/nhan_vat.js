@@ -84,6 +84,10 @@ const khuyuTuNhien = (s, goc, dich, h) => {
   return [[tron(k[0], goc[0] + s * tron(48, 60, n), w), tron(k[1], goc[1] + tron(58, 38, n), w)], b]; };
 // tay/chân: đích [x,y]; 'gt','gp' hướng gập; vat = svg vẽ trước ngực, dưới bàn tay
 function nguoi(ai, { tayT = [-92, -28], tayP = [92, -28], gT = 1, gP = -1, chanT = [-36, 218], chanP = [36, 218], cT = 1, cP = -1, chan = '', tho = 0, nghieng = 0, be = 1, vat = '', dau: d = {}, cuoi = 0, gay = 1, sauTay = 0, dai = 112, kP, kT } = {}) {
+  if (SONG) { const h = [...ai].reduce((a, x) => a + x.charCodeAt(0), 0) * 1.7, noi_ = d.noi || 0, S = Math.sin, c0 = NV[ai]; d = { ...d };
+    nghieng += 1.1 * S(T_NOW * .8 + h); cuoi += 2.4 * S(T_NOW * .63 + h * 2) + (noi_ > .05 ? 2.6 * S(T_NOW * 4.3) : 0); d.nhin = [(d.nhin || [0, .1])[0] + .18 * S(T_NOW * .5 + h), (d.nhin || [0, .1])[1] + .1 * S(T_NOW * .37 + h)];
+    if (!vat && noi_ > .05 && tayP[1] > -62) { const a = .42 + .4 * S(T_NOW * 2.1 + h), q = c0.be / .83; kP = [104 * q, -112]; tayP = [104 * q + 74 * Math.cos(a), -112 - 80 * S(a)]; }   // người đang nói thì có cử chỉ tay
+    else if (!vat) { tayT = [tayT[0] + 2.5 * S(T_NOW * 1.1 + h), tayT[1] + 2 * S(T_NOW * .9 + h)]; tayP = [tayP[0] + 2.5 * S(T_NOW * .95 + h), tayP[1] + 2 * S(T_NOW * 1.2 + h)]; } }
   const c = NV[ai], w = c.be * be, ty = -tho * 3, v = [72 * w / .83, -188 + ty], day = 44 * gay;
   const tay = (s, dich, h, m) => { const goc = [s * v[0], v[1]], [k, b] = (s > 0 ? kP : kT) ? [[(s > 0 ? kP : kT)[0], (s > 0 ? kP : kT)[1] + ty], dich] : khuyuTuNhien(s, goc, dich, h), A = `M${f1(goc[0])},${f1(goc[1])} L${f1(k[0])},${f1(k[1])}`;
     return c.tayDai ? [chi(`${A} L${f1(b[0])},${f1(b[1])}`, 38 * gay, m), ban_(c, b)] : [chi(`${A} L${f1(b[0])},${f1(b[1])}`, 27, c.da) + chi(`M${f1(goc[0])},${f1(goc[1])} L${f1(tron(goc[0], k[0], .72))},${f1(tron(goc[1], k[1], .72))}`, 42, m), ban_(c, b)]; };
@@ -98,4 +102,4 @@ function nguoi(ai, { tayT = [-92, -28], tayP = [92, -28], gT = 1, gP = -1, chanT
 }
 const noiChuyen = (t, a, b) => t > a && t < b ? .25 + .5 * Math.abs(Math.sin(t * 9.1) * Math.sin(t * 5.3 + 1)) : 0;
 // cận mặt có thân
-const canNV = (ai, x, y, z, o, goc = 0, tho = 0) => g(`translate(${x},${y + 5 * tho}) scale(${z})`, g(`scale(${2.55 * NV[ai].be / .83 * .92},2.55) translate(0,226)`, thanNV(ai)) + g(`translate(0,14) rotate(${goc})`, dauNV(ai, o)));
+const canNV = (ai, x, y, z, o, goc = 0, tho = 0) => g(`translate(${x + (SONG && z > .6 ? 9 * Math.sin(T_NOW * .7) : 0)},${y + 5 * tho}) scale(${z}) rotate(${SONG && z > .6 ? 1.1 * Math.sin(T_NOW * .55 + 1) : 0})`, g(`scale(${2.55 * NV[ai].be / .83 * .92},2.55) translate(0,226)`, thanNV(ai)) + g(`translate(0,14) rotate(${goc + (SONG ? 1.8 * Math.sin(T_NOW * .9) + ((o || {}).noi > .05 ? 1.8 * Math.sin(T_NOW * 4.1) : 0) : 0)})`, dauNV(ai, o)));

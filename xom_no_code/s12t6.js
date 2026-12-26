@@ -1,0 +1,102 @@
+// Bốn cái cọc, tập 6: Đất để ở
+const HAIRET = (t, u, a = {}, b = {}, nd = '', o = {}) => nhaV(t, u, AN9('loan15r', 620, t, {}, { xoay: .3, nhin: [.4, .3], ...a }, 1.24, 985) + nd + AN9('vinh15r', 1100, t, {}, { xoay: -.3, nhin: [-.4, .3], ...b }, 1.3, 985), { dem: 1, thung: 0, ...o });
+const VOBAO = hop(780, 905, 160, 60, '#e6cfa0', 4, 7) + p('M800,925H880M800,945H860', 'none', '#2a3f78', 5);
+const DAT6 = (t, u, a = {}, b = {}, oa = {}, ob = {}, nd = '', o = {}) => dong15(t, u, D('vinh15r', 560, t, oa, { xoay: .4, nhin: [.5, .1], ...a }, 1.34, 1035) + D('men15', 1010, t, ob, { xoay: -.3, nhin: [-.4, .1], ...b }, 1.26, 1035) + nd, o);
+const NHATHOA = (t, u, a = {}, b = {}, c = {}, oa = {}, ob = {}, oc = {}, nd = '') => phong6(t, u, '#d9d2c4', '#a98a6a', hop(180, 200, 330, 320, '#dff0f2', 4, 12, '#6b4a34') + p('M345,200V520', 'none', '#6b4a34', 9) + hop(1420, 560, 380, 290, '#a5733f', 4, 10) + hop(1520, 400, 180, 160, '#f3efe2', 4, 8) + `<circle cx="1610" cy="462" r="30" fill="#8a8a88"/>` + p('M1560,552Q1562,500 1610,500Q1658,500 1660,552z', '#8a8a88', 'none', 0), D('vinh15r', 380, t, oa, { xoay: .4, nhin: [.5, .1], ...a }, 1.36, 1035) + D('loan15r', 720, t, ob, { xoay: .4, nhin: [.5, .1], ...b }, 1.26, 1035) + D('thoa15r', 1200, t, oc, { xoay: -.4, nhin: [-.5, .1], ...c }, 1.26, 1035) + nd, 1.06, 960, 590);
+const PHONGB = (t, u, nd, o = {}) => phongM(t, u, nd, { dem: 0, cocCua: 0, ban: 0, ...o });
+const HOMNGHE = (t, u, a = {}, b = {}, oa = {}, ob = {}, nd = '') => hem15(t, u, D('vinh15r', 620, t, oa, { xoay: .4, nhin: [.5, .1], ...a }, 1.36, 1035) + D('hung15x', 1230, t, ob, { xoay: -.4, nhin: [-.4, .3], lo: .7, ...b }, 1.32, 1035) + nd, { mia_: 0, bm: 0, x: 960 });
+const TIEN5 = (x, y, n = 3) => xap(x, y, n, M5, '500.000', .62);
+const hoaCoc = (t, u) => banGo('#c2a07c', '#ad8b68') + g(`translate(860,890) scale(${3.9 + .1 * u})`, coc15(0, 0, 1, '14', { hoa: 1 })) + [['#ffd35c', 1290, 860, -30], ['#7cc0d8', 1400, 900, 12], ['#f0909c', 1350, 780, 48]].map(([m, a, b, r]) => g(`translate(${a},${b}) rotate(${r})`, hop(-110, -20, 190, 40, m, 6, 8) + p('M80,-20L120,0L80,20z', '#f3e6c8', L, 7))).join('') + gocToi;
+const CANH = [
+[1, 'Lô mười bốn', (t, u) => haiSo(t, 1, 'Mua lô 14', '4 phút', H(t, 1, 'Bán thì mất', .2) || .01, 'Bán lô 14', 'gần 2 năm', '#9be0ac', '#ffb8a6')],
+[1, 'Người mua nó', (t, u) => vePhac(t, u, 1, 1, 0)],
+[1, 'Cô ấy đứng', (t, u) => dong15(t, u, D('men15', 960, t, {}, { xoay: .5, nhin: [.6, -.1], mieng: -.3 }, 1.3, 1035))],
+[1, 'rồi hỏi một', (t, u) => VIR('dong15', t, u, { mi: 0, mieng: .1, nhin: [.3, 0] })],
+[1, 'Kê giường quay', (t, u) => MEN('dong15', t, u, { mieng: -.5, ...N_(t) })],
+[2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Anh Vinh')), 1],
+[2, 'Anh Vinh', (t, u) => hem15(t, u, D('vinh15r', 860, t, {}, {}, 1.36, 1035) + D('loan15r', 1220, t, {}, {}, 1.26, 1035), { mia_: 0, xb: 380 })],
+[2, 'trong đó năm', (t, u) => bang9([['Lô đất', '900 triệu', 1], ['Đi vay', '500 triệu', 1, '#ffb8a6']], 340)],
+[2, 'Lãi vay thì', (t, u) => haiSo(t, 1, 'Lãi vay', '8% → 14%', H(t, 2, 'đất thì mùa', .2) || .01, 'Mùa mưa', 'ngập', '#ffb8a6', '#9fd0e6')],
+[2, 'Cô Thoa hàng', (t, u) => TH5('hem15', t, u, { lo: .8, mieng: .3, nhin: [0, .3] })],
+[2, 'Có lần anh', (t, u) => aoCan(t, u)],
+[2, 'Anh không làm', (t, u) => VI('dong15', t, u, { lo: .3, mieng: -.1 })],
+// 2
+[3, 'Giữa tháng mười', (t, u) => dong15(t, u, D('can15', 800, t, nghe9, { mieng: -.1, ...N_(t) }, 1.34, 1035) + conBo(1330, 960, .85))],
+[3, 'Ông là chủ', (t, u) => CAN('dong15', t, u, { mieng: -.1 })],
+[3, 'Ông có cô', (t, u) => MEN('hem15', t, u, { mieng: -.4 })],
+[3, 'đi làm công', (t, u) => chu15([['Công nhân xa nhà', 1, KEM, 100], ['12 năm', 1, '#ffd36a', 210]])],
+[3, 'Nó muốn cất', (t, u) => dong15(t, u, g('', nhaMen(960, 840, .8).replace('<g', '<g opacity=".55"')))],
+[3, 'Mà vườn thì', (t, u) => CAN('dong15', t, u, { lo: .8, mieng: .3, nhin: [0, .3], ...N_(t) })],
+[3, 'Nói tới đấy', (t, u) => CAN('dong15', t, u, { lo: 1.1, mieng: .4, nhin: [-.3, .5] }, { z: 1.55 })],
+[3, 'Mến trả được', (t, u) => bang9([['Mến trả được', '480 triệu', 1, '#9be0ac'], ['Bố chia', 'tiền bán vườn', H(t, 3, 'Đó là phần', .3)], ['Tự dành', '12 năm tăng ca', H(t, 3, 'cộng với mười', .2)]], 280)],
+[3, 'Quanh đấy giờ', (t, u) => dong15(t, u, nhaMen(700, 720, .42) + nhaMen(1330, 710, .38), { coc: 0 })],
+[3, 'Anh Vinh hỏi', (t, u) => DAT6(t, u, { lo: .6, ...N_(t) })],
+[3, 'Mến cười Em', (t, u) => MEN('dong15', t, u, { mieng: -.8, ...N_(t) })],
+[3, 'Em đổ nền', (t, u) => dong15(t, u, nhaMen(960, 860, .95) + p('M1330,860V718M1310,860H1350M1310,718H1350', 'none', '#c8402c', 11) + chu(1370, 806, 'hơn 1 m', 62, '#c8402c', 800), { coc: 0 })],
+[3, 'Người ở đây', (t, u) => MEN('dong15', t, u, { mieng: -.6, ...N_(t) }, { z: 1.52 })],
+[3, 'Hóa ra đất', (t, u) => dong15(t, u, '', { z: 1.06 })],
+[3, 'Nó chỉ cần', (t, u) => dong15(t, u, D('men15', 960, t, {}, { mieng: -.5 }, 1.3, 1035))],
+// 3
+[4, 'Tối ấy hai', (t, u) => HAIRET(t, u, {}, {}, VOBAO)],
+[4, 'Bán được bốn', (t, u) => voBao(t, u, [['Bán được', '480 triệu', 1], ['Trả ngân hàng', '− 444 triệu', H(t, 4, 'Trả nốt ngân', .3), '#c8402c'], ['Phí trả trước', '− 9 triệu', H(t, 4, 'Phí trả nợ', .3), '#c8402c'], ['Còn', '27 triệu', H(t, 4, 'Còn lại hai', .3), '#1f8a4c']])],
+[4, 'Chị Loan viết', (t, u) => voBao(t, u, [['Mua', '900 triệu', H(t, 4, 'Mua chín trăm', .3) || .01], ['Bán', '480 triệu', H(t, 4, 'bán bốn trăm', .2) || .01], ['Lỗ', '420 triệu', H(t, 4, 'Lỗ bốn trăm', .3) || .01, '#c8402c']], { z: 1.04 })],
+[4, 'Chị nhìn con', (t, u) => LNR('nha15d', t, u, { lo: 1, mieng: .3, nhin: [0, .6] })],
+[4, 'Đúng bằng số', (t, u) => haiSo(t, 1, 'Lỗ', '420 triệu', 1, 'Để dành 14 năm', '420 triệu', '#ffb8a6', '#ffd36a')],
+[4, 'Còn hơn tám', (t, u) => LNR('nha15d', t, u, { lo: 1.1, mieng: .4, nhin: [-.3, .5] }, { z: 1.54 })],
+[4, 'Anh Vinh hỏi', (t, u) => VIR('nha15d', t, u, { lo: 1, mieng: .2, ...N_(t) })],
+[4, 'Mỗi tháng đợi', (t, u) => HAIRET(t, u, { lo: .6, ...N_(t) }, { lo: .8, mieng: .3 }, VOBAO)],
+[4, 'Đợi một người', (t, u) => LNR('nha15d', t, u, { lo: .7, mieng: -.1, ...N_(t) }, { z: 1.54 })],
+[4, 'Giữa tháng mười', (t, u) => phieu15(t, u, [['Lô', 'số 14', 1], ['Giá', '480 triệu', 1], ['Người mua', 'Mến', 1]], { tieu: 'GIẤY BÁN ĐẤT', ky: kep(u * 1.6) || .01 })],
+// 4
+[5, 'Ký xong chị', (t, u) => banGo('#a97f55', '#956d46') + xap(560, 520, 5, M5, '500.000', 1.2) + chuTo('27 triệu', 560, 260, 100, KEM) + lan_(H(t, 5, 'bù thêm ba', .2), xap(1360, 520, 1, M5, '500.000', 1.2) + chuTo('+ 3 triệu', 1360, 260, 100, '#ffd36a')) + gocToi],
+[5, 'rồi mang sang', (t, u) => cuaThoa(t, u, DIBO('loan15r', 560 + 200 * u, t, {}, { xoay: .4 }, 1.24, 1035) + DIBO('vinh15r', 260 + 200 * u, t, {}, { xoay: .4 }, 1.32, 1035), { mua: 0 })],
+[5, 'Hơn một năm', (t, u) => NHATHOA(t, u, { lo: .6, mieng: .2 }, { lo: .7, mieng: .2 }, { lo: .5, mieng: .2 })],
+[5, 'Cô Thoa đẩy', (t, u) => NHATHOA(t, u, { lo: .6, mieng: .2 }, { lo: .7, mieng: .2 }, { lo: .4 }, {}, { tayP: [100, -100], gP: 1, vat: TIEN5(130, -110) }, { tayT: [-150, -100], gT: -1 })],
+[5, 'Cọc là em', (t, u) => THR('nha15', t, u, { lo: .5, mieng: .1, ...N_(t) })],
+[5, 'Chị Loan nói', (t, u) => LNR('nha15', t, u, { lo: .9, mieng: .1, ...N_(t) })],
+[5, 'Chị trả cái', (t, u) => mat('loan15', 'hem15', t, u, { mieng: -.9 }, { x: 960, z: 1.46, sl: .4 }) + '<rect width="1920" height="1080" fill="#e9d6a8" opacity=".25"/>'],
+[5, 'Anh Vinh đứng', (t, u) => VIR('nha15', t, u, { lo: .9, mieng: .2, nhin: [.2, .3] })],
+[5, 'Còn anh trả', (t, u) => VIR('nha15', t, u, { lo: 1, mieng: .1, ...N_(t) }, { z: 1.54 })],
+[5, 'Cô Thoa nhìn', (t, u) => THR('nha15', t, u, { lo: .8, mieng: .1, nhin: [-.4, 0] })],
+[5, 'Con trai cô', (t, u) => bang9([['Con trai cô Thoa', 'vào đại học', 1], ['Buổi tối', 'chạy bàn', H(t, 5, 'tối đi chạy', .2)]], 340)],
+[5, 'Cô đếm lấy', (t, u) => banGo('#a97f55', '#956d46') + xap(560, 540, 3, M5, '500.000', 1.2) + xap(1360, 540, 3, M5, '500.000', 1.2) + chuTo('15 triệu', 560, 270, 110, '#9be0ac') + chuTo('15 triệu', 1360, 270, 110, KEM) + chu(560, 760, 'cô Thoa nhận', 60, KEM, 700, 'middle') + chu(1360, 760, 'đẩy lại', 60, KEM, 700, 'middle') + gocToi],
+[5, 'Em lấy một', (t, u) => THR('nha15', t, u, { lo: .3, mieng: -.3, ...N_(t) }, { z: 1.52 })],
+[5, 'Sáng hôm sau', (t, u) => hem15(t, u, DIBO('loan15r', 760, t, {}, { xoay: .4, nhin: [.5, 0], mi: 0 }, 1.26, 1035), { xb: 360, xm_: 1360 })],
+[5, 'Cái xe nước', (t, u) => hem15(t, u, D('loan15r', 760, t, {}, { xoay: .3, nhin: [.5, 0], mieng: -.7 }, 1.26, 1035) + D('thoa15r', 1040, t, {}, { xoay: -.2, nhin: [-.4, 0], mieng: -.5 }, 1.26, 1035), { xb: 330, xm_: 1500, chay: 1 })],
+// 5
+[6, 'Cuối tháng ông', (t, u) => nhaV(t, u, D('khiem15', 1000, t, { tayT: [-120, -100], gT: 1 }, { xoay: -.3, nhin: [-.4, .1], mieng: .1 }, 1.3, 1035) + D('vinh15r', 560, t, { tayP: [130, -100], gP: -1, vat: `<circle cx="146" cy="-108" r="13" fill="none" stroke="#c9a03a" stroke-width="7"/>` + p('M146,-94V-60h12M146,-74h10', 'none', '#c9a03a', 7) }, { xoay: .3, nhin: [.4, .1] }, 1.36, 1035), { thung: 0, khen_: 0 })],
+[6, 'Giá mà ngày', (t, u) => KHI('nha15', t, u, { lo: .8, mieng: .1, ...N_(t) })],
+[6, 'Rồi ông thôi', (t, u) => KHI('nha15', t, u, { lo: .6, mieng: 0, nhin: [.4, .3] })],
+[6, 'Anh Vinh cười', (t, u) => VIR('nha15', t, u, { mieng: -.7, lo: 0 })],
+[6, 'Họ thuê một', (t, u) => PHONGB(t, u, D('loan15r', 760, t, {}, { xoay: .3, nhin: [.5, -.1], mieng: -.5 }, 1.26, 1035) + MA(1040, t, {}, { mieng: -.8, nhin: [.4, -.3] }, .9, 1035, 'may15r'), { dongDo: 0 })],
+[6, 'Hôm dọn đồ', (t, u) => hem15(t, u, D('hung15x', 1240, t, {}, { lo: .9, mieng: .2, nhin: [-.4, .3], xoay: -.2 }, 1.32, 1035) + hop(760, 900, 220, 150, '#c9954a', 6, 9) + hop(800, 790, 160, 112, '#d9a85c', 6, 9), { mia_: 0, bm: 0 })],
+[6, 'Là Hưng Hai', (t, u) => HUX('hem15', t, u, { lo: 1, mieng: .3, nhin: [0, .5] })],
+[6, 'ngân hàng đang', (t, u) => bang9([['Hai lô đất', 'ngân hàng bán', 1, '#ffb8a6']], 420)],
+[6, 'Hưng nhìn xuống', (t, u) => HUX('hem15', t, u, { lo: .9, mieng: .2, nhin: [0, .6], ...N_(t) }, { z: 1.52 })],
+[6, 'Anh Vinh nhìn', (t, u) => VIR('hem15', t, u, { lo: .4, mieng: .2, nhin: [.3, 0] })],
+[6, 'Chị Loan cũng', (t, u) => LNR('hem15', t, u, { lo: .3, mieng: .1, nhin: [.3, 0] })],
+[6, 'Rồi chị kẹp', (t, u) => hem15(t, u, D('loan15r', 860, t, { tayP: [130, -100], gP: -1, vat: bm15(170, -112, .62, -6) }, { xoay: .4, nhin: [.5, .1], mieng: -.2 }, 1.28, 1035) + D('hung15x', 1300, t, { tayT: [-90, -100], gT: 1 }, { xoay: -.4, nhin: [-.5, .2], mi: 0 }, 1.32, 1035), { mia_: 0, xb: 400 })],
+[6, 'Ổ này ghi', (t, u) => soNo6(t, u, [['Hưng', '1 ổ', 1]], 'BÁNH MÌ GHI NỢ')],
+[6, 'Anh Vinh đẩy', (t, u) => HOMNGHE(t, u, { mieng: -.2 }, {}, {}, {}, boDoNghe(930, 985, .82))],
+[6, 'Nặng đấy Xách', (t, u) => VIR('hem15', t, u, { mieng: -.4, ...N_(t) })],
+// 6
+[7, 'Gần Tết Mến', (t, u) => dong15(t, u, nhaMen(1080, 860, .95, 0) + D('men15', 480, t, {}, { xoay: .3, nhin: [.5, 0], mieng: -.7 }, 1.26, 1035), { coc: 0 })],
+[7, 'Ông Cẩn nhổ', (t, u) => dong15(t, u, D('can15', 760, t, { tayP: [120, -90], gP: 1 }, { xoay: .4, nhin: [.5, .4] }, 1.32, 1035) + g('translate(1010,900) rotate(14)', coc15(0, 0, 1.1, '14')) + g('translate(1330,980) rotate(84)', coc15(0, 0, 1, '14')) + g('translate(1400,1010) rotate(94)', coc15(0, 60, 1, '14')), { coc: 0 })],
+[7, 'Ba cái ông', (t, u) => dong15(t, u, [560, 960, 1360].map(a => coc15(a, 960, 1.15, '14')).join('') + p('M540,830H1390M540,890H1390', 'none', L, 14) + p('M540,830H1390M540,890H1390', 'none', '#a5733f', 7) + conBo(1160, 760, .7), { coc: 0 })],
+[7, 'Còn một cái', (t, u) => MAYR('nha15', t, u, { mi: 0, mieng: -.8 })],
+[7, 'Con bé lấy', (t, u) => hoaCoc(t, u)],
+[7, 'rồi đem chặn', (t, u) => phongM(t, u, '', { dem: 0, x: 420, y: 700, z: 1.5 })],
+[7, 'Phòng mới nhiều', (t, u) => phongM(t, u, MA(820, t, {}, { mieng: -.7 }, .95, 1035, 'may15r'), { dem: 0 })],
+[7, 'Có hôm một', (t, u) => nhaT(t, u, voi15(1080, 620, 1, t) + boDoNghe(1420, 960, .6) + D('vinh15r', 780, t, { tayP: [130, -130 + 10 * Math.sin(t * 6)], gP: 1 }, { xoay: .4, nhin: [.6, .1] }, 1.36, 1035) + D('cn', 380, t, {}, { xoay: .4, nhin: [.5, 0], ...N_(t) }, 1.28, 1035), { tv: 0, tl: 0, goc_: 0, ban: 0 })],
+[7, 'Anh đang vặn', (t, u) => luoi + voi15(990, 470, 3, t)],
+[7, 'Chú chịu Chú', (t, u) => VIR('nha15', t, u, { mieng: -.4, nhin: [.3, .3], ...N_(t) })],
+[7, 'muốn xem đất', (t, u) => dong15(t, u, '', { mua: 1, nuoc: .85, coc: 0 })],
+[7, 'Tối ấy Mây', (t, u) => phongM(t, u, MA(1080, t, { tayP: [110, -110], gP: 1 }, { xoay: .4, nhin: [.5, .2], mieng: -.6 }, 1, 1035, 'may15r'), {})],
+[7, 'Rồi nó nằm', (t, u) => sanPhong(t, u)],
+[7, 'Bốn góc không', (t, u) => sanPhong(t, u, 1.12)],
+[7, 'Con bé gọi', (t, u) => MAYR('nha15', t, u, { mieng: -.9, ...N_(t) })],
+[7, 'Phòng con ở', (t, u) => phongM(t, u, MAN5(860, t, { tayT: [-150, -150], tayP: [150, -150], gT: -1, gP: 1 }, { mieng: -1, nhin: [0, -.1] }, 1.2, 990, 'may15r'), { z: 1.0 })],
+];
+const TAP = taoTap({ so: 6, ten: 'Đất để ở', tenTap: 'BỐN CÁI CỌC · TẬP 6', moTen: 'Anh Vinh', CANH, ket: ['HẾT CHUYỆN', 'BỐN CÁI CỌC'], GHEP2: ['bốn phút', 'hai năm', 'đường lớn', 'khu công nghiệp', 'công nghiệp', 'bốn cái cọc', 'cái cọc', 'kê giường', 'lô đất', 'Đồng Sậy', 'mùa mưa', 'cô Thoa', 'hàng xóm', 'tiền cọc', 'vợ chồng', 'ông Cẩn', 'mảnh vườn', 'chia lô', 'con gái', 'công nhân', 'cất cái nhà', 'cái nhà', 'bán vườn', 'tăng ca', 'mua bán', 'đổ nền', 'vỏ bao', 'bánh mì', 'cây bút', 'ngân hàng', 'trả nợ', 'trước hạn', 'con số', 'để dành', 'tiền lãi', 'giấy bán', 'cuống lên', 'nước mía', 'đại học', 'chạy bàn', 'học phí', 'một nửa', 'dọn hàng', 'ô vuông', 'căn nhà', 'chìa khóa', 'chép miệng', 'căn phòng', 'cuối xóm', 'cửa sổ', 'dọn đồ', 'lấp ló', 'đồ nghề', 'hai tay', 'bờ rào', 'bút màu', 'đầu cọc', 'chặn cửa', 'cánh cửa', 'lên giá', 'cái vòi', 'ngẩng đầu', 'xem đất', 'trời mưa', 'bàn gấp', 'góc phòng', 'dang hai tay', 'đo thử', 'con bé', 'phòng con', 'bốn góc'] });
+const TIENG = [['sot_giay', 4, 'Bán được bốn'], ['sot_giay', 4, 'Giữa tháng mười']];
+const khung = TAP.khung, HET = TAP.HET;

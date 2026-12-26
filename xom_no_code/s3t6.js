@@ -42,6 +42,7 @@ const NO8 = [['Chị Loan', '5 triệu'], ['Năm người', '10 triệu'], ['Ch�
 const banKhai = (t, u, k) => luoi + g(`translate(960,450) rotate(-2) scale(${1 + .05 * u})`, hop(-420, -390, 840, 780, '#fbf8ee', 6, 10) + chu(0, -280, 'TỜ KHAI', 84, DEN, 800, 'middle') + [0, 1, 2, 3, 4].map(i => p(`M-340,${-180 + i * 64}H${[340, 300, 340, 220, 330][i]}`, 'none', '#b9bdb6', 9)).join('') + chu(60, 170, 'Người khai', 44, XAM, 700) + lan_(k, g('translate(190,280) rotate(-5)', chu(0, 0, 'Thúy', 120, '#23405a', 700, 'middle'))));
 const buaTet = (t, u, dM, oM = {}, o = {}, mam = 1) => nhaTet(t, u, ngoi('chithom', 540, t, { dau: { xoay: .4, nhin: [.6, .1], lo: .2, mieng: -.4, ...(o.th || {}) } }) + ngoi('met', 960, t, { ...oM, dau: { nhin: [0, .2], lo: .1, mieng: -.6, ...dM } }) + ngoi('thuy', 1380, t, { dau: { xoay: -.4, nhin: [-.6, .1], lo: .4, mieng: -.4, ...(o.tu || {}) } }) + (mam ? mamCom(t, 1170) + mamCom(t + 2, 750) : ''), o.q || {});
 const cocTay = (m = 1) => p('M-20,-34L-15,30H15L20,-34z', '#dcebf0', L, 5) + (m ? p('M-17,-16L-14,27H14L17,-16z', '#8fcbe2', 'none', 0) : '');
+const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
 const CANH = [
 // 1. Tin nhắn thứ hai
 [1, 'Mẹ em không', (t, u) => tinSau(t, u, TN_1.map((s, i) => [s, kep(u * 5 - i * .9)]))],

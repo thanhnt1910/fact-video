@@ -10,7 +10,7 @@ const taiKhoan = (t, so, gio = '22:04', them = '', nh = 'Tiền chung hai chị 
 const chuyen = (t, u, so, gio) => man(t, 'luc', giaoDien(gio, 'Chuyển tiền', '#1f7a56', chu(0, -170, 'Số tiền', 34, XAM, 700, 'middle') + tien(-80, so, DEN, 60) + nut(60, 'CHUYỂN', '#1f7a56')), { z: 1.12, ng: [40, tron(260, 110, em(kep(u * 2.4)))], nut: kep(u * 2.4 - 1) });
 const haiChi = (t, u, a = {}, b = {}, x = '') => PHONGTRO(t, u, ngoi('chithom', 740, t, { dau: { xoay: .4, nhin: [.6, 0], lo: .5, ...a } }) + ngoi('thuy', 1160, t, { dau: { xoay: -.4, nhin: [-.6, .1], lo: .7, ...b } }) + x);
 const tho = (t, u, o = {}) => mat('tho', 'que', t, u, { lo: .3, mieng: 0, nhin: [0, 0], ...o }, { x: 960, z: 1.3 }) + apTai('tho', 960, 1.3 + .1 * u);
-const MA = (ai, noi, t, u, d = {}, o = {}) => mat(ai, noi, t, u, { lo: .4, mieng: 0, nhin: [0, 0], nham: .15, ...d }, o);
+const MA_s3t4 = (ai, noi, t, u, d = {}, o = {}) => mat(ai, noi, t, u, { lo: .4, mieng: 0, nhin: [0, 0], nham: .15, ...d }, o);
 const hang6 = (t, k = () => 1, y = 480) => SAU.map((ai, i) => lan_(k(i), chanDung(ai, 235 + i * 290, y, 118, { lo: .4, mi: Math.max(.25, chop(t + i)) }))).join('');
 const nhaQue = (t, u, nd, z = 1.08) => quay(960 + 30 * u, 620, z + .06 * u, que(t, nd)) + gocToi;
 const loiDo = (t, u, a, b, c) => man(t, 'do', giaoDien('20:44', 'ĐƠN ĐÔI', '#b5483c', hop(-206, -260, 412, 420, '#fff', 20, 5, '#d3392c') + ['RÚT TIỀN', 'KHÔNG', 'THÀNH CÔNG'].map((s, i) => lan_(a, chu(0, -170 + i * 58, s, 48, '#d3392c', 800, 'middle'))).join('') + lan_(b, chu(0, 40, 'Sai một thao tác.', 38, DEN, 700, 'middle')) + lan_(c, chu(0, 114, 'TẠM KHÓA', 50, '#d3392c', 800, 'middle'))), { z: 1.14 + .05 * u });
@@ -24,12 +24,13 @@ const Q1 = (t, u, d = {}, o = {}) => mat('galua', 'phongtoi', t, u, { lo: 0, mie
 const VYC = (t, u, gio, L_, o = {}) => man(t, 'tim', nhanTin(gio, 'Số lạ', '#655d9c', L_), { z: 1.08 + .06 * u, nen: '#f3f6f7', ...o });
 const trongLua = (t, u, cam, o = {}) => phongLua(t, u, { ng: 1, cam, sang: () => 0, z: 1.08, ...o });
 const congCA = (t, u, nd, o = {}) => quay(o.x || 960, 600, (o.z || 1.05) + .06 * u, truSo(t, nd)) + gocToi;
+const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
 const CANH = [
 // 1. Tiếng ting
 [1, 'Mười giờ đêm', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: .6 }), { anh: [760, 780, 420], z: 1.2, phut: 1320 })],
 [1, 'Năm triệu vừa', (t, u) => tienVao(t, u, '22:00', '5.000.000 đ', 'HƯƠNG', [], 1, 0)],
 [1, 'Có người nhắn', (t, u) => LQ(t, u, '22:01', [['b', -240, ['Chuyển đi ngay', 'em nhé, trong', '10 phút.'], H(t, 1, 'Chuyển đi ngay', .3), '#fff', DEN, 42]], { ten: 'Quang' })],
-[1, 'Thúy đã đặt', (t, u) => chuyen(t, .35 + .1 * u, '5.000.000 đ', '22:01')],
+[1, 'Thúy đã đặt', (t, u) => bamNut6(t, .45 * u, 'thuy', 'CHUYỂN', '#1f7a56', '5.000.000 đ')],
 [1, 'Rồi cô đọc', (t, u) => T1(t, u, { lo: 1.3, mieng: .3, nhin: [0, .4], nham: .05 }, { z: 1.5 })],
 // 1b
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Thúy là công')), 1],
@@ -44,7 +45,7 @@ const CANH = [
 [3, 'Cô gõ sao', (t, u) => LQ(t, u, '03:02', [['a', -220, ['Sao anh biết em', 'mất bao nhiêu?'], 1, null, null, 40]], { ten: 'Số lạ' })],
 [3, 'Người kia gửi', (t, u) => danhSach(t, u, 0)],
 [3, 'Có hơn trăm', (t, u) => LQ(t, u, '03:04', [['b', -260, ['Hơn trăm người', 'bị lừa giống em.'], 1, '#fff', DEN, 40], ['b', -110, ['Văn phòng anh', 'đang theo vụ này.'], H(t, 3, 'văn phòng anh', .3), '#fff', DEN, 38], ['b', 40, ['Em ở dòng 42.'], H(t, 3, 'Em ở dòng', .3), '#ffe9bd', DEN, 40]], { ten: 'Số lạ' })],
-[3, 'Thúy phóng to', (t, u) => danhSach(t, u, em(kep(u * 2.4)))],
+[3, 'Thúy phóng to', (t, u) => soiChu6(t, u, 'dòng 42', 'THÚY, 36 triệu')],
 [3, 'Anh ta tên', (t, u) => luoi + chanDung('quang', 960, 430, 230, { lo: 0, mieng: -.6, mi: Math.max(.2, chop(t)) }, 'Luật sư Quang')],
 [3, 'Cô hỏi em', (t, u) => LQ(t, u, '03:07', [['a', -250, ['Em phải trả anh', 'bao nhiêu?'], 1, null, null, 40], ['b', -100, ['10 phần trăm.'], H(t, 3, 'mười phần trăm', .3), '#fff', DEN, 40], ['b', 0, ['Em nhận được tiền', 'anh mới lấy.'], H(t, 3, 'Bao giờ em', .3), '#ffe9bd', DEN, 38]])],
 [3, 'Thúy nhớ lời', (t, u) => TH(t, u, { noi: .6 * tieng_(t), lo: .3 })],
@@ -57,17 +58,17 @@ const CANH = [
 [4, 'Anh ta biết', (t, u) => Q1(t, u, { mieng: -.4, nhin: [0, .1] }, { z: 1.4 })],
 [4, 'Trong cuốn sổ', (t, u) => soTay(t, u, H(t, 4, 'Mẹ ở quê'), H(t, 4, 'Giấu chị gái'), H(t, 4, 'Hay thương'))],
 [4, 'Người vừa mất', (t, u) => T1(t, u, { lo: 1.4, mieng: .4, nhin: [0, .4] }, { z: 1.44 })],
-[4, 'Họ chỉ mong', (t, u) => haiChi(t, u, { mieng: -.7, lo: 0 }, { mieng: -.7, lo: 0 }, mamCom(t, 950)) + `<rect width="1920" height="1080" fill="#cbb98a" opacity=".16"/>`],
+[4, 'Họ chỉ mong', (t, u) => anhCu6(t, u, 'chithom', 'thuy')],
 // 4. Trước cổng công an
 [5, 'Chiều hôm sau', (t, u) => congCA(t, u, LUNG('thuy', 900, t, 1.35, 1120), { z: 1.04 })],
 [5, 'Cô đứng ở', (t, u) => mat('thuy', 'pho', t, u, { lo: 1.2, mieng: .2, nhin: [.3, -.1] }, { z: 1.42 })],
-[5, 'Bước vào cô', (t, u) => congCA(t, u, LUNG('thuy', 960, t, 1.35, 1120), { z: 1.3 })],
+[5, 'Bước vào cô', (t, u) => goCua6(t, u, 'thuy', ['#7d8a80', '#4f7f98'], .1)],
 [5, 'Kể cả chuyện', (t, u) => nhaQue(t, u, luongRau(900, 940) + D('met', 780, t, { tayP: [96, -70], gP: 1 }, { xoay: .4, nhin: [.6, .5], lo: 0, mieng: -.6 }, 1.06, 960) + binhTuoi(866, 726, t))],
 [5, 'Cô sợ chuyện', (t, u) => luoi + chanDung('thuy', 420, 330, 130, { lo: 1.5, mieng: .5 }, 'Thúy') + p('M580,330H1200', 'none', '#ffb8a6', 10, 'stroke-dasharray="28 18"') + chanDung('chithom', 1360, 330, 130, { lo: 1, mieng: .3 }, 'Thơm') + lan_(H(t, 5, 'rồi tới cả'), hang6(t, () => 1, 690))],
 [5, 'Cô nhắn cho', (t, u) => LQ(t, u, '17:20', [['a', -250, ['Hay em báo công', 'an, anh nhé?'], 1, null, null, 40], ['b', -100, ['Báo bây giờ là', 'tiền bị giữ', 'cả năm.'], H(t, 5, 'Báo bây giờ', .3), '#fff', DEN, 40], ['b', 90, ['Để anh làm, một', 'tuần là xong.'], H(t, 5, 'Em để anh', .3), '#ffe9bd', DEN, 40]])],
 [5, 'Câu ấy là', (t, u) => Q1(t, u, { mieng: -.7, nhin: [.1, .3] }, { z: 1.48 })],
 [5, 'Bị lừa thì', (t, u) => luoi + chu(960, 260, 'bị lừa', 70, KEM, 700, 'middle') + chuTo('báo càng sớm', 960, 440, 150, '#8fd6a8') + lan_(H(t, 5, 'càng có cơ'), chu(960, 610, 'càng có cơ may giữ được tiền', 72, KEM, 800, 'middle'))],
-[5, 'Nhưng Thúy đang', (t, u) => congCA(t, u, D('thuy', 900 - 330 * u, t, { ...buocDi(t) }, { xoay: -.5, nhin: [-.7, .3], lo: 1.3, mieng: .3 }, 1.25, 1090), { z: 1.08 })],
+[5, 'Nhưng Thúy đang', (t, u) => diDem6(t, u, 'thuy', { lo: 1.3, mieng: .3, xoay: -.2 }, ['#c98f6a', '#e8b98a', '#7a5a4c'])],
 // 5. Vy quay lại
 [6, 'Tối đó một', (t, u) => VYC(t, u, '20:15', [['b', -220, ['Chị Thúy ơi,', 'em Vy đây.'], H(t, 6, 'Chị Thúy ơi', .3), '#fff', DEN, 46]])],
 [6, 'Vy là cô', (t, u) => luoi + chanDung('vy', 960, 430, 220, { lo: .8, mieng: .1, mi: Math.max(.2, chop(t)) }, 'Vy')],
@@ -75,7 +76,7 @@ const CANH = [
 [6, 'Vy viết em', (t, u) => VYC(t, u, '20:17', [['b', -250, ['Em bị chặn hết', 'nên phải đổi số.'], 1, '#fff', DEN, 40], ['b', -100, ['Em nhờ anh Quang,', 'hôm nay lấy lại', 'được rồi chị ạ.'], H(t, 6, 'Em nhờ anh', .3), '#fff', DEN, 38]])],
 [6, 'Kèm theo là', (t, u) => man(t, 'luc', giaoDien('20:18', 'Tài khoản của Vy', '#1f7a56', chu(0, -170, 'Vừa nhận', 38, XAM, 700, 'middle') + tien(-70, '+17.000.000 đ', '#1f8a56', 50)), { z: 1.12 + .06 * u })],
 [6, 'Thúy bật khóc', (t, u) => T1(t, u, { lo: 1.1, mieng: -.45, nhin: [0, .3], nham: .3 }, { z: 1.46 }) + le(960, 1.46 + .08 * u, t)],
-[6, 'Ở căn phòng', (t, u) => trongLua(t, u, 'vy', { z: 1.16 })],
+[6, 'Ở căn phòng', (t, u) => bonDt6(t, u, 'quang', ['Vy'])],
 [6, 'Tấm ảnh ấy', (t, u) => Q1(t, u, { mieng: -.1, nhin: [-.3, .2] }, { z: 1.46 })],
 // 6. Hai triệu
 [7, 'Hôm sau Quang', (t, u) => giayDo(t, u, H(t, 7, 'đóng dấu đỏ'))],
@@ -88,7 +89,7 @@ const CANH = [
 [7, 'rồi bấm chuyển', (t, u) => chuyen(t, .12 + u * .6, '2.000.000 đ', '12:20')],
 // 7. Thơm ra ngân hàng
 [8, 'Thơm vẫn chưa', (t, u) => mayMat(t, u, 'chithom')],
-[8, 'Thúy bảo chị', (t, u) => haiChi(t, u, { lo: .5 }, { lo: 1.1, noi: .6 * tieng_(t) })],
+[8, 'Thúy bảo chị', (t, u) => QV(t, u, 'phong', 'chithom', 'thuy', { lo: 1.1, noi: .6 * tieng_(t) })],
 [8, 'Chờ mãi không', (t, u) => quay(960, 560, 1.03 + .05 * u, nhaBank(t, D('chithom', 880 + 90 * u, t, { ...buocDi(t) }, { xoay: .4, nhin: [.6, 0], lo: .6 }, 1.25, 1040)))],
 [8, 'Cô nhân viên', (t, u) => mat('cna', 'congso', t, u, { lo: .3, noi: .6 * tieng_(t) })],
 [8, 'Nhưng tiền treo', (t, u) => mat('chithom', 'congso', t, u, { lo: 1.1, mieng: .2, nhin: [.1, .1], nham: .05 }, { z: 1.44 })],
@@ -112,20 +113,20 @@ const CANH = [
 [9, 'Lần này anh', (t, u) => soTen(t, u)],
 // 9. Hai tối nhẹ lòng
 [10, 'Tối đầu tiên', (t, u) => tienVao(t, u, '21:40', '3.000.000 đ', '. . .', [], 1, 0)],
-[10, 'Thúy chuyển đi', (t, u) => chuyen(t, u, '3.000.000 đ', '21:42')],
+[10, 'Thúy chuyển đi', (t, u) => duaTien6(t, u, 'thuy', 'quang', '3 triệu')],
 [10, 'Quang khen nhờ', (t, u) => LQ(t, u, '21:45', [['b', -230, ['Nhờ em mà có', 'người vừa lấy lại', 'được tiền đấy.'], 1, '#ffe9bd', DEN, 40]])],
-[10, 'Tối thứ hai', (t, u) => tienVao(t, u, '21:52', '4.000.000 đ', '. . .', [], 1, 0)],
+[10, 'Tối thứ hai', (t, u) => soChay6(t, u, 'tối thứ hai, tiền vào', 0, 4000000)],
 [10, 'Suốt một tháng', (t, u) => T1(t, u, { lo: .8, mieng: .1, nhin: [-.2, .1] }, { z: 1.4 }, 'phong')],
 [10, 'Giờ cô thấy', (t, u) => T1(t, u, { lo: .1, mieng: -.7, nhin: [.1, 0] }, { z: 1.46 }, 'phong')],
-[10, 'Đêm ấy cô', (t, u) => phong(t, u, thomNgu + g('translate(640,960)', p('M-250,40 Q-230,-60 -60,-70 H150 Q250,-60 250,40z', '#a8763f', L, 8) + p('M-60,-70 Q-40,0 -90,40M60,-72 Q80,0 40,40', 'none', '#7d5530', 6) + hop(200, 30, 170, 36, '#d9d3c0', 14, 6) + g('translate(300,20) rotate(62) scale(.3)', dauNV('thuy', { nhin: [0, 0], lo: 0, mieng: -.4, mi: .02 }))), { den: 0, phut: 200, z: 1.2, x: 1000, y: 820 })],
+[10, 'Đêm ấy cô', (t, u) => GIUONG1(t, u, 'thuy', { mieng: -.4, lo: 0 })],
 [10, 'Ở xưởng chị', (t, u) => mat('chiloan', 'xuong', t, u, { lo: .6, noi: .6 * dang(t, 10, 'Dạo này em', 'Chị là người'), nhin: [.2, 0] })],
 [10, 'Chị là người', (t, u) => luoi + chanDung('chiloan', 560, 440, 190, { lo: .1, mieng: -.4 }, 'chị Loan') + phongBiT(1290, 360, 1.1, -5) + lan_(H(t, 10, 'tiền để dành'), chu(1290, 610, '5 triệu tiền học của con', 58, KEM, 800, 'middle'))],
 [10, 'Thúy cười cuối', (t, u) => mat('thuy', 'xuong', t, u, { lo: 0, mieng: -.8, noi: .6 * dang(t, 10, 'Cuối tháng em', 'Lần đầu'), nhin: [-.2, 0] }, { z: 1.4 })],
 [10, 'Lần đầu tiên', (t, u) => mayMat(t, u, 'thuy', { lo: 0, mieng: -.6 })],
 // 10. Dòng ghi chú
-[11, 'Tối thứ ba', (t, u) => toiPhong(t, u, thomNgu + ngoiDt(t, 760, { lo: .1, mieng: -.4 }), { anh: [760, 780, 420], z: 1.2, phut: 1320 })],
-[11, 'Năm triệu người', (t, u) => tienVao(t, u, '22:00', '5.000.000 đ', 'HƯƠNG', [], 1, 0)],
-[11, 'Quang giục chuyển', (t, u) => LQ(t, u, '22:01', [['b', -240, ['Chuyển đi ngay', 'em nhé, trong', '10 phút.'], 1, '#fff', DEN, 42]])],
+[11, 'Tối thứ ba', (t, u) => omDt6(t, u, 'thuy')],
+[11, 'Năm triệu người', (t, u) => soiChu6(t, u, 'người gửi', 'HƯƠNG, 5 triệu')],
+[11, 'Quang giục chuyển', (t, u) => xemDt6(t, u, 'thuy', ['Chuyển đi ngay', 'em nhé,', 'trong 10 phút'])],
 [11, 'Hai lần trước', (t, u) => T1(t, u, { lo: .9, mieng: .2, nhin: [0, .4 + .2 * noi(u, .5, .7)] }, { z: 1.46 })],
 [11, 'Hương lượt hai', (t, u) => tienVao(t, u, '22:02', '5.000.000 đ', 'HƯƠNG', ['HUONG LUOT 2', 'DON DOI.'], 1, 1, [H(t, 11, 'có một dấu', .3), 9, 115])],
 [11, 'Thúy lạnh cả', (t, u) => T1(t, u, { lo: 1.7, mieng: .6, nhin: [0, .3], nham: .02 }, { z: 1.56 })],

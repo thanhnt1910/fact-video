@@ -15,7 +15,10 @@ P
   ls "$M"/*/*.jpg | split -l 24 - "$M/ds."; k=0; for f in "$M"/ds.*; do k=$((k+1)); montage $(cat $f) -tile 4x -geometry 480x270+3+3 "$M/p$k.jpg"; done
   set -- "$M"/p?.jpg; for c in a b c d; do [ $# -gt 0 ] || break; montage $1 $2 -tile 2x -geometry +3+3 -gravity north "$O/$c.jpg"; echo "$O/$c.jpg"; shift; [ $# -gt 0 ] && shift; done ;;
 x) M=$O/x_$(date +%s); node xom_no_code/dung.js $J still $3 "$M"; montage "$M"/*.jpg -tile 3x -geometry 800x450+4+4 "$O/xx.jpg"; echo "$O/xx.jpg" ;;
-ra) : > "$O/kiem.log"; ( nohup flock /tmp/xomno.khoa bash xom_no_code/tap.sh _ra $T > "$O/ra.log" 2>&1 & ) ;;
+ra) # góc phải chọn SAU lần sửa mã cuối, và không có lượt chọn góc nào đang chạy
+  [ "xom_no_code/${T}_goc.json" -nt "$J" ] || { echo "CHƯA XUẤT: $J sửa sau lần chọn góc, chạy lại 'goc $T'"; exit 1; }
+  pgrep -f "dung.js $J goc" > /dev/null && { echo "CHƯA XUẤT: đang chọn góc $T"; exit 1; }
+  : > "$O/kiem.log"; ( nohup flock /tmp/xomno.khoa bash xom_no_code/tap.sh _ra $T > "$O/ra.log" 2>&1 & ) ;;
 _ra) set -e; K=$O/khung; mkdir -p "$K" "$O/enc"; find "${K:?}" -maxdepth 1 -name '[0-9]*.jpg' -delete
   node xom_no_code/dung.js $J tieng "$O/tieng.json"; $PY xom_no_code/am_thanh.py $G/fm93-tap-$N-fenrir.mp3 "$O/am.wav" "$O/tieng.json"; node xom_no_code/dung.js $J video "$K"
   S=$(ls "$K" | wc -l); Q=$(( (S+3)/4 )); : > "$O/enc/l.txt"

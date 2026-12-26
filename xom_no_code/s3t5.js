@@ -32,7 +32,7 @@ const thuyKho = (t, d = {}) => D('thuy', 900, t, { ...goTai('thuy') }, { nhin: [
 const hangNo = (t, k1, k2, k3) => luoi + chuTo('36 triệu', 960, 210, 150, '#ffd36a') + [[k1, 'trả nợ sáu người'], [k2, 'xây nhà vệ sinh cho mẹ'], [k3, 'Thơm không bao giờ biết']].map(([k, s], i) => bat(k, 960, 390 + i * 135, hop(-460, -54, 920, 108, ['#2f6f8a', '#3f7a5c', '#7a3f4c'][i], 24, 8) + chu(0, 20, s, 56, '#fff', 800, 'middle'))).join('');
 const muoiNgay = (t, u) => luoi + chu(960, 190, 'mười ngày', 80, KEM, 800, 'middle') + [...Array(10)].map((_, i) => { const k = noi(u, i * .07, i * .07 + .15), x = 300 + (i % 5) * 330, y = 350 + Math.floor(i / 5) * 250; return lan_(k, `<circle cx="${x}" cy="${y}" r="88" fill="#2b5668" stroke="${CAT}" stroke-width="7"/>` + p(`M${x},${y - 28}m-32,0a32,32 0 1 0 64,0a32,32 0 1 0 -64,0M${x - 58},${y + 56}q58,-66 116,0`, 'none', CAT, 9)); }).join('');
 const baGia = (t, k) => luoi + ['vy', 'aphong', 'chanh'].map((ai, i) => g('', chanDung(ai, 420 + i * 540, 420, 170, { lo: 1, mieng: .3, mi: Math.max(.25, chop(t + i)) }, TENN[ai])) + `<circle cx="${420 + i * 540}" cy="420" r="174" fill="#7d8990" opacity="${.88 * k}"/>`).join('') + lan_(k, chu(960, 740, 'không có thật', 76, '#ffb8a6', 800, 'middle'));
-const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
+const NOI_ = [[/haiChi|PT\(/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
 const CANH = [
 // 1. Cuộc gọi buổi trưa
 [1, 'Đồ lừa đảo', (t, u) => mat('huong', 'bep', t, u, { lo: 1.3, noi: .8 * tieng_(t), nhin: [.2, 0], nham: .1 }, { z: 1.46 }) + apTai('huong', 960, 1.46 + .1 * u) + le(960, 1.46 + .1 * u, t)],
@@ -57,7 +57,7 @@ const CANH = [
 [3, 'Quang giục cô', (t, u) => LQ(t, u, '22:11', [['b', -240, ['Sao chưa chuyển,', 'em?'], 1, '#fff', DEN, 42]], { ten: 'Quang' })],
 [3, 'Thúy mở lại', (t, u) => tienVao(t, u, '22:12', '3.000.000 đ', H(t, 3, 'Cũng là Hương', .2) > .5 ? 'HƯƠNG' : '. . .', [], 1, 0)],
 [3, 'Vậy là ba', (t, u) => T1(t, u, { lo: 1.7, mieng: .6, nhin: [0, .3], nham: .1 }, { z: 1.52 })],
-[3, 'chính tay cô', (t, u) => chuyen(t, .3 + .3 * u, '3.000.000 đ', '21:42')],
+[3, 'chính tay cô', (t, u) => duaTien6(t, u, 'thuy', 'quang', '3 triệu')],
 [3, 'Cô muốn trả', (t, u) => luoi + chanDung('thuy', 480, 440, 160, { lo: .8 }, 'Thúy') + chanDung('huong', 1440, 440, 160, { lo: .4 }, 'Hương') + p('M680,440H1220M1180,400L1226,440L1180,480', 'none', '#8fd6a8', 12) + chu(950, 380, '5 triệu', 70, '#ffd36a', 800, 'middle')],
 [3, 'Nhưng Hương vẫn', (t, u) => NHH(t, u, '22:14', [['#8f86c8', -255, ['Chị Hương ơi,', 'cố lên chị!'], noi(u, .02, .1)], ['', -115, ['Chị nạp xong', 'lượt hai rồi.'], noi(u, .14, .24), 38, '', 1], ['', 25, ['Mai chị nạp', 'tiếp nhé.'], H(t, 3, 'thì mai chị', .3), 38, '#ffe9bd', 1]])],
 [3, 'Phải làm cho', (t, u) => T1(t, u, { lo: .6, mieng: 0, nhin: [.2, -.1] }, { z: 1.44 })],
@@ -74,7 +74,7 @@ const CANH = [
 [5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -262, ['Lừa đảo đấy,', 'chị đừng', 'nạp nữa.'], noi(u, .05, .2), 38, '', 1], ['', -70, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
 [5, 'Nhóm ấy có', (t, u) => luoi + chanDung('huong', 300, 400, 140, { lo: 1 }, 'Hương') + lan_(H(t, 5, 'Hương là người'), chu(300, 660, 'người thật', 54, '#8fd6a8', 800, 'middle')) + ['vy', 'aphong', 'chanh'].map((ai, i) => chanDung(ai, 780 + i * 390, 400, 140, { lo: .5, mi: Math.max(.25, chop(t + i)) }, TENN[ai])).join('')],
 [5, 'Ba người còn', (t, u) => bonLua(t, u)],
-[5, 'Anh ta cầm', (t, u) => trongLua(t, u, 'chanh', { z: 1.2 })],
+[5, 'Anh ta cầm', (t, u) => bonDt6(t, u, 'quang', ['Hạnh'])],
 [5, 'Cô Thúy này', (t, u) => NHH(t, u, '22:43', [['#d98a94', -255, ['Cô Thúy này giữ', 'tiền cho công ty.'], 1, 36], ['#d98a94', -110, ['Cô ta định ôm', 'tiền bỏ trốn', 'đấy chị ạ.'], H(t, 5, 'Giờ cô ta', .3), 38, '#f3c4bb']])],
 [5, 'Hương run cả', (t, u) => mat('huong', 'phongtoi', t, u, { lo: 1.7, mieng: .6, nhin: [.1, .2], nham: .05 }, { z: 1.48 })],
 [5, 'Trong số tiền', (t, u) => luoi + chu(560, 330, 'lượt một', 60, KEM, 700, 'middle') + chuTo('3 triệu', 560, 470, 120, '#ffd36a') + chu(960, 460, '+', 120, KEM, 800, 'middle') + chu(1360, 330, 'lượt hai', 60, KEM, 700, 'middle') + chuTo('5 triệu', 1360, 470, 120, '#ffd36a') + lan_(H(t, 5, 'tám triệu của'), chuTo('8 triệu', 960, 700, 150, '#ffb8a6'))],
@@ -98,11 +98,11 @@ const CANH = [
 [7, 'Thơm nằm ngay', (t, u) => toiPhong(t, u, thomNgu + ngoi('thuy', 760, t, { dau: { xoay: .5, nhin: [.8, .3], lo: 1.1, mieng: .2 } }), { anh: [760, 780, 380], z: 1.22, phut: 1435 })],
 [7, 'Nhưng Thúy lại', (t, u) => T1(t, u, { lo: 1.2, mieng: .3, nhin: [-.3, .5], nham: .25 }, { z: 1.48 })],
 // 7. Kẻ lừa nào chẳng nói thế
-[8, 'Trưa hôm sau', (t, u) => sauKho(t, u, thuyKho(t, { lo: 1 }), 1.2, 940)],
+[8, 'Trưa hôm sau', (t, u) => diDem6(t, u, 'thuy', { lo: 1, xoay: .2 }, ['#b9c9c2', '#c9b58f', '#8f9a86'])],
 [8, 'Thúy đợi chị', (t, u) => TX(t, u, { lo: 1, noi: .6 * dang(t, 8, 'em cũng bị', 'Hương cười') }, { z: 1.36 })],
-[8, 'Hương cười nhạt', (t, u) => haiDau(t, u, 'thuy', 'huong', { lo: 1.1, mieng: .3 }, { lo: .4, mieng: -.2 }, [0, .7 * dang(t, 8, 'Kẻ lừa nào', 'Thúy hiểu')])],
+[8, 'Hương cười nhạt', (t, u) => HAIO6(t, u, 'thuy', 'huong', { lo: 1.1, mieng: .3 }, { lo: .4, mieng: -.2, noi: .7 * dang(t, 8, 'Kẻ lừa nào', 'Thúy hiểu') }, 'xuong', 'quan', goTai('thuy'), goTai('huong'))],
 [8, 'Thúy hiểu có', (t, u) => TX(t, u, { lo: .7, mieng: .1, nhin: [.2, .3] }, { z: 1.46 })],
-[8, 'Trong nhóm của', (t, u) => haiDau(t, u, 'thuy', 'huong', { lo: .6 }, { lo: .7, mieng: .1 }, [.7 * tieng_(t), 0])],
+[8, 'Trong nhóm của', (t, u) => LUNG1(t, u, phongN('xuong', 3, t), 'thuy', chanDung('huong', 1400, 380, 210, { lo: .7, mieng: .1, mi: Math.max(.2, chop(t)) }, 'Hương'), { x: 620, y: 770, z: 1.35 })],
 [8, 'Đầu dây bên', (t, u) => mat('huong', 'bep', t, u, { lo: 1.3, mieng: .3, nhin: [0, 0], nham: .02 }, { z: 1.46 }) + apTai('huong', 960, 1.46 + .1 * u)],
 [8, 'Có phải có', (t, u) => luoi + ['vy', 'aphong', 'chanh'].map((ai, i) => lan_([1, H(t, 8, 'Có phải có', .3), H(t, 8, 'Có phải chị', .3)][i], chanDung(ai, 420 + i * 540, 380, 170, { lo: 1, mieng: .3, mi: Math.max(.25, chop(t + i)) }, TENN[ai]) + chu(420 + i * 540, 700, ['tiền học phí', 'lái xe tải', 'con đang ốm'][i], 56, KEM, 800, 'middle'))).join('')],
 [8, 'Mãi sau Hương', (t, u) => HG_s3t5(t, u, { lo: 1.5, noi: .6 * dang(t, 8, 'Sao cô biết', 'Sao cô biết') + .6 * H(t, 8, 'Sao cô biết') * tieng_(t), nham: .05 }, { z: 1.5 }) + apTai('huong', 960, 1.5 + .1 * u)],
@@ -111,7 +111,7 @@ const CANH = [
 [9, 'Số tiền sẽ', (t, u) => luoi + [['số còn lại', 520], ['lượt ba', 1400]].map(([s, x], i) => lan_(i ? H(t, 9, 'vừa khít', .3) : 1, chu(x, 280, s, 66, KEM, 700, 'middle') + hop(x - 260, 340, 520, 200, i ? '#7a3f4c' : '#2f6f8a', 26, 10) + chu(x, 480, '? ? ?', 110, '#fff', 800, 'middle'))).join('') + lan_(H(t, 9, 'vừa khít'), chu(960, 480, '=', 150, '#ffd36a', 800, 'middle')) + lan_(H(t, 9, 'vì họ đã'), chu(960, 720, 'vì họ đã hỏi từ trước', 66, '#ffb8a6', 800, 'middle'))],
 [9, 'Chị nạp xong', (t, u) => luoi + chu(960, 300, 'rồi họ sẽ bảo', 66, KEM, 700, 'middle') + lan_(H(t, 9, 'họ sẽ bảo', .3), chuTo('thiếu một dấu chấm', 960, 500, 140, '#ffb8a6'))],
 [9, 'Hương cúp máy', (t, u) => man(t, 'toi', giaoDien('12:18', 'Số lạ', '#46586a', `<circle cy="-130" r="86" fill="#cfd8da"/>` + p('M-28,-146a28,28 0 1 0 56,0a28,28 0 1 0 -56,0M-52,-84q52,-56 104,0', 'none', '#7d8990', 12) + chu(0, 40, 'Đã kết thúc', 48, '#d3392c', 800, 'middle')), { z: 1.12 + .05 * u })],
-[9, 'Sáu giờ chiều', (t, u) => haiDau(t, u, 'thuy', 'huong', { lo: 1 }, { lo: 1.5, mieng: .5, nham: .3 }, [0, 0], ['#2c4150', '#5f4a3e'])],
+[9, 'Sáu giờ chiều', (t, u) => man(t, 'cam', goiAi('huong', '18:00', 'Hương', '00:05', songAm(t, 190, '#ffd36a'), { mieng: .5, lo: 1.5 }), { z: 1.1 })],
 [9, 'Họ vừa báo', (t, u) => haiThe(t, 1, H(t, 9, 'Tôi còn đúng'), [['lượt ba', 58, KEM], ['6 triệu', 100, '#ffb8a6']], [['chị còn', 58, KEM], ['6 triệu', 100, '#ffd36a']], 'huong')],
 [9, 'Chị kể tám', (t, u) => HG_s3t5(t, u, { lo: 1.5, noi: .5 * tieng_(t), nhin: [-.1, .4], nham: .3 }, { z: 1.42 }) + apTai('huong', 960, 1.42 + .1 * u) + le(960, 1.42 + .1 * u, t)],
 [9, 'Anh ấy chưa', (t, u) => luoi + chanDung('huong', 560, 430, 170, { lo: 1.3, mieng: .5 }, 'Hương') + p('M760,430H1160', 'none', '#ffb8a6', 10, 'stroke-dasharray="28 18"') + chanDung('dung', 1360, 430, 170, { lo: 0, mieng: -.4 }, 'chồng chị')],
@@ -121,7 +121,7 @@ const CANH = [
 [10, 'Hương bảo tôi', (t, u) => quay(960, 600, 1.05 + .06 * u, truSo(t, D('huong', 760 + 180 * u, t, { ...buocDi(t) }, { xoay: .3, nhin: [.5, 0], lo: 1.1, mieng: .3 }, 1.25, 1090), 1)) + gocToi],
 [10, 'Thúy nói chị', (t, u) => TB(t, u, { lo: .8, noi: .6 * tieng_(t) }, { z: 1.4 })],
 [10, 'Còn ba triệu', (t, u) => luoi + chu(520, 300, 'còn nguyên', 60, KEM, 700, 'middle') + chuTo('5 triệu', 520, 470, 130, '#8fd6a8') + chu(1400, 300, 'lỡ chuyển mất', 60, KEM, 700, 'middle') + chuTo('3 triệu', 1400, 470, 130, '#ffb8a6') + lan_(H(t, 10, 'Em sẽ trả'), chu(960, 720, '“Em sẽ trả chị.”', 84, '#ffd36a', 800, 'middle'))],
-[10, 'Hương im lặng', (t, u) => haiDau(t, u, 'thuy', 'huong', { lo: 1.2, nhin: [.1, .5] }, { lo: 1, mieng: .1 }, [0, .6 * dang(t, 10, 'Tôi tin cô', 'Nhưng trong')], ['#2c4150', '#5f4a3e'])],
+[10, 'Hương im lặng', (t, u) => mat('huong', 'phong', t, u, { lo: 1, mieng: .1, noi: .6 * dang(t, 10, 'Tôi tin cô', 'Nhưng trong') }) + apTai('huong', 960, 1.34 + .1 * u)],
 [10, 'Nhưng trong đơn', (t, u) => donTB(t, u, H(t, 10, 'phải ghi tên', .5))],
 [10, 'Thúy nhắm mắt', (t, u) => TB(t, u, { lo: 1.2, mieng: .1, nham: 1, noi: .5 * dang(t, 10, 'chị cứ ghi', 'Rồi cô') }, { z: 1.5 })],
 [10, 'Rồi cô gọi', (t, u) => man(t, 'luc', giaoDien('18:50', 'Đang gọi', '#1f7a56', `<circle cy="-130" r="${92 + 5 * Math.sin(t * 5)}" fill="#cfeadb" stroke="#1f7a56" stroke-width="7"/>` + p('M-44,-92V-150M-15,-92V-150M15,-92V-150M44,-92V-150M-62,-86H62M-62,-156L0,-192L62,-156z', '#1f7a56', '#1f7a56', 9) + chu(0, 34, 'TỔNG ĐÀI', 50, DEN, 800, 'middle') + chu(0, 92, 'NGÂN HÀNG', 50, DEN, 800, 'middle')), { z: 1.12 + .05 * u })],

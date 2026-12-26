@@ -1,39 +1,37 @@
 """chon_goc.py <thư mục khung thử (dung.js ... goc)> <ra: tập_goc.json>: chọn góc cho từng cảnh để không hai cảnh nào trùng hình.
 Phạt nặng cặp có độ khác < NG, phạt dùng lại cùng một góc, phạt nhẹ góc cắt mạnh. In các cặp vẫn còn quá gần (phải vẽ tay)."""
-import sys, json, subprocess, random, numpy as np
+import sys, json, random, numpy as np
 D, ra = sys.argv[1:3]; V = json.load(open(D + '/ds.json')); NG = 13.
-raw = []
-for c in V:
-    K = []
-    for v in c['v']:
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f"{D}/{c['j']}_{v}.png", '-vf', 'scale=96:54:flags=area', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True).stdout
-        K.append(np.frombuffer(r, np.uint8).reshape(54, 96, 3)[2:42, 3:93].astype(np.float32))
-    raw.append(np.stack(K).reshape(len(K), -1))
-n = len(V); M = {}
-for i in range(n):
-    for j in range(i): M[i, j] = np.array([np.abs(raw[j] - a).mean(1) for a in raw[i]])
+from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+from scipy.spatial.distance import cdist
+n = len(V); O = [(i, a) for i, c in enumerate(V) for a in range(len(c['v']))]; DAU = np.cumsum([0] + [len(c['v']) for c in V]); SC = np.array([i for i, _ in O])
+def doc(o): i, a = o; return np.asarray(Image.open(f"{D}/{V[i]['j']}_{V[i]['v'][a]}.png").convert('RGB').reduce(2), np.float32)[2:42, 3:93].reshape(-1)
+with ThreadPoolExecutor(4) as X: R = np.stack(list(X.map(doc, O)))
+KH = np.array_split(np.arange(len(O)), 24)
+with ThreadPoolExecutor(4) as X: B = np.concatenate(list(X.map(lambda k: (cdist(R[k], R, 'cityblock') / R.shape[1]).astype(np.float32), KH)))
 gia = {'rong': {0: 0, 3: .6, 4: .8, 10: 2.2, 11: 2.2, 9: 2.5, 13: 1.2, 14: 1.2, 7: 1, 5: .8}, 'mat': {}, 'bang': {}, 'dt': {}, 'ban': {}}
-def phat(i, a, s):
-    c = V[i]; v = c['v'][a]; e = gia[c['loai']].get(v, .5 if v else 0); 
-    for j in range(n):
-        if j == i: continue
-        d = M[i, j][a, s[j]] if i > j else M[j, i][s[j], a]
-        ng = NG + (6 if abs(i - j) == 1 else 0)
-        if d < ng: e += (ng - d) ** 2 * (1 if d < NG else .15)
-        if c.get('ho') and c['ho'] == V[j].get('ho') and v < 20 and V[j]['v'][s[j]] < 20: e += 45      # cùng nơi, cùng người: đổi góc máy chưa đủ, ưu tiên dựng lại góc khác hẳn
-        if V[j]['loai'] == c['loai'] and V[j]['v'][s[j]] == v and (v or c['loai'] != 'rong'): e += 14 / (1 if abs(i - j) < 12 else 2)
-    return e
+VV = np.array([V[i]['v'][a] for i, a in O]); LO = np.array([V[i]['loai'] for i, _ in O]); HO = np.array([V[i].get('ho') or f'#{i}' for i, _ in O])
+G0 = np.array([gia[l].get(v, .5 if v else 0) for l, v in zip(LO, VV)], float); XET = (VV != 0) | (LO != 'rong')
+def phat(i, sel, cot=slice(None)):      # phạt của mọi góc của cảnh i, khi các cảnh khác đang chọn sel (chỉ số chung)
+    r = np.arange(DAU[i], DAU[i + 1]); j = np.arange(n); d = B[np.ix_(r, sel)].astype(float); ng = NG + 6. * (np.abs(j - i) == 1)
+    e = np.where(d < ng, (ng - d) ** 2 * np.where(d < NG, 1, .15), 0)
+    e = e + 45. * ((HO[sel] == HO[r[0]]) & (VV[sel] < 20))[None] * (VV[r] < 20)[:, None]      # cùng nơi, cùng người: đổi góc máy chưa đủ, ưu tiên dựng lại góc khác hẳn
+    e = e + ((LO[sel] == LO[r[0]])[None] & (VV[sel][None] == VV[r][:, None]) & XET[r][:, None]) * (14. / np.where(np.abs(i - j) < 12, 1, 2))
+    e[:, i] = 0; return G0[r] + e.sum(1)
 random.seed(3); best = None
-for lan in range(6):
-    s = [0] * n
-    for vong in range(12):
+for lan in range(12):
+    sel = DAU[:-1].copy()
+    if lan >= 6: sel = np.array([random.randrange(DAU[i], DAU[i + 1]) for i in range(n)])
+    for vong in range(14):
         doi = 0
         for i in random.sample(range(n), n):
-            P = [phat(i, a, s) for a in range(len(V[i]['v']))]; a = int(np.argmin(P))
-            if P[a] < P[s[i]] - 1e-6: s[i] = a; doi = 1
+            P = phat(i, sel); a = int(np.argmin(P))
+            if P[a] < P[sel[i] - DAU[i]] - 1e-6: sel[i] = DAU[i] + a; doi = 1
         if not doi: break
-    T = sum(phat(i, s[i], s) for i in range(n))
-    if best is None or T < best[0]: best = (T, s[:])
+    T = sum(phat(i, sel)[sel[i] - DAU[i]] for i in range(n))
+    if best is None or T < best[0]: best = (T, [int(x - y) for x, y in zip(sel, DAU)])
+M = {(i, j): B[DAU[i]:DAU[i + 1], DAU[j]:DAU[j + 1]] for i in range(n) for j in range(i)}; print('điểm phạt:', round(best[0], 1))
 s = best[1]; json.dump([V[i]['v'][s[i]] for i in range(n)], open(ra, 'w'))
 gan = sorted((round(float(M[i, j][s[i], s[j]]), 1), V[j]['cum'], V[i]['cum']) for i, j in M if M[i, j][s[i], s[j]] < 11)
 print('góc:', ' '.join(f"{V[i]['loai'][0]}{V[i]['v'][s[i]]}" for i in range(n))); print('còn quá gần:', len(gan)); [print('  ', *g) for g in gan]

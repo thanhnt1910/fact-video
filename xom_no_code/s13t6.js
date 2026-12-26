@@ -9,15 +9,16 @@ const BIEN6 = (t, u, nd, o = {}) => bien16(t, u, nd, o);
 const NO6 = { vat: [-46, 46].map(a => p(`M${a},-206l-26,-15v30zM${a},-206l26,-15v30z`, '#fff3b0', L, 4)).join('') };
 const NAM6 = (t, d = {}) => g('translate(1000,985) rotate(-86) scale(1.24)', nguoi('thai16v', { tayT: [-60, -30], tayP: [60, -30], dau: { mi: 1, mieng: -.4, ...d } }));
 const XM6 = (t, u, d = {}, o = {}, z = 1.04, x = 960, y = 640) => { const W = 2520, s = -((t * 130) % W); return quay(x, y, z + .05 * u, S_('#f6c79a', '#fdeccb', g(`translate(${s.toFixed(1)},0)`, [...Array(12)].map((_, i) => hop(-420 + i * 420, 340 + 60 * (i % 2), 330, 520, ['#e3b98a', '#cfd8c2', '#d9c0b4'][i % 3], 4, 8) + hop(-350 + i * 420, 470 + 60 * (i % 2), 90, 100, '#f7e6b8', 3, 6) + hop(-220 + i * 420, 470 + 60 * (i % 2), 90, 100, '#f7e6b8', 3, 6) + hop(-70 + i * 420, 640, 24, 210, '#8a6a4a', 0, 6) + `<circle cx="${-58 + i * 420}" cy="580" r="92" fill="#8fb070" stroke="${L}" stroke-width="8"/>`).join('')) + p('M-500,840H2500V1700H-500z', '#8b9298', L, 8) + p('M-500,985H2500', 'none', '#f3eed8', 9, `stroke-dasharray="120 90" stroke-dashoffset="${(t * 260 % 210).toFixed(0)}"`)) + xm16(960, 1000, 1.02, t, o)) + gocToi; };
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16|KH5|BAN5|NHA5|VC6/, 'phong'], [/QT6/, 'pho'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
 const CANH = [
 [1, 'Có một chiếc', (t, u) => bai16(t, u, toGia(1460, 800, .42, 0), { taxi: 0 })],
 [1, 'Bán xe ba', (t, u) => luoi + toGia(960, 440, 2 + .08 * u)],
 [1, 'Mười tám tháng', (t, u) => haiSo(t, 1, '18 tháng trước', '500 triệu', 1, 'Bây giờ', '340 triệu', KEM, '#ffb8a6')],
-[1, 'Từ đó tới', (t, u) => duong16(t, u, { x0: 200, x1: 1300 })],
-[1, 'Nhưng nó còn', (t, u) => bai16(t, u, '', { taxi: 0, z: 1.25, x: 1300, y: 760 })],
+[1, 'Từ đó tới', (t, u) => soChay6(t, u, 'đã chạy hơn', 0, 100000, { dv: ' km' })],
+[1, 'Nhưng nó còn', (t, u) => luoi + oto16(560 + 260 * u, 760, .9, t * 340) + chuTo('một chuyến nữa', 960, 330, 130, '#ffd36a')],
 [1, 'Chuyến này đã', (t, u) => GO('nha16', t, u, { mieng: -.6, nhin: [.3, -.4] })],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Anh Thái vay')), 1],
-[2, 'Anh Thái vay', (t, u) => duong16(t, u, { ng: 2 })],
+[2, 'Anh Thái vay', (t, u) => luoi + chanDung('thai16', 560, 460, 210, { lo: .4 }) + chu(1290, 340, 'vay mua ô tô', 64, KEM, 700, 'middle') + chuTo('400 triệu', 1290, 530, 170, '#ffb8a6')],
 [2, 'Càng chạy càng', (t, u) => TAM6('xe16', t, u, { mi: .5, lo: .4 })],
 [2, 'tới khi ngủ', (t, u) => cau16(t, u, { x0: 1100, x1: 1100, lech: -5, dam: 1, chay: 0 })],
 [2, 'Bây giờ anh', (t, u) => bai16(t, u, D('thai16', 860, t, {}, { lo: .3 }, 1.36, 1035), { taxi: 0 })],
@@ -59,14 +60,14 @@ const CANH = [
 [5, 'Con trả tiền', (t, u) => GS6(t, u, { mieng: -.4, nhin: [-.2, -.2], ...N_(t) }, { tayP: [104, -150], gP: 1, tren: to10(1190, 622, .8, -8) })],
 [5, 'Hôm trước đi', (t, u) => GO('xe16', t, u, { mieng: -.2, nhin: [-.2, -.2], ...N_(t) })],
 [5, 'Anh Thái quay', (t, u) => TAV('xe16', t, u, { nhin: [-.8, 0], xoay: -.4, lo: 1.5, mieng: .5, mi: .3 })],
-[5, 'Rồi anh cầm', (t, u) => xe16(t, u, { nhin: [.4, .5] }, { ai: 'thai16v', dung: 1, dt_: u < .5 ? 1 : 3 })],
+[5, 'Rồi anh cầm', (t, u) => tatDt6(t, u, 'thai16', 'Tài xế')],
 [5, 'Anh gấp tờ', (t, u) => quay(960, 540, 1.05 + .05 * u, R9 + '1700" fill="#b39367"/>' + p('M960,-200V1300', 'none', '#8f724c', 9) + g(`translate(0,${330 * kep(u * 1.6)})`, g('translate(960,300) scale(2)', hop(-70, -50, 140, 100, '#e2cf8e', 6, 7, '#7a6a34') + p('M0,-46V46', 'none', '#7a6a34', 5))) + viNho(960, 640, 2.8)) + gocToi],
 [5, 'Xe này hôm', (t, u) => TAV('xe16', t, u, { mieng: -.4, nhin: [.4, .1], ...N_(t) }, { z: 1.46 })],
-[5, 'Hôm nay chở', (t, u) => GS6(t, u, { mieng: -1 }, {}, 1.22)],
+[5, 'Hôm nay chở', (t, u) => luoi + chanDung('gao16', 960, 420, 250, { mieng: -1, mi: .1 }) + chuTo('Hôm nay chở con', 960, 830, 120, '#ffd36a')],
 // 5
 [6, 'Một trăm hai', (t, u) => ngoaiDuong(t, u, oto16(500 + 900 * u, 960, 1.05, t * 500))],
 [6, 'Cứ thấy cái', (t, u) => xe16(t, u, { mieng: -.5 }, { ai: 'thai16v', dt_: 3, sau: [['hien16b', 1140, .74, { mieng: -.5 }], ['gao16b', 1450, .7, { mieng: -.7, ...N_(t) }]] })],
-[6, 'Tới nơi con', (t, u) => BIEN6(t, u, G6(900, t, NO6, { mi: 0, mieng: .2 }, 1, 1000, 'gao16b'))],
+[6, 'Tới nơi con', (t, u) => LUNG1(t, u, BIEN6(t, u, ''), 'gao16b', '', { x: 960, y: 820, z: 1 })],
 [6, 'Bộ đồ bơi', (t, u) => BIEN6(t, u, G6(900, t, NO6, { mieng: -.2, nhin: [.4, 0] }, 1, 1000, 'gao16b'), { z: 1.5, x: 900, y: 760 })],
 [6, 'Nó nhìn ra', (t, u) => GOB('bien16', t, u, { mi: 0, mieng: .1, nhin: [.5, -.1], ...N_(t) })],
 [6, 'Sao nó không', (t, u) => BIEN6(t, u, '', { z: 1.16, y: 470 })],
@@ -76,7 +77,7 @@ const CANH = [
 [6, 'Anh Thái nằm', (t, u) => BIEN6(t, u, NAM6(t, { mi: .1, nhin: [0, -.4] }), { z: 1.12, y: 700 })],
 [6, 'Hôm ấy cái', (t, u) => dongHo16(t, u, '360.000 đ', 'vẫn đủ một ngày')],
 [6, 'Nhưng trong đầu', (t, u) => dongHo16(t, u, 'đứng im', '', 1)],
-[6, 'Anh ngủ một', (t, u) => BIEN6(t, u, NAM6(t), { z: 1.16, y: 720 })],
+[6, 'Anh ngủ một', (t, u) => BIEN6(t, u, '') + chanDung('thai16v', 960, 470, 260, { mi: 1, mieng: -.3 })],
 [6, 'Lúc anh mở', (t, u) => BIEN6(t, u, NAM6(t, { mi: .15 }) + G6(470, t, { dai: 60, chanT: [-34, 112], chanP: [34, 112], ...NO6, tayP: [128, -30], gP: 1 }, { nhin: [.4, .5], mieng: -.6 }, .95, 960, 'gao16b') + g('translate(668,752) rotate(14)', p('M-120,20Q0,-30 120,20Q0,50 -120,20zM-60,6Q-54,-66 0,-66T60,6Q0,24 -60,6z', '#f0d79a', L, 8)))],
 // 6
 [7, 'Sáng thứ hai', (t, u) => bai16(t, u, D('thai16', 700, t, { tayP: [104, -86], gP: 1, vat: g('translate(112,-96) scale(.34)', hop(-20, -60, 160, 120, '#2b3238', 34, 14)) }, { xoay: .4, nhin: [.5, .1], mieng: -.3 }, 1.36, 1035) + D('k16c', 1040, t, {}, { xoay: -.4, nhin: [-.5, .1], mieng: -.5 }, 1.3, 1035), { taxi: 0 })],
@@ -90,9 +91,9 @@ const CANH = [
 [7, 'Năm giờ chiều', (t, u) => truong9(t, u, D('thai16', 760, t, {}, { xoay: .3, nhin: [.5, .1], mieng: -.5 }, 1.32, 1035) + MADI(1260 - 220 * u, t, {}, { mieng: -.9 }, .9, 1035, 'gao16'), 0)],
 [7, 'Lần này cô', (t, u) => CG16('nha16', t, u, { mieng: -.6 })],
 [7, 'Gạo ngồi phía', (t, u) => XM6(t, u)],
-[7, 'Từ trường về', (t, u) => XM6(t, u, {}, {}, 1.2, 940, 660)],
+[7, 'Từ trường về', (t, u) => luoi + chu(960, 330, 'từ trường về nhà', 70, KEM, 700, 'middle') + chuTo('15 phút', 960, 560, 200, '#ffd36a')],
 [7, 'Đi được nửa', (t, u) => GO('pho', t, u, { mi: .5, mieng: -.3, nhin: [-.3, 0], mu: '#ffd35c' }, { goc: 9 })],
-[7, 'Bố ơi đi', (t, u) => XM6(t, u, {}, { dau_: { ...N_(t) } }, 1.34, 900, 620)],
+[7, 'Bố ơi đi', (t, u) => luoi + chanDung('gao16', 560, 470, 230, { mi: .3, mieng: -.4 }) + chuTo('“Đi chậm thôi”', 1310, 510, 105, '#ffd36a')],
 [7, 'Con chưa muốn', (t, u) => XM6(t, u, {}, { dau_: { mi: .7 } }, 1.02)],
 ];
 const TAP = taoTap({ so: 6, ten: 'Ghế sau', tenTap: 'NGHỈ LÀ LỖ · TẬP 6', moTen: 'Anh Thái', CANH, ket: ['HẾT CHUYỆN', 'NGHỈ LÀ LỖ'], GHEP2: ['ô tô', 'tờ giấy', 'ba trăm bốn mươi triệu', 'năm trăm triệu', 'mười tám tháng', 'một trăm nghìn', 'cây số', 'chạy khách', 'bốn trăm triệu', 'ngủ gật', 'con gái', 'ra biển', 'phía sau', 'vết dán', 'ứng dụng', 'bảy mươi xe', 'hai mươi chín', 'ba mươi triệu', 'nói nhỏ', 'anh Thái', 'chị Hiên', 'bố mẹ', 'khám bệnh', 'ngân hàng', 'thứ hai', 'tiền gốc', 'trả nợ', 'trước hạn', 'mười triệu', 'năm triệu', 'để dành', 'một năm rưỡi', 'vợ chồng', 'vệt phấn', 'hết nợ', 'chủ nhật', 'năm giờ sáng', 'ngái ngủ', 'ghế sau', 'dây an toàn', 'ngay ngắn', 'cái ví', 'mười nghìn', 'đi viện', 'cửa kính', 'điện thoại', 'tờ tiền', 'cái hồ', 'đồ bơi', 'bộ đồ bơi vàng', 'cái nơ', 'bờ bên kia', 'xắn quần', 'xách dép', 'thành tiếng', 'đồng hồ', 'tiếng sóng', 'cái mũ', 'che nắng', 'chìa khóa', 'vẫy tay', 'kho gạch', 'ông Toại', 'quyển sổ', 'văn nghệ', 'chú Sáu', 'cái lốp', 'nắp trà', 'năm giờ chiều', 'xe máy', 'cô giáo', 'ôm bụng', 'mười lăm phút', 'nửa đường', 'lưng áo', 'con bé'] });

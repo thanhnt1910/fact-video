@@ -22,7 +22,7 @@ const CANH = [
 [3, 'Huy nói với', (t, u) => NHA3x(t, u, NGHE3('cuc17')(t, u))],
 [3, 'Rồi Huy nói', (t, u) => NHA3x(t, u, NGHE3('bao17')(t, u), { z: 1.2, x: 860, y: 560 })],
 [3, 'Cả hai đều', (t, u) => chia17(t, u, '45 triệu')],
-[3, 'Cả hai đều hứa', (t, u) => cap17(t, u, ['bao17', { nhin: [-.6, .2], lo: .5 }], ['cuc17', { nhin: [.6, .2], lo: .5 }])],
+[3, 'đều hứa sẽ', (t, u) => cap17(t, u, ['bao17', { nhin: [-.6, .2], lo: .5 }], ['cuc17', { nhin: [.6, .2], lo: .5 }])],
 [3, 'Trong sổ vẫn', (t, u) => soCan(t, u, '80.000.000 đ')],
 [3, 'Rút sổ là', (t, u) => cap17(t, u, ['bao17', { nhin: [.6, 0], lo: .7 }], ['cuc17', { nhin: [-.6, 0], lo: .7 }], { z: 1.22, x: 830, y: 560 })],
 // 3
@@ -58,7 +58,7 @@ const CANH = [
 [6, 'Đồng hồ lau', (t, u) => CUC17('n17', t, u, { ...N_(t), nhin: [-.5, 0], lo: .4 })],
 [6, 'Ông Bảo nhìn', (t, u) => BA17('n17', t, u, { nhin: [.5, 0], lo: .8, ...N_(t) })],
 [6, 'Cả nhà im', (t, u) => GIO3(t, u, { lo: 1.3, nhin: [0, .7] }, { lo: 1, nhin: [-.5, 0] }, { lo: 1, nhin: [.5, 0] })],
-[6, 'Rồi bà Cúc', (t, u) => CUC17('n17', t, u, { lo: 1.3, mi: 0, nhin: [-.4, .1], mieng: .3 })],
+[6, 'Cúc hiểu trước', (t, u) => CUC17('n17', t, u, { lo: 1.3, mi: 0, nhin: [-.4, .1], mieng: .3 })],
 [6, 'Con nói với', (t, u) => CUC17('n17', t, u, { lo: 1.2, ...N_(t), nhin: [-.4, .2] }, { z: 1.46 })],
 [6, 'Ông Bảo nói', (t, u) => BA17('n17', t, u, { lo: 1.2, ...N_(t), nhin: [.4, .2] })],
 [6, 'Huy quỳ xuống', (t, u) => nha17(t, u, D7('cuc17c', 1180, t, {}, { xoay: -.4, nhin: [-.5, .4], lo: 1.2 }, 1.26) + D7('bao17', 480, t, {}, { xoay: .4, nhin: [.5, .4], lo: 1.1 }) + AN9('huy17', 830, t, { tayT: [-40, -20], tayP: [40, -20] }, { lo: 1.4, nhin: [0, .9], mieng: .5 }, 1.3, 1010), { dh: 0, may: 0, ban: 0 })],

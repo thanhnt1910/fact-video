@@ -1,4 +1,5 @@
 // Lãi thật, tập 1: Cái bàn nâng. [mục, cụm chữ mở cảnh, vẽ(t,u)]
+const DEM_ = /^(Sửa xong thì|Chú Lâm cười|Khoa kể thật|Chú nhai xong|Khoa nghĩ một|Khoa bật cười|Anh bảo em|Khoa lắc đầu|Lỗ thì anh|Anh nghĩ mình)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Năm giờ sáng
 [1, 'Năm giờ sáng', (t, u) => gara(t, u, haiNguoiKhieng(t, 760 + 260 * u) + D('lam', 1560, t, {}, { xoay: -.4, nhin: [-.6, .1], lo: .8, mieng: .1 }, 1.15, 1000), { som: 1 })],

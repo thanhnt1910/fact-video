@@ -4,6 +4,7 @@ const LU = (t, u, d = {}, o = {}) => mat('lua', 'tiemxe', t, u, { lo: .2, mieng:
 const VG = (t, u, d = {}, o = {}) => mat('vuong', 'quan', t, u, { lo: 0, mieng: .1, nhin: [-.1, .1], nham: .15, ...d }, o);
 const quanKhuya = (t, u, da = {}, db = {}, z = 1.12) => NEP(t, u, '<rect x="-400" y="-400" width="2800" height="2000" fill="#14233c" opacity=".3"/>' + D('khoa', 720, t, { chan: 'an', tayT: [-50, -40], tayP: [50, -40] }, { xoay: .4, nhin: [.6, 0], lo: .3, ...da }, 1.15, 1000) + D('thao', 1200, t, { chan: 'an', tayT: [-50, -40], tayP: [50, -40] }, { xoay: -.4, nhin: [-.6, 0], lo: .6, ...db }, 1.15, 1000) + g('translate(210,0)', banQuan('')), { quay: 0, z });
 const tocBien = (t, u, k) => luoi + chuTo('150', 420, 400, 150, '#8fd6a8') + lan_(k(0), p('M560,350h120m-30,-30l32,30l-32,30', 'none', '#ffb8a6', 11) + chuTo('140', 860, 400, 150, '#ffd36a')) + lan_(k(1), p('M1000,350h120m-30,-30l32,30l-32,30', 'none', '#ffb8a6', 11) + chuTo('132', 1300, 400, 150, '#ffb8a6')) + chu(1560, 400, 'triệu', 70, KEM, 700, 'middle');
+const DEM_ = /^(Em có biết|Tiền ạ Khoa|Chị lắc đầu|Khoa đáp nhưng|Chị Thảo nhìn|Hồi ấy chị|Đó là lần|Bữa cơm tối|Khoa nhai mãi)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Dấu vân tay
 [1, 'Trong cuốn sổ', (t, u) => soKhoa(t, u, so8(i => noi(u, .05 + i * .06, .12 + i * .06)))],

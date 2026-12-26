@@ -9,6 +9,7 @@ const dongLua = (t, u, k1, k2) => banGo('#6f7f86', '#5d6d74') + g(`translate(960
 const suaDem = (t, u, nd, o = {}) => gara(t, u, nd, o);
 const lamGhe = (x, t, d = {}, o = {}) => g(`translate(${x},960) scale(1.2)`, hop(-62, -58, 124, 20, '#a9764a', 6, 7) + p('M-48,-40V40M48,-40V40', 'none', L, 16) + nguoi('lam', { chan: 'coi', tayT: [-24, -70], tayP: [30, -70], tho: Math.sin(t * 1.5), ...o, dau: { mi: Math.max(.2, chop(t)), ...d } }));
 const khoaCoi = (x, t, d = {}, o = {}) => g(`translate(${x},970) scale(1.2)`, nguoi('khoa', { chan: 'coi', tayT: [30, -60], tayP: [96 + 9 * Math.sin(t * 5), -58], gP: -1, tho: Math.sin(t * 1.7), ...o, dau: { xoay: .4, nhin: [.6, .5], lo: .5, mi: Math.max(.2, chop(t + 1)), ...d } }));
+const DEM_ = /^(Cô Liên đứng|Anh Dũng ngồi|Anh chỉ hỏi|Khoa có thể|Anh Dũng nhìn|Một anh thợ|Ông Vượng đặt|Anh viết một|Ông Vượng hỏi|Lần này Khoa)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Ba chữ
 [1, 'Suốt hai tuần', (t, u) => luoi + chuTo('BA CHỮ', 960, 420, 230, '#ffd36a') + lan_(noi(u, .3, .5), chu(960, 620, 'Khoa nợ bà Lụa', 76, KEM, 700, 'middle'))],

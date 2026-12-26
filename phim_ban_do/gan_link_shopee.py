@@ -16,7 +16,6 @@ TM = 'ke-hoach/shopee/'
 CAU_HINH, SAN_PHAM, SO, DE_XUAT = TM + 'cau-hinh.json', TM + 'san-pham.json', TM + 'da-gan.json', TM + 'de-xuat.json'
 API_SHOPEE = 'https://open-api.affiliate.shopee.vn/graphql'
 MAY_CHU = ('s.shopee.vn', 'shope.ee', 'shopee.vn')
-GHI_CHU = 'Link tiếp thị liên kết: page nhận hoa hồng nếu bạn mua qua link này.'   # bắt buộc có, cũng dùng để nhận ra bình luận đã gửi
 VN = timezone(timedelta(hours=7))
 
 
@@ -154,7 +153,14 @@ def ghep(ds, taps):
     return ra
 
 
-def loi_binh(s): return '%s: %s\n%s' % (s['ten'], s['link'], GHI_CHU)
+def loi_binh(tap, s, ch):
+    """Lời kêu gọi ủng hộ, mẫu lấy theo số tập. Mẫu nào cũng phải có {link} và nói rõ page nhận hoa hồng."""
+    for m in ch['mau']: assert '{link}' in m and 'hoa hồng' in m, 'Mẫu thiếu {link} hoặc chữ "hoa hồng": ' + m
+    m = ch['mau'][int(re.search(r'tap-(\d+)', tap).group(1)) % len(ch['mau'])]
+    return m.replace('{ten}', s['ten'][0].lower() + s['ten'][1:]).replace('{link}', s['link'])
+
+
+def co_link(t): return any('://%s/' % h in (t or '') for h in MAY_CHU)
 
 
 def hop_le(s):
@@ -174,11 +180,11 @@ def gan(now, pid, tok, ch):
         print('%s: %s views, mốc %d' % (tap, v, moc))
         if v is None or v < moc: continue
         if nay >= ch['toi_da_ngay']: print('Hôm nay đã đủ %d link' % nay); return 0
-        if not bat: print('[XEM THỬ] sẽ bình luận: %s' % loi_binh(sp[tap]).replace('\n', ' | ')); continue
+        if not bat: print('[XEM THỬ] sẽ bình luận: %s' % loi_binh(tap, sp[tap], ch).replace('\n', ' | ')); continue
         try:   # đọc bình luận trước khi gửi; không đọc được thì không gửi, để khỏi trùng
             co = [c for c in goi(r['id'] + '/comments', tok, fields='id,message,from', filter='stream', limit=100).get('data', [])
-                  if GHI_CHU in gon(c.get('message')) and (c.get('from') or {}).get('id') == pid]
-            b = co[0]['id'] if co else goi(r['id'] + '/comments', tok, {'message': loi_binh(sp[tap])}).get('id')
+                  if co_link(c.get('message')) and (c.get('from') or {}).get('id') == pid]
+            b = co[0]['id'] if co else goi(r['id'] + '/comments', tok, {'message': loi_binh(tap, sp[tap], ch)}).get('id')
         except TuChoi as e:
             so[tap] = {'tinh_trang': 'loi', 'lan_loi': so.get(tap, {}).get('lan_loi', 0) + 1, 'loi': str(e)}; ghi(SO, so)
             print('[LỖI] %s: %s' % (tap, e)); return 1

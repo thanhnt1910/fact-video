@@ -6,6 +6,7 @@ const taiMe = (t, u, trong_ = 1, o = {}) => mat(trong_ ? 'me9t' : 'me9b', o.nen 
 const muoi3 = (t, u, ks) => bang9([['Tháng bảy', '4,3 triệu', ks[0]], ['Tháng tám', '4,3 triệu', ks[1]], ['Tháng chín', '4,3 triệu', ks[2]]], 260, 'Mẹ đưa cho Quý');
 const lau9 = (t, u, nd) => nen9(R9 + '1330" fill="#5b4038"/>' + hop(200, 210, 520, 170, '#c8392c', 16, 9) + chu(460, 330, 'LẨU', 96, '#ffe08a', 800, 'middle') + hop(760, 520, 1000, 60, '#b7c4c6', 8, 10) + hop(760, 580, 1000, 500, '#7e9094', 0, 9) + [...Array(3)].map((_, c) => [...Array(7)].map((_, i) => `<ellipse cx="${1290 + c * 170}" cy="${510 - i * 22}" rx="78" ry="20" fill="#fff" stroke="${L}" stroke-width="5"/>`).join('')).join('') + nd + p('M-500,1060H2500V1700H-500z', '#3b2a26', L, 8), 960, 590, 1.08, u) + khoi(1000, 470, t, 7, .4);
 const TIN5 = (t, a, b) => [['Tháng tư', 'trà sữa trả chị', 1], ['Tháng năm', 'trà sữa trả chị', 1], ['Tháng sáu', 'trà sữa trả chị', 1], ['Tháng bảy', 'trả chị', a, '#ffb8a6'], ['Tháng tám', 'trả chị', b, '#ffb8a6']];
+const DEM_ = /^(Cậu không thanh|Hai triệu chị|Quý tái mặt|Anh nhìn vợ|Duyên không dám)/
 const CANH = [
 // 1
 [1, 'Sáng thứ bảy', (t, u) => matDuong(g(`translate(${tron(620, 1240, u)},990) scale(-1.05,1.05)`, xeKhach(0, 0, -700 * u)), u, 1.06)],

@@ -5,6 +5,7 @@ const tho9 = (t, x, y) => D('thanh', x, t, { tayT: [-90 + 34 * Math.sin(t * 4), 
 const banMoc = (t, x, y) => hop(x - 260, y, 520, 34, '#b9803f', 6, 8) + p(`M${x - 200},${y + 34}V${y + 190}M${x + 200},${y + 34}V${y + 190}`, 'none', L, 24) + hop(x - 230, y - 30, 420, 30, '#e0b070', 4, 7) + g(`translate(${f1(x - 60 + 60 * Math.sin(t * 4))},${y - 30})`, hop(-60, -46, 120, 46, '#7a4a2a', 8, 7));
 const damBao = (t, x, y) => [...Array(7)].map((_, i) => p(`M${x + i * 34 - 100},${y + (i * 17) % 26}q10,-16 22,0`, 'none', '#e8c48a', 7)).join('');
 const ngoai3 = (t, u, nd, dem = 0) => nen9(R9 + `1330" fill="${dem ? '#5b6468' : '#b9b294'}"/>` + hop(560, 130, 380, 710, '#6e5136', 6, 12) + hop(600, 170, 300, 670, dem ? '#ffd98a' : '#e6d6a6', 0) + hop(1160, 200, 330, 260, dem ? '#ffd98a' : '#8fb5bd', 0, 11) + p('M1325,200V460M1160,330H1490', 'none', L, 7) + p('M-500,840H2500V1700H-500z', dem ? '#474a4b' : '#a09a88', L, 8) + nd, 960, 590, 1.08, u) + (dem ? nhan('#d9d2c0') : '');
+const DEM_ = /^(Duyên bảo mượn)/
 const CANH = [
 // 1
 [1, 'Đêm mồng mười', (t, u) => ngay9(t, u, '10', 'THÁNG MƯỜI MỘT')],
@@ -59,12 +60,12 @@ const CANH = [
 [6, 'Nhưng chúng chạy', (t, u) => quanDoi(t, u, chayHS(t, 100, 330, 8, 1010))],
 [6, 'Còn quán của', (t, u) => quanTS(t, u, D('duyen', 1390, t, {}, { xoay: -.4, nhin: [-.5, -.2], lo: 1.2, mieng: .4 }, 1.3, 1020), { mo: 0, to_: 1 })],
 [6, 'Trên cửa dán', (t, u) => quanTS(t, u, '', { mo: 0, to_: 1, z: 1.7, y: 560 })],
-[6, 'Duyên cúi xuống', (t, u) => DN('quants', t, u, { lo: 1, mieng: .3, nhin: [.1, .5], nham: .3 }, { x: 960, z: 1.5 })],
+[6, 'Duyên cúi xuống', (t, u) => DN('pho', t, u, { lo: 1, mieng: .3, nhin: [.1, .5], nham: .3 }, { x: 960, z: 1.5 })],
 [6, 'Mười hai cái', (t, u) => trongTS(t, u, '', { up: 1, dem: 1, z: 1.12 }) + '<rect width="1920" height="1080" fill="#0c1512" opacity=".25"/>'],
 [6, 'Bụi phủ một', (t, u) => trongTS(t, u, [...Array(26)].map((_, i) => `<circle cx="${f1(200 + ngau(i) * 1300 + 14 * Math.sin(t * .6 + i))}" cy="${f1(300 + ((ngau(i + 40) * 600 + t * 14) % 600))}" r="${f1(4 + 5 * ngau(i + 80))}" fill="#f4eed6" opacity=".55"/>`).join(''), { up: 1, dem: 1, z: 1.5, x: 640, y: 720 })],
 [6, 'Cô bán xôi', (t, u) => mat('coxoi', 'pho', t, u, { lo: .7, mieng: .1, noi: .5 * dang(t, 6, 'quán ấy đóng', 'Cậu chủ hiền'), nhin: [-.4, 0] }, { x: 1000, z: 1.42 })],
 [6, 'Cậu chủ hiền', (t, u) => quanTS(t, u, D('quy', 700, t, { tayP: [104, -130], gP: -1, vat: cocTS(116, -96, .5) }, { xoay: .4, nhin: [.5, 0], mieng: -.4, lo: 1 }, 1.3, 1010) + D('coxoi', 1040, t, { tayT: [-50, -90], gT: 1 }, { xoay: -.3, nhin: [-.5, .1], mieng: -.4, lo: .7 }, 1.25, 1010) + D('bacu', 1330, t, {}, { xoay: -.4, nhin: [-.5, 0], mieng: -.4 }, 1.15, 1010), { den: 0 }) + '<rect width="1920" height="1080" fill="#c99a5a" opacity=".16"/>'],
-[6, 'Duyên ngẩng lên', (t, u) => DN('quants', t, u, { lo: 1.3, mieng: .5, nhin: [0, -.8], nham: 0 }, { x: 960, z: 1.42 })],
+[6, 'Duyên ngẩng lên', (t, u) => DN('pho', t, u, { lo: 1.3, mieng: .5, nhin: [0, -.8], nham: 0 }, { x: 960, z: 1.42 })],
 [6, 'Tấm biển vẫn', (t, u) => quanTS(t, u, '', { mo: 0, z: 1.5, y: 260 })],
 [6, 'Tên chị treo', (t, u) => luoi + bienTS(960, 480, 1.85 + .08 * u, 1)],
 // 6

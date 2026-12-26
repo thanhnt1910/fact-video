@@ -6,6 +6,7 @@ const tiemV = (t, u, nd, o = {}) => nen9(R9 + '1330" fill="#e9d6a8"/>' + p('M-50
 const nhaMoi = (t, u, nd, { z = 1.06, x = 960, y = 560, noi_ = '', dem = 0 } = {}) => nen9(R9 + '1330" fill="#e6e0cd"/>' + hop(700, 150, 480, 400, '#a9d8ee', 4, 16, '#7a5a3c') + `<ellipse cx="${f1(860 + 12 * Math.sin(t * .4))}" cy="290" rx="80" ry="26" fill="#fff" opacity=".85"/><ellipse cx="${f1(1040 + 16 * Math.sin(t * .3))}" cy="410" rx="64" ry="20" fill="#fff" opacity=".75"/>` + p('M940,150V550', 'none', '#7a5a3c', 12) + hop(660, 550, 560, 34, '#a07848', 6, 9) + p('M-500,840H2500V1700H-500z', '#b08a5c', L, 8) + p('M700,850L560,1200H1300L1180,850z', '#cfa873', 'none', 0) + hop(150, 640, 250, 200, '#b9803f', 6, 9) + hop(180, 500, 200, 140, '#c9954f', 6, 9) + p('M150,700H400M180,560H380', 'none', '#7d5a30', 6) + noi_ + nd, x, y, z, u);
 const tinQ = (t, u, m, tien_, dong, o = {}) => tin9(t, u, [['b', -230, [tien_], 1, '#e8f3ee', '#1f7a56', 54], ['b', -100, dong, 1, 0, 0, 40]], { gio: '08:00', ...o });
 const xepThang = (t, k) => luoi + [...Array(4)].map((_, i) => lan_(i < k ? 1 : 0, hop(250 + i * 365, 330, 325, 300, '#143240', 24, 9) + chu(412 + i * 365, 440, 'tháng thứ', 48, KEM, 700, 'middle') + chu(412 + i * 365, 530, ['nhất', 'hai', 'ba', 'tư'][i], 80, '#8fd6a8', 800, 'middle') + chu(412 + i * 365, 600, '3 triệu', 44, '#ffd36a', 700, 'middle'))).join('');
+const DEM_ = /^(Câu thứ hai|Mẹ định nói|Thành lắc đầu)/
 const CANH = [
 // 1
 [1, 'Nửa đêm trong', (t, u) => bep9(t, u, bonNg(t), trungBan(t, 760) + giayBan(1180))],

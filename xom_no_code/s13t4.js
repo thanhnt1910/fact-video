@@ -58,7 +58,7 @@ const CANH = [
 [5, 'Chú bảo hồi', (t, u) => SA('bai16', t, u, { lo: 1, mieng: .1, ...N_(t) }, { z: 1.48 })],
 [5, 'Giờ thì bãi', (t, u) => bai16(t, u, D('sau16', 760, t, {}, { lo: 1, nhin: [-.5, .1], mieng: .1 }, 1.3, 1035), { xe_: 0, n: 0 })],
 [5, 'Anh Thái dạ', (t, u) => TAM6('bai16', t, u, { nhin: [0, .7], lo: .6, mieng: 0 })],
-[5, 'Cả tuần sau', (t, u) => bai16(t, u, DIBO('thai16m', 1180 - 420 * u, t, {}, { xoay: -.6 }, 1.36, 1035), { dem: 1, taxi: 0 })],
+[5, 'Cả tuần sau', (t, u) => bai16(t, u, p('M330,1010L430,850H900L960,1010', 'none', '#e8e2cc', 10, 'opacity=".7"') + g('translate(610,985) scale(1.25)', p('M-50,0L-40,-70M50,0L40,-70M-22,-10L-20,-70M22,-10L20,-70', 'none', '#7a2f2a', 11) + hop(-52, -84, 104, 20, '#c8443a', 8, 7) + p('M-40,-84L-46,-168H46L40,-84', '#d8564a', L, 7)) + DIBO('thai16m', 1330 - 190 * u, t, {}, { xoay: -.6, nhin: [-.5, .3] }, .92, 930), { dem: 1, taxi: 0, xe_: 0, n: 1, z: 1.14, x: 900, y: 620 })],
 // 5
 [6, 'Rồi tới cái', (t, u) => duong16(t, u, { dem: 1, ng: 2 })],
 [6, 'Anh đã chạy', (t, u) => luoi + chu(560, 380, 'từ sáng', 60, KEM, 700, 'middle') + chuTo('hôm trước', 560, 540, 120, '#ffd36a') + p(`M880,500H${900 + 160 * em(kep(u * 2))}`, 'none', '#ffd36a', 18) + chu(1370, 380, 'tới', 60, KEM, 700, 'middle') + chuTo('4 rưỡi sáng', 1370, 540, 120, '#ffb8a6')],

@@ -4,13 +4,14 @@ const BAN3 = (t, u, a = {}, b = {}, c = {}, oa = {}) => phong6(t, u, '#cfd9d0', 
 const gheXe = (t, u, nd, o = {}) => hem15(t, u, nd, { mia_: 0, oto_: 0, ...o });
 const camCoc = { tayT: [-30, -86], tayP: [30, -86], gT: 1, gP: -1, vat: hop(-46, -140, 92, 62, '#fff6da', 3, 6) + hop(-46, -140, 92, 18, '#d85a4a', 3, 4) };
 const datTien = (t, u, k2 = 1, k3 = 1) => banGo('#b9925f', '#a47f4e') + g(`translate(960,${640}) scale(${1.02 + .04 * u})`, hop(-640, -90, 1280, 460, '#f1f4f2', 20, 11) + hop(-680, -120, 1360, 70, '#dfe6e3', 14, 9) + chu(0, 220, 'BÁNH MÌ', 130, '#d85a3a', 800, 'middle') + xap(-330, -130, 6, M5, '500.000', 1.05) + lan_(k3, xap(330, -130, 5, M5, '500.000', 1.05)) + chuTo('50 triệu cọc', -330, -370, 72, KEM) + lan_(k3, chuTo('40 triệu lãi', 330, -370, 72, '#9be0ac'))) + gocToi;
+const GIU = { 'trần thấp tới': [0, 1, 2, 6, 10, 11], 'Dưới nhà Mây': [0, 1, 2, 6, 10, 11] };
 const CANH = [
-[1, 'Có bốn cái', (t, u) => dong15(t, u, '', { z: 1.14 })],
+[1, 'Có bốn cái', (t, u) => cocTo15(t, u)],
 [1, 'Cỏ cao tới', (t, u) => dong15(t, u, D('vinh15', 960, t, {}, { mieng: .1, nhin: [.4, .2] }, 1.3, 1035) + [0, 1, 2, 3, 4, 5].map(i => co15(850 + i * 44, 1050, 1.9, t + i)).join(''))],
 [1, 'Quanh đấy không', (t, u) => dong15(t, u, conBo(980, 940, .92 + .02 * Math.sin(t)), { z: 1.02 })],
 [1, 'Khoảng đất ở', (t, u) => soDo15(t, u, { hi: 14, coc: [], z: 1.02 })],
 [1, 'Có hai vợ', (t, u) => chu15([['100 m²', 1, KEM, 120], ['900 triệu', H(t, 1, 'chín trăm triệu', .3), '#ffd36a', 180]])],
-[1, 'Họ chưa ngủ', (t, u) => dong15(t, u, '', { chieu: 1, z: 1.1 })],
+[1, 'Họ chưa ngủ', (t, u) => `<rect width="1920" height="1080" fill="#16263a"/>` + [...Array(26)].map((_, i) => `<circle cx="${(i * 331) % 1920}" cy="${(i * 97) % 480}" r="${3 + 2 * Math.sin(t * 2 + i)}" fill="#f3e9c8"/>`).join('') + `<circle cx="1480" cy="220" r="86" fill="#f3e3b0"/>` + hop(-40, 640, 2000, 500, '#26423a', 0, 9) + [[620, 720, .9], [1300, 720, .9], [420, 960, 1.4], [1500, 960, 1.4]].map(([x, y, k]) => g('', coc15(x, y, k, '14'), 'style="filter:brightness(.6)"')).join('') + gocToi],
 [1, 'Nhà họ ở', (t, u) => nhaV(t, u, D('loan15', 640, t, {}, { mieng: .1, nhin: [.5, .3] }, 1.24, 1035), { dem: 1 })],
 [1, 'con gái phải', (t, u) => nhaV(t, u, thungBM(960, 1000, 1.05, voHoc(0, -186, 1.1)) + MAN5(1230, t, {}, { xoay: -.5, nhin: [-.5, .6] }, 1.1, 1010), { dem: 1, thung: 0 })],
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Anh Vinh')), 1],
@@ -46,7 +47,7 @@ const CANH = [
 [4, 'Hưng mua hai', (t, u) => hem15(t, u, D('hung15', 1130, t, { tayT: [-140, -120], gT: 1, vat: toTien(-150, -140, -8, '#7fa7b8', '500.000', .5) }, { xoay: -.4, nhin: [-.5, .1], mieng: -.6 }, 1.34, 1035) + D('loan15', 790, t, {}, { xoay: .4, nhin: [.5, .1] }, 1.24, 1035), { mia_: 0, xb: 420 })],
 [4, 'Rồi Hưng hỏi', (t, u) => HU('hem15', t, u, { mieng: -.2, ...N_(t) })],
 [4, 'Hưng hỏi thật', (t, u) => VI('hem15', t, u, { lo: 1, mieng: .3, nhin: [.3, .3] })],
-[4, 'Hưng kể dưới', (t, u) => dong15(t, u, '', { coc: 0, z: 1.02 }) + hop(560, 90, 800, 130, '#143240', 26, 8) + chu(960, 178, 'ĐỒNG SẬY · 60 KM', 76, '#ffd36a', 800, 'middle')],
+[4, 'Hưng kể dưới', (t, u) => soiChu6(t, u, 'cách đây 60 cây số', 'ĐỒNG SẬY')],
 [4, 'sắp có đường', (t, u) => dong15(t, u, '', { coc: 0, z: 1.02 }) + `<g opacity=".55" stroke-dasharray="26 18">` + p('M-20,900Q900,560 1940,640V760Q900,690 200,1100H-20z', '#d9e2e6', '#3f6f9f', 9) + p('M1080,560V400H1190V320H1240V400H1420V560z', '#d9e2e6', '#3f6f9f', 9) + '</g>'],
 [4, 'Đất lên giá', (t, u) => giayChu(t, u, [['Giá đất, từng tuần', -240, 84, DEN]], [0, 1, 2, 3, 4].map(i => { const h = (90 + i * 92) * em(kep(u * 6 - i * .6)); return hop(-440 + i * 190, 310 - h, 130, h + 1, i > 3 ? '#e2553c' : '#5f9f8a', 6, 8); }).join(''))],
 [4, 'Chú chưa cần', (t, u) => HU('hem15', t, u, { mieng: -.4, ...N_(t) }, { z: 1.55 })],

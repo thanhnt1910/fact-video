@@ -63,7 +63,7 @@ const CANH = [
 [6, 'Tối anh gọi', (t, u) => gac15(t, u, AN9('vinh15', 900, t, nghe9, { lo: .8, ...N_(t) }, 1.3, 960))],
 [6, 'Hưng bảo được', (t, u) => HU('hem15', t, u, { mieng: -.4, ...N_(t) })],
 [6, 'Một tỷ mốt', (t, u) => haiSo(t, 1, 'Rao lô đất', '1 tỷ 1', H(t, 6, 'Đúng bằng giá', .2) || .01, 'Căn nhà thuê', '1 tỷ 1', '#ffd36a', '#9be0ac')],
-[6, 'Chị Loan nghe', (t, u) => nhaV(t, u, D('loan15', 760, t, { tayP: [150, -240], gP: 1, vat: [0, 1, 2].map(i => hop(136 + i * 34, -330, 34, 80, ['#f2d08a', '#a9d3c0', '#f0b8a8'][i], 2, 5)).join('') }, { nhin: [.5, -.4], mieng: -.8 }, 1.3, 1035), { thung: 0, so_: 1 })],
+[6, 'Chị Loan nghe', (t, u) => nhaV(t, u, AN9('loan15', 760, t, { tayP: [150, -240], gP: 1, vat: [0, 1, 2].map(i => hop(136 + i * 34, -330, 34, 80, ['#f2d08a', '#a9d3c0', '#f0b8a8'][i], 2, 5)).join('') }, { nhin: [.5, -.4], mieng: -.8 }, 1.3, 1000), { thung: 0, so_: 1 })],
 [6, 'Tuần đầu có', (t, u) => bang9([['Tuần đầu', '2 cuộc gọi', 1], ['Tuần sau', '1 cuộc', H(t, 6, 'Tuần sau một', .3)], ['Tháng sáu', '0', H(t, 6, 'Sang tháng sáu', .3), '#ffb8a6']], 280)],
 [6, 'Cơn sốt đi', (t, u) => luoi + [1, 2.4, 4.2, 5, 3, 1.2, .5].map((h, i) => { const v = 100 * h * em(kep(u * 6 - i * .7)); return hop(390 + i * 170, 790 - v, 120, v + 1, i > 3 ? '#8a5f58' : '#ffb35c', 8, 8); }).join('') + chuTo('Cơn sốt đất', 960, 190, 90, KEM)],
 [6, 'Hưng hạ xuống', (t, u) => bang9([['Rao lần đầu', '1 tỷ 1', 1], ['Hạ lần một', '1 tỷ', 1], ['Hạ lần hai', '900 triệu', H(t, 6, 'Rồi chín trăm', .3), '#ffb8a6']], 280)],

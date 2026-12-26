@@ -57,7 +57,7 @@ const CANH = [
 [4, 'Chị Loan đang', (t, u) => hem15(t, u, D('loan15', 990, t, { tayT: [-10, -80 + 12 * Math.abs(Math.sin(t * 8))], tayP: [40, -70], gT: 1, gP: -1 }, { nhin: [0, .6] }, 1.3, 1035), { mia_: 0 })],
 [4, 'Không Tiền ấy', (t, u) => LN('hem15', t, u, { lo: .4, mieng: .1, ...N_(t) }, { z: 1.55 })],
 // 4
-[5, 'Đêm ấy anh', (t, u) => gac15(t, u, AN9('vinh15', 900, t, {}, { lo: 1, mieng: .2, nhin: [.4, .2], mi: 0 }, 1.3, 960))],
+[5, 'Đêm ấy anh', (t, u) => gac15(t, u, g('translate(1010,880) rotate(-90)', D('vinh15', 0, t, { tayT: [-40, 0], tayP: [40, 0] }, { lo: 1, mieng: .2, nhin: [.6, -.3], mi: .1 }, 1.2, 0)))],
 [5, 'trần thấp tới', (t, u) => gac15(t, u, AN9('vinh15', 900, t, {}, { lo: .9, mieng: .2, nhin: [0, -.6] }, 1.62, 1010), { z: 1.14 })],
 [5, 'Dưới nhà Mây', (t, u) => nhaV(t, u, thungBM(960, 1000, 1.05, voHoc(0, -186, 1.1)) + MAN5(1230, t, {}, { xoay: -.5, nhin: [-.5, .6] }, 1.1, 1010), { dem: 1, thung: 0 })],
 [5, 'vì nhà không', (t, u) => MAY('nha15d', t, u, { lo: .2, mieng: -.1, nhin: [0, .6] })],

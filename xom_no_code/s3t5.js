@@ -74,7 +74,7 @@ const CANH = [
 [5, 'Chị chụp màn', (t, u) => NHH(t, u, '22:40', [['', -262, ['Lừa đảo đấy,', 'chị đừng', 'nạp nữa.'], noi(u, .05, .2), 38, '', 1], ['', -70, ['Thế này là sao?'], H(t, 5, 'thế này là', .3), 42, '', 1]])],
 [5, 'Nhóm ấy có', (t, u) => luoi + chanDung('huong', 300, 400, 140, { lo: 1 }, 'Hương') + lan_(H(t, 5, 'Hương là người'), chu(300, 660, 'người thật', 54, '#8fd6a8', 800, 'middle')) + ['vy', 'aphong', 'chanh'].map((ai, i) => chanDung(ai, 780 + i * 390, 400, 140, { lo: .5, mi: Math.max(.25, chop(t + i)) }, TENN[ai])).join('')],
 [5, 'Ba người còn', (t, u) => bonLua(t, u)],
-[5, 'Anh ta cầm', (t, u) => bonDt6(t, u, 'quang', ['Hạnh'])],
+[5, 'Anh ta cầm', (t, u) => motDt6(t, u, 'quang', 'Hạnh', 1)],
 [5, 'Cô Thúy này', (t, u) => NHH(t, u, '22:43', [['#d98a94', -255, ['Cô Thúy này giữ', 'tiền cho công ty.'], 1, 36], ['#d98a94', -110, ['Cô ta định ôm', 'tiền bỏ trốn', 'đấy chị ạ.'], H(t, 5, 'Giờ cô ta', .3), 38, '#f3c4bb']])],
 [5, 'Hương run cả', (t, u) => mat('huong', 'phongtoi', t, u, { lo: 1.7, mieng: .6, nhin: [.1, .2], nham: .05 }, { z: 1.48 })],
 [5, 'Trong số tiền', (t, u) => luoi + chu(560, 330, 'lượt một', 60, KEM, 700, 'middle') + chuTo('3 triệu', 560, 470, 120, '#ffd36a') + chu(960, 460, '+', 120, KEM, 800, 'middle') + chu(1360, 330, 'lượt hai', 60, KEM, 700, 'middle') + chuTo('5 triệu', 1360, 470, 120, '#ffd36a') + lan_(H(t, 5, 'tám triệu của'), chuTo('8 triệu', 960, 700, 150, '#ffb8a6'))],

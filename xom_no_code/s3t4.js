@@ -76,7 +76,7 @@ const CANH = [
 [6, 'Vy viết em', (t, u) => VYC(t, u, '20:17', [['b', -250, ['Em bị chặn hết', 'nên phải đổi số.'], 1, '#fff', DEN, 40], ['b', -100, ['Em nhờ anh Quang,', 'hôm nay lấy lại', 'được rồi chị ạ.'], H(t, 6, 'Em nhờ anh', .3), '#fff', DEN, 38]])],
 [6, 'Kèm theo là', (t, u) => man(t, 'luc', giaoDien('20:18', 'Tài khoản của Vy', '#1f7a56', chu(0, -170, 'Vừa nhận', 38, XAM, 700, 'middle') + tien(-70, '+17.000.000 đ', '#1f8a56', 50)), { z: 1.12 + .06 * u })],
 [6, 'Thúy bật khóc', (t, u) => T1(t, u, { lo: 1.1, mieng: -.45, nhin: [0, .3], nham: .3 }, { z: 1.46 }) + le(960, 1.46 + .08 * u, t)],
-[6, 'Ở căn phòng', (t, u) => bonDt6(t, u, 'quang', ['Vy'])],
+[6, 'Ở căn phòng', (t, u) => motDt6(t, u, 'quang', 'Vy', -1)],
 [6, 'Tấm ảnh ấy', (t, u) => Q1(t, u, { mieng: -.1, nhin: [-.3, .2] }, { z: 1.46 })],
 // 6. Hai triệu
 [7, 'Hôm sau Quang', (t, u) => giayDo(t, u, H(t, 7, 'đóng dấu đỏ'))],

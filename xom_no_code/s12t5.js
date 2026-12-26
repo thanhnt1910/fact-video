@@ -47,7 +47,6 @@ const CANH = [
 [5, 'Ngay tối ấy', (t, u) => hem15(t, u, xm9(1240, 960, .85) + D('hung15x', 820, t, {}, { lo: .8, mieng: .2, nhin: [-.3, .3] }, 1.32, 1035), { mia_: 0, bm: 0, dem: 1 })],
 [5, 'gầy rộc Hưng', (t, u) => HUX('nha15d', t, u, { lo: .8, mieng: .1, ...N_(t) })],
 [5, 'Tám trăm năm', (t, u) => chu15([['Đẩy được lô 14', 1, KEM, 90], ['850 triệu', 1, '#9be0ac', 210]])],
-[5, 'Giúp gì', (t, u) => VI('nha15d', t, u, { lo: .6, mieng: .1, ...N_(t) })],
 [5, 'Hưng đặt lên', (t, u) => aoCan(t, u, { nen: ['#8f6f4c', '#7c5f40'] })],
 [5, 'Anh Vinh nhìn', (t, u) => VI('nha15d', t, u, { mi: 0, lo: .9, mieng: .4, nhin: [.1, .5] }, { z: 1.55 })],
 [5, 'Rồi anh hỏi', (t, u) => HUNGT(t, u, { lo: .7, ...N_(t) }, { nhin: [-.2, .4] })],
@@ -69,7 +68,7 @@ const CANH = [
 [6, 'Tám trăm năm mươi triệu Là', (t, u) => bang9([['Bán được', '850 triệu', 1], ['Trả nợ xong, còn', 'gần 400 triệu', H(t, 6, 'Là còn gần', .2), '#9be0ac'], ['Loan', 'thôi bóc tỏi', H(t, 6, 'Là vợ thôi', .2)], ['Mây', 'có bàn học', H(t, 6, 'là con có', .2)]], 130)],
 [6, 'Chỉ cần một', (t, u) => VIT('rap15', t, u, { lo: 1.1, mieng: .3 }, { z: 1.52 })],
 [6, 'Cô vợ ngước', (t, u) => T5B('rap15', t, u, { mi: 0, lo: 1, mieng: .1, nhin: [.4, -.1] })],
-[6, 'Hết mất anh', (t, u) => rap15(t, u, TRE2(620, 920, t, { lo: .8 }, { xoay: -.5, nhin: [-.6, 0], lo: 1, ...N_(t) }, CAMPB, { tayT: [-190, -90], gT: 1 }) + D('vinh15t', 1340, t, KEP, { xoay: -.4, nhin: [-.5, 0], lo: 1 }, 1.36, 1035))],
+[6, 'níu tay chồng', (t, u) => rap15(t, u, TRE2(620, 920, t, { lo: .8 }, { xoay: -.5, nhin: [-.6, 0], lo: 1, ...N_(t) }, CAMPB, { tayT: [-190, -90], gT: 1 }) + D('vinh15t', 1340, t, KEP, { xoay: -.4, nhin: [-.5, 0], lo: 1 }, 1.36, 1035))],
 [6, 'Anh Vinh nghe', (t, u) => mat('loan15', 'rap15', t, u, { mi: 0, lo: 1, ...N_(t) }, { x: 960, z: 1.46, sl: .4 }) + '<rect width="1920" height="1080" fill="#e9d6a8" opacity=".22"/>'],
 // 6
 [7, 'Anh mở miệng', (t, u) => VIT('rap15', t, u, { lo: .9, mieng: .1, ...N_(t) })],

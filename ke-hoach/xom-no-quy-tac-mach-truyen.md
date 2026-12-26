@@ -45,3 +45,13 @@ Người viết đã biết sẵn cả câu chuyện nên tự điền phần th
 - **Không tối màn giữa video.** Chuyển cảnh bằng cắt có hòa hình 0,2 giây (`SONG = 1` trong `xom_no_code/song.js`). Tối màn 0,4 giây ở chỗ chuyển đoạn làm người xem thấy nháy.
 - **Kiểm bắt buộc trước khi giao:** `python xom_no_code/kiem_canh.py <video.mp4>`. Phải sạch cả ba mục: tối sập, chen ngắn, trùng cảnh. Mục đứng yên phải trống, trừ thẻ kết. Công cụ báo trùng thì mở hai khung ra xem, rồi vẽ lại một cảnh; không giao video còn cảnh trùng.
 - Mẫu chuẩn: `xom_no_code/s14t6.js` (Lần cuối, tập cuối).
+
+## Quy trình hình bắt buộc để không lặp cảnh, không nháy (26/12/2026, áp dụng mọi tập)
+
+Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng góc nhìn, và chỉ kiểm sau khi đã xuất video. Từ nay kiểm trước khi xuất, và lệnh giao tự chặn.
+
+1. **Viết cảnh:** mỗi câu một hình riêng. Cùng một nơi, cùng người, cùng vật thì phải đổi hẳn cách nhìn (qua vai, từ trên xuống, cận tay, cận vật, ngoài trời). Chỉ phóng to thu nhỏ thì vẫn tính là lặp.
+2. **Chọn góc tự động:** `goc.js` có sẵn nhiều góc và nền cho mỗi loại cảnh; `chon_goc.py` chọn bộ góc để không cặp cảnh nào giống nhau, ghi vào `<tập>_goc.json`. Phải in "còn quá gần: 0". Sửa cảnh nào thì chạy lại.
+3. **Soi mắt** toàn bộ ảnh nháp (mỗi cảnh một ảnh): chữ có đọc được, có bị che, nền có đúng nơi. Cảnh hỏng khi đổi góc thì khóa bằng `const GIU = { 'Cụm mở cảnh': [góc được phép] }`.
+4. **Xuất video**, rồi chạy `kiem_canh.py` trên file đã xuất: tối sập, chen ngắn, trùng cảnh đều phải rỗng.
+5. **Chỉ giao qua `giao.sh`:** lệnh này tự chạy `kiem_canh.py` và từ chối chép file vào thư mục đăng nếu còn lỗi. Không chép tay.

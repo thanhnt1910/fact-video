@@ -1,0 +1,46 @@
+# Gắn link Shopee dưới Reels Nếp Xưa đã đủ views. Mã, cấu hình và sổ nằm ở claude/phong-tuc-viet.
+# Lịch định kỳ chỉ chạy khi file này có trên main. Chưa đưa lên main thì chỉ chạy khi sửa ke-hoach/shopee/chay.json.
+name: Gắn link Shopee Nếp Xưa
+on:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [claude/phong-tuc-viet]
+    paths: ['ke-hoach/shopee/chay.json']
+concurrency:
+  group: gan-link-shopee
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  gan-link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/phong-tuc-viet
+          sparse-checkout: |
+            /ke-hoach/dang-fb/da-hen.json
+            /ke-hoach/shopee/
+            /phim_ban_do/binh_luan_fb.py
+            /phim_ban_do/gan_link_shopee.py
+            /phong-tuc-short/*/bo-dang-bai.md
+          sparse-checkout-cone-mode: false
+      - name: Chạy (không in giá trị bí mật)
+        env:
+          VIEC: ${{ github.event_name == 'schedule' && 'gan' || '' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: python3 -u phim_ban_do/gan_link_shopee.py
+      - name: Lưu sổ
+        if: always()
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/shopee
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sổ gắn link Shopee [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

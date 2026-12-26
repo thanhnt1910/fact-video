@@ -43,9 +43,8 @@ Sau khi video lên 30 đến 60 phút, page tự bình luận câu hỏi cuối 
 một giờ khác nhau. Lịch chạy nằm ở nhánh `main`, file `.github/workflows/binh-luan-fb-xom-no.yml`. Video đăng tay không
 được tự bình luận.
 
-Lịch định kỳ của GitHub hay trễ vài tiếng, nên các lượt tự nối nhau mỗi 3 giờ bằng bộ hẹn giờ của GitHub. Cần có mục này
-trong Settings > Environments của repo: tên `cho-3-gio`, bật Wait timer 180 phút. Thiếu mục này thì bình luận vẫn lên
-nhưng có thể trễ. Hết tập chờ bình luận thì chuỗi tự dừng, có tập mới thì lịch định kỳ nối lại.
+Lịch chạy giống Nếp Xưa: gọi GitHub 20 phút một lần, lượt nào còn cách giờ bình luận dưới 5 tiếng thì chờ sẵn. GitHub hay bỏ
+lượt, nếu không có lượt nào chờ sẵn thì bình luận lên trễ.
 
 Xem các bài đang hẹn: `{"kiem_lich": true}`. Huỷ bài đã hẹn thì làm trong Meta Business Suite.
 

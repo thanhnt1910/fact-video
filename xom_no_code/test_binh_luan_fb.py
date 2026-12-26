@@ -79,10 +79,6 @@ class Thu(unittest.TestCase):
         self.assertTrue(30 < min(phut) < 34 and 54 < max(phut) < 58, (min(phut), max(phut)))
         self.assertGreater(len(set(phut)), 150)
 
-    def test_con_viec(self):
-        self.assertTrue(b.con_viec(GIO - timedelta(days=3))); self.assertFalse(b.con_viec(GIO + timedelta(hours=49)))
-        self.chay(); self.assertFalse(b.con_viec(GIO + timedelta(hours=1)))
-
     def test_bai_that(self):
         d.TAP = THAT
         for p in THAT.glob('*/dang/bai-dang.md'):

@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Bốn phút",
+  "bat_dau": 0.0,
+  "ket_thuc": 19.285
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 20.235,
+  "ket_thuc": 45.156
+ },
+ {
+  "n": 3,
+  "muc": "2. Cái rạp giữa đồng",
+  "bat_dau": 46.106,
+  "ket_thuc": 81.988
+ },
+ {
+  "n": 4,
+  "muc": "3. Người áo trắng",
+  "bat_dau": 82.938,
+  "ket_thuc": 116.648
+ },
+ {
+  "n": 5,
+  "muc": "4. Lấy đi anh",
+  "bat_dau": 117.598,
+  "ket_thuc": 160.489
+ },
+ {
+  "n": 6,
+  "muc": "5. Thả nổi",
+  "bat_dau": 161.439,
+  "ket_thuc": 216.132
+ },
+ {
+  "n": 7,
+  "muc": "6. Xe nước mía",
+  "bat_dau": 217.082,
+  "ket_thuc": 255.174
+ }
+]

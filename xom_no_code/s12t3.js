@@ -48,7 +48,6 @@ const CANH = [
 [5, 'Người ta chia', (t, u) => soDo15(t, u, { hi: 14, z: 1.02 })],
 [5, 'Ông hỏi thật', (t, u) => CAN('dong15', t, u, { mieng: -.2, ...N_(t) })],
 [5, 'Anh Vinh nói', (t, u) => HAIDONG(t, u, 1130, { lo: .8, ...N_(t) }, { mieng: .1 }, conBo(1560, 960, .8))],
-[5, 'Ông Cẩn đứng', (t, u) => CAN('dong15', t, u, { lo: .4, mieng: .1, nhin: [.3, -.5] })],
 [5, 'Tính theo giá', (t, u) => haiSo(t, 1, 'Ông Cẩn bán, 100 m²', '75 triệu', 1, 'Anh Vinh mua', '900 triệu', '#9be0ac', '#ffb8a6')],
 [5, 'Ông không nói', (t, u) => dong15(t, u, conBo(1160, 985, 1.02) + D('can15', 800, t, { tayP: [130, -150 + 10 * Math.sin(t * 5)] }, { xoay: .4, nhin: [.5, .3], lo: .6, mieng: .2 }, 1.3, 1035))],
 [5, 'Anh Vinh chỉ', (t, u) => dong15(t, u, D('vinh15', 760, t, { tayP: [160, -130], gP: 1 }, { xoay: .5, nhin: [.6, .1], lo: .8, ...N_(t) }, 1.36, 1035) + D('can15', 420, t, {}, { xoay: .4, nhin: [.6, 0] }, 1.28, 1035), { tuong: 1 })],

@@ -12,7 +12,7 @@ const CANH = [
 // 1
 [1, 'Bảy giờ sáng', (t, u) => quanSang(t, u, boThu2(t), { z: 1.04 })],
 [1, 'Không ai gọi', (t, u) => '<rect width="1920" height="1080" fill="#3f5a53"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + [0, 1, 2, 3].map(i => mia(480 + i * 320, 800, 1.9, 0, 0)).join('') + gocToi],
-[1, 'Họ ngồi cúi', (t, u) => baMat(t, u, ['hangca', 'thoson', 'giaohang'], { lo: .9, mieng: .3, nhin: [0, .6], xoay: 0 }, 'quannuoc')],
+[1, 'Họ ngồi cúi', (t, u) => baMat(t, u, ['hangca', 'thoson', 'giaohang'], { lo: .9, mieng: .3, nhin: [0, .6], xoay: 0 }, 'hem15')],
 [1, 'Long ngồi ở', (t, u) => quanSang(t, u, longBan5(t), { z: 1.16 })],
 [1, 'Anh ta gọi', (t, u) => LO_(t, u, { noi: .5 * tieng_(t), nhin: [-.4, .1] }, { x: 1040, z: 1.42 })],
 [1, 'Ai được gọi', (t, u) => quanSang(t, u, longBan5(t, { xoay: -.3, nhin: [-.5, 0] }, 1240) + D('hangca', 700, t, { tayP: [130, -120], gP: -1, vat: g('translate(140,-130) scale(.45)', toTien(0, 0, -6, M5, '500.000', 1)) }, { xoay: .3, nhin: [.5, .2], ...loLang }, 1.18, 1010), { z: 1.14 })],

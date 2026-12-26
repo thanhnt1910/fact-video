@@ -8,7 +8,7 @@ const chanChan = (t, u) => quay(960, 620, 1.1 + .05 * u, '<rect x="-400" y="-400
 const matGoi = (t, u, ai, nen, d, x = 960, z = 1.44) => mat(ai, nen, t, u, d, { x, z });
 const batMi_5 = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, p('M-150,-40Q-140,90 0,96Q140,90 150,-40z', '#d9483c', L, 9) + `<ellipse cy="-40" rx="150" ry="40" fill="#f3d99a" stroke="${L}" stroke-width="8"/>` + [0, 1, 2, 3].map(i => p(`M${-110 + i * 50},-44q16,-20 32,0t32,0`, 'none', '#d9a94a', 7)).join(''));
 const DOI_ = [[/^(Hải nói to|Chủ thầu ngẩng|Bảy đứng chắn|Chủ thầu không|Hải đọc hai|Rồi Hải quay|Anh mở miệng|Chỉ có anh|Anh hỏi rất)/, 'nganhang']];
-const DEM_ = /^(Con bé nói|Hải bảo anh|Bảy bảo thôi|Anh Tư bảo|Hải đáp anh)/;
+const DEM_ = /^(Con bảo con|Con bé nói|Hải bảo anh|Bảy bảo thôi|Anh Tư bảo|Hải đáp anh)/;
 const CANH = [
 // 1
 [1, 'Sáng thứ tư', (t, u) => phongCT(t, u, BA4(t) + chuNgoi(t, { nhin: [-.2, .5], lo: 0 }))],

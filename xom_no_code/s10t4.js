@@ -69,7 +69,7 @@ const CANH = [
 [8, 'Tấm kính soi', (t, u) => tamKinh(t, u, 1, { z: 1.1 })],
 [8, 'Không có tủ', (t, u) => nhaT(t, u, '', { ...TRONG, dem: 1, goc_: 0, x: 900 - 200 * u })],
 [8, 'Chỉ có một', (t, u) => nhaT(t, u, '', { ...TRONG, dem: 1, goc_: 0, x: 800, y: 860, z: 1.6 })],
-[8, 'Nam ngồi bật', (t, u) => NAK('phong13', t, u, { doi: 1, lo: 1.5, mieng: .5, nhin: [0, .3] })],
+[8, 'Nam ngồi bật', (t, u) => NAK('phong13d', t, u, { doi: 1, lo: 1.5, mieng: .5, nhin: [0, .3] })],
 [8, 'Cậu nhớ cái', (t, u) => choDM(t, u, VACBAO('thuan13', 620 + 300 * u, t, { lo: 1.3 }), { mua: 1, z: 1.16 })],
 [8, 'Nhớ hôm cậu', (t, u) => THO13('nhaTd', t, u, { lo: 1.2, mieng: .2, nhin: [-.4, .4] })],
 [8, 'Nhớ câu tiền', (t, u) => sanT(t, u, xeBG(1080, 1000, 1.2) + D('thuan13', 560, t, { tayP: [130, -112], gP: -1 }, { mieng: -.9, lo: 0, xoay: -.2, nhin: [-.4, 0] }, 1.35, 1040), { z: 1.1 })],
@@ -77,7 +77,7 @@ const CANH = [
 [8, 'Bảy triệu thì', (t, u) => chu9([['7 triệu', 1, '#ffd36a', 170], ['cứu được ai?', 1, KEM, 110]], 430)],
 [8, 'Cậu lật gối', (t, u) => manhGiay13(t, u)],
 [8, 'Cậu bấm số', (t, u) => man(t, 'luc', phimSo13(t, u), { z: 1.14 + .05 * u })],
-[8, 'Anh Lực à', (t, u) => mat('nam13k', 'phong13', t, u, { lo: 1.4, mieng: .4, ...N_(t) }, { z: 1.46 })],
+[8, 'Anh Lực à', (t, u) => mat('nam13k', 'phong13d', t, u, { lo: 1.4, mieng: .4, ...N_(t) }, { z: 1.46 })],
 ];
 const TAP = taoTap({ so: 4, ten: 'Cái góc sáng', tenTap: 'HẸN BA NĂM · TẬP 4', moTen: 'Nhà ông Thuận', CANH, ket: ['TẬP 5', 'QUAY MÁY LẠI'], GHEP2: ['chủ nhật', 'dọn nhà', 'tờ lịch', 'lọ hoa', 'hoa nhựa', 'duy nhất', 'đai lưng', 'nói dối', 'công ty', 'bắt đầu', 'đầu mối', 'ba gác', 'môi giới', 'bốc vác', 'tấm ván', 'thùng xe', 'xe tải', 'trơn như mỡ', 'trượt chân', 'bao hàng', 'đốt sống', 'nằm viện', 'viện phí', 'khiêng nặng', 'bán bún', 'ngân hàng', 'tủ lạnh', 'giường gỗ', 'quần áo', 'trải chiếu', 'rửa bát', 'nghỉ học', 'mở sách', 'đèn đường', 'nghỉ ngơi', 'nghỉ bù', 'đèn vàng', 'nhẹ nhõm', 'giấy khen', 'môn văn', 'khung kính', 'màn hình', 'ảnh nền', 'tấm kính', 'gian nhà', 'manh chiếu', 'hộp thuốc', 'cổ áo', 'để dành', 'mảnh giấy', 'bấm số', 'căn nhà', 'căn phòng'] });
 const TIENG = [['ting', 6, 'Có lần Nam', -20]];

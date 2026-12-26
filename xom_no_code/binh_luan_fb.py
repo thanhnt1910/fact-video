@@ -1,18 +1,31 @@
-"""Page FM 93MHz tự bình luận một câu hỏi ngắn dưới video Xóm Nợ vừa lên sóng, mỗi video một lần.
+"""Page FM 93MHz tự bình luận một câu hỏi ngắn dưới video Xóm Nợ, mỗi video một lần, sau khi video lên 30 đến 60 phút.
 Câu hỏi là câu hỏi cuối cùng trong mục "Bài đăng" của assets/xom_no/<tập>/dang/bai-dang.md.
 Đọc sổ da-hen.json, ghi sổ da-binh-luan.json (đều trong ke-hoach/dang-fb-xom-no).
 Muốn bỏ qua một tập: thêm {"s1t3": {"tinh_trang": "bo-qua"}} vào da-binh-luan.json.
-GitHub hay chạy lịch định kỳ trễ, nên lượt nào thấy sắp đến giờ đăng (trong CHO_PHUT phút) thì chờ sẵn."""
-import os, re, subprocess, sys, time
+GitHub hay chạy lịch định kỳ trễ, nên lượt nào thấy sắp đến giờ bình luận (trong CHO_PHUT phút) thì chờ sẵn.
+Lệnh con-viec: in "co" nếu còn tập chờ bình luận, workflow dùng để biết có cần đặt lượt sau không."""
+import hashlib, os, re, subprocess, sys, time
 from datetime import datetime, timedelta
 
 import dang_fb as d
 
 QUA_HAN, TOI_DA_THU = timedelta(hours=48), 3   # bài lên quá 48 giờ thì thôi; Facebook từ chối 3 lần thì thôi
 XONG = ('da-binh-luan', 'bo-qua')
+TU, DEN = 31 * 60, 57 * 60   # giây sau giờ đăng, chừa vài phút để không ra ngoài khoảng 30 đến 60 phút
 
 
 def tep(ten): return d.THU_MUC / ten
+
+
+def gio_binh_luan(tap, h):
+    """Mỗi tập một giờ khác nhau. Tính từ tên tập và giờ đăng nên lượt chạy nào cũng ra cùng một giờ."""
+    so = int(hashlib.sha256((tap + h['gio']).encode()).hexdigest(), 16)
+    return datetime.fromisoformat(h['gio']) + timedelta(seconds=TU + so % (DEN - TU + 1))
+
+
+def con_cho(so, tap, h):
+    cu = so.get(tap, {})
+    return bool(h.get('video_id')) and cu.get('tinh_trang') not in XONG and cu.get('lan_loi', 0) < TOI_DA_THU
 
 
 def cau_hoi(tap):
@@ -23,7 +36,7 @@ def cau_hoi(tap):
 
 
 def chay(now, pid, tok):
-    """Trả về (có lỗi không, các tập đã đến giờ mà video chưa lên)."""
+    """Trả về (có lỗi không, các tập đã đến giờ bình luận mà video chưa lên)."""
     so, hong, cho = d.doc_json(tep('da-binh-luan.json'), {}), False, []
 
     def luu(tap, **o):
@@ -32,8 +45,7 @@ def chay(now, pid, tok):
 
     for tap, h in sorted(d.doc_json(tep('da-hen.json'), {}).items(), key=lambda x: x[1]['gio']):
         cu, gio, vid = so.get(tap, {}), datetime.fromisoformat(h['gio']), h.get('video_id')
-        if not vid or cu.get('tinh_trang') in XONG or cu.get('lan_loi', 0) >= TOI_DA_THU: continue
-        if not gio <= now <= gio + QUA_HAN: continue
+        if not con_cho(so, tap, h) or not gio_binh_luan(tap, h) <= now <= gio + QUA_HAN: continue
         try:
             cau = cau_hoi(tap)
             if not cau:
@@ -62,9 +74,14 @@ def chay(now, pid, tok):
 
 def gio_ke(now, toi_da):
     so = d.doc_json(tep('da-binh-luan.json'), {})
-    ds = [datetime.fromisoformat(h['gio']) for t, h in d.doc_json(tep('da-hen.json'), {}).items()
-          if h.get('video_id') and so.get(t, {}).get('tinh_trang') not in XONG]
+    ds = [gio_binh_luan(t, h) for t, h in d.doc_json(tep('da-hen.json'), {}).items() if con_cho(so, t, h)]
     return min((g for g in ds if now < g <= now + toi_da), default=None)
+
+
+def con_viec(now):
+    so = d.doc_json(tep('da-binh-luan.json'), {})
+    return any(con_cho(so, t, h) and now <= datetime.fromisoformat(h['gio']) + QUA_HAN
+               for t, h in d.doc_json(tep('da-hen.json'), {}).items())
 
 
 def lay_moi():   # trong lúc chờ có thể có tập mới được hẹn
@@ -78,7 +95,7 @@ def chinh(pid, tok, toi_da, gio=lambda: datetime.now(d.VN), ngu=time.sleep, keo=
     if not cho and not g: return int(hong)
     if not cho:
         print('Chờ đến %s' % g.isoformat(), flush=True)
-        ngu((g - gio()).total_seconds() + 60)
+        ngu((g - gio()).total_seconds() + 1)
         keo()
     for _ in range(10):   # video có thể lên chậm vài phút sau giờ hẹn
         h, cho = chay(gio(), pid, tok)
@@ -90,6 +107,9 @@ def chinh(pid, tok, toi_da, gio=lambda: datetime.now(d.VN), ngu=time.sleep, keo=
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if sys.argv[1:] == ['con-viec']:
+        print('co' if con_viec(datetime.now(d.VN)) else 'khong')
+        sys.exit()
     pid, tok = (os.environ.get(k, '').strip() for k in ('FB_PAGE_ID_XOM_NO', 'FB_PAGE_TOKEN_XOM_NO'))
     if not pid or not tok: sys.exit('Thiếu secret FB_PAGE_ID_XOM_NO hoặc FB_PAGE_TOKEN_XOM_NO')
     sys.exit(chinh(pid, tok, timedelta(minutes=int(os.environ.get('CHO_PHUT', '0')))))

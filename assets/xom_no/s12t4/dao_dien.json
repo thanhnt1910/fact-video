@@ -1,0 +1,10 @@
+{
+ "chung": "Native Vietnamese male storyteller, Northern (Hanoi) accent, host of a late-night radio show, telling an intimate real-life drama. Act the story, do not read it: warm, human, emotionally involved, natural rises and falls in pitch, pace and intensity. Same narrator, same distance to the microphone, same overall loudness throughout. Voice clear and strong enough for a phone speaker, every syllable and tone finished, never whispered, never a news-reader, never theatrical shouting. Moderate storytelling pace, around 3.4 syllables per second, with real pauses only where they carry feeling. Read the whole text exactly once, from the first sentence to the last, then stop.",
+ "1b.": "Continue seamlessly from the previous scene: the same low, grave, quiet-hearted narrator, low pitch, unhurried. NOT a greeting, a slogan or an announcement; no brightness, no presenter tone. The last sentence quiet, with a hint of irony. Read the text exactly once; do not repeat any sentence.",
+ "1.": "Matter-of-fact job advert tone; last sentence heavy. Read the text exactly once; do not repeat any sentence.",
+ "2.": "Rainy, tense recognition; the remembered line sharp. Read the text exactly once; do not repeat any sentence.",
+ "3.": "A poor man's shame, plain; the final question almost inaudible but clear. Read the text exactly once; do not repeat any sentence.",
+ "4.": "Temptation: hushed, urgent; ends bitter. Read the text exactly once; do not repeat any sentence.",
+ "5.": "Sleepless, still; her lines calm and unshakeable. Read the text exactly once; do not repeat any sentence.",
+ "6.": "Restrained heartbreak, very simple; the empty place at the end, slow. Read the text exactly once; do not repeat any sentence."
+}

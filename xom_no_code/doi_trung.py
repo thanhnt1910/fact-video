@@ -3,12 +3,14 @@
 import json, os, sys, numpy as np
 from PIL import Image
 S = os.environ.get('XN_TAM', '/tmp/claude-0/s/109112141039/scratchpad/v/tap') + '/'
-KHUNG = [1, 2, 3, 4, 5, 7, 10, 11, 13, 14]          # đổi khung máy của chính bức vẽ gốc
+KHUNG = [1, 2, 3, 4, 5, 7, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]          # đổi khung máy của chính bức vẽ gốc
 def anh(t, x, g): return np.asarray(Image.open(f"{S}{t}/goc/{x['j']}_{g}.png").convert('RGB').reduce(2), np.float32)[2:42, 3:93].reshape(-1)
 def giong(a, b):
     e = np.abs(a - b); m = float(e.mean()); return m < 11.5 or (m < 28 and float(np.median(e)) <= 6)
 for t in sys.argv[1:]:
     V = json.load(open(f'{S}{t}/goc/ds.json')); f = f'xom_no_code/{t}_goc.json'; G = json.load(open(f))
+    for x in V: x['v'] = [v for v in x['v'] if v not in x.get('cat', [])]
+    mat = [x['cum'] for x, g in zip(V, G) if g not in x['v']]; G = [g if g in x['v'] else 0 for x, g in zip(V, G)]      # góc cắt đầu người: trả về hình gốc rồi chọn lại
     co = [len(x["v"]) > 4 for x in V]; R = [anh(t, x, g) if g in x['v'] else None for x, g in zip(V, G)]; doi = 0; con = []
     def dem(i, a): return sum(1 for j, r in enumerate(R) if j != i and r is not None and co[j] and giong(a, r))
     for vong in range(3):
@@ -22,4 +24,4 @@ for t in sys.argv[1:]:
     for i in range(len(V)):
         for j in range(i):
             if co[i] and co[j] and R[i] is not None and R[j] is not None and giong(R[i], R[j]): con.append(f"{V[j]['cum']}/{V[i]['cum']}")
-    json.dump(G, open(f + '.t', 'w')); os.replace(f + '.t', f); print(t, 'đổi khung', doi, 'cảnh; còn giống', len(con), con)
+    json.dump(G, open(f + '.t', 'w')); os.replace(f + '.t', f); print(t, 'bỏ góc cắt đầu', len(mat), 'đổi khung', doi, 'cảnh; còn giống', len(con), con)

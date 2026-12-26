@@ -61,3 +61,8 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 - **Câu nói về nét mặt** (cười, khóc, giật mình...) thì phải thấy mặt, không dùng góc quay lưng (`MAT_THAY`).
 - **Không vật gì che mắt nhân vật.** Đã bỏ hẳn khuôn nhìn qua khung cửa sổ, soi gương, tay trống, song sắt (`CAM_`).
 - **Trước khi xuất hình phải cho máy nghe lại giọng:** `python xom_no_code/nghe_lai.py <thư mục mô hình> <tập>`. Chỗ khác về giờ, con số, tên người thì phải sửa giọng; chỗ chỉ khác chính tả đồng âm thì bỏ qua. (Lỗi đã gặp: "Tám rưỡi tối" bị đọc thành "tám giờ tối".)
+- **Không khung nào cắt mất đầu người.** `dung.js dau` đo vị trí đầu từng người ở mọi góc, loại góc cắt ngang mặt, góc chỉ còn thân ở mép khung, góc bỏ mất người đang có trong cảnh. Lệnh `tap.sh goc` và `tap.sh anh` tự chạy bước này.
+- **Cùng phông, cùng khung, chỉ khác món đồ hay tư thế thì vẫn tính là một cảnh hiện hai lần.** `doi_trung.py` tìm các cặp ấy và đổi khung một cảnh.
+- **Lời kể nhắc món đồ nào thì khung phải thấy món đồ ấy** (điện thoại úp xuống chiếu, mâm cơm nguội, chiếc xe). Góc phóng gần hay làm mất đồ, phải soi mắt.
+- **Giờ trong lời kể phải khớp cửa sổ:** cảnh đêm thì ra đêm ở mọi góc, cảnh ban ngày thì ra ngày.
+- **Người đang nói phải thấy mặt.** Người ngồi làm việc phải có bàn hoặc máy che phần chân, không để thân cụt lơ lửng.

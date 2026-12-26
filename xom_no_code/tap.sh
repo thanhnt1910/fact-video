@@ -5,7 +5,8 @@ cd "$(dirname "$0")/.." || exit 1
 L=$1; T=${2:?thiếu tên tập}; PY=${PY:-python3}; O=${XN_TAM:-$PWD/output/_tap}/$T; mkdir -p "$O"; J=xom_no_code/$T.js; N=${T##*t}; G=assets/xom_no/$T; V=$O/$T.mp4
 case $L in
 kiem) for i in 1 2 3 4 5 6 7 8 9; do R=$(node xom_no_code/dung.js $J kiem "$O/moc.json" 2>&1); E=$(echo "$R" | grep -oP "Identifier '\K[^']+"); [ -z "$E" ] && break; echo "trùng $E"; sed -i "s/\b$E\b/${E}_${T}/g" $J; done; echo "$R" | cut -c1-1500 ;;
-goc) node xom_no_code/dung.js $J goc "$O/goc" && $PY xom_no_code/chon_goc.py "$O/goc" xom_no_code/${T}_goc.json ;;
+anh) node xom_no_code/dung.js $J goc "$O/goc" && node xom_no_code/dung.js $J dau "$O/goc/ds.json" && XN_TAM=$(dirname "$O") $PY xom_no_code/doi_trung.py $T ;;   # giữ góc đã chọn, chỉ đổi cảnh cụt đầu hoặc hao hao nhau
+goc) node xom_no_code/dung.js $J goc "$O/goc" && node xom_no_code/dung.js $J dau "$O/goc/ds.json" && $PY xom_no_code/chon_goc.py "$O/goc" xom_no_code/${T}_goc.json && XN_TAM=$(dirname "$O") $PY xom_no_code/doi_trung.py $T ;;
 soi) M=$O/soi_$(date +%s); mkdir -p "$M"; $PY - "$O/moc.json" <<'P' > "$M/l"
 import json,sys
 L=json.load(open(sys.argv[1]));n=len(L)

@@ -4,7 +4,7 @@ const SHOW1 = (t, u, a = {}, b = {}, oa = {}, ob = {}, o = {}) => show16(t, u, D
 const COGAO = (t, u, nd, o = {}) => cua16(t, u, nd, { dem: 1, ...o });
 const ME1 = (t, d = {}, x = 1080) => D('hien16', x, t, { dai: 78, chanT: [-34, 150], chanP: [34, 150] }, { nhin: [-.4, .4], ...d }, 1.2, 960);
 const congTrinh1 = (t, u, d = {}, th = '') => congTrinh(t, u, D('thai16', 760, t, { tayT: [-46, -70], tayP: [46, -70], gT: 1, gP: -1, vat: g('translate(0,-62) scale(.5)', chongG(-120, 60, 3, .9, 3)) }, { mohoi: (t * .4) % 1, lo: .7, ...d }, 1.36, 1035) + xeTaiGach(1420, 980, 3, 0, .8) + th);
-const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16/, 'phong'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
 const CANH = [
 [1, 'Một năm rưỡi', (t, u) => duong16(t, u, { ng: 2 })],
 [1, 'Người đi làm', (t, u) => xe16(t, u, {}, { sau: [['k16c', 1200, .78]] })],

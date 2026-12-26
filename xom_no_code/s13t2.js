@@ -6,7 +6,7 @@ const NAP = { tayP: [70, -96], gP: -1, vat: g('translate(84,-104) scale(.42)', p
 const anTrua = (t, u) => xe16(t, u, { nhin: [.1, .6], mieng: .2 * Math.sin(t * 8) }, { dung: 1, nd: g('translate(870,900)', comNho(0, 0, 1.3)) });
 const VAIKQ = (t, u, k) => vai16(t, u, k, {});
 const CUA2 = (t, u, nd, o = {}) => cua16(t, u, nd, o);
-const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16/, 'phong'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
 const CANH = [
 [1, 'Cuối tháng anh', (t, u) => TOI2(t, u, { nhin: [.5, .3], mieng: -.8 }, { nhin: [-.5, .3] }, {}, { tayP: [110, -110], gP: 1, vat: hop(96, -170, 50, 86, '#1b2a33', 8, 6) + hop(102, -162, 38, 70, '#cfeaf2', 4) })],
 [1, 'Ba mươi mốt', (t, u) => thu16(t, u, '31.000.000 đ', { gio: '21:40' })],

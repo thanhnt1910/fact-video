@@ -6,7 +6,7 @@ const SAU4 = (t, u, a = {}, b = {}) => bai16(t, u, D('sau16', 760, t, {}, { xoay
 const senRoi = [[-520, 120, 40], [-240, 210, -30], [220, 190, 70], [520, 130, -50], [40, 240, 100]].map(([a, b, r]) => g(`translate(${a},${b}) rotate(${r})`, sen16(0, 0, .75))).join('');
 const nenGhe = `<rect x="-200" y="-200" width="2400" height="1500" fill="#5d6f78"/>` + [0, 1, 2, 3].map(i => p(`M${200 + i * 520},-200V1300`, 'none', '#4d5e67', 14)).join('');
 const HOA4 = (t, u, k = 1) => quay(960, 560, 1.06 + .05 * u, nenGhe + g('translate(960,440)', senRoi + (k ? sen16(-60, -60, 1.1) : ''))) + gocToi;
-const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16|KH5|BAN5|NHA5|VC6/, 'phong'], [/QT6/, 'congso'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/QT6/, 'congso'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
 const CANH = [
 [1, 'Bốn giờ năm', (t, u) => cau16(t, u, { x0: 200, x1: 700 })],
 [1, 'Chiếc ô tô', (t, u) => quay(960, 540, 1.02 + .05 * u, S_('#22304a', '#4a4258', p('M-500,820H2500V1500H-500z', '#2b333c', L, 10) + [0, 1, 2, 3, 4].map(i => hop(((i * 620 - t * 900) % 3100 + 3100) % 3100 - 500, 960, 260, 22, '#e8dfc0', 6, 0)).join(''))) + oto16(960, 900, 1.35, t * 340, { den: 1 }) + gocToi],

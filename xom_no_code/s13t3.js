@@ -5,7 +5,7 @@ const GIUONG3 = (t, u, d = {}, dm = {}, om = {}, o = {}) => TOI3(t, u, giuong16(
 const VIEN3 = (t, u, nd = '', o = {}) => vien11(t, u, giuong16(1040, 900, 1.25, t, o.d) + nd, o);
 const dtVo = (t, u) => app16(t, u, '22:0' + (3 + Math.floor(kep(u * 1.2, 0, .99) * 3)), 'Cuộc gọi nhỡ', g('translate(0,-120)', canNV_o('hien16', 100)) + chu(0, 60, 'Hiên', 64, DEN, 800, 'middle') + chu(0, 124, `gọi nhỡ (${1 + Math.floor(kep(u * 1.2, 0, .99) * 3)})`, 46, '#c8402c', 800, 'middle'));
 const goi3 = { tayP: [57, -250], kP: [122, -152], vat: nghe9.vat };
-const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16/, 'phong'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'phongtoi']];
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'vien16d']];
 const CANH = [
 [1, 'Mười một giờ', (t, u) => duong16(t, u, { dem: 1, mua: 1 })],
 [1, 'Điện thoại của', (t, u) => xe16(t, u, { nhin: [.5, .4] }, { dem: 1, mua: 1, dt_: 2, dung: 1 })],
@@ -73,23 +73,23 @@ const CANH = [
 [6, 'Đúng lúc ấy', (t, u) => cuoc16(t, u, { gio: '00:36', don: 'Cổng bệnh viện', den: 'Sân bay', tien_: '380.000 đ', k: [1, 1, 1, H(t, 6, 'Ba trăm tám', .2)] })],
 [6, 'Hôm nay anh', (t, u) => bang9([['Hôm nay được', '600.000 đ', 1], ['Cần cho đủ', '700.000 đ', H(t, 6, 'Còn thiếu một', .2)], ['Còn thiếu', '100.000 đ', H(t, 6, 'Còn thiếu một', .3), '#ffb8a6']], 280)],
 [6, 'Anh nhìn cái', (t, u) => QV(t, u, 'phongtoi', 'thai16', 'hien16', { lo: .8, mieng: .1, nhin: [-.5, .3] })],
-[6, 'rồi nhìn vợ', (t, u) => TAM6('vien16', t, u, { nhin: [.6, 0], lo: .9, mieng: .2 })],
-[6, 'Anh nói nhỏ', (t, u) => TAM6('vien16', t, u, { nhin: [.4, .1], lo: .8, ...N_(t) }, { z: 1.48 })],
-[6, 'Chị Hiên không', (t, u) => HIE6('vien16', t, u, { lo: .8, mieng: .2, nhin: [-.1, .4] })],
+[6, 'rồi nhìn vợ', (t, u) => TAM6('vien16d', t, u, { nhin: [.6, 0], lo: .9, mieng: .2 })],
+[6, 'Anh nói nhỏ', (t, u) => TAM6('vien16d', t, u, { nhin: [.4, .1], lo: .8, ...N_(t) }, { z: 1.48 })],
+[6, 'Chị Hiên không', (t, u) => HIE6('vien16d', t, u, { lo: .8, mieng: .2, nhin: [-.1, .4] })],
 [6, 'Từ sân bay', (t, u) => cau16(t, u, { sang: 0 })],
 [6, 'Bốn mươi phút của', (t, u) => haiSo(t, 1, 'Anh hẹn', '40 phút', H(t, 6, 'thành ba tiếng', .2) || .01, 'Anh đi', '3 tiếng', KEM, '#ffb8a6')],
 [6, 'Lúc hai giờ', (t, u) => VIEN3(t, u, D('hien16', 540, t, {}, { xoay: .4, nhin: [.5, .4], lo: .8 }, 1.27, 1035), { d: { mi: .1, lo: .5 } })],
 [6, 'Bố đâu rồi', (t, u) => luoi + chanDung('gao16', 560, 470, 230, { lo: .6, mieng: .2 }) + chuTo('“Bố đâu rồi mẹ?”', 1310, 510, 100, '#ffd36a')],
-[6, 'Chị bảo bố', (t, u) => HIE6('vien16', t, u, { lo: .8, mieng: -.2, nhin: [-.3, .3], ...N_(t) }, { z: 1.48 })],
+[6, 'Chị bảo bố', (t, u) => HIE6('vien16d', t, u, { lo: .8, mieng: -.2, nhin: [-.3, .3], ...N_(t) }, { z: 1.48 })],
 // 6
 [7, 'Gần bốn giờ', (t, u) => hLang(t, u, DIBO('thai16m', 400 + 420 * u, t, { tayP: [70, -60], gP: -1, vat: g('translate(80,-40) scale(.5)', hop(-70, -80, 140, 110, '#eef5f5', 14, 9) + p('M-60,-80Q0,-150 60,-80', 'none', L, 9)) }, {}, 1.32, 1035))],
 [7, 'Hai mẹ con', (t, u) => VIEN3(t, u, '', { z: 1.25, x: 1000, y: 740 }).replace(/<g transform="translate\(-215,-44\)/, m => g('translate(-212,-122) rotate(-90) scale(.42)', dauNV('hien16', { mi: 1, lo: .5, mieng: .2 })) + m)],
-[7, 'Anh ngồi xuống', (t, u) => TAM6('vien16', t, u, { nhin: [0, .7], lo: .7, mieng: .1 }, { mau: '#8fdcf2', sl: .4 })],
+[7, 'Anh ngồi xuống', (t, u) => TAM6('vien16d', t, u, { nhin: [0, .7], lo: .7, mieng: .1 }, { mau: '#8fdcf2', sl: .4 })],
 [7, 'Trong danh sách', (t, u) => app16(t, u, '03:50', 'Lịch sử cuốc xe', [['Đầu xóm → BV nhi', '23:04', 1]].map(([a, b], i) => hop(-206, -250, 412, 130, '#fff3d6', 14, 5) + chu(-184, -196, a, 38, DEN, 800) + chu(-184, -146, b, 34, XAM, 700)).join('') + lan_(H(t, 7, 'Khách trả tám', .2), chu(-190, -30, 'Khách trả', 40, XAM, 700) + chu(196, 26, '80.000 đ', 62, DEN, 800, 'end')) + lan_(H(t, 7, 'Anh nhận năm', .2), chu(-190, 130, 'Anh nhận', 40, XAM, 700) + chu(196, 186, '52.000 đ', 62, '#1f8a4c', 800, 'end')), { z: 1.16 })],
-[7, 'Vợ anh trả', (t, u) => TAM6('vien16', t, u, { lo: 1.1, mieng: .4, nhin: [.2, .3] })],
+[7, 'Vợ anh trả', (t, u) => TAM6('vien16d', t, u, { lo: 1.1, mieng: .4, nhin: [.2, .3] })],
 [7, 'Và người ta', (t, u) => haiSo(t, 1, 'Vợ trả', '80.000 đ', 1, 'Chồng nhận', '52.000 đ') + lan_(H(t, 7, 'hai mươi tám', .2), chuTo('mất 28.000 đ', 960, 760, 110, '#ffb8a6'))],
 [7, 'Dưới con số', (t, u) => danhGia(t, u, 5 * kep(u * 1.8))],
-[7, 'Bên cạnh còn', (t, u) => TAM6('vien16', t, u, { lo: .7, mieng: .1, nhin: [0, .6] }, { mau: '#8fdcf2', sl: .4, z: 1.48 })],
+[7, 'Bên cạnh còn', (t, u) => TAM6('vien16d', t, u, { lo: .7, mieng: .1, nhin: [0, .6] }, { mau: '#8fdcf2', sl: .4, z: 1.48 })],
 [7, 'Khách tên Hiên', (t, u) => hLang16(t, u, {}, { nhin: [0, .7], lo: 1 }, { ta: 0, z: 1.2, y: 640 })],
 [7, 'Tài xế lái', (t, u) => danhGia(t, u, 5, [['Tài xế lái rất êm.', 1], ['Nhưng không ở lại.', H(t, 7, 'Nhưng không ở', .3)]])],
 ];

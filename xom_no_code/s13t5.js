@@ -5,7 +5,7 @@ const KH5 = (t, u, d = {}, nd = '', o = {}) => khau16(t, u, d, nd, { dem: 1, xap
 const VK5 = (t, u, k, o = {}) => vai16(t, u, k, o);
 const TR5 = (t, u, a = {}, b = {}, c = {}) => truong9(t, u, D('thai16', 700, t, {}, { xoay: .4, nhin: [.5, .1], ...a }, 1.32, 1035) + G6(960, t, {}, { nhin: [.4, -.4], ...c }, .9, 1035) + D('cogiao16', 1220, t, {}, { xoay: -.4, nhin: [-.5, .1], ...b }, 1.24, 1035), 0);
 const BAN5 = (t, u, a = {}, b = {}, o = {}, oa = {}) => NHA5(t, u, D('thai16', 720, t, { chan: 'an', tayT: [-50, -60], tayP: [60, -60], ...oa }, { xoay: .2, nhin: [.1, .7], ...a }, 1.36, 1090) + (b ? D('hien16', 1110, t, { chan: 'an', tayT: [-60, -50], tayP: [50, -50] }, { xoay: -.3, nhin: [-.5, .1], ...b }, 1.27, 1090) : '') + banBep(p('M480,800L520,772H930L960,800z', '#23262c', L, 7)), { dem: 1, may: 0, ...o });
-const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/HAI1|TOI2|khau16|nha16|KH5|BAN5|NHA5|VC6/, 'phong'], [/QT6/, 'congso'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
+const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/QT6/, 'congso'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'vien16d']];
 const GIU = { 'Anh nhìn mãi': [0, 1, 2, 6, 10, 11] };
 const CANH = [
 [1, 'Trên tường nhà', (t, u) => NHA5(t, u, '', { z: 1.5, x: 1180, y: 330, may: 0 })],

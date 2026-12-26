@@ -7,6 +7,8 @@ const anTrua = (t, u) => xe16(t, u, { nhin: [.1, .6], mieng: .2 * Math.sin(t * 8
 const VAIKQ = (t, u, k) => vai16(t, u, k, {});
 const CUA2 = (t, u, nd, o = {}) => cua16(t, u, nd, o);
 const NOI_ = [[/phongN\('(\w+)'/, 'pho'], [/(bai16|cua16|SAU2)[\s\S]*dem: 1|COGAO/, 'dem'], [/bai16|SAU2|cua16/, 'pho'], [/dem: 0/, 'nha16'], [/HAI1|TOI2|VC6|KH5|BAN5|(khau16|nha16|NHA5)[\s\S]*dem: 1/, 'nha16d'], [/khau16|nha16|NHA5/, 'nha16'], [/show16|SHOW1/, 'congso'], [/kho16/, 'xuong'], [/sk16/, 'tiec'], [/hLang16|VIEN3|vien11/, 'congso']];
+// Gạo nằm sấp tập bơi: người nằm ngang, bụng sát nền, mặt ngẩng lên, tay sải, chân đạp luân phiên
+const boiSap = t => { const d = Math.sin(t * 7), v = '#f2c52e', s = Math.sin(t * 3.4), nd = '#efc4a0', tay = (a, x) => [[L, 50], [nd, 34]].map(([m, r]) => p(`M1085,${880 + x}Q1170,${900 - 50 * a} 1290,${936 - 70 * Math.max(0, a)}`, 'none', m, r, 'stroke-linecap="round"')).join(''), chan = a => [[L, 62], [v, 46]].map(([m, r]) => p(`M790,905Q700,${905 - 14 * a} 590,${922 - 46 * Math.max(0, a)}`, 'none', m, r, 'stroke-linecap="round"')).join('') + `<circle cx="566" cy="${922 - 50 * Math.max(0, a)}" r="25" fill="${nd}" stroke="${L}" stroke-width="8"/>`; return p('M540,968H1330', 'none', '#00000033', 28, 'stroke-linecap="round"') + tay(-s, -14) + chan(-d) + p('M770,872Q900,826 1050,838Q1120,846 1118,890Q1110,944 1040,946L800,946Q742,932 770,872z', v, L, 9) + chan(d) + g(`translate(1128,${842 + 4 * s}) rotate(${4 * s}) scale(.42)`, dauNV('gao16b', { mieng: -.8, mi: .1, nhin: [.5, 0], xoay: .3 })) + tay(s, 10); };
 const CANH = [
 [1, 'Cuối tháng anh', (t, u) => TOI2(t, u, { nhin: [.5, .3], mieng: -.8 }, { nhin: [-.5, .3] }, {}, { tayP: [110, -110], gP: 1, vat: hop(96, -170, 50, 86, '#1b2a33', 8, 6) + hop(102, -162, 38, 70, '#cfeaf2', 4) })],
 [1, 'Ba mươi mốt', (t, u) => thu16(t, u, '31.000.000 đ', { gio: '21:40' })],
@@ -67,7 +69,7 @@ const CANH = [
 [6, 'Tháng sáu chị', (t, u) => khau16(t, u, { mieng: -.5 }, g('translate(1150,830) rotate(-8)', p('M-90,-10Q0,-40 90,-10L70,50H-70z', '#ffd23f', L, 7)))],
 [6, 'Màu vàng có', (t, u) => nha16(t, u, G6(960, t, { ...BOI, tayT: [-110, -120], tayP: [110, -120], gT: -1, gP: 1 }, { mieng: -1 }, 1.05, 1035, 'gao16b'), { z: 1.14, y: 660 })],
 [6, 'Con bé mặc', (t, u) => nha16(t, u, D('hien16', 1240, t, {}, { xoay: -.3, nhin: [-.5, .5], mieng: -.6 }, 1.27, 1035) + MADI(360 + 460 * u, t, BOI, { mieng: -.9 }, .92, 1035, 'gao16b'), { may: 0 })],
-[6, 'nằm sấp xuống', (t, u) => nha16(t, u, p('M560,975H1400', 'none', '#00000033', 30, 'stroke-linecap="round"') + g(`translate(1010,950) rotate(${90 + 2 * Math.sin(t * 5)}) scale(.95)`, be_(nguoi('gao16b', { ...BOI, chanT: [-26 + 22 * Math.sin(t * 8), 206], chanP: [26 + 22 * Math.sin(t * 8), 206], tayT: [-70, -300 + 60 * Math.sin(t * 4)], tayP: [60, -300 - 60 * Math.sin(t * 4)], gT: -1, gP: 1, dau: { mieng: -.8, mi: .1 } }))), { may: 0, z: 1.2, y: 720 })],
+[6, 'nằm sấp xuống', (t, u) => nha16(t, u, boiSap(t), { may: 0, z: 1.2, y: 720 })],
 [6, 'Nó hỏi bao', (t, u) => GOB('nha16', t, u, { mieng: -.4, nhin: [.3, -.5], ...N_(t) })],
 // 6
 [7, 'Từ xóm ra', (t, u) => luoi + p('M300,720C600,420 900,820 1200,520S1560,420 1640,360', 'none', '#5d7f90', 24) + p('M300,720C600,420 900,820 1200,520S1560,420 1640,360', 'none', '#ffd36a', 10, `pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - 100 * kep(u * 1.6)}"`) + `<circle cx="300" cy="720" r="28" fill="#ffb8a6" stroke="${L}" stroke-width="8"/><circle cx="1640" cy="360" r="28" fill="#7fc4d8" stroke="${L}" stroke-width="8"/>` + chu(300, 810, 'Xóm Nợ', 60, KEM, 800, 'middle') + chu(1640, 300, 'Biển', 70, '#9fd8ea', 800, 'middle') + chuTo('120 km', 960, 330, 130, '#ffd36a')],
@@ -78,7 +80,7 @@ const CANH = [
 [7, 'thì anh không', (t, u) => TAM6('nha16d', t, u, { lo: 1, mieng: .4, nhin: [-.3, .3] })],
 [7, 'Sáng chủ nhật', (t, u) => cua16(t, u, G6(960, t, { ...BOI, tayT: [-60, -70], tayP: [60, -70], gT: 1, gP: -1, vat: BOI.vat + g('translate(0,-50) scale(.6)', phao16(0, 0)) }, { mieng: -.9 }, .95, 1000, 'gao16b'))],
 [7, 'tay ôm cái', (t, u) => GOB('nha16', t, u, { mieng: -.9, nhin: [.4, -.2] })],
-[7, 'Anh Thái ngồi', (t, u) => cua16(t, u, D('thai16', 700, t, { dai: 62, chanT: [-40, 112], chanP: [40, 112], tayP: [172, -196], gP: 1 }, { xoay: .4, nhin: [.6, 0], lo: .6 }, 1.36, 1035) + G6(1000, t, { vat: BOI.vat }, { nhin: [-.5, -.1], mieng: -.2 }, .95, 1035, 'gao16b'))],
+[7, 'Anh Thái ngồi', (t, u) => cua16(t, u, D('thai16', 700, t, { chan: 'xep', tayP: [188 + 12 * Math.sin(t * 3), -262], gP: 1 }, { xoay: .4, nhin: [.6, 0], lo: .6 }, 1.36, 1115) + G6(1000, t, { vat: BOI.vat }, { nhin: [-.5, -.1], mieng: -.2 }, .95, 1035, 'gao16b'))],
 [7, 'Tuần sau nhé', (t, u) => TA('nha16', t, u, { lo: .9, mieng: -.1, ...N_(t) }, { z: 1.46 })],
 [7, 'Con bé nhìn', (t, u) => cua16(t, u, G6(960, t, { ...BOI, tayT: [-60, -70], tayP: [60, -70], gT: 1, gP: -1, vat: BOI.vat + g('translate(0,-50) scale(.6)', phao16(0, 0)) }, { mieng: .2, nhin: [-.8, 0], lo: .3 }, .95, 1000, 'gao16b') + DIBO('thai16', 460 - 380 * u, t, {}, { xoay: -.8, nhin: [-.6, 0] }, 1.3, 1035))],
 [7, 'Rồi nó hỏi', (t, u) => cua16(t, u, D('hien16', 1130, t, {}, { xoay: -.3, nhin: [-.5, .6], lo: .9, mieng: .3 }, 1.27, 1000) + G6(840, t, { vat: BOI.vat }, { nhin: [.6, -.4], ...N_(t) }, .95, 1000, 'gao16b'))],

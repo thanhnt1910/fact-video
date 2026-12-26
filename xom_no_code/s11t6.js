@@ -83,7 +83,7 @@ const CANH = [
 [6, 'Không ai cười', (t, u) => ruaBat(t, u, D('hau14', 700, t, { tayP: [90, -120] }, { xoay: .3, nhin: [.5, 0], mieng: -.8 }, 1.28, 1035) + D('tam14k', 1120, t, {}, { xoay: -.3, nhin: [-.5, 0], mieng: -.8 }, 1.26, 1035))],
 // 6
 [7, 'Rồi tới ngày', (t, u) => cong14(t, u, '', { giay_: 1 })],
-[7, 'Một mâm sáu', (t, u) => mam6(t, u)],
+[7, 'Một mâm sáu', (t, u) => luoi + ['muoi14t', 'nga14', 'binh14t', 'hien14', 'lua', 'chithom'].map((a, i) => chanDung(a, 360 + 600 * (i % 3), 250 + 330 * Math.floor(i / 3), 140, { mieng: -.6 })).join('') + chu(960, 850, 'một mâm, sáu người', 72, '#ffd36a', 800, 'middle')],
 [7, 'Bác Mười ngồi', (t, u) => MUT('nha14', t, u, { mieng: -.8 })],
 [7, 'Rồi ông Bình', (t, u) => luoi + [['binh14t', 'Ông Bình', 560], ['hien14', 'Bà Hiền', 1360]].map(([a, s, x], i) => g(`translate(${x},640) scale(1.35)`, dauNV(a, { mieng: -.9, mi: Math.max(.2, chop(t + i)) })) + chu(x, 780, s, 70, KEM, 800, 'middle')).join('')],
 [7, 'Rồi bà Lụa', (t, u) => luoi + [['lua', 'Bà Lụa', 560, 1], ['chithom', 'Chị Thảo', 1360, H(t, 7, 'Rồi chị Thảo', .3)]].map(([a, s, x, k], i) => lan_(k, g(`translate(${x},640) scale(1.35)`, dauNV(a, { mieng: -.9, mi: Math.max(.2, chop(t + i)) })) + chu(x, 780, s, 70, KEM, 800, 'middle'))).join('')],

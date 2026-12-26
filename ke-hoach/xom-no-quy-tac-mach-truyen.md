@@ -55,3 +55,9 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 3. **Soi mắt** toàn bộ ảnh nháp (mỗi cảnh một ảnh): chữ có đọc được, có bị che, nền có đúng nơi. Cảnh hỏng khi đổi góc thì khóa bằng `const GIU = { 'Cụm mở cảnh': [góc được phép] }`.
 4. **Xuất video**, rồi chạy `kiem_canh.py` trên file đã xuất: tối sập, chen ngắn, trùng cảnh đều phải rỗng.
 5. **Chỉ giao qua `giao.sh`:** lệnh này tự chạy `kiem_canh.py` và từ chối chép file vào thư mục đăng nếu còn lỗi. Không chép tay.
+
+## Hình phải khớp việc đang kể, giọng phải đúng chữ (chủ kênh bắt lỗi ở "Việc nhẹ" tập 2, 26/12/2026)
+- **Câu có việc đang làm** (đứng dậy, đi về, đặt tiền, gọi điện...) thì giữ hình vẽ riêng cho việc ấy, chỉ được đổi cỡ và vị trí máy. Máy không được thay bằng cảnh người đứng yên. Luật nằm ở `VIEC_` và `gocHop` trong `xom_no_code/goc.js`.
+- **Câu nói về nét mặt** (cười, khóc, giật mình...) thì phải thấy mặt, không dùng góc quay lưng (`MAT_THAY`).
+- **Không vật gì che mắt nhân vật.** Đã bỏ hẳn khuôn nhìn qua khung cửa sổ, soi gương, tay trống, song sắt (`CAM_`).
+- **Trước khi xuất hình phải cho máy nghe lại giọng:** `python xom_no_code/nghe_lai.py <thư mục mô hình> <tập>`. Chỗ khác về giờ, con số, tên người thì phải sửa giọng; chỗ chỉ khác chính tả đồng âm thì bỏ qua. (Lỗi đã gặp: "Tám rưỡi tối" bị đọc thành "tám giờ tối".)

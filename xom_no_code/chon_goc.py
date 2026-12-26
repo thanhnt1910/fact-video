@@ -12,11 +12,12 @@ KH = np.array_split(np.arange(len(O)), 24)
 with ThreadPoolExecutor(4) as X: B = np.concatenate(list(X.map(lambda k: (cdist(R[k], R, 'cityblock') / R.shape[1]).astype(np.float32), KH)))
 gia = {'rong': {0: 0, 3: .6, 4: .8, 10: 2.2, 11: 2.2, 9: 2.5, 13: 1.2, 14: 1.2, 7: 1, 5: .8}, 'mat': {}, 'bang': {}, 'dt': {}, 'ban': {}}
 VV = np.array([V[i]['v'][a] for i, a in O]); LO = np.array([V[i]['loai'] for i, _ in O]); HO = np.array([V[i].get('ho') or f'#{i}' for i, _ in O])
-G0 = np.array([gia[l].get(v, .5 if v else 0) for l, v in zip(LO, VV)], float); XET = (VV != 0) | (LO != 'rong')
+G0 = np.array([gia[l].get(v, .5 if v else 0) for l, v in zip(LO, VV)], float) + np.where((LO == 'rong') & (VV >= 20), 8., 0)   # dựng lại góc khác chỉ khi thật cần: hình gốc vẽ đúng lời kể nhất
+XET = (VV != 0) | (LO != 'rong')
 def phat(i, sel, cot=slice(None)):      # phạt của mọi góc của cảnh i, khi các cảnh khác đang chọn sel (chỉ số chung)
     r = np.arange(DAU[i], DAU[i + 1]); j = np.arange(n); d = B[np.ix_(r, sel)].astype(float); ng = NG + 6. * (np.abs(j - i) == 1)
     e = np.where(d < ng, (ng - d) ** 2 * np.where(d < NG, 1, .15), 0)
-    e = e + 45. * ((HO[sel] == HO[r[0]]) & (VV[sel] < 20))[None] * (VV[r] < 20)[:, None]      # cùng nơi, cùng người: đổi góc máy chưa đủ, ưu tiên dựng lại góc khác hẳn
+    e = e + 16. * ((HO[sel] == HO[r[0]]) & (VV[sel] < 20))[None] * (VV[r] < 20)[:, None]      # cùng nơi, cùng người: đổi góc máy chưa đủ, ưu tiên dựng lại góc khác hẳn
     e = e + ((LO[sel] == LO[r[0]])[None] & (VV[sel][None] == VV[r][:, None]) & XET[r][:, None]) * (14. / np.where(np.abs(i - j) < 12, 1, 2))
     e[:, i] = 0; return G0[r] + e.sum(1)
 random.seed(3); best = None

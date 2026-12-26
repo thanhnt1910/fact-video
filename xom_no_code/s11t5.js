@@ -32,7 +32,7 @@ const CANH = [
 [3, 'Hóa ra hai', (t, u) => luoi + [['Nhà gái', [15, 40], 560], ['Nhà trai', [50, 60], 1360]].map(([a, [b, c], x], i) => { const k = kep(u * 1.5), n = Math.round(tron(b, c, k)); return chu(x, 210, a, 66, KEM, 700, 'middle') + hop(x - 90, 790 - 7 * n, 180, 7 * n, i ? '#ffb8a6' : '#ffd36a', 10, 8) + chuTo(n + ' mâm', x, 755 - 7 * n, 80, KEM); }).join('')],
 // 3
 [4, 'Ở nhà bên', (t, u) => duong14(t, u, D('tam14k', 960, t, {}, { lo: .8, mieng: .2 }, 1.28, 1035))],
-[4, 'Bà Tâm nhận', (t, u) => thiepHang(t, u, Math.ceil(9 * kep(u * 2)) || 1)],
+[4, 'Bà Tâm nhận', (t, u) => banGo('#a5733f', '#8f6334') + thiep14(620, 480, 2.5 + .1 * u, -7) + chuTo('9 cái', 1330, 520, 210, '#fff3cf') + gocToi],
 [4, 'Toàn những nhà', (t, u) => TAK('nha14', t, u, { lo: .9, mieng: .2, nhin: [0, .6] })],
 [4, 'Bà xếp chín', (t, u) => thiepHang(t, u, 9)],
 [4, 'Rồi bà ngồi', (t, u) => nha14(t, u, NGOIT('tam14k', 960, t, {}, { lo: 1.2, mieng: .4, nhin: [0, .6] }, 1.4, 1010), { son: 1, cu: 0 })],

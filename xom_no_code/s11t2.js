@@ -39,7 +39,7 @@ const CANH = [
 [4, 'để bên này', (t, u) => nhaS(t, u, D('hien14', 960, t, nghe9, { mieng: -.3, xoay: .1, ...N_(t) }, 1.36, 1035))],
 [4, 'Bà Tâm đáp', (t, u) => TAM('nha14', t, u, { mieng: -.2, lo: .3, ...N_(t) })],
 [4, 'Đặt máy xuống', (t, u) => nha14(t, u, NGOIT('tam14', 960, t, {}, { lo: 1.1, mieng: .4, nhin: [0, .6] }, 1.4, 1010), { son: 1, cu: 0 })],
-[4, 'Nhà bà không', (t, u) => hopVang(t, u, { kieng: 0, lac: 0 })],
+[4, 'Nhà bà không', (t, u) => luoi + chanDung('tam14', 560, 460, 240, { lo: 1, mieng: .4, nhin: [0, .5] }) + chuTo('0 chỉ', 1300, 500, 210, '#ffb8a6')],
 [4, 'Hôm sau bà', (t, u) => duong14(t, u, g(`translate(${620 + 560 * u},0)`, xeDap14(0, 1010, 1.25, t * 5) + g('translate(-60,694) scale(1.2)', nguoi('tam14', { nghieng: 8, tayT: [126, -52], tayP: [138, -44], gT: -1, gP: -1, chanT: [30 + 26 * Math.sin(t * 4), 170 + 22 * Math.cos(t * 4)], chanP: [50 - 26 * Math.sin(t * 4), 170 - 22 * Math.cos(t * 4)], dau: { xoay: .7, nhin: [.5, 0], lo: .7, mi: Math.max(.2, chop(t)) } }))))],
 [4, 'Cô Nga có', (t, u) => hopVang(t, u, { chuT: '5 chỉ, để dành cho Diệp', k: H(t, 4, 'để dành cho', .3) })],
 [4, 'Cô Nga lưỡng', (t, u) => NGA('nhas14', t, u, { lo: .8, mieng: .2, nhin: [.4, .4] })],
@@ -80,7 +80,7 @@ const CANH = [
 [7, 'Ở xa thì', (t, u) => haiSo(t, 1, 'Mỗi nhà', '1 người', 1, 'thay vì', 'cả nhà', '#ffb8a6', '#9be0ac')],
 [7, 'Bà quay vào', (t, u) => mam46(t, u, H(t, 7, 'Bốn mươi sáu', .3)) + chu(960, 170, '60 mâm', 90, KEM, 800, 'middle')],
 [7, 'Mười bốn mâm nằm', (t, u) => rap(t, u, gheR(560, 1000, 1.3) + gheR(1360, 1000, 1.3) + mamCo(960, 850, 1.5, { hoi: 1, t }), { mua: 1, sk: 0, n: 5 })],
-[7, 'Không ai động', (t, u) => rap(t, u, '', { mua: 1, sk: 0, n: 6, z: 1.15, y: 640 })],
+[7, 'Không ai động', (t, u) => quay(960, 540, 1.02 + .08 * u, S_('#b9c3c9', '#cfd6d8', hop(-400, 760, 2800, 700, '#8f8069', 0, 9)) + gheR(620, 960, 3.6) + gheR(1300, 960, 3.6)) + muaRoi14(t) + gocToi],
 [7, 'Loa vẫn hát', (t, u) => rap(t, u, D('tam14t', 960, t, { tayT: [-40 - 6 * Math.sin(t), -70], tayP: [40 + 6 * Math.sin(t), -70] }, { lo: 1.2, mieng: .4, nhin: [.2, .5] }, 1.3, 1035), { mua: 1, sk: 0, n: 5 })],
 // 7
 [8, 'Hai giờ chiều', (t, u) => rap(t, u, D('loc14', 1200, t, {}, { xoay: -.3, nhin: [-.5, 0], ...N_(t) }, 1.35, 1035) + CD(720, t, {}, { xoay: .3, nhin: [.5, 0], lo: .5 }, 1.3, 1035, { hoa: 0 }), { mua: 1, ban: 0, sk: 0 })],

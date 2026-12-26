@@ -75,3 +75,4 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 ## Hai phép kiểm thêm trước khi xuất (27/12/2026)
 - `node xom_no_code/dung.js xom_no_code/<tập>.js rung`: máy quay không được lắc giữa hai khung liền nhau. Độ lắc nhẹ của máy quay không được tính từ vị trí đang lia (`cx`), nếu không hình rung từng khung.
 - `node xom_no_code/dung.js xom_no_code/<tập>.js chu`: chữ và con số cần đọc không bị mép khung cắt (biển hiệu phố xá, đống giấy nhiều tờ thì bỏ qua được). `chu thu '[số cảnh]'` in các góc giữ đủ chữ. Góc 3, 5, 7 có cánh cửa, chậu cây, rèm phía trước: không dùng cho cảnh có chữ.
+- **Cảnh đã vẽ sẵn cả nơi chốn thì không đổi sang nền chung** (27/12/2026): góc 20–39 chỉ dùng cho cận mặt. Mã `goc.js` đã tự loại các góc này ở cảnh toàn (loại `rong`); muốn khác hình thì đổi khung nhìn trong chính nơi ấy (góc 0–15, 40–48).

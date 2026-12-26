@@ -3,7 +3,7 @@ const NHA5 = (t, u, nd, o = {}) => nha16(t, u, nd, { tranh: 1, ...o });
 const NGU5 = (t, u, o = {}) => NHA5(t, u, giuong16(980, 930, 1.25, t, {}, 'thai16m').replace(/<path d="M300,-60V-330"[\s\S]*$/, '</g>'), { may: 0, ...o });
 const KH5 = (t, u, d = {}, nd = '', o = {}) => khau16(t, u, d, nd, { dem: 1, xap_: 7, tranh: 1, ...o });
 const VK5 = (t, u, k, o = {}) => vai16(t, u, k, o);
-const TR5 = (t, u, a = {}, b = {}, c = {}) => truong9(t, u, D('thai16', 700, t, {}, { xoay: .4, nhin: [.5, .1], ...a }, 1.32, 1035) + G6(960, t, {}, { nhin: [.4, -.4], ...c }, .9, 1035) + D('cogiao16', 1220, t, {}, { xoay: -.4, nhin: [-.5, .1], ...b }, 1.24, 1035));
+const TR5 = (t, u, a = {}, b = {}, c = {}) => truong9(t, u, D('thai16', 700, t, {}, { xoay: .4, nhin: [.5, .1], ...a }, 1.32, 1035) + G6(960, t, {}, { nhin: [.4, -.4], ...c }, .9, 1035) + D('cogiao16', 1220, t, {}, { xoay: -.4, nhin: [-.5, .1], ...b }, 1.24, 1035), 0);
 const BAN5 = (t, u, a = {}, b = {}, o = {}, oa = {}) => NHA5(t, u, D('thai16', 720, t, { chan: 'an', tayT: [-50, -60], tayP: [60, -60], ...oa }, { xoay: .2, nhin: [.1, .7], ...a }, 1.36, 1090) + (b ? D('hien16', 1110, t, { chan: 'an', tayT: [-60, -50], tayP: [50, -50] }, { xoay: -.3, nhin: [-.5, .1], ...b }, 1.27, 1090) : '') + banBep(p('M480,800L520,772H930L960,800z', '#23262c', L, 7)), { dem: 1, may: 0, ...o });
 const CANH = [
 [1, 'Trên tường nhà', (t, u) => NHA5(t, u, '', { z: 1.5, x: 1180, y: 330, may: 0 })],
@@ -34,7 +34,7 @@ const CANH = [
 [3, 'Chị không nói', (t, u) => KH5(t, u, { lo: .8, mieng: .2 }, D('thai16m', 640, t, {}, { xoay: .4, nhin: [.5, .2], lo: 1.1, mieng: .3 }, 1.36, 1035))],
 [3, 'chị sợ anh', (t, u) => HIE6('nha16d', t, u, { lo: 1, mieng: .3, nhin: [-.3, .2] })],
 // 3
-[4, 'Ngày thứ ba', (t, u) => truong9(t, u, DIBO('thai16', 520 + 240 * u, t, {}, {}, 1.32, 1035) + MADI(780 + 240 * u, t, {}, {}, .9, 1035, 'gao16'))],
+[4, 'Ngày thứ ba', (t, u) => truong9(t, u, DIBO('thai16', 520 + 240 * u, t, {}, {}, 1.32, 1035) + MADI(780 + 240 * u, t, {}, {}, .9, 1035, 'gao16'), 0)],
 [4, 'Cô giáo nhìn', (t, u) => TR5(t, u, {}, { lo: .4, mieng: .1 })],
 [4, 'Anh là gì', (t, u) => CG16('nha16', t, u, { lo: .5, mieng: 0, ...N_(t) })],
 [4, 'Buổi chiều anh', (t, u) => cua16(t, u, BAC6(960, t, {}, { nhin: [-.4, .3], mieng: 0 }, .95, 1010, 'gao16') + D('thai16', 640, t, { dai: 62, chanT: [-40, 112], chanP: [40, 112], tayT: [40, -50], tayP: [150, -40], gP: 1 }, { xoay: .5, nhin: [.6, .7] }, 1.36, 1035))],

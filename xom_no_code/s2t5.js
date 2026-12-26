@@ -1,6 +1,6 @@
 // Vỡ hụi, tập 5: Tờ lịch. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const thaoM = (t, u, d = {}, o = {}, n = 'bep') => mat('thao', n, t, u, { lo: 1.2, mieng: .3, nhin: [-.1, .1], nham: .15, ...d }, o);
-const QN = (t, u, nd, z = 1.08, gio = GIO.ngay, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio, den: gio === GIO.dem ? 1 : 0 }));
+const QN_2 = (t, u, nd, z = 1.08, gio = GIO.ngay, x = 960, y = 600) => quay(x, y, z + .06 * u, quanNgoai(t, nd, { gio, den: gio === GIO.dem ? 1 : 0 }));
 const bongH = (x, y, r, s = '?', c = 150) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a3a44" stroke="#9fb0b8" stroke-width="9" stroke-dasharray="20 14"/>` + chu(x, y + c * .35, s, c, '#cfd9e0', 800, 'middle');
 const cot5 = (x, day, cao, rong, m, s, ten) => hop(x - rong / 2, day - cao, rong, cao, m, 10, 9) + chu(x, day - cao - 30, s, 72, KEM, 800, 'middle') + chu(x, day + 62, ten, 44, KEM, 700, 'middle');
 const docL = (t, u, nd = '', o) => bepHau(t, u, D('thao', 560, t, { tayT: [-34, -84], tayP: [34, -84], vat: g('translate(0,-100) scale(.16)', toVan(0, 0, 1, [[1, 'Nhà Tư…']], {})) }, { nhin: [.1, .7], lo: 1, mieng: .2, noi: .5 * tieng_(t) }, 1.25, 1010) + D('ca', 1450, t, { tayT: [-30, -76], tayP: [34, -80 + 5 * Math.sin(t * 7)], vat: g('translate(0,-92) scale(.9)', xapGiay) }, { xoay: -.3, nhin: [-.2, .6], lo: .3, mieng: 0 }, 1.25, 1010) + nd, o);
@@ -78,7 +78,7 @@ const CANH = [
 // 6. Ba mươi triệu
 [7, 'Chị lật tới', (t, u) => banGo('#8f6a45', '#775637') + xapLich(960, 410, 1.6, 4 + Math.floor(kep(u * 1.4) * 8), 16, 'THÁNG 11') + bannTay(1370, 830, -30, 'thao') + nhan('#fff0d2') + gocToi],
 [7, 'Ngày ấy chị', (t, u) => thaoM(t, u, { lo: .4, mieng: -.3, nhin: [.1, -.2] }, { z: 1.44 })],
-[7, 'Bà Hậu ôm', (t, u) => QN(t, u, DIBO('hau', tron(420, 980, u), t, { tayT: [-34, -80], tayP: [34, -80], vat: tuiDen(0, -110, .9) }, { lo: 0, mieng: -.6, nhin: [.3, 0] }, 1.2, 1000), 1.08, GIO.som)],
+[7, 'Bà Hậu ôm', (t, u) => QN_2(t, u, DIBO('hau', tron(420, 980, u), t, { tayT: [-34, -80], tayP: [34, -80], vat: tuiDen(0, -110, .9) }, { lo: 0, mieng: -.6, nhin: [.3, 0] }, 1.2, 1000), 1.08, GIO.som)],
 [7, 'đếm đủ ba', (t, u) => NEP(t, u, D('hau', 560, t, { chan: 'an', tayT: [-40, -40], tayP: [50, -56 + 12 * Math.sin(t * 6)] }, { xoay: .2, nhin: [.2, .5], lo: 0, mieng: -.4 }, 1.18, 1000) + banQuan(xapTien(720, 700, M500, '500.000', Math.max(2, Math.round(12 * kep(u * 1.3))), .9, 1)) + D('thao', 1230, t, {}, { xoay: -.4, nhin: [-.6, .3], lo: 0, mieng: -.8 }, 1.15, 1080) + D('dung', 1560, t + 1, {}, { xoay: -.4, nhin: [-.7, .2], lo: 0, mieng: -.5 }, 1.12, 1000) + D('lien', 1750, t + 2, {}, { xoay: -.4, nhin: [-.7, .2], lo: 0, mieng: -.5 }, 1.08, 1000), { quay: 0 })],
 [7, 'Mặt sau tờ', (t, u) => VAN(t, u, [[viet(t, 7, 'Thiếu hai mươi', 1), 'Thiếu 20 triệu,', '#a33c2c'], [viet(t, 7, 'đi vay cho', .8), 'đi vay cho đủ.', '#a33c2c'], [viet(t, 7, 'Phải trả cái', 1), 'Phải trả cái Thảo'], [viet(t, 7, 'trước mặt người', .9), 'trước mặt người ta.']])],
 [7, 'Chị đọc tới', (t, u) => thaoM(t, u, { lo: 1.6, mieng: .7, nhin: [0, .5], nham: .1 }, { z: 1.52 })],

@@ -36,7 +36,7 @@ const CANH = [
 [4, 'Anh Thái gắt', (t, u) => TAM6('nha16d', t, u, { gian: 1, lo: 0, mieng: .8 })],
 [4, 'Bán thì được', (t, u) => TAM6('nha16d', t, u, { gian: .8, lo: .2, ...N_(t) }, { z: 1.46 })],
 [4, 'Một trăm năm', (t, u) => bang9([['Để dành 10 năm', '150 triệu', 1], ['Bán bây giờ', 'mất trắng', H(t, 4, 'bán bây giờ', .2), '#ffb8a6']], 330)],
-[4, 'Em muốn mất', (t, u) => CAI4(t, u, { gian: 1, ...N_(t) }, { lo: 1, nhin: [-.3, .5] }, {}, { tayP: [130, -140], gP: 1 })],
+[4, 'Em muốn mất', (t, u) => TAM6('nha16d', t, u, { mi: .85, lo: .6, ...N_(t) })],
 [4, 'Chị bảo em', (t, u) => HIE6('nha16d', t, u, { lo: .9, ...N_(t), mieng: .1 })],
 [4, 'Anh không trả', (t, u) => nha16(t, u, D('hien16', 1080, t, {}, { xoay: -.6, nhin: [-.7, 0], lo: 1 }, 1.27, 1035) + DIBO('thai16m', 700 - 460 * u, t, {}, { xoay: -.8, gian: .5 }, 1.36, 1035), { dem: 1 })],
 [4, 'Mười một rưỡi', (t, u) => bai16(t, u, D('thai16m', 960, t, {}, { xoay: .4, nhin: [.5, 0], gian: .3 }, 1.36, 1035), { dem: 1 })],
@@ -44,7 +44,6 @@ const CANH = [
 [4, 'Mà nghỉ là', (t, u) => chu15([['NGHỈ LÀ LỖ', 1, '#ffb8a6', 200]])],
 // 4
 [5, 'Luật quy định', (t, u) => bang9([['Lái liền', 'tối đa 4 tiếng', 1, '#ffd36a']], 420)],
-[5, 'Anh Thái biết', (t, u) => dongLai(t, u, {}, { dung: 1 })],
 [5, 'Cứ gần bốn', (t, u) => luoi + p('M200,480H1720', 'none', '#49616c', 26, 'stroke-linecap="round"') + [0, 1, 2].map(i => lan_(kep(u * 5 - i), hop(200 + i * 520, 420, 400, 120, '#ffb8a6', 14, 9) + chu(400 + i * 520, 500, '4 tiếng', 62, DEN, 800, 'middle') + (i < 2 ? chu(660 + i * 520, 640, 'nghỉ 15 phút', 46, '#9be0ac', 700, 'middle') : ''))).join('')],
 [5, 'Luật tính từng', (t, u) => bai16(t, u, D('thai16m', 900, t, { tayP: [54, -262], gP: 1 }, { mi: .8, lo: .5 }, 1.36, 1035), { dem: 1 })],
 [5, 'Nhưng hai con', (t, u) => TAM6('bai16', t, u, { mi: .45 + .3 * Math.sin(t * 1.6), lo: .4 }, { z: 1.5 })],

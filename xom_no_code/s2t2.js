@@ -1,6 +1,7 @@
 // Vỡ hụi, tập 2: Mười bảy cái tên. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const bat_ = (t, u) => banGo('#a65c3c', '#8a4a30') + khoi(960, 380, t, 7, 1.3) + g(`translate(900,580) scale(${1.6 + .1 * u})`, p('M-170,-30 C-150,-190 150,-190 170,-30Z', '#fbf8ec', L, 7) + [...Array(26)].map((_, i) => p(`M${-120 + ngau(i) * 240},${-50 - ngau(i + 5) * 80} l10,-6`, 'none', '#d9d3bd', 5)).join('') + p('M-190,-34 Q0,14 190,-34 Q170,150 70,170 H-70 Q-170,150 -190,-34Z', '#eef0e6', L, 8) + p('M-168,40 Q0,90 168,40', 'none', '#4f7488', 8)) + (() => { const k = Math.abs(Math.sin(t * 2.6)); return g(`translate(${1130 + 90 * k},${330 - 60 * k}) rotate(${-18 + 14 * k})`, p('M-30,-10 L330,-120 L346,-84 L-10,40Z', '#c9d2d4', L, 7) + `<ellipse cx="-70" cy="30" rx="96" ry="56" fill="#c9d2d4" stroke="${L}" stroke-width="8"/><ellipse cx="-70" cy="8" rx="80" ry="44" fill="#fbf8ec" stroke="${L}" stroke-width="5"/>` + g('translate(400,-130) rotate(-108)', bannTay(0, 0, 0, 'thao'))); })() + nhan('#fff0d2') + gocToi;
 const lui = (ai, x, t, z, y) => LUNG(ai, x, t, z, y);
+const DEM_ = /^(mẹ viết tên|Chị bảo được|Chỉ là còn|Chị Thảo đếm|Bác cho cháu|Chị không cãi)/;   // buổi tối: cửa sổ phải là đêm
 const CANH = [
 // 1. Ai trả
 [1, 'Quán cơm đang', (t, u) => NEP(t, u, banAn(t, ['tho', 'vuong', 'lua']), { sau: thao(t, { tayT: [-70 + 26 * Math.sin(t * 4), -60] }, { nhin: [-.2, .8], lo: .1, mieng: -.4 }) })],

@@ -6,6 +6,8 @@ const tiemHau = (t, u, nd, sau = '', { day = .94, can = 0, ngay, z = 1.06, treo 
 const ba24 = (t, k, sau = '') => luoi + p('M240,790H1680', 'none', KEM, 7) + [0, 1, 2].map(i => cot(400 + i * 270, 786, 190, 300, CAT, k(i), '24 triệu', 'tháng ' + (9 + i), 52)).join('') + sau;
 const banGiay = (t, u, n, vat = '') => quay(960, 600, 1.0 + .06 * u, banGo('#6e2c22', '#5a231b') + [[520, 330, -5], [1330, 300, 4], [560, 730, 3], [1370, 720, -4]].slice(0, n).map(([x, y, r]) => manhGiay(x, y, .92, r).replace('tháng 1<', 'tháng 12<')).join('') + vat) + nhan('#cdb8b0') + sangLen(960, 500, 800, '#ffcf7e', .2) + gocToi;
 const matDuong_2 = (t, u, d, o = {}) => mat('thao', 'pho', t, u, d, o);
+const DEM_ = /^(Tiền ấy là|Chị nói để|Thế ai làm|Cô Liên đứng|Chị Thảo mở|Ba hôm nữa)/;   // buổi tối: cửa sổ phải là đêm
+const DOI_ = [[/^(Chị Thảo biết|Về rồi em|Cả đời chị)/, 'hem15']];   // nơi chốn khớp lời kể
 const CANH = [
 // 1. Hai cái áo trắng
 [1, 'Mười một giờ', (t, u) => TRUA(t, u, lienMe(t) + D('thao', 1200, t, {}, { xoay: -.4, nhin: [-.5, .1], lo: .2, mieng: -.4 }, 1.15, 1010))],

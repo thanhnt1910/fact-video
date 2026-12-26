@@ -1,5 +1,6 @@
 // Vỡ hụi, tập 1: Một lần giữ lời. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const MOI = (ai, x, y, k) => bat(k, x, y, g('scale(1)', hop(-140, -40, 280, 80, '#07121a', 16) + chu(0, 14, ai, 40, KEM, 800, 'middle')));
+const DOI_ = [[/^(Bà nhìn chị|Thảo ơi)/, 'ngo11']];   // nơi chốn khớp lời kể
 const CANH = [
 // 1. Cửa cuốn
 [1, 'Năm giờ sáng', (t, u) => quay(960, 560, 1.0 + .1 * em(u), cuaCuon(t, damDong(t)))],

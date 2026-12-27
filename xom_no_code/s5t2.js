@@ -7,7 +7,7 @@ const mayDem = (t, u, z = 1.12) => quay(960, 640, z + .06 * u, '<rect x="-400" y
 const quanTrong = (t, u, d = {}) => quanLong(t, u, '<rect x="640" y="140" width="640" height="370" rx="14" fill="#0d1418"/>' + `<path d="M860,480 Q880,330 960,320 Q1040,330 1060,480z" fill="#26343a"/><circle cx="960" cy="300" r="52" fill="#26343a"/>` + NGHE('phu', 960, t, {}, { lo: .9, mieng: .3, nhin: [0, -.5], ...d }, 1.25, 960), { ts: '1 – 2', ph: 90, z: 1.14 }) + '<rect width="1920" height="1080" fill="#0a1420" opacity=".25"/>';
 const phongKhuya = (t, u, nd, o = {}) => phongTho(t, u, ngoi('phu', 780, t, { dau: { lo: .9, mieng: .2, xoay: .3, nhin: [.5, .5], ...(o.d || {}) }, ...(o.o || {}) }, 1.22) + nd, { z: 1.16, toi: 0, ...o });
 const DOI_ = [[/^(Họ ngồi cúi|Anh ta gọi|Người ngồi ghế|Đếm hai|triệu Đếm|Anh ta bảo|Lạ một|Long không bao|Cậu ta cũng|Long vẫn|Cậu kia|Long đáp thế|Phú không có$|Long quay sang|Trên em)/, 'hem15']];
-const DEM_ = /^(Anh hỏi đủ)/;
+const DEM_ = /^(Anh hỏi đủ|Phú bảo đủ)/;
 const CANH = [
 // 1
 [1, 'Bảy giờ sáng', (t, u) => quanSang(t, u, boThu2(t), { z: 1.04 })],

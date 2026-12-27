@@ -10,6 +10,7 @@ const QN_1 = (t, u, nd, z = 1.08, gio = GIO.dem, x = 960, y = 600) => quay(x, y,
 const taiKhoan = (t, so, k = 1, them = '') => man(t, 'luc', giaoDien('22:04', 'Tài khoản', '#1f7a56', chu(0, -210, 'Tiền chung hai chị em', 34, XAM, 700, 'middle') + tien(-110, so, DEN, 56) + them), { z: 1.1 });
 const PHEP = (a, b) => luoi + a + b;
 const GIU = { 'Người ta trả': [0], 'bà cầm đèn': [0] };
+const DEM_ = /^Thúy bấm vào/;   // quán cơm buổi tối
 const CANH = [
 // 1. Nhà vệ sinh dãy trọ
 [1, 'Mười hai giờ', (t, u) => wcTro(t, u, sangLen(820, 740, 380, '#8fdcf2', .5) + thuyWc(t), { x: 960, y: 580 })],

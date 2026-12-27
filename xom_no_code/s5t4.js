@@ -8,7 +8,7 @@ const chanChan = (t, u) => quay(960, 620, 1.1 + .05 * u, '<rect x="-400" y="-400
 const matGoi = (t, u, ai, nen, d, x = 960, z = 1.44) => mat(ai, nen, t, u, d, { x, z });
 const batMi_5 = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, p('M-150,-40Q-140,90 0,96Q140,90 150,-40z', '#d9483c', L, 9) + `<ellipse cy="-40" rx="150" ry="40" fill="#f3d99a" stroke="${L}" stroke-width="8"/>` + [0, 1, 2, 3].map(i => p(`M${-110 + i * 50},-44q16,-20 32,0t32,0`, 'none', '#d9a94a', 7)).join(''));
 const DOI_ = [[/^(Hải nói to|Chủ thầu ngẩng|Bảy đứng chắn|Chủ thầu không|Hải đọc hai|Rồi Hải quay|Anh mở miệng|Chỉ có anh|Anh hỏi rất)/, 'nganhang']];
-const DEM_ = /^(Con bảo con|Con bé nói|Hải bảo anh|Bảy bảo thôi|Anh Tư bảo|Hải đáp anh)/;
+const DEM_ = /^(Con bảo con|Con bé nói|Hải đấm tay|Bảy bảo thôi|Anh Tư bảo|Hải đáp anh)/;
 const CANH = [
 // 1
 [1, 'Sáng thứ tư', (t, u) => phongCT(t, u, BA4(t) + chuNgoi(t, { nhin: [-.2, .5], lo: 0 }))],
@@ -73,7 +73,7 @@ const CANH = [
 [8, 'Trưa thứ hai', (t, u) => banGo('#5f8a74', '#557d69') + batMi_5(560, 480, 1.5) + batMi_5(tron(860, 1330, em(kep(u * 1.5 - .3))), 480, 1.5) + gocToi],
 [8, 'Hải bảo anh', (t, u) => mat('haitho', 'trotho', t, u, { lo: .4, mieng: -.4, noi: .5 * tieng_(t), nhin: [.4, .1] }, { x: 860, z: 1.44 })],
 [8, 'Phú cầm đũa', (t, u) => PH('trotho', t, u, { lo: 1.2, mieng: .4, nhin: [0, .7] }, { z: 1.46 })],
-[8, 'Người mất tiền', (t, u) => phongTho(t, u, ngoi('phu', 640, t, { dau: { lo: 1.1, mieng: .4, nhin: [.3, .6] } }, 1.22) + ngoi('haitho', 1280, t, { tayT: [-90, -90 + 16 * Math.sin(t * 3)], gT: 1, dau: { xoay: -.4, mieng: -.4, nhin: [-.6, .2] } }, 1.22) + batMi_5(860, 960, .5) + batMi_5(1090, 970, .5), { z: 1.16 })],
+[8, 'Người mất tiền', (t, u) => phongTho(t, u, ngoi('phu', 640, t, { dau: { lo: 1.1, mieng: .4, nhin: [.3, .6] } }, 1.22) + ngoi('haitho', 1280, t, { tayT: [-90, -90 + 16 * Math.sin(t * 3)], gT: 1, dau: { xoay: -.4, mieng: -.4, nhin: [-.6, .2] } }, 1.22) + batMi_5(860, 960, .5) + batMi_5(1090, 970, .5), { z: 1.16, ngay: 1 })],
 [8, 'Chiều Bảy giục', (t, u) => mat('baytho', 'congtrinh', t, u, { mu: MUTHO, lo: .4, mieng: 0, noi: .6 * tieng_(t), nhin: [.4, 0] }, { x: 860, z: 1.42 })],
 [8, 'Phú ra góc', (t, u) => congTrinh(t, u, THO('phu', 1240, t, { tayP: [52, -226], gP: -1, vat: g('translate(56,-240) rotate(-10)', hop(-17, -34, 34, 68, '#1b2a33', 6, 5)) }, { lo: .7, mieng: 0, noi: .7 * dang(t, 8, 'Dạ chú cố', 'Đầu bên kia'), nhin: [-.6, 0] }, 1.35, 1040) + THO('haitho', 420, t, {}, { xoay: .4, nhin: [.6, 0] }, .95, 940) + THO('baytho', 640, t + 1, {}, { xoay: .4, nhin: [.6, 0] }, .95, 940), { z: 1.1 })],
 [8, 'Đầu bên kia', (t, u) => man(t, 'toi', '<rect x="-230" y="-450" width="460" height="900" fill="#0a1116"/>', { z: 1.2 + .05 * u })],

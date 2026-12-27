@@ -16,12 +16,13 @@ const hang6 = (t, k = () => 1, y = 480) => SAU.map((ai, i) => lan_(k(i), chanDun
 const nhaQue = (t, u, nd, z = 1.08) => quay(960 + 30 * u, 620, z + .06 * u, que(t, nd)) + gocToi;
 const loiDo = (t, u, a, b, c) => man(t, 'do', giaoDien('20:44', 'ĐƠN ĐÔI', '#b5483c', hop(-206, -260, 412, 420, '#fff', 20, 5, '#d3392c') + ['RÚT TIỀN', 'KHÔNG', 'THÀNH CÔNG'].map((s, i) => lan_(a, chu(0, -170 + i * 58, s, 48, '#d3392c', 800, 'middle'))).join('') + lan_(b, chu(0, 40, 'Sai một thao tác.', 38, DEN, 700, 'middle')) + lan_(c, chu(0, 114, 'TẠM KHÓA', 50, '#d3392c', 800, 'middle'))), { z: 1.14 + .05 * u });
 const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
+const DOI_ = [[/^(Đầu dây là|Người thợ cười)/, 'ngo11']];   // người thợ nghe máy buổi tối
 const CANH = [
 // 1. Câu nói dối
 [1, 'Mẹ em đang', (t, u) => man(t, 'toi', nhanTin('22:48', 'Chị em chuyền may', '#3f5f7a', [['a', -250, ['Mẹ em đang', 'nằm viện.'], 1, null, null, 42], ['a', -90, ['Chị cho em mượn', 'ít tiền, cuối', 'tháng em gửi lại.'], H(t, 1, 'Chị cho em'), null, null, 38]]), { z: 1.1 + .05 * u, nen: '#1a242e' })],
 [1, 'Thúy gõ xong', (t, u) => T1(t, u, { lo: 1.2, mieng: .2, nhin: [0, .5] }, { z: 1.42 })],
 [1, 'rồi gửi cho', (t, u) => luoi + chanDung('thuy', 960, 250, 120, { lo: 1.2, mieng: .3 }, 'Thúy') + SAU.map((_, i) => lan_(noi(u, .05 + i * .08, .2 + i * .08), p(`M960,420 L${235 + i * 290},560`, 'none', '#5d7f90', 7))).join('') + hang6(t, i => noi(u, .05 + i * .08, .2 + i * .08), 670)],
-[1, 'Giờ ấy mẹ', (t, u) => nhaQue(t, u, luongRau(900, 940) + D('met', 780, t, { tayP: [96, -70], gP: 1 }, { xoay: .4, nhin: [.6, .5], lo: 0, mieng: -.6 }, 1.06, 960) + binhTuoi(866, 726, t))],
+[1, 'Mẹ cô đang', (t, u) => nhaQue(t, u, luongRau(900, 940) + D('met', 780, t, { tayP: [96, -70], gP: 1 }, { xoay: .4, nhin: [.6, .5], lo: 0, mieng: -.6 }, 1.06, 960) + binhTuoi(866, 726, t))],
 [1, 'Cái cớ người', (t, u) => T1(t, u, { lo: 1, mieng: .1, nhin: [.3, .3] }, { z: 1.5 })],
 [1, 'Cô học được', (t, u) => luoi + ['aphong', 'chanh', 'vy', 'ngan'].map((ai, i) => chanDung(ai, 420 + i * 360, 330, 140, { lo: i === 3 ? 0 : 1.2, mieng: i === 3 ? -.8 : .5 }, TENN[ai])).join('') + p('M960,520V600', 'none', '#ffb8a6', 10) + chanDung('thuy', 960, 710, 100, { lo: 1.2, mieng: .2 })],
 // 1b

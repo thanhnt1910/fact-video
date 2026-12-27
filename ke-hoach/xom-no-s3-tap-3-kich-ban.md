@@ -25,7 +25,7 @@ Trạng thái: chủ kênh duyệt ngày 24/12/2026. Nhân vật hư cấu, ghi 
 >
 > Thúy gõ xong, đọc lại một lượt, rồi gửi cho sáu người ở xưởng may.
 >
-> Giờ ấy, mẹ cô đang ở quê, tưới luống rau sau nhà. Cái cớ người nhà bị ốm, Thúy không tự nghĩ ra. Cô học được từ chính những người đang lừa mình.
+> Mẹ cô đang ở quê, tưới luống rau sau nhà. Cái cớ người nhà bị ốm, Thúy không tự nghĩ ra. Cô học được từ chính những người đang lừa mình.
 
 ### 1b. Giới thiệu
 > Đây là Xóm Nợ, nơi mỗi căn nhà giữ một món nợ, và mỗi món nợ có một câu chuyện.

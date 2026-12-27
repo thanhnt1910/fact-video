@@ -5,7 +5,7 @@ const quayTruoc = hop(540, 660, 840, 190, '#58a588', 4, 10) + hop(520, 636, 880,
 const quayTrong = hop(1120, 640, 900, 44, '#fff0cf', 8, 9) + hop(1150, 684, 860, 360, '#58a588', 4, 10);
 const meo = (x, y, t, k = 1) => g(`translate(${x},${y}) scale(${k})`, p(`M60,-20Q130,-40 ${120 + 16 * Math.sin(t * 2)},-110`, 'none', L, 26) + p(`M60,-20Q130,-40 ${120 + 16 * Math.sin(t * 2)},-110`, 'none', '#d9953f', 14) + p('M-60,0Q-74,-100 0,-104Q74,-100 66,0z', '#d9953f', L, 8) + p('M-62,-110L-66,-176L-34,-150H14L46,-176L42,-110Q-10,-70 -62,-110z', '#d9953f', L, 8) + `<circle cx="-32" cy="-126" r="6" fill="${L}"/><circle cx="12" cy="-126" r="6" fill="${L}"/>` + p('M-14,-112l4,5l4,-5', 'none', L, 5));
 const demC = (t, u, L_, m = '#ffd36a') => luoi + L_.map(([s, c, k], i) => lan_(k, cocTS(420 + i * 540, 560, 1.5, [1, .55, .2][i]) + chuTo(s, 420 + i * 540, 720, 130, m))).join('');
-const DEM_ = /^(chắc anh nghĩ)/
+const DEM_ = /^(chắc anh nghĩ|Mẹ cười suốt)/
 const CANH = [
 // 1
 [1, 'Mồng tám tháng', (t, u) => giuong9(t, u, { d: { lo: .8 } })],

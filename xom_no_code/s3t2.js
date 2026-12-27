@@ -15,6 +15,7 @@ const tho = (t, u, o = {}) => mat('tho', 'que', t, u, { lo: .3, mieng: 0, nhin: 
 const vayQuanh = (t, k) => ['aphong', 'chanh', 'vy'].map((ai, i) => lan_(k(i), chanDung(ai, [400, 960, 1520][i], 430, 170, { lo: 1.4, mieng: .7, noi: .4 * tieng_(t + i), mi: Math.max(.25, chop(t + i)), nhin: [0, .3] }, ['Phong', 'Hạnh', 'Vy'][i]))).join('');
 const NOI_ = [[/haiChi/, 'phong'], [/quanCom|NEP\(|nhaAn/, 'quan'], [/toiPhong|thomNgu/, 'phongtoi'], [/nhaQue|que\(/, 'que'], [/congXuong/, 'pho'], [/vanPhong/, 'congso']];
 const SANG_ = /^(Sáng hôm sau|Thúy đáp nghỉ)/;
+const DOI_ = [[/^(Sao lại vừa|Thơm gọi vọng|Sao người ta)/, 'ngo11'], [/^Vy nhắn/, 'nhame']];   // ngoài trời buổi tối; Vy nhắn lúc trưa
 const CANH = [
 // 1. Ba người khóc
 [1, 'Trong nhóm chat', (t, u) => bonNguoi(t, i => noi(u, i * .12, i * .12 + .2), () => 0, 'NHÓM ĐƠN ĐÔI')],

@@ -1,0 +1,67 @@
+name: Xuất video Xóm Nợ song song
+# Chỉ chạy khi chủ kênh cho phép: ghi danh sách tập vào ke-hoach/xuat-xom-no/xuat.json rồi đẩy (commit không có [skip ci]).
+# Chỉ xuất và kiểm; video để ở artifact, không tự chép vào thư mục đăng, không đăng lên page.
+on:
+  push:
+    branches: [claude/sleepy-hamilton-44obo2]
+    paths: ['ke-hoach/xuat-xom-no/xuat.json']
+permissions:
+  contents: read
+jobs:
+  ds:
+    runs-on: ubuntu-latest
+    outputs:
+      tap: ${{ steps.d.outputs.tap }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ke-hoach/xuat-xom-no }
+      - id: d
+        run: python3 -c "import json,re;t=json.load(open('ke-hoach/xuat-xom-no/xuat.json'))['tap'];assert t and all(re.fullmatch(r's\d+t\d+',x) for x in t);print('tap='+json.dumps(t))" >> "$GITHUB_OUTPUT"
+  xuat:
+    needs: ds
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        tap: ${{ fromJSON(needs.ds.outputs.tap) }}
+    env:
+      T: ${{ matrix.tap }}
+      XN_TAM: ${{ github.workspace }}/output/_tap
+      PY: python3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /xom_no_code/
+            /assets/fonts/
+            /assets/bia/FM93/
+            /assets/xom_no/${{ matrix.tap }}/*.mp3
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Cài đặt
+        timeout-minutes: 12
+        run: |
+          command -v ffmpeg || timeout 200 sudo apt-get install -y -q ffmpeg || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
+          for i in 1 2 3; do timeout 150 pip install -q numpy scipy && break; sleep 5; done
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          for i in 1 2 3; do timeout 150 npm i --silent playwright@1.63.0 && break; sleep 5; done
+          npx playwright install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Xuất và kiểm
+        run: |
+          nproc; ffmpeg -version | head -1; date
+          bash xom_no_code/tap.sh _ra "$T"; date
+          cat "$XN_TAM/$T/kiem.log"; grep -q "HẾT KIỂM" "$XN_TAM/$T/kiem.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.tap }}
+          path: |
+            output/_tap/${{ matrix.tap }}/${{ matrix.tap }}.mp4
+            output/_tap/${{ matrix.tap }}/kiem.log
+          compression-level: 0
+          retention-days: 5

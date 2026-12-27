@@ -82,7 +82,7 @@ const CANH = [
 [8, 'Hải nghe thấy', (t, u) => bepS5(t, u, [0, 1, 2].map(i => `<circle cx="${290 + i * 44}" cy="${f1(500 - ((t * 60 + i * 50) % 160))}" r="${26 + i * 6}" fill="#fff" opacity="${.22 * (1 - H(t, 8, 'tắt bếp', .6))}"/>`).join('') + D('hanh', 760, t, { tayT: [-120, -90], gT: 1 }, { xoay: -.3, lo: 1.1, mieng: .3, nhin: [-.4, .3] }, 1.2, 1010), 1.16)],
 [8, 'Hạnh không khóc', (t, u) => HA(t, u, { lo: .6, mieng: .2, nham: 0, noi: .5 * tieng_(t), nhin: [0, 0] }, { x: 1000, z: 1.52 })],
 [8, 'Anh ấy có', (t, u) => luoi + [['làm thêm buổi tối?', 1], ['nợ tiền các chú?', noi(u, .1, .2)], ['bao nhiêu?', H(t, 8, 'Bao nhiêu hả', .3)]].map(([s, k], i) => lan_(k, chu(960, 260 + i * 200, s, 104, i === 2 ? '#ffb8a6' : KEM, 800, 'middle'))).join('')],
-[8, 'Hải nhìn sang', (t, u) => phongTho(t, u, ngoi('haitho', 640, t, { tayP: [120, -120], gP: -1, vat: g('translate(132,-130) rotate(8)', hop(-20, -40, 40, 80, '#1b2a33', 6, 5)), dau: { xoay: .4, lo: 1, mieng: .3, nhin: [.6, 0] } }, 1.25) + ngoi('tu', 1220, t, { tayT: [-110, -110], gT: 1, dau: { xoay: -.4, lo: .6, mieng: .2, nhin: [-.6, .2] } }, 1.25), { z: 1.14 })],
+[8, 'Hải nhìn sang', (t, u) => phongTho(t, u, ngoi('haitho', 640, t, { tayP: [120, -120], gP: -1, vat: g('translate(132,-130) rotate(8)', hop(-20, -40, 40, 80, '#1b2a33', 6, 5)), dau: { xoay: .4, lo: 1, mieng: .3, nhin: [.6, 0] } }, 1.25) + ngoi('tu', 1220, t, { tayT: [-110, -110], gT: 1, dau: { xoay: -.4, lo: .6, mieng: .2, nhin: [-.6, .2] } }, 1.25), { z: 1.14, ngay: 1 })],
 [8, 'Anh Tư cầm', (t, u) => TU('trotho', t, u, { lo: .8, mieng: .1, noi: .5 * tieng_(t), nhin: [.1, .3] }, { z: 1.46 })],
 [8, 'Từ cốc nước', (t, u) => banGo('#8f6a45', '#775637') + mia(960, 760, 2.2, 1, 1) + gocToi],
 // 8

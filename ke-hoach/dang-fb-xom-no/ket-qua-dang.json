@@ -104,21 +104,27 @@
    "scheduled_publish_time": "2026-12-30T11:00:00+0000",
    "length": 444.833,
    "status": {
-    "video_status": "processing",
-    "processing_progress": 0,
+    "video_status": "ready",
     "uploading_phase": {
      "status": "complete"
     },
     "processing_phase": {
-     "status": "in_progress"
+     "status": "complete"
     },
     "publishing_phase": {
-     "status": "not_started"
+     "status": "complete",
+     "publish_status": "scheduled",
+     "publish_time": "2026-12-30T11:00:00+0000"
     }
    }
   }
  },
  "dang_hen": [
+  {
+   "id": "1446876605168526_122125858641530019",
+   "mo_dau": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – ",
+   "gio": "2026-12-30T18:00:00+07:00"
+  },
   {
    "id": "1446876605168526_122125858461530019",
    "mo_dau": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1\n#Xom",

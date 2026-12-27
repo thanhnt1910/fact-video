@@ -65,7 +65,7 @@ const CANH = [
 [5, 'Anh tự bảo', (t, u) => PH('quannuoc', t, u, { lo: .1, mieng: -.4, nhin: [.3, -.2], noi: .3 * tieng_(t) }, { x: 1080, z: 1.38 })],
 [5, 'Trận ấy anh', (t, u) => tvTo(t, u, { ts: '1 – 0', ph: 52 })],
 [5, 'Mọi khi bóng', (t, u) => quanLong(t, u, bonXem(t, { mieng: -.2 }), { ts: '1 – 0', ph: 63, z: 1.06 })],
-[5, 'Hôm nay cốc', (t, u) => '<rect width="1920" height="1080" fill="#2f4a45"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + mia(640, 820, 2.8, 1.04, 0) + g('translate(640,840)', '<ellipse rx="230" ry="26" fill="#b9c8b0" opacity=".5"/>') + chanDung('phu', 1330, 420, 230, { lo: 1.1, mieng: .3, nhin: [-.5, -.2] }) + gocToi],
+[5, 'Hôm nay cốc', (t, u) => quay(960, 540, 1 + .16 * u, '<rect x="-200" y="-200" width="2320" height="1480" fill="#2f4a45"/>' + p('M-200,760H2120V1300H-200z', '#8a6440', L, 8) + mia(640, 820, 2.8, 1.04, 0) + g('translate(640,840)', '<ellipse rx="230" ry="26" fill="#b9c8b0" opacity=".5"/>') + chanDung('phu', 1330, 420, 230, { lo: 1.1, mieng: .3, nhin: [-.5, -.2] })) + gocToi],
 [5, 'Tới phút cuối', (t, u) => tvTo(t, u, { ts: '1 – 0', ph: 90 })],
 [5, 'Còi vang lên', (t, u) => quanLong(t, u, g('translate(560,960) rotate(74)', gheNhua(0, 0)) + D('phu', 960, t, { tayT: [-140, -300 + 8 * Math.sin(t * 6)], tayP: [140, -300 + 8 * Math.sin(t * 6)], gT: -1, gP: 1 }, { mieng: -1, lo: -.4 }, 1.35, 1060), { ts: '1 – 0', ph: 90, z: 1.18 })],
 [5, 'Long đưa lại', (t, u) => quanLong(t, u, D('long', 720, t, { tayP: [120, -130], gP: -1, vat: g('translate(140,-140) scale(.36)', xanh200(0, 0, -8) + xanh200(14, 24, 4)) }, { xoay: .4, nhin: [.6, .1], mieng: -.7 }, 1.25, 1030) + D('phu', 1200, t, { tayT: [-100, -120], gT: 1 }, { xoay: -.4, nhin: [-.5, .3], mieng: -.8 }, 1.25, 1030), { ts: '1 – 0', ph: 90, z: 1.16 })],

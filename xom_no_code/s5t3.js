@@ -115,7 +115,7 @@ const CANH = [
 [10, 'Anh chỉ còn', (t, u) => banThang(t, .4 + .6 * u) + '<rect width="1920" height="1080" fill="#ffdf9a" opacity=".16"/>'],
 [10, 'Người ta tưởng', (t, u) => PH('trotho', t, u, { lo: .1, mieng: -.3, nhin: [.3, -.1] }, { x: 860, z: 1.44 })],
 [10, 'Anh nghĩ vậy', (t, u) => luoi + [['mượn', 0, '#ffd36a'], ['thắng', .18, '#8fd6a8'], ['trả đủ', .36, '#8fd6a8']].map(([s, a, m], i) => lan_(i ? noi(u, a, a + .1) : 1, hop(300 + i * 460, 360, 400, 180, '#143240', 26, 8) + chu(500 + i * 460, 476, s, 82, m, 800, 'middle'))).join('')],
-[10, 'Trang sổ mới', (t, u) => soLong(t, u, 'Phú', [['được chơi tới', '40 triệu', 1, '#a33c2c']], { but: [1080, 780], z: 1.1 })],
+[10, 'Trang sổ mới', (t, u) => quay(960, 440, 1.3 + .12 * u, soLong(t, u, 'Phú', [['được chơi tới', '40 triệu', 1, '#a33c2c']], { but: [1080, 780], z: 1.1 }))],
 [10, 'Và cuối tháng', (t, u) => chieu(t, u, phongBiT(960, 480, 2.3 + .2 * u, 3) + '<rect x="-200" y="-200" width="2400" height="1600" fill="#0d1a2e" opacity=".3"/>')],
 ];
 function baThoCho(t) { return THO('tu', 560, t, {}, { lo: .2 }) + THO('baytho', 960, t + 1, {}, { mieng: -.2 }) + THO('haitho', 1360, t + 2, {}, { mieng: -.1 }); }

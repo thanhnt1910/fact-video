@@ -55,7 +55,7 @@ const CANH = [
 [5, 'Thế bà ấy', (t, u) => mat('thom', 'quan', t, u, { lo: 1.1, mieng: .3, nhin: [.1, 0], noi: .8 * dang(t, 5, 'Thế bà ấy', 'Chị đứng yên'), nham: .1 }, { z: 1.48 })],
 [5, 'Chị đứng yên', (t, u) => thaoM(t, u, { lo: 1.4, mieng: .5, nhin: [0, .4] }, { z: 1.46 })],
 [5, 'Mười hai lần', (t, u) => K1_12(t) + lan_(H(t, 5, 'chưa xin bà'), chu(960, 800, '0 chữ ký', 96, DO, 800, 'middle'))],
-[5, 'Có người ở', (t, u) => quanGiay(t, u, XOM, i => ({ nhin: [i === 0 ? .6 : -.5, 0], xoay: i === 0 ? .3 : -.4, noi: i === 0 ? tieng_(t) * .8 : 0 }))],
+[5, 'Có người ở', (t, u) => quay(420, 560, 2.1 + .1 * u, quanGiay(t, u, XOM, i => ({ nhin: [i === 0 ? .6 : -.5, 0], xoay: i === 0 ? .3 : -.4, noi: i === 0 ? tieng_(t) * .8 : 0 })))],
 [5, 'Lỡ bà Hậu', (t, u) => luoi + g(`scale(${1 + .03 * u})`, chuTo('Lỡ bà Hậu không trả,', 960, 380, 100) + lan_(H(t, 5, 'thì ai trả'), chuTo('thì ai trả?', 960, 560, 160, '#ffd36a')))],
 [5, 'Không ai nói', (t, u) => baMat(t, u, ['lua', 'vuong', 'thuy'], { lo: .8, mieng: .1 })],
 [5, 'Nhưng ai cũng', (t, u) => thaoM(t, u, { lo: 1.3, mieng: .5, nhin: [.3, .3] }, { x: 600 }) + kyUc(H(t, 5, 'hôm ấy chị', .5), 1390, 440, chanDung('thao', 0, -60, 150, { lo: 0, mieng: -1, nhin: [-.2, 0], mi: .15 }) + g('', chuTo('THÌ CHÁU TRẢ', 0, 190, 60, '#ffd36a'), 'opacity=".8"'), 300)],
@@ -93,7 +93,7 @@ const CANH = [
 [8, 'Cô Liên đỏ', (t, u) => mat('lien', 'quan', t, u, { lo: 1.4, mieng: .4, nhin: [-.2, .2], noi: .8 * dang(t, 8, 'Tiền ấy là', 'Chị Thảo biết'), nham: .15 }, { z: 1.46 })],
 [8, 'Chị Thảo biết', (t, u) => thaoM(t, u, { lo: 1.2, mieng: .1 }, { x: 600 }) + bat(H(t, 8, 'năm triệu ấy'), 1390, 460, bocBao(0, 20, 1.15) + chuTo('tiền gạo của chị', 0, -170, 76))],
 [8, 'Nói ra bây', (t, u) => thaoM(t, u, { lo: 1.4, mieng: .5, nhin: [0, .3] }, { z: 1.5 })],
-[8, 'Chị nhìn xuống', (t, u) => quay(960, 540, 1.1 + .12 * u, bienGiay()) + nhan('#8f9cc0', .6) + gocToi],
+[8, 'Chị nhìn xuống', (t, u) => quay(1180 - 120 * u, 620, 2.5 + .15 * u, bienGiay()) + nhan('#8f9cc0', .6) + gocToi],
 [8, 'Na đứng nép', (t, u) => NEP(t, u, D('na', 730, t, { tayT: [-60, -60] }, { xoay: -.2, nhin: [-.3, -.4], lo: 1.1, mieng: .3 }, 1.12, 1000) + D('thao', 570, t, {}, { nhin: [-.1, .8], lo: 1.3, mieng: .5 }, 1.25, 1010), { quay: 0, z: 1.12 })],
 [8, 'Con bé vẫn', (t, u) => mat('na', 'quan', t, u, { lo: 1.2, mieng: .3, nhin: [.3 * Math.sin(t), -.2], nham: .08 }, { z: 1.48 })],
 // 8. Mảnh giấy nhăn

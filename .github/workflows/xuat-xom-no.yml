@@ -83,11 +83,12 @@ jobs:
       - name: Cất vào nhánh làm việc
         run: |
           export GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com
-          V=$(git hash-object -w "$XN_TAM/$T/$T.mp4"); K=$(git hash-object -w "$XN_TAM/$T/kiem.log"); D=assets/xom_no/$T/cho_duyet
+          ffmpeg -v error -y -i "$XN_TAM/$T/$T.mp4" -vf "fps=1/8.7,scale=420:-1,tile=7x7" -frames:v 1 "$XN_TAM/$T/khung.jpg"
+          V=$(git hash-object -w "$XN_TAM/$T/$T.mp4"); K=$(git hash-object -w "$XN_TAM/$T/kiem.log"); H=$(git hash-object -w "$XN_TAM/$T/khung.jpg"); D=assets/xom_no/$T/cho_duyet
           export GIT_INDEX_FILE="$RUNNER_TEMP/idx"
-          for i in $(seq 1 25); do   # nhiều tập cất cùng lúc: chen nhau thì lấy đầu nhánh mới rồi cất lại, chỉ thêm 2 file của tập này
+          for i in $(seq 1 25); do   # nhiều tập cất cùng lúc: chen nhau thì lấy đầu nhánh mới rồi cất lại, chỉ thêm 3 file của tập này
             git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; rm -f "$GIT_INDEX_FILE"; git read-tree FETCH_HEAD
-            git update-index --add --cacheinfo "100644,$V,$D/$T.mp4" --cacheinfo "100644,$K,$D/kiem.log"
+            git update-index --add --cacheinfo "100644,$V,$D/$T.mp4" --cacheinfo "100644,$K,$D/kiem.log" --cacheinfo "100644,$H,$D/khung.jpg"
             C=$(git commit-tree "$(git write-tree --missing-ok)" -p "$(git rev-parse FETCH_HEAD)" -m "Xuất xong $T, chờ duyệt [skip ci]")
             git push -q origin "$C:refs/heads/$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM % 12 + 3))
           done; exit 1

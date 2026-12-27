@@ -5,6 +5,7 @@ const tinTrang = (t, u, k1 = 1, k2 = 1, z = 1.16) => tin9(t, u, [['b', -270, ['A
 const quet = (t, x, o = {}, d = {}) => D('linh', x, t, { tayT: [-10, -130 + 6 * Math.sin(t * 3)], tayP: [56, -84 + 6 * Math.sin(t * 3)], gT: 1, gP: -1, vat: g(`rotate(${6 * Math.sin(t * 3)})`, p('M-34,-196L130,196', 'none', L, 16) + p('M-34,-196L130,196', 'none', '#c79a5b', 8) + p('M104,176L176,214L150,262L82,232z', '#e2b04a', L, 7)), ...o }, { nhin: [.2, .7], ...d }, 1.25, 1040);
 const thoCat = (t, x, dd = {}) => ghe10(x + 190, 1010, 1) + D('khach', x + 190, t, { chan: 'an', tayT: [-40, -30], tayP: [40, -30] }, { nhin: [0, .1] }, 1.05, 985) + D('thocat', x, t, { tayP: [120, -214 + 5 * Math.sin(t * 7)], gP: -1, vat: keoBep(134, -226 + 5 * Math.sin(t * 7), 70, .6) }, { xoay: .4, nhin: [.6, .1], mieng: -.2, ...dd }, 1.3, 1060);
 const DK = (t, u, ten, o = {}) => toGop(t, u, 'ĐĂNG KÝ LỚP CẮT TÓC', [['Học phí', '18.000.000 đ', 1], ['Mỗi tháng', '1.500.000 đ', 1, '#b5402f'], ['Khai giảng', 'giữa tháng 10', 1], ['Học viên', ten, 1, '#1f4f9a']], { ng: 'Người đóng', ...o });
+const DEM_ = /^(Bà bảo tiền)/;
 const CANH = [
 // 1
 [1, 'Cuối tháng tám', (t, u) => phongTam(t, u)],

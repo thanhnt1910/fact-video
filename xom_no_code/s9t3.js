@@ -5,6 +5,7 @@ const cui = { lo: 1.1, mieng: .3, nhin: [0, .8] };
 const sauXe = (t, u, tui = 1, nd = '') => que9(t, u, xeMay9(760, 1010, 1.4) + chuoi(560, 770, .95) + (tui ? tuiV9(660, 800, .5) : '') + nd);
 const damLan = (t, u, k1, k2) => trungDoi(t, u, k1, { up: k2 });
 const NOI_ = [[/\/\*nha\*\//, 'nha11']];
+const DOI_ = [[/^(Để phần thằng|Hải hỏi dạo|Bà cười Bác|Con ở gần|Hải nhai miếng|Anh nói đông)/, 'nhame']];   // đang ngồi ăn cơm trong nhà
 const CANH = [
 // 1
 [1, 'Buổi họp lớp', (t, u) => hopLop(t, u, { dau_: (i, X) => t < T_(1, 'ơ sao năm') ? { lo: 0, mieng: -.8 } : { lo: .5, mieng: .1, ...(i === 2 ? { noi: .5 * tieng_(t) } : {}) } })],

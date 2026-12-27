@@ -17,7 +17,7 @@ const CANH = [
 [1, 'Nghĩa đang ngồi', (t, u) => gheN(t, u, nghe9, { xoay: -.1, nhin: [-.3, .1], lo: .6, mieng: .3 }, { z: 1.12 })],
 [1, 'Anh tưởng người', (t, u) => NHt('cvien', t, u, { lo: .8, mieng: .3, nhin: [.3, 0] }, { x: 960, z: 1.48 })],
 [1, 'Dạ không nhầm', (t, u) => TI_5(t, u, {}, { z: 1.5 })],
-[1, 'Bên em xin', (t, u) => theCan(t, u, { ...M2, nen: ['#5a7a8a', '#4c6a79'], z: .8, r: 5, them: lan_(H(t, 1, 'hạn mức ba', .3), chuTo('hạn mức 30 triệu', 960, 870, 100)) })],
+[1, 'Bên em xin', (t, u) => theCan(t, u, { ...M2, nen: ['#5a7a8a', '#4c6a79'], z: .66, r: 5, them: lan_(H(t, 1, 'hạn mức ba', .3), chuTo('hạn mức 30 triệu', 960, 840, 88)) })],
 [1, 'Tấm thẻ cũ', (t, u) => haiSo(t, 1, 'Thẻ cũ', 'sắp hết chỗ', H(t, 1, 'Mồng năm thì', .3), 'Mồng năm', 'sắp tới', '#ffb8a6', '#ffd36a')],
 [1, 'Nghĩa nói ừ', (t, u) => NHt('cvien', t, u, { lo: 1.1, mieng: .2, noi: .45 * tieng_(t), nhin: [-.2, .5] }, { x: 960, z: 1.56 })],
 // 1b

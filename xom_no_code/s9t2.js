@@ -1,6 +1,7 @@
 // Một chữ cho, tập 2: Mấy hôm nữa. [mục, cụm chữ mở cảnh, vẽ(t,u)]
 const nhD = { gio: '20:30', nen: 'toi' };
 const giongT = (a, b, k, y) => lan_(k, hop(220, y - 88, 620, 126, '#fff', 40, 8) + chu(260, y - 6, a, 54, DEN, 800) + chuTo('= ' + b, 1290, y, 74, '#ffd36a'));
+const DOI_ = [[/^Nhưng rồi anh/, 'cvien']];   // vệ cỏ ven đường
 const CANH = [
 // 1
 [1, 'Trong ảnh Toàn', (t, u) => anhKT(t, u, { z: 1.02 })],

@@ -79,3 +79,9 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 - **Câu nói nằm, ngủ, lau bàn:** dùng sẵn `nguN` (nằm trên chiếu trong đêm) và `lauBanN` (lau bàn) trong `goc.js`, không dùng cận mặt đứng (27/12/2026).
 - **Đồ vật đứng im:** cảnh chỉ có đồ vật mà hình vẽ ra y hệt nhau một lúc thì `canh3.js` tự cho máy quay tiến chậm (27/12/2026). Một cảnh nhiều bước (đăng ký vay, thanh nợ đầy/vơi) thì mỗi bước một khung hoặc một vị trí riêng, không đổi màu qua lại.
 - **Dò cảnh hao hao nhau bằng `doi_gan.py`** (27/12/2026): `kiem_canh.py` bỏ sót hai cảnh giống nhau mà khung chỉ dịch hay phóng nhẹ. `tap.sh anh` và `tap.sh goc` tự chạy `doi_gan.py` sau `doi_trung.py`, phải báo "CÒN 0". Máy đổi góc xong phải soi mắt từng góc mới: vật lời kể nhắc (tờ giấy, con số, người nằm) còn đủ trong khung thì mới giữ, không thì chọn góc khác rồi chạy lại `do_truoc.py`. Hai bảng số hoặc tờ lịch cùng khung nhưng khác chữ số thì chấp nhận.
+
+## Soi từng cảnh ở cỡ lớn và nghe lại giọng (chủ kênh yêu cầu 27/12/2026)
+- Máy kiểm sạch chưa phải là xong. Trước khi xuất, chạy `soi_lon.py <tập>`: mỗi cảnh một khung, dưới khung ghi trọn lời kể của cảnh, rồi đọc lời và nhìn hình TỪNG cảnh.
+- Mỗi cảnh hỏi: đúng buổi (cửa sổ ngày hay đêm; sai thì khai `SANG_`/`DEM_` trong file tập), đúng nơi (trong hay ngoài quán), đúng việc (lời "dắt xe" thì phải thấy xe), đồ vật lời nhắc phải nằm trong khung, tay không lơ lửng, người không cụt chân.
+- Cảnh đối thoại trong nhà không dùng góc toàn thân nhỏ xíu giữa phòng trống (góc 22, 32), trừ khi lời kể nói nhân vật đang đứng hoặc đi.
+- Giọng: chạy `nghe_ky.py <mô hình> <tập>`. Chữ còn nghi thì cắt riêng đoạn đó nghe lại; chỉ đọc lại khi cắt riêng vẫn không ra chữ.

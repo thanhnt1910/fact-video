@@ -1,22 +1,25 @@
 name: Xuất video Xóm Nợ song song
 # Chỉ chạy khi chủ kênh cho phép: ghi danh sách tập vào ke-hoach/xuat-xom-no/xuat.json rồi đẩy (commit không có [skip ci]).
-# Chỉ xuất và kiểm; video để ở artifact, không tự chép vào thư mục đăng, không đăng lên page.
+# Chỉ xuất và kiểm; video cất ở assets/xom_no/<tập>/cho_duyet/ trên nhánh làm việc, không tự chép vào thư mục đăng, không đăng lên page.
+# Có "lay_tu_run": <mã lượt chạy> thì không xuất lại, chỉ lấy video của lượt đó cất vào nhánh.
 on:
   push:
     branches: [claude/sleepy-hamilton-44obo2]
     paths: ['ke-hoach/xuat-xom-no/xuat.json']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   ds:
     runs-on: ubuntu-latest
     outputs:
       tap: ${{ steps.d.outputs.tap }}
+      run: ${{ steps.d.outputs.run }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: ke-hoach/xuat-xom-no }
       - id: d
-        run: python3 -c "import json,re;t=json.load(open('ke-hoach/xuat-xom-no/xuat.json'))['tap'];assert t and all(re.fullmatch(r's\d+t\d+',x) for x in t);print('tap='+json.dumps(t))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json,re;d=json.load(open('ke-hoach/xuat-xom-no/xuat.json'));t=d['tap'];assert t and all(re.fullmatch(r's\d+t\d+',x) for x in t);print('tap='+json.dumps(t));print('run='+str(int(d.get('lay_tu_run',0)) or ''))" >> "$GITHUB_OUTPUT"
   xuat:
     needs: ds
     runs-on: ubuntu-latest
@@ -40,10 +43,13 @@ jobs:
             /assets/xom_no/${{ matrix.tap }}/*.mp3
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
+        if: needs.ds.outputs.run == ''
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
+        if: needs.ds.outputs.run == ''
         with: { node-version: "22" }
       - name: Cài đặt
+        if: needs.ds.outputs.run == ''
         timeout-minutes: 12
         run: |
           command -v ffmpeg || timeout 200 sudo apt-get install -y -q ffmpeg || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
@@ -53,11 +59,13 @@ jobs:
           npx playwright install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Xuất và kiểm
+        if: needs.ds.outputs.run == ''
         run: |
           nproc; ffmpeg -version | head -1; date
           bash xom_no_code/tap.sh _ra "$T"; date
           cat "$XN_TAM/$T/kiem.log"; grep -q "HẾT KIỂM" "$XN_TAM/$T/kiem.log"
       - uses: actions/upload-artifact@v4
+        if: needs.ds.outputs.run == ''
         with:
           name: ${{ matrix.tap }}
           path: |
@@ -65,3 +73,21 @@ jobs:
             output/_tap/${{ matrix.tap }}/kiem.log
           compression-level: 0
           retention-days: 5
+      - uses: actions/download-artifact@v4
+        if: needs.ds.outputs.run != ''
+        with:
+          name: ${{ matrix.tap }}
+          path: output/_tap/${{ matrix.tap }}
+          run-id: ${{ needs.ds.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Cất vào nhánh làm việc
+        run: |
+          export GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com
+          V=$(git hash-object -w "$XN_TAM/$T/$T.mp4"); K=$(git hash-object -w "$XN_TAM/$T/kiem.log"); D=assets/xom_no/$T/cho_duyet
+          export GIT_INDEX_FILE="$RUNNER_TEMP/idx"
+          for i in $(seq 1 25); do   # nhiều tập cất cùng lúc: chen nhau thì lấy đầu nhánh mới rồi cất lại, chỉ thêm 2 file của tập này
+            git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; rm -f "$GIT_INDEX_FILE"; git read-tree FETCH_HEAD
+            git update-index --add --cacheinfo "100644,$V,$D/$T.mp4" --cacheinfo "100644,$K,$D/kiem.log"
+            C=$(git commit-tree "$(git write-tree)" -p "$(git rev-parse FETCH_HEAD)" -m "Xuất xong $T, chờ duyệt [skip ci]")
+            git push -q origin "$C:refs/heads/$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM % 12 + 3))
+          done; exit 1

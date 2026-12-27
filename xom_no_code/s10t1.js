@@ -19,7 +19,7 @@ const CANH = [
 [2, 'Vợ ông bà', (t, u) => bepT(t, u, D('man13', 760, t, { tayT: [-110, -120], gT: -1 }, { mieng: -.6, lo: 0 }, 1.3, 1030), { phan: 0 })],
 [2, 'Con trai lớn', (t, u) => NAM('nhaT', t, u, { mieng: -.4, lo: .1 })],
 [2, 'Họ vay tiền', (t, u) => sanBay(t, u, D('nam13k', 760, t, {}, { mieng: -.3, xoay: .3, nhin: [.5, -.2] }, 1.3, 1030) + vali13(930, 1030, 1))],
-[2, 'Và chuyện bắt', (t, u) => tuongPhan(t, u, [['35 × 36', .3 + H(t, 2, 'Và chuyện bắt', 1.6), 600, 260]])],
+[2, 'Và chuyện bắt', (t, u) => banGo('#8c4a3a', '#7a3e30') + g(`translate(960,440) rotate(-4) scale(${1 + .06 * u})`, hop(-520, -270, 1040, 540, '#fbf6ea', 12, 9) + [-150, -20, 110, 200].map(y => p(`M-480,${y}H480`, 'none', '#c9d6dc', 4)).join('') + chu(0, 60, '35 × 36 = ?', 150, '#2f4f8f', 800, 'middle'))],
 // 2
 [3, 'Hồi ấy là', (t, u) => lichN(t, u, '3 giờ', 'THÁNG 2', '').replace('font-size="400"', 'font-size="200"')],
 [3, 'Nam làm ở', (t, u) => xuongDa(t, u, DAC('nam13b', 520 + 620 * u, t))],

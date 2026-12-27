@@ -13,6 +13,7 @@ const lichNgay = (t, u, k) => luoi + chu(960, 150, 'MỖI THÁNG', 70, CAT, 800,
 const soi5 = (x, y, r, m) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .7}" fill="${m}" stroke="${L}" stroke-width="8"/><ellipse cx="${x - r * .3}" cy="${y - r * .3}" rx="${r * .3}" ry="${r * .14}" fill="#fff" opacity=".4"/>`;
 const soCT = (t, u, dong, z = 1) => banGo('#c7a866', '#b0914f') + g(`translate(960,480) rotate(-1.2) scale(${z + .05 * u})`, hop(-520, -390, 1040, 800, '#5aa79a', 14, 10) + hop(-492, -366, 984, 752, '#fdfaf0', 6, 6) + chu(0, -270, 'Sổ chi tiêu', 72, '#3c776d', 800, 'middle') + dong.map(([a, b, k, m = DEN], i) => lan_(k, chu(-440, -130 + i * 128, a, 58, XAM, 700) + chu(440, -128 + i * 128, b, 66, m, 800, 'end') + p(`M-440,${-94 + i * 128}H440`, 'none', '#cfd9d2', 5))).join('')) + gocToi;
 const vi10 = (t, u) => banGo('#8f6a45', '#775637') + g(`translate(960,520) scale(${1.1 + .06 * u})`, p('M-330,-150H330Q360,-150 360,-120V170Q360,200 330,200H-330Q-360,200 -360,170V-120Q-360,-150 -330,-150z', '#5d3f2c', L, 13) + toTien(-60, -140, -4, '#c98a5a', '50.000', 1.5) + p('M-360,-60H360V170Q360,200 330,200H-330Q-360,200 -360,170z', '#7a5338', L, 11) + p('M-330,-30H330V170H-330z', 'none', '#a57a56', 5, 'stroke-dasharray="16 12"')) + gocToi;
+const DOI_ = [[/^(Linh đứng trước|Anh vỗ vào)/, 'pho']];
 const CANH = [
 // 1
 [1, 'Đầu tháng năm', (t, u) => tiemKy(t, u)],

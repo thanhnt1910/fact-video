@@ -88,6 +88,6 @@ jobs:
           for i in $(seq 1 25); do   # nhiều tập cất cùng lúc: chen nhau thì lấy đầu nhánh mới rồi cất lại, chỉ thêm 2 file của tập này
             git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; rm -f "$GIT_INDEX_FILE"; git read-tree FETCH_HEAD
             git update-index --add --cacheinfo "100644,$V,$D/$T.mp4" --cacheinfo "100644,$K,$D/kiem.log"
-            C=$(git commit-tree "$(git write-tree)" -p "$(git rev-parse FETCH_HEAD)" -m "Xuất xong $T, chờ duyệt [skip ci]")
+            C=$(git commit-tree "$(git write-tree --missing-ok)" -p "$(git rev-parse FETCH_HEAD)" -m "Xuất xong $T, chờ duyệt [skip ci]")
             git push -q origin "$C:refs/heads/$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM % 12 + 3))
           done; exit 1

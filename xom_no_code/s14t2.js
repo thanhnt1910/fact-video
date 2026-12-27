@@ -70,7 +70,7 @@ const CANH = [
 [7, 'Đêm ấy bà', (t, u) => GIUONG2(t, u, 'bao17', 'cuc17', { nhin: [0, -.5] }, { ...N_(t), nhin: [-.7, 0] })],
 [7, 'Ông bảo tôi', (t, u) => BA17('n17d', t, u, { lo: .5, ...N_(t), nhin: [.5, -.2] })],
 [7, 'Bà lắng tai', (t, u) => lacCan(t, u, { nen: '#8f8468' })],
-[7, 'Ông nằm im', (t, u) => BA17('n17d', t, u, { lo: .9, nhin: [0, -.3] })],
+[7, 'Ông nằm im', (t, u) => nguN('bao17', t, u, { lo: .9, nhin: [0, -.2], mi: .1 }, { chan: '#6d7a8a' })],
 [7, 'Cái trên tường', (t, u) => nha17(t, u, sangLen(1290, 380, 520, '#cfe0f5', .22) + p(`M300,${930 + 4 * S1(t * 1.6)}Q700,850 1040,900T1760,900V1500H300z`, '#4a5a7a', L, 12) + p('M340,1010Q740,930 1080,980T1740,980', 'none', '#66779a', 9), { dem: 1, ban: 0, z: 1.42, x: 1120, y: 480 })],
 ];
 const TAP = taoTap({ so: 2, ten: 'Khách hàng uy tín', tenTap: 'LẦN CUỐI · TẬP 2', moTen: 'Ông Bảo sửa', CANH, ket: ['TẬP 3', 'ĐỪNG NÓI VỚI BỐ'], GHEP2: ['đầu tháng', 'bà cúc', 'ông bảo', 'con trai', 'biết nghĩ', 'đi vay', 'đồng hồ', 'bánh cuốn', 'món nợ', 'dưỡng già', 'lần cuối', 'ba mươi lăm', 'uy tín', 'khách hàng', 'chỗ vay', 'mùa hè', 'bốn mươi lăm', 'tuần sau', 'kỳ góp', 'mùng một', 'tháng tư', 'tháng năm', 'tháng sáu', 'tháng bảy', 'gọi điện', 'hôm nọ', 'phong bì', 'hai chữ', 'cưới vợ', 'tháng tám', 'đổ chuông', 'đầu dây', 'giọng nữ', 'lịch sự', 'người thân', 'lên dây', 'vặn tiếp', 'cam kết', 'nắn nót', 'dây cót', 'ngăn kéo', 'khung cửa', 'bàn tay', 'bánh răng', 'hạt gạo', 'xoay xoay', 'dây đồng', 'lắng tai', 'trên tường'] });

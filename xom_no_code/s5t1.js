@@ -43,7 +43,7 @@ const CANH = [
 [3, 'Tiền sẽ trả', (t, u) => luoi + chuTo('trả dần', 960, 400, 150, KEM) + lan_(H(t, 3, 'gần hai năm', .3), chuTo('gần 2 năm', 960, 640, 190, '#ffb8a6'))],
 [3, 'Phú bảo hồi', (t, u) => mat('phu', 'quan', t, u, { lo: .5, mieng: 0, noi: .5 * tieng_(t), nhin: [.2, .1] }, { x: 860, z: 1.42 })],
 [3, 'Cả quán khen', (t, u) => caQuan(t, u)],
-[3, 'Đêm ấy về', (t, u) => PD(t, u, { lo: 1, mieng: .2 }, { z: 1.4 })],
+[3, 'Đêm ấy về', (t, u) => nguN('phu', t, u, { lo: 1, mieng: .2, nhin: [.2, -.2], mi: .05 }, { chan: '#5f7f86', cx: 900, z: 1.18 })],
 [3, 'Anh chưa dám', (t, u) => man(t, 'toi', goiVideo('hanh', 'Hạnh', '01:40', { mieng: -.4 }, 'chưa gọi'), { z: 1.12 + .05 * u })],
 // 3. Bốn cốc nước mía
 [4, 'Đầu ngõ có', (t, u) => quanLong(t, u, D('long', 1330, t, { tayP: [70, -100], gP: -1 }, { mieng: -.7, xoay: -.2, nhin: [-.3, 0] }, 1.15, 1000), { tv: 0, z: 1.06 })],
@@ -55,7 +55,7 @@ const CANH = [
 [4, 'Ba người kia', (t, u) => '<rect width="1920" height="1080" fill="#2f4a45"/>' + p('M0,760H1920V1080H0z', '#8a6440', L, 8) + mia(960, 820, 3 + .1 * u) + [360, 560, 1380].map((x, i) => mia(x, 810, 1.7)).join('') + gocToi],
 [4, 'Chỉ là một', (t, u) => PH('quannuoc', t, u, { lo: 0, mieng: -.5, nhin: [0, .6] }, { x: 800, z: 1.36 })],
 [4, 'Nhưng cả tháng', (t, u) => PH('quannuoc', t, u, { lo: -.1, mieng: -.9, nhin: [.1, 0] }, { z: 1.52 })],
-[4, 'Long lau bàn', (t, u) => LO_(t, u, { noi: .6 * dang(t, 4, 'anh Phú đoán', ''), nhin: [-.3, .1] }, { z: 1.42 })],
+[4, 'Long lau bàn', (t, u) => lauBanN((a, b, c, d) => quanLong(a, b, c, { tv: 0, ...d }), 'long', t, u, { noi: .6 * dang(t, 4, 'anh Phú đoán', ''), mieng: -.7 }, { z: 1.1 })],
 // 4. Hai trăm nghìn
 [5, 'Long bán nước', (t, u) => quanLong(t, u, D('long', 960, t, { tayP: [70 + 40 * Math.sin(t * 2.5), -60], gP: -1 }, { mieng: -.5, nhin: [.2, .4] }, 1.25, 1010) + p('M500,900H1420V990H500z', '#8a6440', L, 8) + mia(620, 900, .8) + mia(1290, 900, .8), { tv: 0, z: 1.14 })],
 [5, 'Anh ta nhận', (t, u) => soLong(t, u, 'Tối nay', [['Hàng cá', '100.000', noi(u, .1, .2)], ['Thợ sơn', '500.000', noi(u, .25, .35)], ['Cậu giao hàng', '300.000', noi(u, .4, .5)]], { but: [900, 800] })],
@@ -80,7 +80,7 @@ const CANH = [
 [6, 'Cộng hết lại', (t, u) => luoi + chu(960, 290, 'năm trận, lãi', 66, KEM, 700, 'middle') + chuTo('+1.200.000 đ', 960, 540, 190, '#8fd6a8')],
 [6, 'Ba trận đúng', (t, u) => phongTho(t, u, ngoi('baytho', 460, t, { dau: { xoay: .4, nhin: [.6, 0], mieng: -.6 } }) + ngoi('phu', 960, t, { tayP: [110, -190 + 20 * Math.sin(t * 4)], tayT: [-100, -170], gP: -1, gT: 1, dau: { mieng: -1, lo: -.3, noi: .6 * tieng_(t) } }, 1.2) + ngoi('haitho', 1460, t, { dau: { xoay: -.4, nhin: [-.6, 0], mieng: -.6 } }))],
 [6, 'Trận sai anh', (t, u) => luoi + chu(960, 290, 'trận đoán sai', 66, KEM, 700, 'middle') + chuTo('−500.000 đ', 960, 540, 190, '#ffb8a6')],
-[6, 'Anh chỉ nói', (t, u) => PD(t, u, { lo: .7, mieng: .4, xoay: .8, nhin: [.7, .1] }, { x: 1100, z: 1.38 })],
+[6, 'Anh chỉ nói', (t, u) => nguN('phu', t, u, { lo: .7, mieng: .4, nhin: [-.4, .1], mi: .1 }, { chan: '#5f7f86', lat: 1, cx: 1130, cy: 760, z: 1.8, so: 0, x: 980, tuong: '#5a5148', san: '#403a38' })],
 // 6. Tám trăm viên gạch
 [7, 'Phú gửi hết', (t, u) => man(t, 'luc', giaoDien('12:05', 'Ngân hàng', '#1f7a56', bong(-206, -240, 412, ['Đã gửi cho Hạnh'], '#d7efe0', '#1f7a56', noi(u, .1, .25), 42) + lan_(noi(u, .25, .4), tien(-70, '1.200.000 đ', '#1f7a56', 60))), { z: 1.12 + .05 * u })],
 [7, 'Hạnh hỏi tiền', (t, u) => HA(t, u, { lo: .5, mieng: -.1, noi: .5 * dang(t, 7, 'tiền đâu ra', 'Anh đáp'), nhin: [.1, 0] }, { x: 860, z: 1.4 })],

@@ -98,7 +98,7 @@ const CANH = [
 [9, 'Trong phòng trọ', (t, u) => nhin4(t, u, 1)],
 [9, 'Bảy hỏi trong', (t, u) => M6('baytho', 'dem6', t, u, { lo: .2, mieng: -.4, noi: .5 * tieng_(t), nhin: [.4, 0], nham: .1 }, { x: 860, z: 1.44 })],
 [9, 'Phú nghĩ một', (t, u) => PD(t, u, { lo: .3, mieng: -.2, noi: .4 * dang(t, 9, 'Muốn chứ Nhưng', 'Rồi anh ngủ'), nham: .05, nhin: [-.2, -.4] }, { x: 1000, z: 1.46 })],
-[9, 'Rồi anh ngủ', (t, u) => PD(t, u, { lo: .1, mieng: -.4, nham: 1, mi: 1, nhin: [0, 0] }, { z: 1.5 })],
+[9, 'Rồi anh ngủ', (t, u) => nguN('phu', t, u, { lo: .1, mieng: -.4, mi: 1 }, { chan: '#5f7f86' })],
 // 9
 [10, 'Cuối tháng bảy', (t, u) => congTrinh(t, u, THO('tu', 460, t, { tayP: [120, -120], gP: -1, vat: g('translate(132,-128) scale(.4)', xap(0, 0, 5, M5, '', 1)) }, { xoay: .4, nhin: [.5, .2] }) + THO('haitho', 940, t, {}, { xoay: -.4, nhin: [-.6, 0], mieng: -.5 }) + THO('baytho', 1240, t + 1, {}, { xoay: -.4, nhin: [-.6, 0], mieng: -.5 }) + THO('phu', 1530, t + 2, {}, { xoay: -.4, nhin: [-.6, 0], mieng: -.2 }), { z: 1.06 })],
 [10, 'rồi đếm thêm', (t, u) => luoi + chu(960, 280, 'lần thứ tám', 70, KEM, 700, 'middle') + chuTo('4.500.000 đ', 960, 540, 190, '#8fd6a8')],

@@ -53,7 +53,7 @@ const CANH = [
 [5, 'Phòng ngủ thì', (t, u) => nha11(t, u, '<rect x="-500" y="-500" width="3000" height="2200" fill="#e8703a" opacity=".22"/>' + BENG(960, t, {}, { mohoi: 1, lo: 1, mieng: .5 }, 1.2, 1010), { quat: 0, z: 1.18, y: 660 })],
 [5, 'Nghĩa quẹt thêm', (t, u) => luoi + quatHN(620, 900, 2, t) + lan_(H(t, 5, 'quẹt thêm bốn', .3), chuTo('4.000.000 đ', 1290, 560, 150, '#ffd36a'))],
 [5, 'Đêm ấy cả', (t, u) => nha11(t, u, '', { dem: 1, z: 1.2 - .06 * u, x: 1200, y: 640 }) + '<rect width="1920" height="1080" fill="#0c1826" opacity=".25"/>'],
-[5, 'Nghĩa nằm nghe', (t, u) => m9('nghian', { nham: .1 })('nha11d', t, u, { lo: .2, mieng: -.5, nhin: [.3, -.4] }, { x: 960, z: 1.48, sl: .3 })],
+[5, 'Nghĩa nằm nghe', (t, u) => nguN('nghian', t, u, { lo: .2, mieng: -.4, nhin: [.3, -.4], mi: .15 }, { them: g('translate(1720,820) scale(.9)', p('M0,0V-260', 'none', L, 20) + `<circle cy="-330" r="120" fill="#cfdde0" stroke="${L}" stroke-width="10"/>` + [0, 1, 2].map(i => `<ellipse cx="0" cy="-46" rx="24" ry="50" fill="#6f93a5" stroke="${L}" stroke-width="5" transform="translate(0,-330) rotate(${t * 520 + i * 120})"/>`).join('') + hop(-80, -14, 160, 24, '#6f93a5', 8, 7)) })],
 // 5
 [6, 'Ngày hai mươi', (t, u) => saoKe11(t, u, { kn: 0, kt: 0, z: 1.02, dong: [['Viện phí 8/5', '5.000.000', 1], ['Quạt hơi nước 12/5', '4.000.000', 1]] }) ],
 [6, 'Trên giấy có', (t, u) => saoKe11(t, u, { kn: H(t, 6, 'Số thứ nhất', .3), kt: 0, z: 1.06, dong: [['Viện phí 8/5', '5.000.000', 1], ['Quạt hơi nước 12/5', '4.000.000', 1]] })],

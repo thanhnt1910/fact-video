@@ -32,7 +32,7 @@ const CANH = [
 [3, 'Anh Tư biết', (t, u) => TU('congtrinh', t, u, { mu: '', lo: .4, mieng: .1, noi: .4 * dang(t, 3, 'thứ sáu con', ''), nhin: [.2, .1], nham: .15 }, { z: 1.46 })],
 // 3
 [4, 'Phòng trọ của', (t, u) => haiChieu(t, u, H(t, 4, 'Tối ấy Hải', 1.4))],
-[4, 'Ba người nằm', (t, u) => HAI5('trotho', t, u, { nham: 1, lo: .3, mieng: .2, nhin: [0, 0] }, { x: 1040, z: 1.42 })],
+[4, 'Ba người nằm', (t, u) => nguN('phu', t, u, { lo: .9, mieng: .3, mi: .1, nhin: [-.2, -.3] }, { chan: '#5f7f86', so: 0, lat: 1, x: 1080, cx: 1000, them: ['#8a6a5a', '#6f7a55', '#6a6a8a'].map((c, i) => p(`M${-140 + i * 330},830Q${-110 + i * 330},${640 - 4 * Math.sin(t * 1.5 + i)} ${60 + i * 330},660T${230 + i * 330},830z`, c, L, 9)).join('') })],
 [4, 'Ở giữa là', (t, u) => haiChieu(t, u, 1, 1.1)],
 [4, 'Bảy vốn hay', (t, u) => mat('baytho', 'trotho', t, u, { lo: .9, mieng: .2, noi: .5 * dang(t, 4, 'Anh Phú lúc', 'Phú không trả'), nhin: [.4, 0], nham: .05 }, { x: 860, z: 1.44 })],
 [4, 'Phú không trả', (t, u) => PD(t, u, { lo: 1.2, mieng: .3, nham: 0, nhin: [-.3, -.2] }, { z: 1.46 })],
@@ -41,7 +41,7 @@ const CANH = [
 // 4
 [5, 'Sáng thứ năm', (t, u) => quanSang(t, u, D('phu', 760, t, { tayT: [-14, -80], tayP: [18, -80], gT: 1, gP: -1 }, { xoay: .4, nhin: [.6, 0], lo: .9, mieng: .2 }, 1.2, 1010) + D('long', 1250, t, { tayT: [-110 + 30 * Math.sin(t * 2.4), -70], gT: 1 }, { xoay: -.2, nhin: [-.1, .7], mieng: .1 }, 1.2, 1010))],
 [5, 'Long không đẩy', (t, u) => banNho5(t, u)],
-[5, 'Anh ta lau', (t, u) => LG(t, u, { nhin: [0, .7], nham: .3, noi: .4 * dang(t, 5, 'Ba mươi sáu', 'Phú bảo') }, { x: 1040, z: 1.44 })],
+[5, 'Anh ta lau', (t, u) => lauBanN((a, b, c, d) => quanLong(a, b, c, { tv: 0, ...d }), 'long', t, u, { mieng: 0, lo: -.2, noi: .4 * dang(t, 5, 'Ba mươi sáu', 'Phú bảo') }, { z: 1.16 })],
 [5, 'Phú bảo chú', (t, u) => PH('quannuoc', t, u, { lo: 1.1, mieng: 0, noi: .6 * tieng_(t), nhin: [.3, 0] }, { x: 880, z: 1.44 })],
 [5, 'Long cười Em', (t, u) => LG(t, u, { mieng: -.7, noi: .5 * tieng_(t), nham: .1 }, { x: 1000, z: 1.48 })],
 [5, 'Rồi anh ta', (t, u) => LG(t, u, { mieng: -.5, noi: .4 * dang(t, 5, 'Quê anh có', 'Hôm nọ anh'), nhin: [0, 0], nham: 0 }, { z: 1.62 })],

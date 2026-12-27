@@ -111,7 +111,7 @@ const CANH = [
 [9, 'Lần đầu tiên', (t, u) => thaoM(t, u, { lo: 1.2, mieng: .3, nhin: [0, .3], nham: .2 }, { z: 1.4 }, 'quan') + nhan('#93a0c4', .35)],
 [9, 'Và cũng là', (t, u) => thaoM(t, u, { lo: tron(1, .4, u), mieng: tron(.2, -.4, em(u)), nhin: [.1, -.2], nham: tron(.7, .15, em(u)) }, { z: 1.5 }, 'quan') + nhan('#93a0c4', .2)],
 // 9. Tiền xe
-[10, 'Nửa đêm chị', (t, u) => thaoM(t, u, { lo: .9, mieng: .1, nhin: [.3 * Math.sin(t * .8), -.5], nham: .15 }, {}, 'phongtoi')],
+[10, 'Nửa đêm chị', (t, u) => nguN('thao', t, u, { lo: .9, mieng: .1, nhin: [.3 * Math.sin(t * .8), -.3], mi: .1 }, { chan: '#a5798c' })],
 [10, 'Có một dòng', (t, u) => banGo('#8f6a45', '#775637') + [['Lấy hàng 600', -7, 330, 250], ['450', 5, 1560, 300], ['450', -4, 340, 710], ['Trả tiền điện', 6, 1570, 720]].map(([s, r, x, y]) => toVan(x, y, .5, [[1, s]], { r, h: 420, c: 110, w: 900 })).join('') + nhan('#5f7196', .6) + bat(em(kep(u * 1.6)), 960, 490, toVan(0, 0, .72, [[1, 'Xe ra bến phà…']], { r: -2, h: 460, c: 110 })) + gocToi],
 [10, 'Xe ra bến', (t, u) => VAN(t, u, [[viet(t, 10, 'Xe ra bến', .9), 'Xe ra bến phà,'], [viet(t, 10, 'đi về hai', .7), 'đi về'], [viet(t, 10, 'hai trăm bốn', 1), '240.000 đ', '#a33c2c']]) + nhan('#93a0c4', .35)],
 [10, 'Dòng ấy có', (t, u) => banGo('#8f6a45', '#775637') + [0, 1, 2].map(i => bat(noi(u, i * .2, i * .2 + .16), 420 + i * 540, 440 + 30 * (i % 2), toVan(0, 0, .52, [[1, 'Bến phà'], [1, 'đi về'], [1, '240.000 đ', '#a33c2c']], { r: -5 + 5 * i, w: 860, c: 120 }))).join('') + nhan('#aab4d0', .5) + gocToi],

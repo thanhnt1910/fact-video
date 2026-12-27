@@ -24,7 +24,7 @@ const CANH = [
 [2, 'Cuối tháng bảy', (t, u) => luoi + chu(960, 300, 'cuối tháng bảy', 72, KEM, 700, 'middle') + chuTo('130 triệu', 960, 540, 220, '#ffd36a')],
 [2, 'Mười một giờ', (t, u) => man(t, 'toi', giaoDien('23:00', 'Mười lần', '#c8871f', chu(0, -190, 'Cả cuốn sổ', 36, XAM, 700, 'middle') + tien(-100, '130.000.000 đ', DEN, 50) + nut(20, 'MUA MƯỜI LẦN', '#c8871f', 390, 84, 32)), { z: 1.14, ng: [60, tron(220, 80, em(kep(u * 1.7)))], nut: kep(u * 1.7 - 1) })],
 [2, 'Máy hỏi có', (t, u) => man(t, 'toi', giaoDien('23:01', 'Mười lần', '#c8871f', hop(-200, -230, 400, 400, '#fff', 24, 6) + chu(0, -130, 'Đặt mức dừng?', 48, DEN, 800, 'middle') + nut(-60, 'ĐẶT', '#2fa36b', 340, 84) + nut(56, 'BỎ QUA', '#8b979c', 340, 84)), { z: 1.22, ng: [60, tron(330, 116, em(kep(u * 1.5)))], nut: kep(u * 1.5 - 1) })],
-[2, 'Hai giờ sáng', (t, u) => KD(t, u, { lo: .4, mieng: 0, nham: 1, mi: 1 }, { z: 1.36 })],
+[2, 'Hai giờ sáng', (t, u) => nguN('khoa', t, u, { lo: .3, mieng: 0, mi: 1, kinh: 1 }, { chan: '#8a7460' })],
 // 2. Tiếng gõ cửa
 [3, 'Ba giờ sáng', (t, u) => banGo('#2b3a4c', '#22303f') + g(`translate(${960 + 7 * Math.sin(t * 60)},470) rotate(${8 + 1.4 * Math.sin(t * 47)}) scale(1.5)`, hop(-120, -230, 240, 460, '#1b2a33', 30, 10) + hop(-104, -212, 208, 424, '#7a2320', 18) + chu(0, -90, '03:00', 66, '#fff', 800, 'middle') + chu(0, 40, 'Cảnh báo', 42, '#ffd9cf', 800, 'middle')) + nhan('#5f7196', .7) + gocToi],
 [3, 'Người dậy là', (t, u) => cuaPhong(t, u, DIBO('lam', tron(420, 760, em(kep(u * 1.4))), t * .7, {}, { xoay: .4, nhin: [.6, 0], lo: .6 }, 1.25, 1040))],

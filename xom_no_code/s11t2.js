@@ -3,6 +3,7 @@ const cuoi3 = (t, u, o = {}, dt = {}, dd = {}, ds = {}) => rap(t, u, D('tam14t',
 const saoNga = (t, u, a = {}, b = {}) => nhaNga(t, u, D('nga14', 1190, t, {}, { xoay: -.3, nhin: [-.5, .1], ...a }, 1.3, 1030) + D('tam14', 720, t, {}, { xoay: .3, nhin: [.5, .1], ...b }, 1.26, 1030));
 const meCon = (t, u, a = {}, b = {}, o = {}, oa = {}) => buongS(t, u, NGOIT('hien14', 720, t, oa, { xoay: .3, nhin: [.5, .2], ...a }, 1.3, 1010) + NGOIT('sen14n', 1160, t, {}, { xoay: -.3, nhin: [-.5, .2], ...b }, 1.26, 1010), o);
 const vay2 = (t, k) => chu9([['Cả đời có một lần', 1, KEM, 100], [k[0], k[1], '#ffb8a6', 150]], 440);
+const DOI_ = [[/^(Định đi sau|Nhưng hôm nay)/, 'hem15']];   // đang đi ngoài đường xóm
 const CANH = [
 [1, 'Giữa rạp cưới', (t, u) => cuoi3(t, u, { vang: H(t, 1, 'một cái kiềng', .1) > .5, tam: { tayP: [150, -190], gP: 1 } }, { mieng: .1 }, {}, { mieng: -.6 })],
 [1, 'rồi một cái', (t, u) => hopVang(t, u, { chuT: '5 chỉ', k: H(t, 1, 'Năm chỉ', .3) })],

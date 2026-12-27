@@ -35,7 +35,7 @@ const CANH = [
 [3, 'Máy rung trong', (t, u) => TA('xe16d', t, u, { nhin: [.2, .7], lo: .4, mieng: .1 })],
 [3, 'Anh nghĩ chắc', (t, u) => TA('xe16d', t, u, { nhin: [.3, -.2], mieng: 0, ...N_(t) }, { z: 1.46 })],
 [3, 'Lát xong cuốc', (t, u) => xemDt6(t, u, 'thai16', ['Hiên', '3 cuộc gọi nhỡ'], { nen: 'dem' })],
-[3, 'Xong cuốc ấy', (t, u) => phongN('dem', 1, t) + D('thai16', 960, t, {}, { xoay: .3, nhin: [.5, -.2], mieng: .1 }, 1.34, 1035)],
+[3, 'Xong cuốc ấy', (t, u) => TA('xe16d', t, u, { xoay: .3, nhin: [.5, -.2], mieng: .1 })],
 // 3
 [4, 'Ngoài trời mưa', (t, u) => cua16(t, u, '', { dem: 1, truoc: muaRoi14(t) })],
 [4, 'Đêm mưa thế', (t, u) => cua16(t, u, xm9(420, 1030, .9, 0) + D('hien16', 960, t, { tayT: [-60, -90], tayP: [60, -90] }, { xoay: -.4, nhin: [-.6, .3], lo: 1, mieng: .3 }, 1.27, 1000), { dem: 1, truoc: muaRoi14(t) })],

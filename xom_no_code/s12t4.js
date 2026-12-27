@@ -3,6 +3,7 @@ const TRO2 = (t, u, a = {}, b = {}, oa = {}, ob = {}, o = {}) => tro15(t, u, D('
 const HIEN = (t, u, nd, o = {}) => quay(960, 590, 1.06 + .05 * u, S_('#6b7a86', '#a5b1b6', hop(-300, 420, 900, 420, '#8a9296', 3, 9) + hop(1300, 380, 900, 460, '#959c9c', 3, 9) + p('M-500,830H2500V1700H-500z', '#7d7f7d', L, 8) + nd + p('M-500,-500H2500V120L-500,150z', '#8a4a38', L, 12))) + muaRoi14(t) + [...Array(14)].map((_, i) => { const f = (t * 1.4 + ngau(i)) % 1; return p(`M${70 + i * 140},${140 + 900 * f}v70`, 'none', '#cfe0ea', 7, `opacity="${.8 * (1 - f * .6)}" stroke-linecap="round"`); }).join('') + gocToi;
 const THANG = (t, u, nd, o = {}) => nhaV(t, u, nd, { dem: 1, thung: 0, ...o });
 const CUA2 = (t, u, a = {}, b = {}, c = {}, o = {}) => cuaThoa(t, u, D('vinh15', 430, t, {}, { xoay: .5, nhin: [.6, .1], ...a }, 1.32, 1035) + D('loan15m', 760, t, {}, { xoay: .5, nhin: [.6, .1], ...b }, 1.24, 1035) + D('thoa15', 1310, t, {}, { xoay: -.4, nhin: [-.5, .1], ...c }, 1.24, 960), o);
+const SANG_ = /^(Anh Vinh đứng|Anh đứng dưới|Giờ người ta)/;   // cuộc gọi giữa ngày mưa, chưa tối
 const CANH = [
 [1, 'Có một việc', (t, u) => chu15([['Một buổi', 1, KEM, 110], ['300.000 đồng', H(t, 1, 'ba trăm nghìn', .3) || .01, '#ffd36a', 180]])],
 [1, 'Không phải khuân', (t, u) => luoi + [['Khuân vác', 520], ['Tay nghề', 1400]].map(([s, a], i) => { const k = i ? H(t, 1, 'không cần tay', .2) : 1; return k ? lan_(k, hop(a - 300, 340, 600, 180, '#143240', 24, 8) + chu(a, 458, s, 90, XAM, 800, 'middle') + p(`M${a - 260},430H${a + 260}`, 'none', '#e2553c', 14)) : ''; }).join('')],

@@ -85,7 +85,7 @@ const CANH = [
 [7, 'Ra tới lô', (t, u) => AOCOC(t, u, 1)],
 [7, 'mặc mỗi áo', (t, u) => AOCOC(t, u, 0)],
 [7, 'Anh vừa để', (t, u) => VIL('dong15', t, u, { lo: .5, mieng: -.1 })],
-[7, 'Đêm ấy lần', (t, u) => gac15(t, u, g('translate(560,850) rotate(-90) scale(.62)', dauNV('vinh15l', { mi: .02, mieng: -.4 })) + p('M620,930Q600,780 820,800H1420Q1520,840 1520,960H620z', '#7f9fc4', L, 9) + p('M760,804Q720,870 740,956', 'none', L, 5), { z: 1.14 })],
+[7, 'Đêm ấy lần', (t, u) => gac15(t, u, g('translate(560,850) rotate(-90) scale(.62)', dauNV('vinh15l', { mi: .98, mieng: -.1 })) + p('M620,930Q600,780 820,800H1420Q1520,840 1520,960H620z', '#7f9fc4', L, 9) + p('M760,804Q720,870 740,956', 'none', L, 5), { z: 1.14 })],
 ];
 const TAP = taoTap({ so: 5, ten: 'Áo sơ mi trắng', tenTap: 'BỐN CÁI CỌC · TẬP 5', moTen: 'Hơn một năm', CANH, ket: ['TẬP CUỐI', 'ĐẤT ĐỂ Ở'], GHEP2: ['tràng vỗ tay', 'vỗ tay', 'đàn ông', 'sơ mi trắng', 'cặp da', 'giấy báo', 'áo trắng', 'vợ chồng', 'lô đất', 'phần lớn', 'cô Thoa', 'hàng xóm', 'ưu đãi', 'ngân hàng', 'nhắn tin', 'phần trăm', 'tiền thuê', 'tiền học', 'bóc thuê', 'bóc tiếp', 'mùi tỏi', 'đổi chỗ', 'bàn tay', 'nước lên', 'mảnh đất', 'tấm ảnh', 'mặt nước', 'phẳng lì', 'đầu cọc', 'cái bàn', 'cầu thang', 'lạch cạch', 'bàn học', 'thùng bánh mì', 'bánh mì', 'chủ nhà', 'ngập ngừng', 'một tỷ ba', 'ô tô', 'xe máy', 'gầy rộc', 'mở rạp', 'người khách', 'cái cọc', 'công ty', 'khản đặc', 'cổ áo', 'sơ đồ', 'mang bầu', 'phong bì', 'về nghĩ', 'ông Phước', 'bóc tỏi', 'hốt hoảng', 'giọng vợ', 'trời mưa', 'điện thoại', 'báo cũ', 'cúi đầu', 'ngồi thụp', 'xuống cỏ', 'áo lót', 'người mua', 'duy nhất', 'một mạch', 'đất nền'] });
 const TIENG = [['sot_giay', 7, 'Rồi anh mở']];

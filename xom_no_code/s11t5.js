@@ -5,6 +5,7 @@ const baNg5 = (t, u, a = {}, b = {}, c = {}, o = {}) => nhaS(t, u, NGOIT('binh14
 const tach = (t, u, k) => banGo('#4b3a44', '#3b2d36') + g(`translate(960,500) rotate(-1) scale(${1.02 + .05 * u})`, hop(-680, -420, 1360, 860, '#6f8f7a', 12, 11) + p('M-640,-390H-10V400H-650z', '#4d6656', L, 7) + p('M0,-390H640L650,400H0z', '#f0e6cc', L, 7) + g(`skewY(${-14 * k}) scale(${1 - .5 * k},1)`, p('M-6,-390H-620L-600,-200L-630,0L-604,190L-630,400H-6z', '#e9d8ae', L, 7) + p('M-560,-300Q-420,-260 -520,-120M-300,-340Q-200,-200 -330,-60M-540,120Q-380,160 -480,320', 'none', '#c9b27c', 9)) + g(`translate(${-560 + 380 * k},${120 - 60 * Math.sin(t)}) rotate(-24)`, hop(-20, -66, 150, 60, '#c9d1d5', 3, 7) + hop(20, -48, 70, 14, '#5d6a72', 5, 0))) + sangLen(960, 480, 800, '#ffcf7e', .24) + gocToi;
 const CONG = (t, u, a = {}, b = {}, oa = {}, ob = {}, o = {}) => cong14(t, u, D('dinh14k', 1190, t, oa, { xoay: -.3, nhin: [-.5, .1], ...a }, 1.36, 1035) + D('sen14k', 740, t, ob, { xoay: .3, nhin: [.5, 0], ...b }, 1.28, 1035), { dem: 1, ...o });
 const DONG = [['Bác Mười', 'một thúng gạo, thức ba đêm'], ['Cô Nga', 'hai triệu, bảo không phải trả'], ['Cô Liên', 'nấu cơm cho khách bốn bữa'], ['Bà Lụa', 'bế thằng Định suốt hai ngày'], ['Chú Lâm', 'đào huyệt giữa trời mưa']];
+const DOI_ = [[/^(Định nói từ|Em về hay|Sen gọi với|Em cũng có)/, 'ngo11']];   // đứng nói chuyện ngoài cổng, ban đêm
 const CANH = [
 [1, 'Mười một giờ', (t, u) => buongS(t, u, AN9('sen14k', 840, t, lamDao(t), { nhin: [0, .7], lo: .6 }, 1.3, 860))],
 [1, 'Cô đang tách', (t, u) => tach(t, u, .15 * u)],

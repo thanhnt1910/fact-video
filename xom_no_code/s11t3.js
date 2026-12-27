@@ -5,6 +5,7 @@ NV.tam14x = { ...NV.tam14t, kinh: 1 }; NV.dinh14m = { ...NV.dinh14, ao: '#eef0ec
 const TAX = mk14('tam14x', { nham: .16 }), DIM = mk14('dinh14m'), SEM = mk14('sen14m', { nham: .05 });
 const baNg = (t, u, a = {}, b = {}, c = {}, o = {}, oa, ob, oc) => buongC(t, u, AN9('dinh14m', 560, t, oa || bocPB(t), { nhin: [.2, .5], ...a }, 1.18, 830) + AN9('tam14x', 960, t, ob || camSo, { nhin: [0, .5], ...b }, 1.15, 820) + AN9('sen14m', 1350, t, oc || ghi14(t), { nhin: [-.2, .5], ...c }, 1.12, 830) + xapPB(o.n || 16, 960, 880, 1000, 60, .36), { ...o });
 const haiVC_s11t3 = (t, u, a = {}, b = {}, o = {}) => buongC(t, u, D('dinh14n', 760, t, {}, { xoay: .3, nhin: [.5, .1], ...a }, 1.36, 1035) + D('sen14n', 1160, t, {}, { xoay: -.3, nhin: [-.5, -.1], ...b }, 1.26, 1035), o);
+const DOI_ = [[/^mặt bác cứ/, 'hem15']];   // ở cổng nhà bác Mười
 const CANH = [
 [1, 'Đêm tân hôn', (t, u) => buongC(t, u, '', { pb: 0 })],
 [1, 'trên giường có', (t, u) => baNg(t, u, {}, {}, {}, { z: 1.12 })],

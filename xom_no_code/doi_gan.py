@@ -2,7 +2,9 @@
 Chỉ xét cảnh người/nơi chốn (rong, mat). Cặp nào không góc nào đỡ thì in ra để vẽ tay."""
 import sys, os, json, re, numpy as np, cv2
 cv2.setNumThreads(1); O = os.environ.get('XN_TAM', 'output/_tap'); NG = .89
-KH = [1, 2, 3, 4, 5, 7, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+KH = [1, 2, 4, 6, 8, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+XAU = (0, 15, 20, 21, 22, 23, 25, 27, 28, 29, 31, 32, 33, 60, 61, 62, 63)      # người bé trong khung cửa, bóng lưng, bóng đen: không tự chọn cho cảnh mặt người
+KHOA = json.load(open('xom_no_code/goc_khoa.json')) if os.path.exists('xom_no_code/goc_khoa.json') else {}      # góc đã soi mắt và chốt: {tập: {cụm: góc}}
 def nho(t, x, g): return cv2.resize(cv2.imread(f"{O}/{t}/goc/{x['j']}_{g}.png"), (96, 54), interpolation=cv2.INTER_AREA)[5:42]
 def mau(a): return [cv2.resize(a[5:31, 14:81], None, fx=z, fy=z, interpolation=cv2.INTER_AREA) for z in (.85, .92, 1, 1.08, 1.18)]
 def diem(a, b): return max(max(float(cv2.matchTemplate(b[0], q, 5).max()) for q in a[1]), max(float(cv2.matchTemplate(a[0], q, 5).max()) for q in b[1]))
@@ -15,12 +17,22 @@ for t in sys.argv[1:]:
     R = {i: anh(i, G[i]) for i in I}; doi = []
     def xau(i, a): return sorted(((diem(a, R[j]), j) for j in I if j != i), reverse=True)[:1][0]
     def nguong(i, j): return NG if V[i]['loai'] in ('rong', 'mat') and V[j]['loai'] in ('rong', 'mat') else .93      # bảng chữ dễ giống nhau vì cùng khung, chỉ bắt cặp rất gần
+    K = {i for i, x in enumerate(V) if KHOA.get(t, {}).get(x['cum']) == G[i]}
+    for i in I:      # cảnh mặt người đang ở góc xấu mà chưa chốt tay: đổi sang góc thấy mặt
+        if V[i]['loai'] == 'mat' and i not in K and G[i] in (22, 27, 31, 33, 61, 62, 63):
+            c = [(diem(a, R[j]), g, a) for g in V[i]['v'] if g not in XAU for a in [anh(i, g)] if a[0].std() > 12 for j in I if j != i]
+            m = {}
+            for d, g, a in c:
+                if g not in m or d > m[g][0]: m[g] = (d, a)
+            if m:
+                g = min(m, key=lambda q: m[q][0])
+                if m[g][0] < NG - .01: doi.append(f"{V[i]['cum']}@{round(V[i]['t'])}:{G[i]}→{g}"); G[i] = g; R[i] = m[g][1]
     cap = [(diem(R[i], R[j]), j, i) for i in I for j in I if j < i]
     for s, j, i in sorted(cap, reverse=True):
         if s < nguong(i, j) or diem(R[i], R[j]) < nguong(i, j): continue
         tot = None
-        for k in (i, j):
-            C = KH if V[k]['loai'] == 'rong' and G[k] in KH + [0] else [h for h in V[k]['v'] if h not in (0, 15, 20, 23, 25, 29, 32)]
+        for k in sorted((i, j), key=lambda q: q in K):
+            C = KH if V[k]['loai'] == 'rong' and G[k] in KH + [0] else [h for h in V[k]['v'] if h not in XAU]
             for g in C:
                 if g in V[k]['v'] and g != G[k]:
                     a = anh(k, g); d = xau(k, a)[0]

@@ -3,7 +3,9 @@
 import json, os, re, sys, numpy as np
 from PIL import Image
 S = os.environ.get('XN_TAM', '/tmp/claude-0/s/109112141039/scratchpad/v/tap') + '/'
-KHUNG = [1, 2, 3, 4, 5, 7, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]          # đổi khung máy của chính bức vẽ gốc
+KHUNG = [1, 2, 4, 6, 8, 10, 11, 13, 14, 40, 41, 42, 43, 44, 45, 46, 47, 48]          # đổi khung máy của chính bức vẽ gốc
+XAU = (0, 15, 20, 21, 22, 23, 25, 27, 28, 29, 31, 32, 33, 60, 61, 62, 63)
+KHOA = json.load(open('xom_no_code/goc_khoa.json')) if os.path.exists('xom_no_code/goc_khoa.json') else {}
 def anh(t, x, g): return np.asarray(Image.open(f"{S}{t}/goc/{x['j']}_{g}.png").convert('RGB').reduce(2), np.float32)[2:42, 3:93].reshape(-1)
 def giong(a, b):
     e = np.abs(a - b); m = float(e.mean()); return m < 11.5 or (m < 28 and float(np.median(e)) <= 6)
@@ -17,10 +19,10 @@ for t in sys.argv[1:]:
     co = [len(x["v"]) > 4 for x in V]; R = [anh(t, x, g) if g in x['v'] else None for x, g in zip(V, G)]; doi = 0; con = []
     def dem(i, a): return sum(1 for j, r in enumerate(R) if j != i and r is not None and co[j] and giong(a, r))
     for vong in range(3):
-        for i in range(len(V)):
+        for i in sorted(range(len(V)), key=lambda i: KHOA.get(t, {}).get(V[i]['cum']) == G[i]):      # cảnh đã chốt góc thì đổi sau cùng
             if not co[i] or R[i] is None or not dem(i, R[i]): continue
             ds = []
-            for g in (KHUNG if V[i]['loai'] == 'rong' and G[i] in KHUNG + [0] else [h for h in V[i]['v'] if h not in (0, 15, 20, 23, 25, 29, 32)]):
+            for g in (KHUNG if V[i]['loai'] == 'rong' and G[i] in KHUNG + [0] else [h for h in V[i]['v'] if h not in XAU]):
                 if g not in V[i]['v'] or g == G[i]: continue
                 a = anh(t, V[i], g); ds.append((dem(i, a), -min(float(np.abs(a - r).mean()) for j, r in enumerate(R) if j != i and r is not None), g))
             if ds and min(ds)[0] < dem(i, R[i]) and -min(ds)[1] > 11.5: G[i] = min(ds)[2]; R[i] = anh(t, V[i], G[i]); doi += 1

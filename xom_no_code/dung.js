@@ -20,7 +20,7 @@ const micro = fs.readFileSync(G + '/assets/bia/FM93/micro.svg', 'utf8').replace(
     const p = await mo(), V = JSON.parse(fs.readFileSync(a)); await p.evaluate(() => { const g0 = dauNV; dauNV = (...x) => '<g class="hd">' + g0(...x) + '</g>'; });
     for (const c of V) { if (c.loai !== 'rong') { c.cat = []; continue; }
       const xet = v => p.evaluate(([j, v, t]) => { GOC[j] = v; dat(t); return [...document.querySelectorAll('.hd')].map(e => e.getBoundingClientRect()).filter(r => r.height > 105).map(r => [r.left, r.top, r.right, r.bottom].map(Math.round)); }, [c.j, v, c.t]);
-      const ho = ([x, y, z, w]) => { const n = Math.max(0, Math.min(z, 1920) - Math.max(x, 0)) / (z - x), d = Math.max(0, Math.min(w, 1080) - Math.max(y, 0)) / (w - y), h = w - y; return n > .72 && d > .8 ? 'du' : x > 1920 + .7 * h || z < -.7 * h ? 'ngoai' : 'cut'; };
+      const ho = ([x, y, z, w]) => { const n = Math.max(0, Math.min(z, 1920) - Math.max(x, 0)) / (z - x), d = Math.max(0, Math.min(w, 1080) - Math.max(y, 0)) / (w - y), h = w - y; return n > .9 && d > .95 ? 'du' : x > 1920 + .7 * h || z < -.7 * h ? 'ngoai' : 'cut'; };
       const g = (await xet(0)).map(ho), so = g.filter(x => x === 'du').length; c.goc_cut = g.includes('cut'); c.cat = [];
       for (const v of c.v) if (v && (v < 20 || v >= 40 && v < 60)) { const m = (await xet(v)).map(ho); if (g.length && (m.filter(x => x === 'du').length < Math.min(so, 2) || (!c.goc_cut && m.includes('cut')))) c.cat.push(v); } }
     fs.writeFileSync(a, JSON.stringify(V)); console.log('góc mất đầu:', V.reduce((n, c) => n + c.cat.length, 0), 'cảnh gốc đã cụt:', V.filter(c => c.goc_cut).map(c => c.cum).join(' | ')); }

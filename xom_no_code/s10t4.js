@@ -2,6 +2,7 @@
 const TRONG = { tv: 0, tl: 0, tu: 0, gi: 0, ban: 0, chieu: 1, vet: 1 };
 const nam_ = (x, y, k, t, d = {}) => g(`translate(${x},${y}) scale(${k})`, g('translate(-190,-30) rotate(-90) scale(.6)', dauNV('thuan13n', { mi: .8, lo: 1, mieng: .3, ...d })) + p(`M-124,-60Q-90,${-150 - 4 * Math.sin(t * 1.6)} 40,-130T330,-70V0H-124z`, '#7f9fb5', L, 9));
 const bacSi = (t, u, dt = {}, dm = {}) => vien11(t, u, giuong12(1240, 800, 1.1, t, { mi: .8, lo: 1, ...dt }, 'thuan13n') + D('man13', 700, t, {}, { lo: 1.1, xoay: .3, nhin: [.5, .4], mieng: .3, ...dm }, 1.3, 1040));
+const SANG_ = /^Nam sững lại/;   // trưa thứ tư
 const CANH = [
 [1, 'Bảy giờ tối', (t, u) => nhaT(t, u, D('man13', 1080, t, {}, { xoay: .3, nhin: [.5, .1], lo: .5 }, 1.25, 1030), { ...TRONG, dem: 1 })],
 [1, 'Bà chỉ dọn', (t, u) => nhaT(t, u, gheNhua(1520, 850) + D('man13', 1310, t, { tayP: [120, -250 + 8 * Math.sin(t * 3)], gP: 1 }, { xoay: .4, nhin: [.6, -.5], lo: .3 }, 1.15, 1000), { ...TRONG, dem: 1, x: 1480, y: 520, z: 1.55, chieu: 0 })],

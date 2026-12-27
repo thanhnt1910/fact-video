@@ -38,7 +38,7 @@ const CANH = [
 [4, 'Quý pha không', (t, u) => trongTS(t, u, D('quy', 1330, t, { tayT: [-34, -96 - 16 * Math.sin(t * 11)], tayP: [34, -96 + 16 * Math.sin(t * 11)], gT: 1, gP: -1, vat: cocTS(0, -84, .42) }, { nhin: [0, .6], mieng: -.5, mohoi: 1 }, 1.35, 940) + quayTrong + [0, 1, 2, 3].map(i => cocTS(1560 + i * 90, 638, .55)).join(''), { z: 1.14, x: 1150 })],
 [4, 'Cốc đầu tiên', (t, u) => banGo('#58a588', '#4a8f75') + cocTS(960, 900, 3.6 + .15 * u) + gocToi],
 [4, 'Cậu mang ra', (t, u) => quanTS(t, u, D('quy', 800, t, { tayP: [104, -130], gP: -1, vat: cocTS(116, -96, .5) }, { xoay: .4, nhin: [.5, 0], mieng: -.8 }, 1.35, 1030) + D('duyen', 1130, t, { tayT: [-40, -80], gT: 1 }, { xoay: -.3, nhin: [-.5, .3], mieng: -.8, lo: .7 }, 1.35, 1030))],
-[4, 'Thành chưa uống', (t, u) => quanTS(t, u, D('thanh', 960, t, { tayP: [40, -150], tayT: [-14, -130], gP: -1, gT: 1, vat: cocTS(14, -112, .5) }, { nhin: [0, .7], lo: .7, mieng: .1 }, 1.5, 1060), { z: 1.2, y: 640 })],
+[4, 'Thành chưa uống', (t, u) => quanTS(t, u, D('thanh', 960, t, { tayP: [40, -150], tayT: [-14, -130], gP: -1, gT: 1, vat: cocTS(14, -112, .5) }, { nhin: [0, .7], lo: .7, mieng: .1 }, 1.5, 1060), { z: 1.2, y: 570 })],
 [4, 'nhai mãi mấy', (t, u) => TN('quants', t, u, { lo: .9, mieng: .15 * Math.sin(t * 7), noi: t > T_(4, 'cái này nuốt') ? .6 * tieng_(t) : .16 + .14 * Math.sin(t * 8), nhin: [.6 * Math.sin(t * 1.4), -.3], nham: 0 }, { x: 960, z: 1.46 })],
 [4, 'Mấy đứa học', (t, u) => baMat(t, u, ['na', 'bong7', 'cna'], (i, x) => ({ mieng: -1, noi: .6 * tieng_(t + i), nham: .5, lo: .5 }), 'quants')],
 [4, 'Hôm ấy bán', (t, u) => demC(t, u, [['200 CỐC', 0, 0], ['200 CỐC', 0, 1], ['', 0, 0]])],

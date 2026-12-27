@@ -13,11 +13,9 @@
 },
 "s6t4": {
 "Tối ấy Thành": 47,
-"Chỉ có một": 11,
 "Cùng tối ấy": 47
 },
 "s11t2": {
-"Tường nhà vừa": 8,
 "Ông Lộc nhận": 6,
 "Bà mua bằng": 16,
 "Mưa rét mưa": 45,
@@ -35,9 +33,7 @@
 "Vân hỏi thêm": 8,
 "Giữa tháng mười": 42
 },
-"s1t2": {
-"Anh Tùng này": 13
-},
+"s1t2": {},
 "s3t5": {
 "Thơm nằm ngay": 6,
 "Quang trả lời": 8,
@@ -45,12 +41,10 @@
 },
 "s5t3": {
 "Trang sổ mới": 0,
-"Nhưng mười phút": 3,
 "Phút chín mươi": 10
 },
 "s13t3": {
 "Bốn mươi độ": 9,
-"Đó là xóm": 2,
 "Lúc ấy anh": 2,
 "Anh nói nhỏ": 8
 },
@@ -87,7 +81,8 @@
 },
 "s2t2": {
 "Ai cũng hỏi": 3,
-"Nên ông mới": 1
+"Nên ông mới": 1,
+"Tối về bé": 1
 },
 "s2t3": {
 "Cô ghé sát": 19,
@@ -106,8 +101,7 @@
 "Con cầm về": 16,
 "Rồi bà bảo": 7,
 "Chị Thảo mở": 0,
-"Vẫn mười bảy": 0,
-"Bên cạnh mỗi": 40
+"Vẫn mười bảy": 0
 },
 "s3t2": {
 "Thúy hỏi vòng": 16,
@@ -155,18 +149,13 @@
 "s5t2": {
 "Tối chủ nhật đội": 45,
 "Phút tám mươi": 45,
-"Ô to nhất": 5
+"Ô to nhất": 5,
+"Tối ấy ba": 8
 },
-"s5t4": {
-"Phong bì còn": 3,
-"Phú đứng đó": 8
-},
-"s5t5": {
-"Không có trận": 2
-},
+"s5t4": {},
+"s5t5": {},
 "s5t6": {
 "Phú đứng ở": 5,
-"Anh khai hết": 42,
 "Ngang quán cà": 10
 },
 "s6t1": {
@@ -200,7 +189,6 @@
 "Hồi chỉ có": 3
 },
 "s7t5": {
-"Cùng lúc ấy": 14,
 "Ở cửa hàng": 0,
 "Mặt Đạt đờ": 11
 },
@@ -234,7 +222,7 @@
 "Nghĩa đang ngồi": 8
 },
 "s9t1": {
-"Hải trượt chân": 14,
+"Hải trượt chân": 42,
 "Mơ ngày nào": 6
 },
 "s9t2": {
@@ -246,7 +234,6 @@
 "Tối ấy Hải": 47
 },
 "s9t4": {
-"Dưới ảnh là": 40,
 "Cả tháng nay": 8,
 "Bác Sơn tháo": 1,
 "Chưa chắc Vay": 14,
@@ -264,11 +251,9 @@
 "Toàn chưa trả": 0,
 "Chị không cho": 12,
 "Hải thấy ruột": 12,
-"Qua Tết Hải": 47,
-"Quán được hai": 7
+"Qua Tết Hải": 47
 },
 "s10t1": {
-"Bên này sau": 45,
 "Ba mươi lăm nhân": 42,
 "Căn nhà này": 10
 },
@@ -287,7 +272,6 @@
 },
 "s10t5": {
 "Chưa anh": 18,
-"Người đội mũ": 42,
 "Rồi cậu nói": 3
 },
 "s10t6": {
@@ -303,7 +287,6 @@
 "mặt bác cứ": 28
 },
 "s11t4": {
-"Anh sờ lên": 48,
 "Anh bảo anh": 8,
 "Mặt Định trắng": 13,
 "Sen hít một": 16,
@@ -345,7 +328,6 @@
 "Mỗi tháng đợi": 13,
 "Chị Loan nói": 14,
 "Chị trả cái": 16,
-"Ổ này ghi": 6,
 "Gần Tết Mến": 8
 },
 "s13t1": {
@@ -359,7 +341,6 @@
 "Anh Thái đáp": 10
 },
 "s13t5": {
-"Bên cạnh là": 2,
 "Anh hỏi em": 0,
 "Chị không quay": 22
 },
@@ -367,12 +348,11 @@
 "Quang dẫn anh": 42,
 "Rồi nó mở": 43,
 "Anh gấp tờ": 1,
-"Bộ đồ bơi": 6,
+"Bộ đồ bơi": 44,
 "Anh ngủ một": 2
 },
 "s14t1": {
-"Chỉ còn một": 4,
-"Ra tới cổng": 41
+"Chỉ còn một": 4
 },
 "s14t2": {
 "trên phong bì": 12
@@ -387,12 +367,14 @@
 },
 "s14t5": {
 "Tờ giấy bán": 5,
-"Tháng ba năm": 41,
 "Huy chạy theo": 40
 },
 "s14t6": {
 "bà không chịu": 10,
 "Chủ nhật Huy": 42,
 "Chị đếm thuốc": 0
+},
+"s1t1": {
+"Anh tưởng tiền": 8
 }
 }

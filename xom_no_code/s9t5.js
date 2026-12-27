@@ -52,7 +52,7 @@ const CANH = [
 [5, 'Hải nói mình', (t, u) => F_(HAI, 'xuong12d', t, u, { lo: 1, mieng: .1, nhin: [.4, .1], ...NOI2(t) })],
 [5, 'Hường bảo tiền', (t, u) => F_(HG, 'xuong12d', t, u, { lo: .4, mieng: -.3, nhin: [-.2, .3], ...NOI2(t) }, { z: 1.5 })],
 // 5
-[6, 'Cuối tháng bảy', (t, u) => que9(t, u, maiTon(u * 1.3) + thang12(900, 860, 470) + D('hai9', 900, t, { tayP: [70, -210 + 20 * luc(t)], gP: -1 }, { mieng: -.3, mohoi: .4, xoay: .3, nhin: [.3, -.2] }, 1, 640), { z: 1.08 })],
+[6, 'Cuối tháng bảy', (t, u) => que9(t, u, maiTon(u * 1.3) + thang12(900, 860, 470) + D('hai9', 900, t, { tayP: [70, -210 + 20 * luc(t)], gP: -1 }, { mieng: -.3, mohoi: .4, xoay: .3, nhin: [.3, -.2] }, 1, 640), { z: 1.08, y: 470 })],
 [6, 'Lợp xong anh', (t, u) => que9(t, u, D('hai9', 760, t, { tayT: [40, -110], tayP: [130, -110], vat: g('translate(118,-116)', hop(-70, -36, 140, 74, '#f3e3c0', 4, 6) + p('M-68,-34L0,4L68,-34', 'none', L, 5)) }, { lo: 1.1, mieng: .1, xoay: .3, nhin: [.4, .1] }, 1.35, 1030) + D('nhan9', 1200, t, { tayT: [-110, -90] }, { lo: 1, mieng: .1, xoay: -.3, nhin: [-.4, .3] }, 1.28, 1020), { z: 1.12 })],
 [6, 'Mười lăm triệu', (t, u) => HV(t, u, { lo: 1.3, mieng: .2, nhin: [.1, .2], ...NOI2(t) })],
 [6, 'Chị Nhàn cầm', (t, u) => CQ(t, u, { lo: 1.2, mieng: -.2, nhin: [0, .6], ...NOI2(t) })],

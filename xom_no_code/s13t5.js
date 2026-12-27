@@ -25,7 +25,7 @@ const CANH = [
 [3, 'Anh tỉnh dậy', (t, u) => TAM6('nha16d', t, u, { mi: .3, lo: .4, nhin: [.5, 0] })],
 [3, 'Đồng hồ chỉ', (t, u) => quay(960, 540, 1, R9 + '1700" fill="#3a4657"/>') + g(`translate(960,450) scale(${1.02 + .05 * u})`, `<circle r="290" fill="#fdf6e4" stroke="${L}" stroke-width="22"/>` + [...Array(12)].map((_, i) => g(`rotate(${i * 30})`, p('M0,-256V-222', 'none', L, 12))).join('') + p('M-3,30V-210', 'none', L, 13, 'stroke-linecap="round"') + p('M3,24V-140', 'none', L, 22, 'stroke-linecap="round"') + `<circle r="20" fill="${L}"/>`) + gocToi],
 [3, 'Chị Hiên ngồi', (t, u) => LUNG1(t, u, phongN('phongtoi', 3, t), 'hien16', sangLen(1300, 260, 520, '#ffd36a', .7), { x: 900, y: 760, z: 1.3 })],
-[3, 'Bên cạnh là', (t, u) => KH5(t, u, { mi: .3 }, '', { z: 1.35, x: 1150, y: 740 })],
+[3, 'Bên cạnh là', (t, u) => KH5(t, u, { mi: .3 }, '', { z: 1.35, x: 1150, y: 640 })],
 [3, 'Đây không phải', (t, u) => haiSo(t, 1, 'Mọi khi', 'đồ của khách', H(t, 3, 'Đây là hàng', .2) || .01, 'Đêm nay', 'may gia công', KEM, '#ffd36a').replace(/font-size="130"/g, 'font-size="96"')],
 [3, 'Anh hỏi em', (t, u) => KH5(t, u, { mi: .3 }, D('thai16m', 640, t, {}, { xoay: .4, nhin: [.5, .2], lo: .8, ...N_(t) }, 1.36, 1035))],
 [3, 'Chị không quay', (t, u) => HIE6('nha16d', t, u, { mi: .3, nhin: [.3, .6], mieng: .1 })],

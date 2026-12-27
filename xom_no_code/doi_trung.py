@@ -21,11 +21,13 @@ for t in sys.argv[1:]:
     for vong in range(3):
         for i in sorted(range(len(V)), key=lambda i: KHOA.get(t, {}).get(V[i]['cum']) == G[i]):      # cảnh đã chốt góc thì đổi sau cùng
             if not co[i] or R[i] is None or not dem(i, R[i]): continue
-            ds = []
-            for g in (KHUNG if V[i]['loai'] == 'rong' and G[i] in KHUNG + [0] else [h for h in V[i]['v'] if h not in XAU]):
-                if g not in V[i]['v'] or g == G[i]: continue
-                a = anh(t, V[i], g); ds.append((dem(i, a), -min(float(np.abs(a - r).mean()) for j, r in enumerate(R) if j != i and r is not None), g))
-            if ds and min(ds)[0] < dem(i, R[i]) and -min(ds)[1] > 11.5: G[i] = min(ds)[2]; R[i] = anh(t, V[i], G[i]); doi += 1
+            for du in ((), (21, 28), (22, 27, 31)):      # góc thấy rõ mặt trước; hết cách mới dùng góc người nhỏ
+                ds = []
+                for g in (KHUNG if V[i]['loai'] == 'rong' and G[i] in KHUNG + [0] else [h for h in V[i]['v'] if (h not in XAU and not du) or h in du]):
+                    if g not in V[i]['v'] or g == G[i]: continue
+                    a = anh(t, V[i], g); ds.append((dem(i, a), -min(float(np.abs(a - r).mean()) for j, r in enumerate(R) if j != i and r is not None), g))
+                if ds and min(ds)[0] < dem(i, R[i]) and -min(ds)[1] > (11.5 if min(ds)[0] == 0 else 9): G[i] = min(ds)[2]; R[i] = anh(t, V[i], G[i]); doi += 1
+                if not dem(i, R[i]): break
     for i in range(len(V)):
         for j in range(i):
             if co[i] and co[j] and R[i] is not None and R[j] is not None and giong(R[i], R[j]): con.append(f"{V[j]['cum']}/{V[i]['cum']}")

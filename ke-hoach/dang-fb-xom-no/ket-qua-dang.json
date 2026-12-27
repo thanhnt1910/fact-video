@@ -1,29 +1,45 @@
 {
- "xem_truoc": true,
+ "xem_truoc": false,
  "thay": [
   {
    "tap": "s1t5",
    "gio": "2026-12-27T18:00:00+07:00",
    "video_cu": "30025429263717188",
-   "san_sang": true
+   "da_xoa_cu": true,
+   "video_id": "1207355231820816",
+   "tieu_de": "“Tiền đâu anh?” – Câu hỏi làm hoãn một đám cưới | Xóm Nợ – Tập 5",
+   "dung_luong_MB": 64.8,
+   "bia": "đã nhận"
   },
   {
    "tap": "s1t6",
    "gio": "2026-12-28T18:00:00+07:00",
    "video_cu": "1914958819670449",
-   "san_sang": true
+   "da_xoa_cu": true,
+   "video_id": "4076554665972899",
+   "tieu_de": "Họ vẫn gọi đòi nợ, nhưng Tùng hết sợ rồi | Xóm Nợ – Tập 6 (tập cuối)",
+   "dung_luong_MB": 69.8,
+   "bia": "đã nhận"
   },
   {
    "tap": "s2t1",
    "gio": "2026-12-29T18:00:00+07:00",
    "video_cu": "30214950431445719",
-   "san_sang": true
+   "da_xoa_cu": true,
+   "video_id": "1008370338705343",
+   "tieu_de": "Chị cầm đủ 30 triệu tiền hụi, rồi rủ thêm 17 người | Xóm Nợ: Vỡ hụi – Tập 1",
+   "dung_luong_MB": 83.6,
+   "bia": "đã nhận"
   },
   {
    "tap": "s2t2",
    "gio": "2026-12-30T18:00:00+07:00",
    "video_cu": "2319441272786328",
-   "san_sang": true
+   "da_xoa_cu": true,
+   "video_id": "1030953672927855",
+   "tieu_de": "Ba chữ \"Thì cháu trả\", chị nói trong một giây, trả nhiều năm | Xóm Nợ: Vỡ hụi – Tập 2",
+   "dung_luong_MB": 90.0,
+   "bia": "đã nhận"
   }
  ]
 }

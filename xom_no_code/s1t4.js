@@ -96,7 +96,7 @@ const CANH = [
 [12, 'Cô lễ tân lật', (t, u) => banGo('#7a4a38', '#64392b') + soLat(t, u) + nhan('#fff0e0') + gocToi],
 [12, 'Rồi cô ngẩng', (t, u) => mat('letan', 'tiec', t, u, { lo: 1.1, mieng: .4, nhin: [0, tron(.9, 0, kep(u * 5))], nham: .15, noi: dang(t, 12, 'Chị ơi', 'Ngày của chị') })],
 [12, 'Ngày của chị', (t, u) => mat('mai', 'tiec', t, u, { lo: tron(.2, 1.4, kep(u * 1.6)), mieng: tron(-.6, .8, kep(u * 1.6)), nham: .06, nhin: [0, 0] })],
-[12, 'Mai đứng giữa', (t, u) => quay(960, 560, 1.35 - .3 * em(u), sanhCuoi(t, g('translate(960,860) scale(1.15)', maiVay(t, { tayT: [-40, -70], tayP: [40, -70], vat: thiep(0, -64, .17), dau: { mieng: .9, lo: 1.4, nhin: [0, .5], mi: chop(t) } })))) + nhan('#b9b4c4', .7)],
+[12, 'Mai đứng giữa', (t, u) => quay(960, 655, 2.6 - .3 * em(u), sanhCuoi(t, g('translate(960,860) scale(1.15)', maiVay(t, { tayT: [-40, -70], tayP: [40, -70], vat: thiep(0, -64, .17), dau: { mieng: .9, lo: 1.4, nhin: [0, .5], mi: chop(t) } })))) + nhan('#b9b4c4', .7)],
 [12, 'Cô lấy điện', (t, u) => { const k = H(t, 12, 'gọi cho Tùng', .5); return k < .5 ? mat('mai', 'tiec', t, u, { lo: 1.4, mieng: .7, nhin: [0, .8], nham: .2 }) + nhan('#c9c4d0', .6) : man(t, 'hong', `<rect x="-230" y="-450" width="460" height="900" fill="#143240"/>` + gioDt('09:47', '#fff') + avatar('tung', -170, 118, { mieng: -.8, lo: 0 }) + chu(0, 16, 'Anh Tùng', 60, '#fff', 800, 'middle') + chu(0, 66, 'Đang gọi…', 30, '#a9c4cf', 700, 'middle') + g(`translate(0,230)`, [0, 1, 2].map(i => { const a = (t * .8 + i / 3) % 1; return `<circle r="${50 + 80 * a}" fill="none" stroke="#8fdcf2" stroke-width="6" opacity="${1 - a}"/>`; }).join('') + nutGoi(0)), { z: 1.1 }); }],
 ];
 const TAP = taoTap({ so: 4, ten: 'Tiền cưới', CANH, ket: ['TẬP 5', 'NÓI THẬT'],

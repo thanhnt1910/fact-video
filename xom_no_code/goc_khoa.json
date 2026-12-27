@@ -77,7 +77,7 @@
 },
 "s2t1": {
 "Bác có viết": 8,
-"giấu sau hũ": 45
+"giấu sau hũ": 42
 },
 "s2t2": {
 "Ai cũng hỏi": 3,
@@ -101,7 +101,8 @@
 "Con cầm về": 16,
 "Rồi bà bảo": 7,
 "Chị Thảo mở": 0,
-"Vẫn mười bảy": 0
+"Vẫn mười bảy": 0,
+"Trên đầu trang": 0
 },
 "s3t2": {
 "Thúy hỏi vòng": 16,
@@ -342,13 +343,14 @@
 },
 "s13t5": {
 "Anh hỏi em": 0,
-"Chị không quay": 22
+"Chị không quay": 23,
+"Có hai kỳ": 14
 },
 "s13t6": {
 "Quang dẫn anh": 42,
 "Rồi nó mở": 43,
 "Anh gấp tờ": 1,
-"Bộ đồ bơi": 44,
+"Bộ đồ bơi": 46,
 "Anh ngủ một": 2
 },
 "s14t1": {

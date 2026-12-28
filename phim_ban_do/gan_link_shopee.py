@@ -201,6 +201,8 @@ def kiem(pid, tok, id_, khoa):
         for c in CACH_DOC:
             try: d[c[1] or c[0]] = doc_views(r['id'], tok, c)
             except (TuChoi, KhongRo) as e: d[c[1] or c[0]] = 'lỗi: ' + str(e)[:160]
+        try: d['page_binh_luan'] = [{'loi': c.get('message'), 'luc': c.get('created_time')} for c in goi(r['id'] + '/comments', tok, fields='message,from,created_time', filter='stream', limit=100).get('data', []) if (c.get('from') or {}).get('id') == pid]
+        except (TuChoi, KhongRo) as e: d['page_binh_luan'] = 'lỗi: ' + str(e)[:160]
         o['video'].append(d)
     if id_ and khoa:
         try: o['shopee_tim_thu'] = len(shopee(Q_TIM, {'k': 'nón lá', 'l': 5}, id_, khoa)['productOfferV2']['nodes'])

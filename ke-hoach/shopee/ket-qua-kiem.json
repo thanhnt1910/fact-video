@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-28T14:47:59+07:00",
+ "luc": "2026-12-29T14:19:02+07:00",
  "co_khoa_shopee": false,
  "video": [
   {
@@ -13,10 +13,39 @@
    "page_binh_luan": []
   },
   {
+   "id": "1918894369525247",
+   "bai": "Ba bò chín trâu, sao Bờm không lấy?",
+   "len_luc": "2026-12-29T12:00:08+07:00",
+   "views": 6,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": []
+  },
+  {
+   "id": "1811193339975448",
+   "bai": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
+   "len_luc": "2026-12-28T19:00:05+07:00",
+   "views": 5735,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Ngày bé bạn có bị cấm ăn chân gà không?",
+     "luc": "2026-12-28T12:33:47+0000"
+    },
+    {
+     "loi": "Nguyễn Bảo hồi nhỏ mình cũng vậy chân gà, cơm cháy nữa.",
+     "luc": "2026-12-29T01:02:41+0000"
+    }
+   ]
+  },
+  {
    "id": "1896934071531376",
    "bai": "Bà bé tí, sao gánh được hai thúng khoai?",
    "len_luc": "2026-12-28T12:00:22+07:00",
-   "views": 258,
+   "views": 6421,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -31,7 +60,7 @@
    "id": "1175901672007450",
    "bai": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!",
    "len_luc": "2026-12-27T19:00:38+07:00",
-   "views": 535,
+   "views": 545,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -46,7 +75,7 @@
    "id": "2266768000694462",
    "bai": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!",
    "len_luc": "2026-12-27T12:00:02+07:00",
-   "views": 426,
+   "views": 430,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -56,6 +85,103 @@
      "luc": "2026-12-27T07:20:47+0000"
     }
    ]
+  },
+  {
+   "id": "1175564688531584",
+   "bai": "Mèo đến nhà thì khó? Oan cho con mèo quá!",
+   "len_luc": "2026-12-26T19:00:29+07:00",
+   "views": 773,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Chỗ bạn có quan niệm này không?",
+     "luc": "2026-12-26T12:36:40+0000"
+    },
+    {
+     "loi": "Trạm Sửa Điện Bồ câu đến nhà làm tổ, sinh con thường được xem là điềm lành, tượng trưng cho bình an, hòa thuận và may mắn.",
+     "luc": "2026-12-27T06:44:57+0000"
+    }
+   ]
+  },
+  {
+   "id": "2133763277261262",
+   "bai": "Con gà đẹp nhất chợ, đến trưa thì mất đầu!",
+   "len_luc": "2026-12-26T12:00:03+07:00",
+   "views": 442,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Tuổi thơ của 8x 9x không còn xa lạ với tò he thường bày bán ở các lễ hội của từng làng phải không các bạn.",
+     "luc": "2026-12-26T05:47:30+0000"
+    }
+   ]
+  },
+  {
+   "id": "1911064076998470",
+   "bai": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!",
+   "len_luc": "2026-12-24T19:00:05+07:00",
+   "views": 5095,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Bạn đã bao giờ nhặt được của rơi chưa?",
+     "luc": "2026-12-24T12:39:21+0000"
+    },
+    {
+     "loi": "Nolly Huệ Bạn hay đánh rơi vậy à.",
+     "luc": "2026-12-25T05:29:58+0000"
+    },
+    {
+     "loi": "Nolly Huệ Vậy không nên đeo trang sức nữa, cất két thôi 😂",
+     "luc": "2026-12-25T10:24:57+0000"
+    }
+   ]
+  },
+  {
+   "id": "2348582229263061",
+   "bai": "Leng keng, cả xóm chạy đi tìm dép hỏng?",
+   "len_luc": "2026-12-24T12:00:17+07:00",
+   "views": 271,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Hồi bé bạn đã đem cái gì đi đổi kẹo kéo?",
+     "luc": "2026-12-24T07:57:22+0000"
+    }
+   ]
+  },
+  {
+   "id": "2211566086106155",
+   "bai": "Trời đang nắng, sao bà bắt thu thóc ngay?",
+   "len_luc": "2026-12-23T16:37:43+07:00",
+   "views": 348,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Bạn đã từng thấy ông bà dựa vào kiến để thu thóc, thu lạc khi trời sắp mưa chưa?",
+     "luc": "2026-12-23T10:30:52+0000"
+    }
+   ]
+  },
+  {
+   "id": "1175115375414685",
+   "bai": "Than còn đỏ, sao bà lại đem chôn?",
+   "len_luc": "2026-12-23T21:00:24+07:00",
+   "views": 1332,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": []
   }
  ]
 }

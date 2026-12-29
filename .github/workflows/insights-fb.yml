@@ -21,7 +21,7 @@ jobs:
       - name: Đọc (không in khóa)
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_INSIGHTS_TOKEN || secrets.FB_PAGE_TOKEN }}   # khóa riêng có read_insights
         run: python3 -u phim_ban_do/insights_fb.py
       - name: Lưu kết quả
         if: always()

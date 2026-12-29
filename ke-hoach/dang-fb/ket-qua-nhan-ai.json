@@ -1,0 +1,48 @@
+{
+ "luc": "2026-12-29T09:47:39+00:00",
+ "ket_qua": [
+  {
+   "tap": "phong-tuc-short/tap-53-bom-doi-quat-mo",
+   "bai": "1323357070856021_122137969263460812",
+   "gio_hen": null,
+   "da_dang": true,
+   "thu_gia_tri_sai": {
+    "loi": "HTTP 400 (#100) Param is_ai_generated must be a boolean"
+   },
+   "gan": {
+    "success": true
+   },
+   "giu_nguyen": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-85-di-thi-kieng-trung",
+   "bai": "1323357070856021_122137969383460812",
+   "gio_hen": 1798545600,
+   "da_dang": false,
+   "gan": {
+    "success": true
+   },
+   "giu_nguyen": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-46-mo-cau",
+   "bai": "1323357070856021_122137969485460812",
+   "gio_hen": 1798606800,
+   "da_dang": false,
+   "gan": {
+    "success": true
+   },
+   "giu_nguyen": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-42-dem-day-sao",
+   "bai": "1323357070856021_122137969617460812",
+   "gio_hen": 1798632000,
+   "da_dang": false,
+   "gan": {
+    "success": true
+   },
+   "giu_nguyen": true
+  }
+ ]
+}

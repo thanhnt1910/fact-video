@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-29T14:29:21+07:00",
+ "luc": "2026-12-29T16:42:50+07:00",
  "co_khoa_shopee": false,
  "video": [
   {
@@ -16,17 +16,22 @@
    "id": "1918894369525247",
    "bai": "Ba bò chín trâu, sao Bờm không lấy?",
    "len_luc": "2026-12-29T12:00:08+07:00",
-   "views": 6,
+   "views": 7,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-   "page_binh_luan": []
+   "page_binh_luan": [
+    {
+     "loi": "Là bạn thì bạn lấy trâu hay lấy xôi?",
+     "luc": "2026-12-29T08:25:02+0000"
+    }
+   ]
   },
   {
    "id": "1811193339975448",
    "bai": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
    "len_luc": "2026-12-28T19:00:05+07:00",
-   "views": 5740,
+   "views": 5802,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -45,7 +50,7 @@
    "id": "1896934071531376",
    "bai": "Bà bé tí, sao gánh được hai thúng khoai?",
    "len_luc": "2026-12-28T12:00:22+07:00",
-   "views": 6421,
+   "views": 6426,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -60,7 +65,7 @@
    "id": "1175901672007450",
    "bai": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!",
    "len_luc": "2026-12-27T19:00:38+07:00",
-   "views": 545,
+   "views": 546,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -75,7 +80,7 @@
    "id": "2266768000694462",
    "bai": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!",
    "len_luc": "2026-12-27T12:00:02+07:00",
-   "views": 430,
+   "views": 431,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -401,5 +406,23 @@
     }
    ]
   }
- ]
+ ],
+ "nhan_ai": {
+  "v25.0 1918894369525247": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v25.0 1323357070856021_1918894369525247": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 1918894369525247": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 1323357070856021_1918894369525247": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v25.0 122137969263460812": "lỗi: (#12) singular statuses API is deprecated for versions v2.4 and higher",
+  "v25.0 1323357070856021_122137969263460812": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 122137969263460812": "lỗi: (#12) singular statuses API is deprecated for versions v2.4 and higher",
+  "v27.0 1323357070856021_122137969263460812": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v25.0 122137969017460812": "lỗi: (#12) singular statuses API is deprecated for versions v2.4 and higher",
+  "v25.0 1323357070856021_122137969017460812": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 122137969017460812": "lỗi: (#12) singular statuses API is deprecated for versions v2.4 and higher",
+  "v27.0 1323357070856021_122137969017460812": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v25.0 1693617452208052": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v25.0 1323357070856021_1693617452208052": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 1693617452208052": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)",
+  "v27.0 1323357070856021_1693617452208052": "lỗi: (#100) Tried accessing nonexisting field (is_ai_generated)"
+ }
 }

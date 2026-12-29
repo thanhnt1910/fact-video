@@ -196,7 +196,7 @@ def gan(now, pid, tok, ch):
 
 def kiem(pid, tok, id_, khoa):
     o = {'luc': datetime.now(VN).isoformat(timespec='seconds'), 'co_khoa_shopee': bool(id_ and khoa), 'video': []}
-    for r in reels(pid, tok)[:4]:
+    for r in reels(pid, tok)[:12]:
         d = {'id': r['id'], 'bai': (r.get('description') or '').split('\n')[0], 'len_luc': gio_len(r).astimezone(VN).isoformat()}
         for c in CACH_DOC:
             try: d[c[1] or c[0]] = doc_views(r['id'], tok, c)

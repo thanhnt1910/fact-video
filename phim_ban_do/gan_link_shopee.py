@@ -218,6 +218,15 @@ def kiem(pid, tok, id_, khoa):
     for v in doc(TM + 'chay.json').get('so_sanh', []):
         t = tung(v, F_V); pid_post = t.get('post_id') or ''
         o.setdefault('so_sanh', {})[v] = {'video': t, 'bai': tung('%s_%s' % (pid, pid_post) if pid_post and '_' not in str(pid_post) else pid_post or '%s_%s' % (pid, v), F_P)}
+    for v in doc(TM + 'chay.json').get('nhan_ai', []):   # chỉ đọc: bài đã có nhãn AI chưa
+        import urllib.request, urllib.error
+        for ver in ('v25.0', 'v27.0'):
+            for i in (v, '%s_%s' % (pid, v)):
+                rq = urllib.request.Request('https://graph.facebook.com/%s/%s?fields=is_ai_generated,ai_info' % (ver, i) if i == v else 'https://graph.facebook.com/%s/%s?fields=is_ai_generated' % (ver, i), headers={'Authorization': 'Bearer ' + tok})
+                try: k = json.load(urllib.request.urlopen(rq, timeout=30))
+                except urllib.error.HTTPError as e: k = 'lỗi: ' + str(json.loads(e.read() or b'{}').get('error', {}).get('message'))[:120]
+                except OSError as e: k = 'lỗi mạng ' + type(e).__name__
+                o.setdefault('nhan_ai', {})[ver + ' ' + i] = k
     if doc(TM + 'chay.json').get('so_sanh'): o['trang'] = tung(pid, F_T)
     if id_ and khoa:
         try: o['shopee_tim_thu'] = len(shopee(Q_TIM, {'k': 'nón lá', 'l': 5}, id_, khoa)['productOfferV2']['nodes'])

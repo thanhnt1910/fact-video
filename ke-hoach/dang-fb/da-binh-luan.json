@@ -54,5 +54,17 @@
   "binh_luan_id": "1811193339975448_1602212375435299",
   "cau": "Ngày bé bạn có bị cấm ăn chân gà không?",
   "luc": "2026-12-28T12:33:46+00:00"
+ },
+ "phong-tuc-short/tap-53-bom-doi-quat-mo": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "1918894369525247_1773217741042858",
+  "cau": "Là bạn thì bạn lấy trâu hay lấy xôi?",
+  "luc": "2026-12-29T08:25:01+00:00"
+ },
+ "phong-tuc-short/tap-85-di-thi-kieng-trung": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "1693617452208052_1139989308864597",
+  "cau": "Ngày đi thi nhà bạn kiêng món gì?",
+  "luc": "2026-12-29T12:37:23+00:00"
  }
 }

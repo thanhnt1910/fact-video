@@ -41,7 +41,7 @@ const CANH = [
 [4, 'Hai người tra', (t, u) => QY(t, u, hai(t, { tayP: [84, -238], gP: 1, vat: hop(84, -290, 34, 74, '#11181f', 6, 5) }, { tayT: [-40, -36], tayP: [44 + 8 * S1(t * 5), -36], gP: 1 }, { ...N_(t) }, { nhin: [0, .7] }) + banBep(p('M1160,796L1200,752H1360L1400,796z', '#fff', L, 7)), { z: 1.12 })],
 [4, 'Quán thứ nhất', (t, u) => goiQ(t, u, 'nhất', ['Đóng cửa', 'rồi chị ơi'], '#c8392c', em(u * 3 - .8))],
 [4, 'Quán thứ hai', (t, u) => goiQ(t, u, 'hai', ['Vẫn bán, mà đang', 'tìm người sang lại'], '#d8842c', em(u * 3 - .6))],
-[4, 'Quán thứ ba', (t, u) => goiQ(t, u, 'ba', ['…'], '#7d868c', em(u * 3 - .8))],
+[4, 'Quán thứ ba', (t, u) => banGo('#6b4a34', '#5a3d2b') + g(`translate(960,500) rotate(${-7 + 1.5 * S1(t * 30)})`, hop(-200, -380, 400, 780, '#11181f', 46, 14) + hop(-176, -350, 352, 720, '#f4f1e6', 30, 5) + ghim18(0, -130, 2, '#8d9499') + chu(0, -40, 'Quán thứ ba', 50, DEN, 800, 'middle') + chu(0, 40, 'không nghe máy', 42, '#c8392c', 800, 'middle') + `<circle cy="200" r="66" fill="#7d868c" stroke="${L}" stroke-width="9"/>` + p('M-26,190q26,-20 52,0l-8,20l-14,-6h-8l-14,6z', '#fff', 'none', 0)) + gocToi],
 [4, 'Gọi suốt hai', (t, u) => GOI2(t, u)],
 [4, 'Mười sáu quán', (t, u) => ngBD(t, u, { xam: XAMS.slice(0, Math.round(16 * em(kep(u * 1.8)))), them: hop(-300, -290, 600, 104, '#fff8e8', 16, 8) + chu(0, -216, '16 quán đã đóng', 64, '#5b636a', 800, 'middle') }, 1.08)],
 [4, 'Năm quán không', (t, u) => cotQ(t, u, [[16, 'đã đóng', '#8d9499', 1], [5, 'không gọi được', '#c9a24a', 1]])],

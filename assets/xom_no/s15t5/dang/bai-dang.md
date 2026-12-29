@@ -33,7 +33,7 @@ Nếu định mở quán theo tên của hãng, bạn sẽ gọi hỏi ai trư�
 ## Bình luận ghim
 Các nhân vật và con số trong truyện là hư cấu. Hãng trà trong truyện cũng là hư cấu.
 
-Luật về nhượng quyền yêu cầu bên bán tên đưa bản giới thiệu cho người mua ít nhất 15 ngày làm việc trước khi ký, trừ khi hai bên thỏa thuận khác. Trong đó phải có thông tin về các quán đang hoạt động và các quán đã ngừng.
+Luật về nhượng quyền yêu cầu bên bán tên đưa bản giới thiệu cho người mua ít nhất 15 ngày làm việc trước khi ký, trừ khi hai bên thỏa thuận khác. Bản này để người mua biết hãng làm ăn ra sao trước khi bỏ tiền.
 
 Trước khi đặt cọc, nên xin bản này, rồi tự gọi cho vài chủ quán đang bán và vài chủ quán đã đóng cửa.
 

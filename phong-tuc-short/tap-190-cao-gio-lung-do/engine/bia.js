@@ -1,0 +1,1 @@
+NOW=1.2;tia('#ffd8b0','#c8502a',540,1100,.42);c.save();c.translate(110,420);c.scale(.8,.8);lungX(1);c.restore();NG('bin',870,1790,1.7,-1,'wide','rang',GIO);pop('LƯNG VẰN NHƯ HỔ',9,0,540,200,126,'#fff',-.03);pop('GIÓ RA Ở ĐÂU?',9,0,540,350,140,'#ffd23c',-.03);

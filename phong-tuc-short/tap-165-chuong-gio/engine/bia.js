@@ -1,0 +1,1 @@
+NOW=1.2;tia('#5a6ac8','#141c4e',540,1100,.42);chG(330,880,1.5,{eye:'open',mouth:'o'});NG('bin',760,1880,2.2,-1,'wide','rang',SOB);bongX(330,1700,1.4,{vien:1,tai:1});pop('CHUÔNG GIÓ ĐẦU GIƯỜNG',9,0,540,210,92,'#fff',-.03);pop('GỌI AI LÚC NỬA ĐÊM?',9,0,540,350,104,'#ffd23c',-.03);

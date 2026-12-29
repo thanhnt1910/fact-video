@@ -1,0 +1,1 @@
+NOW=1.2;c.fillStyle='#24346a';c.fillRect(0,0,W,H);TR(900,560,.45,{mat:0});aoN(1290,.6,()=>{maDa(540,1230,2.6,{eye:'wide',mouth:'rang'})});pop('ĐỪNG RA BỜ AO!',9,0,540,200,140,'#fff',-.03);pop('MA DA KÉO CHÂN',9,0,540,355,130,'#ffd23c',-.03);

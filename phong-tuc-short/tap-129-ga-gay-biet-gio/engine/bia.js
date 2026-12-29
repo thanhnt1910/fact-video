@@ -1,0 +1,1 @@
+NOW=2.2;TROI(0);el(850,760,90,90,'#fff0a0',0);shp(()=>{c.moveTo(-200,1640);c.quadraticCurveTo(540,1500,1280,1640);c.lineTo(1280,2100);c.lineTo(-200,2100);c.closePath()},'#3a6a4a',13);GA(400,1690,2.7,1,1);pop('CHƯA CÓ ĐỒNG HỒ',9,0,540,240,126,'#fff',-.03);pop('SAO GÀ BIẾT SẮP SÁNG?',9,0,540,390,106,'#ffd23c',-.03);

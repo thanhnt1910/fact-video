@@ -1,0 +1,1 @@
+NOW=2.2;tia('#c8d4e4','#5a7ab0',540,1100,.42);cdau(540,1800,2.5,1,'shut','sad',{armsFront:1,hf:[50,-330],hb:[-6,-326]});for(const q of[-1,1])for(let i=0;i<3;i++)giotN(560+q*(90+i*60),1000+i*70,3.6,'#5ab8f0',q*-.6);muaR(44);pop('CƯỚI GẶP TRỜI MƯA',9,0,540,240,120,'#fff',-.03);pop('SAO CÁC CỤ BẢO LÀ LỘC?',9,0,540,390,104,'#ffd23c',-.03);

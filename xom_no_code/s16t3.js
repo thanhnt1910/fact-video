@@ -43,7 +43,7 @@ const CANH = [
 [4, 'Mất tiền ông', (t, u) => chu15([['MẤT TIỀN: SỢ', 1, KEM, 120], ['MẤT LÒNG TIN: SỢ HƠN', H(t, 4, 'Nhưng ông sợ', .25), '#ffb8a6', 140]])],
 [4, 'ngày mai không', (t, u) => ngo19(t, u, D('thien19', 960, t, {}, { nhin: [0, .8], lo: 1.6, mieng: .5 }, 1.1, 1020) + [['bach19', 420, -.7], ['nhan19', 660, -.7], ['ka18', 1260, .7], ['kb18', 1500, .7]].map(([a, x, q], i) => D(a, x, t + i, {}, { xoay: q, nhin: [q, 0], mieng: .2 }, 1.04, 990)).join('') + '<rect x="-500" y="-500" width="3000" height="2300" fill="#0e2230" opacity=".42"/>', { giay: 0 })],
 // 4
-[5, 'Tối thứ sáu', (t, u) => nha19(t, u, NB('thien19', 760, t, { tayT: [-36, -96], tayP: [36, -96], gT: 1, gP: -1, vat: dtNho19(-18, -150) }, { nhin: [.1, .7], lo: 1 }, 1.34) + banBep(''), { dem: 1, cua: 0, x: 860, z: 1.1 })],
+[5, 'Tối thứ sáu', (t, u) => nha19(t, u, D('thien19', 760, t, { chan: 'an', tayT: [-36, -96], tayP: [36, -96], gT: 1, gP: -1, vat: dtNho19(-18, -150) }, { nhin: [.1, .7], lo: 1 }, 1.34, 1090) + banBep(''), { dem: 1, cua: 0, x: 860, z: 1.1 })],
 [5, 'Có người nhắn', (t, u) => nh9(t, u, [[-200, ['Bác bị lừa ạ?'], 1, '#fff', DEN, 44], [-60, ['Cháu là luật sư.'], em(kep(u * 3 - .8)), '#fff', DEN, 44]], { ten: 'Người lạ', gio: '22:05', m: '#5b4a8a' })],
 [5, 'Họ xưng là', (t, u) => giaGoi(t, u, 'bongB', { x: 620, y: 860, z: 1.5, m: '#7c5fb0', d: { ...N_(t), xoay: .2 }, them: hop(1060, 330, 660, 290, '#e8dcb0', 12, 11) + chu(1390, 440, 'TỰ XƯNG', 62, XAM, 800, 'middle') + chu(1390, 560, 'LUẬT SƯ', 116, DEN, 800, 'middle') })],
 [5, 'bảo đảm lấy', (t, u) => chu15([['"BẢO ĐẢM', 1, '#8fd6a8', 130], ['LẤY LẠI ĐƯỢC HẾT"', em(u * 3 - .3), '#8fd6a8', 150]])],

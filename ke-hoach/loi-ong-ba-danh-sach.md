@@ -154,6 +154,36 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 141. Đốt vía mở hàng (tập 168)
 142. Mùng một kiêng cắt tóc (tập 169)
 143. Con cóc là cậu ông Trời (tập 170)
+144. Hóc xương tìm người đẻ ngược (tập 171)
+145. Mũi dép quay vào giường (tập 172)
+146. Ma đưa lối, đi mãi không về tới nhà (tập 173)
+147. Muỗi đốt vì thịt thơm (tập 174)
+148. Đi đêm kiêng vỗ vai (tập 175)
+149. Thạch sùng tiếc của (tập 176)
+150. Một sợi lông chân quản ba con quỷ (tập 177)
+151. Nói mớ khai hết (tập 178)
+152. Đi đêm đừng ngoái đầu (tập 179)
+153. Nửa đêm có ai túm chân (tập 180)
+154. Em bé cười trong mơ, bà mụ dạy (tập 181)
+155. Chụp ảnh ban đêm, chụp chung với ma (tập 182)
+156. Con được nhặt ở đâu về (tập 183)
+157. Con chó đá trước cổng (tập 184)
+158. Một người ngáp, cả nhà ngáp (tập 185)
+159. Vết bớt xanh, bà mụ đánh dấu (tập 186)
+160. Bẻ ngón tay rắc rắc (tập 187)
+161. Tự cù mình không nhột (tập 188)
+162. Muỗi vo ve bên tai, bật đèn là mất (tập 189)
+163. Cạo gió, lưng đỏ vằn (tập 190)
+164. Ăn mực đầu tháng, đen như mực (tập 191)
+165. Ma da kéo chân dưới ao (tập 192)
+166. Ngủ để quạt thổi, méo miệng (tập 193)
+167. Có vết thương, kiêng rau muống (tập 194)
+168. Bắt đom đóm bỏ vỏ trứng (tập 195)
+169. Xem tivi gần, hỏng mắt (tập 196)
+170. Ngồi lâu, tê chân như kiến bò (tập 197)
+171. Ngủ chảy nước dãi (tập 198)
+172. Chó đến nhà thì sang (tập 199)
+173. Tháng bảy âm kiêng mua xe (tập 200)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
@@ -168,3 +198,5 @@ Loạt 114 đến 123 (tập 141 đến 150): chủ kênh nhắn làm tiếp 10 
 Loạt 124 đến 133 (tập 151 đến 160): chủ kênh nhắn làm thêm 10 video 18:24 ngày 29/12/2026. Claude chọn tiếp nhóm kiêng kỵ, chuyện ban đêm và lời dọa hồi bé. Loại vì thiếu nguồn tiếng Việt: hai xoáy đầu thì bướng, bước qua người thì không lớn, gọi vía khi ngã, chim sa cá nhảy, cắn lưỡi thì thèm ăn, quên đồ quay lại.
 
 Loạt 134 đến 143 (tập 161 đến 170): chủ kênh nhắn làm tiếp 10 tập 19:12 ngày 29/12/2026. Claude chọn tiếp nhóm chuyện ban đêm, kiêng kỵ, lời dọa. Loại vì mới có một nguồn tiếng Việt: quét nhà ban đêm, răng sữa ném mái nhà, đưa bé qua cửa sổ.
+
+Loạt 144 đến 153 (tập 171 đến 180): chủ kênh nhắn làm 10 video tiếp 23:37 ngày 29/12/2026. Loạt 154 đến 183 (tập 181 đến 210): chủ kênh nhắn làm thêm 30 video 23:48 cùng ngày. Chủ đề do Claude chọn. Loại vì nguồn yếu: nghịch lửa đái dầm, ngồi lên gối mọc nhọt, chỉ trăng cắt tai, cơm thừa mặt rỗ, bước qua người không lớn, gà mái gáy, mở ô trong nhà, gấu ăn trăng, trời đánh tránh bữa ăn, cây xấu hổ. Bỏ tập đánh cảm bằng đồng bạc vì trùng tập 108, thay bằng chuyện con nhặt ở đâu về.

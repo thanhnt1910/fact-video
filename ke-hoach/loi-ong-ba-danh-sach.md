@@ -144,6 +144,16 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 131. Cành dâu đầu giường (tập 158)
 132. Ngủ nghiến răng là có giun (tập 159)
 133. Chim khách kêu là có khách (tập 160)
+134. Tiếng bi lăn trên trần nhà (tập 161)
+135. Ngủ hụt chân là đang lớn (tập 162)
+136. Vết bầm ma cắn (tập 163)
+137. Nổi da gà là có ma đi qua (tập 164)
+138. Chuông gió treo đầu giường (tập 165)
+139. Càng cạo râu càng rậm (tập 166)
+140. Khôn ăn nước, dại ăn cái (tập 167)
+141. Đốt vía mở hàng (tập 168)
+142. Mùng một kiêng cắt tóc (tập 169)
+143. Con cóc là cậu ông Trời (tập 170)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
@@ -156,3 +166,5 @@ Loạt 74 đến 93 (tập 101 đến 120): chủ kênh yêu cầu viết kịch
 Loạt 114 đến 123 (tập 141 đến 150): chủ kênh nhắn làm tiếp 10 video 16:03 ngày 29/12/2026. Claude chọn nhóm kiêng kỵ và chuyện ban đêm vì lượt xem đo ngày 29/12 cho thấy nhóm này hay vượt 5.000. Loại vì thiếu nguồn tiếng Việt: chỉ tay lên trăng bị cắt tai, đưa võng không, ngồi bậu cửa, ngứa bàn tay. Vẫn hoãn: đội nón trên xe khách (một nguồn).
 
 Loạt 124 đến 133 (tập 151 đến 160): chủ kênh nhắn làm thêm 10 video 18:24 ngày 29/12/2026. Claude chọn tiếp nhóm kiêng kỵ, chuyện ban đêm và lời dọa hồi bé. Loại vì thiếu nguồn tiếng Việt: hai xoáy đầu thì bướng, bước qua người thì không lớn, gọi vía khi ngã, chim sa cá nhảy, cắn lưỡi thì thèm ăn, quên đồ quay lại.
+
+Loạt 134 đến 143 (tập 161 đến 170): chủ kênh nhắn làm tiếp 10 tập 19:12 ngày 29/12/2026. Claude chọn tiếp nhóm chuyện ban đêm, kiêng kỵ, lời dọa. Loại vì mới có một nguồn tiếng Việt: quét nhà ban đêm, răng sữa ném mái nhà, đưa bé qua cửa sổ.

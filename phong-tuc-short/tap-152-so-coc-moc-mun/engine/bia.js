@@ -1,0 +1,1 @@
+NOW=2.2;tia('#e4f6dc','#4a9a5a',540,1100,.42);cocX(540,1720,3.0,{eye:'open',mouth:'smile'});tayX(930,1330,1.0,{r:3.5});pop('SỜ VÀO CON CÓC',9,0,540,240,132,'#fff',-.03);pop('MỌC MỤN THẬT KHÔNG?',9,0,540,390,112,'#ffd23c',-.03);

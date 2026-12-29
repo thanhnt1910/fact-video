@@ -26,7 +26,7 @@ const CANH = [
 [3, 'Bé Thóc hỏi', (t, u) => TC21('tro21d', t, u, { noi: .6, lo: 1.2, nhin: [.3, .2], mieng: -.4 }, { z: 1.6 })],
 [3, 'Ông Đoài bảo', (t, u) => nha14(t, u, D('doai21', 900, t, { ...XEMDT }, { nhin: [.2, .4], noi: .4, mieng: -.3 }, 1.5, 1130) + D('nu21', 1290, t, {}, { xoay: -.4, nhin: [-.6, .3], mieng: -.5 }, 1.4, 1130), { dem: 1, trung: 0, son: 1, z: 1.12, y: 620 })],
 [3, 'xe chú Thịnh', (t, u) => ngo21(t, u, oto16(tron(700, 1100, u), 1050, 1.35, t * 200, { nguoi_: 1, den: 1 }), { dem: 1, z: 1.18, y: 640 })],
-[3, 'Rồi ông nói', (t, u) => DO21('que21d', t, u, { noi: .25, nhin: [0, .6], lo: 1, mieng: 0 }, { z: 1.75 })],
+[3, 'Rồi ông nói', (t, u) => DO21('ngo19d', t, u, { noi: .25, nhin: [0, .6], lo: 1, mieng: 0 }, { z: 1.75 })],
 [3, 'Tiếng pháo hoa', (t, u) => S_('#0d1630', '#2c3560', phao21(t) + p('M-100,840L200,700H520L760,850H1100L1240,720H1560L1800,860H2100V1200H-100z', '#141a2a', L, 10)) + gocToi],
 [3, 'Chiến chỉ nghe', (t, u) => luoi + bong21(960, 380, 1300, 200, 'Nhà người ta có xe.', 88) + bong21(960, 680, 1300, 200, '. . . . . .', 120, '#8d9aa0', 1)],
 [4, 'Năm nay thưởng', (t, u) => banGo('#8f9ba0', '#7f8b90') + PB(960, 520, -4 + S1(t * .8), 'THƯỞNG TẾT', 2, '#e8c46a') + lan_(em(u * 3 - .6), chuTo('3 triệu', 960, 900, 150, '#ffd36a')) + gocToi],
@@ -45,7 +45,7 @@ const CANH = [
 [5, 'Tiền thuê ô', (t, u) => luoi + oto16(tron(420, 520, u), 680, 1.05, t * 60) + chuTo('10 ngày', 1380, 420, 150, KEM) + chuTo('12 triệu', 1380, 640, 170, '#ff9a86')],
 [5, 'Tiền đặt cọc', (t, u) => banGo('#6d7478', '#5b6266') + g('translate(960,470) scale(1.3)', hop(-330, -200, 660, 420, '#8a969c', 20, 12) + hop(-290, -160, 580, 340, '#a9b4ba', 10, 8) + `<circle cx="150" r="74" fill="#5b666c" stroke="${L}" stroke-width="10"/>` + g(`translate(150,0) rotate(${60 * S1(t)})`, p('M0,-60V60M-60,0H60', 'none', '#d9e0e2', 12)) + chu(-110, -10, 'TIỀN CỌC', 60, DEN, 800, 'middle') + chu(-110, 80, '20 triệu', 72, '#8a2f28', 800, 'middle')) + gocToi],
 [5, 'trả xe xong', (t, u) => luoi + chu(480, 520, 'trả xe', 100, KEM, 800, 'middle') + p('M740,490H1180', 'none', '#ffd36a', 16) + p('M1140,450L1190,490L1140,530', 'none', '#ffd36a', 16) + `<circle cx="${tron(740, 1180, u)}" cy="490" r="24" fill="#fff"/>` + chu(960, 420, '1 tháng', 80, '#ffd36a', 800, 'middle') + chu(1470, 520, 'lấy lại cọc', 100, KEM, 800, 'middle')],
-[5, 'Còn mười tám', (t, u) => haiSo(t, H(t, 5, 'Mười triệu biếu', .3), 'biếu bố mẹ', '10 triệu', H(t, 5, 'tám triệu để', .3), 'quà, lì xì', '8 triệu')],
+[5, 'Còn mười tám', (t, u) => haiSo(t, H(t, 5, 'Mười triệu biếu', .3), 'biếu bố mẹ', '10 triệu', H(t, 5, 'tám triệu để', .3), 'quà, lì xì', '8 triệu') + lan_(em(kep(u * 6)), chu(960, 190, 'Còn 18 triệu', 104, '#ffd36a', 800, 'middle'))],
 [5, 'Nhài nhìn tờ', (t, u) => tro21(t, u, D('nhai21', 960, t, { tayT: [-50, -120], tayP: [50, -120], gT: 1, vat: hop(-76, -190, 152, 130, '#fbfaf2', 3, 6) + p('M-54,-160H54M-54,-135H54M-54,-110H20', 'none', '#9aa5a8', 6) }, { nhin: [0, .8], lo: 1.3, mieng: .5 }, 1.7, 1200), { z: 1.06 })],
 [5, 'Về có mười', (t, u) => NA21('tro21d', t, u, { nhin: [.6, .1], lo: 1.3, mieng: .3, noi: .4, xoay: .3 }, { z: 1.66 })],
 [5, 'Chiến bảo một', (t, u) => tro21(t, u, D('chien21', 1160, t, { tayT: [-130, -120], gT: 1 }, { xoay: -.4, nhin: [-.6, .1], noi: .5, lo: .6 }, 1.45, 1130) + D('nhai21', 740, t, {}, { xoay: .4, nhin: [.6, .1], lo: 1.1 }, 1.4, 1130), { z: 1.12, x: 950 })],
@@ -63,7 +63,7 @@ const CANH = [
 [7, 'Cúp máy xong', (t, u) => ngo21(t, u, D('doai21', tron(760, 860, u), t, { tayP: [110, -110], gP: 1, vat: denPin(104, -112, -20, 1.1) }, { xoay: .4, nhin: [.6, -.1] }, 1.2, 1040), { dem: 1 })],
 [7, 'Ông đứng trước', (t, u) => ngo21(t, u, LUNG('doai21', 960, t, 1.2, 1040), { dem: 1, z: 1.12, y: 640 })],
 [7, 'dang hai cánh', (t, u) => { const k = em(kep(u * 2)); return ngo21(t, u, D('doai21', 960, t, { tayT: [-90 - 90 * k, -60 - 110 * k], tayP: [90 + 90 * k, -60 - 110 * k], gT: 1, gP: -1 }, { nhin: [.8 * S1(t * 1.5), 0], lo: .6 }, 1.24, 1040), { dem: 1, z: 1.28, y: 650 }); }],
-[7, 'Đo xong ông', (t, u) => DO21('que21d', t, u, { nhin: [.4, -.4], lo: 1.3, mieng: .3, xoay: .3 }, { z: 1.7 })],
+[7, 'Đo xong ông', (t, u) => DO21('ngo19d', t, u, { nhin: [.4, -.4], lo: 1.3, mieng: .3, xoay: .3 }, { z: 1.7 })],
 [7, 'Cái cổng ấy', (t, u) => luoi + congCu21(620, 860, 1.25) + oto16(1400, 860, 1.05) + p('M360,930H880', 'none', '#ffd36a', 12) + p('M1020,930H1780', 'none', '#ff9a86', 12) + chuTo(u > .45 ? 'KHÔNG LỌT' : '', 1400, 400, 120, '#ff9a86')],
 ];
 NV.chien21n = { ...NV.chien21, tre: 1, be: .72, ao: '#f4f6f5', ao2: '#bccad2', tayDai: 0, quan: '#2f4a7a' }; NV.thinh21n = { ...NV.thinh21, tre: 1, be: .74, ao: '#f4f6f5', ao2: '#bccad2', tayDai: 0, quan: '#2f4a7a' };

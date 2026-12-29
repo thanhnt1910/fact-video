@@ -23,7 +23,7 @@ Mạch cả series, nhân vật, sổ tiền: xem tập 1.
 
 ### 2. Vào đi con
 
-> Chiều hai mươi sáu tháng Chạp, xe về tới ngõ. Chiến giật mình. Cái cổng cũ đâu mất rồi. Thay vào đó là hai cái trụ mới, vữa còn ướt, rộng gấp đôi ngày trước.
+> Chiều hai sáu tháng Chạp, xe về tới ngõ. Chiến giật mình. Cái cổng cũ đâu mất rồi. Thay vào đó là hai cái trụ mới, vữa còn ướt, rộng gấp đôi ngày trước.
 >
 > Ông Đoài đứng giữa sân, vẫy cả hai tay. Vào đi con. Còn rộng lắm!
 >

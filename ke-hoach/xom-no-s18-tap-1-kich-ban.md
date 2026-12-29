@@ -45,7 +45,7 @@ Chiến (31, công nhân) · Nhài (vợ, làm cùng xưởng) · bé Thóc (5) 
 
 > Tết năm kia, Nhài ốm. Tết năm ngoái, xưởng ít việc, mà vé xe cả nhà hết gần một tháng lương. Thế là hai năm liền, Chiến không về quê.
 >
-> Hàng xóm hỏi, ông Đoài đều bảo, nó bận, công ty không cho nghỉ.
+> Hàng xóm hỏi, ông đều bảo, nó bận, công ty không cho nghỉ.
 >
 > Giao thừa năm ngoái, Chiến gọi về. Trong điện thoại, sau lưng bố, có một chiếc ô tô trắng chạy qua ngõ. Bé Thóc hỏi, xe ai đấy ông?
 >

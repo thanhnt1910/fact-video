@@ -49,7 +49,7 @@ Mạch cả series, nhân vật, sổ tiền: xem tập 1.
 
 ### 5. Tiếng loa trong xe
 
-> Sáng mùng bốn, Chiến chở bố đi chúc Tết họ hàng ở xa. Suốt dọc đường, anh nhẩm đi nhẩm lại một câu. Bố ơi, xe này con thuê.
+> Sáng mùng bốn, Chiến chở bố đi chúc Tết họ hàng ở xa. Suốt đường, anh nhẩm đi nhẩm lại một câu. Bố ơi, xe này con thuê.
 >
 > Anh vừa định mở miệng, thì điện thoại reo. Máy đang nối với loa ô tô. Giọng người gọi vang lên khắp xe.
 >

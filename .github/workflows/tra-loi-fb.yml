@@ -1,0 +1,44 @@
+# Page Nếp Xưa tự trả lời bình luận dễ dưới Reels. Mã, cấu hình và sổ nằm ở claude/phong-tuc-viet.
+# Lịch định kỳ và nút Run workflow chỉ có khi file này nằm trên main. Tắt: đặt "che_do": "tat" trong ke-hoach/tra-loi/cau-hinh.json.
+name: Tự trả lời bình luận Nếp Xưa
+on:
+  schedule:
+    - cron: '41 * * * *'
+  push:
+    branches: [claude/phong-tuc-viet]
+    paths: ['ke-hoach/tra-loi/cau-hinh.json']
+  workflow_dispatch:
+concurrency:
+  group: tra-loi-fb
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  tra-loi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/phong-tuc-viet
+          sparse-checkout: |
+            /ke-hoach/tra-loi/
+            /phim_ban_do/binh_luan_fb.py
+            /phim_ban_do/gan_link_shopee.py
+            /phim_ban_do/tra_loi_fb.py
+          sparse-checkout-cone-mode: false
+      - name: Trả lời (không in khóa, không in lời người xem)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -u phim_ban_do/tra_loi_fb.py
+      - name: Lưu sổ
+        if: always()
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/tra-loi
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sổ trả lời bình luận [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

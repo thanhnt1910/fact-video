@@ -1,0 +1,10 @@
+{
+ "che_do": "xem-thu",
+ "video_ngay": 30,
+ "binh_luan_ngay": 14,
+ "toi_da_doc": 60,
+ "toi_da_luot": 10,
+ "toi_da_ngay": 30,
+ "nghi_giay": [40, 120],
+ "mo_hinh": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+}

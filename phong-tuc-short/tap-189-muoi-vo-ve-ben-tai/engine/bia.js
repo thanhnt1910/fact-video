@@ -1,0 +1,1 @@
+NOW=1.2;TROI();goiX(540,1800,4.0);NG('bac',360,2160,3.0,1,'wide','rang',{look:[1,-.4]});muoiX(850,1010,1.35,{f:-1,eye:'vui',mouth:'big'});pop('BẬT ĐÈN LÊN LÀ MẤT',9,0,540,200,112,'#fff',-.03);pop('VO VE BÊN TAI',9,0,540,345,140,'#ffd23c',-.03);

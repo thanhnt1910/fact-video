@@ -16,10 +16,25 @@
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2742001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-[báo cáo giọng] 0/5 đoạn có nhật ký tạo giọng
+OK chương c2743001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2744001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+   [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 15h6m49s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+OK chương c2745001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2746001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2747001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2748001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2749001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+   [gemini] gemini-3.8-flash-tts báo: HTTP 503: {"error":{"message":"gemini-3.8-flash-tts is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.","code":"service_unavailable"}}
+   [gemini] gemini-3.8-flash-tts bận/giới hạn, đợi 15s…
+   [gemini] khóa …DmvQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 15h3m22s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+OK chương c2750001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2751001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2752001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/50 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   5 đoạn không có nhật ký (tạo trước khi có nhật ký): 2742001…2742005
+   50 đoạn không có nhật ký (tạo trước khi có nhật ký): 2743001…2752005

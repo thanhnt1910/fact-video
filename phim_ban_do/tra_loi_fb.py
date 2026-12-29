@@ -79,7 +79,7 @@ def lay(now, pid, tok, so, ch):
     """[(reel, câu page đã hỏi, bình luận)] chưa xử lý, cũ trước."""
     ra = []
     for r in reels(pid, tok):
-        if now - gio_len(r) > timedelta(days=ch['video_ngay']): continue
+        if now - gio_len(r) > timedelta(days=ch['video_ngay']) or gio_len(r).astimezone(VN).date().isoformat() < ch['video_tu_ngay']: continue   # chủ kênh: chỉ video mới
         ds = goi(r['id'] + '/comments', tok, filter='toplevel', limit=100,
                  fields='id,message,from,created_time,message_tags,comments.limit(50){from}').get('data', [])
         hoi = next((c.get('message') for c in ds if cua_page(c, pid)), '')

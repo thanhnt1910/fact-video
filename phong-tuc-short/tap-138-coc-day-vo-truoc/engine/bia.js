@@ -1,0 +1,1 @@
+NOW=2.2;tia('#fff0c8','#e8703a',540,1100,.42);cocG(290,1660,1.45,{d:12,h:.8,hoi:1,eye:'vui',mouth:'big'});cocG(780,1660,1.65,{d:46,h:.8,hoi:1,nut:1,eye:'wide',mouth:'rang'});pop('NƯỚC SÔI VÀO HAI CỐC',9,0,540,240,108,'#fff',-.03);pop('SAO CÁI DÀY VỠ TRƯỚC?',9,0,540,390,106,'#ffd23c',-.03);

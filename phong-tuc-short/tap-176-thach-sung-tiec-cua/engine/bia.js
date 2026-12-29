@@ -1,0 +1,1 @@
+NOW=1.2;tran_();c.fillStyle='rgba(16,20,70,.3)';c.fillRect(0,0,W,H);TS(540,1330,3.6,{eye:'open',mouth:'big',r:.12});xu(190,1560,1.7,0,{mat:0});xu(900,1620,1.7,1,{mat:0});xu(880,900,1.4,1,{mat:0});pop('CHÉP MIỆNG SUỐT ĐÊM',9,0,540,200,108,'#fff',-.03);pop('TIẾC CỦA GÌ?',9,0,540,350,146,'#ffd23c',-.03);

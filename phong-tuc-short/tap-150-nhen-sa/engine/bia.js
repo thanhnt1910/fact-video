@@ -1,0 +1,1 @@
+NOW=2.2;tia('#d8ecff','#5a7ad0',540,1100,.42);NG('ong',330,1780,2.2,1,'wide','o',{armsFront:1,hf:[60,-190],hb:[20,-180]});nhenX(780,1080,1.7,{day:900,eye:'vui',mouth:'big',vay:1});pop('NHỆN SA TRƯỚC MẶT',9,0,540,240,120,'#fff',-.03);pop('SẮP CÓ TIN GÌ?',9,0,540,390,136,'#ffd23c',-.03);

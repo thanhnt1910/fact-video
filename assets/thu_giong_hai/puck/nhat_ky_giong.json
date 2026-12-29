@@ -1414,5 +1414,165 @@
 "style_var": "C_chuong",
 "thoi_diem": "2026-12-29 16:57:41",
 "du_phong": false
+},
+"c2753001": {
+"nhom": "2753001-2753005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:42:03",
+"du_phong": false
+},
+"c2754001": {
+"nhom": "2754001-2754005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:42:25",
+"du_phong": false
+},
+"c2755001": {
+"nhom": "2755001-2755005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:42:47",
+"du_phong": false
+},
+"c2756001": {
+"nhom": "2756001-2756005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:43:11",
+"du_phong": false
+},
+"c2757001": {
+"nhom": "2757001-2757005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:43:30",
+"du_phong": false
+},
+"c2758001": {
+"nhom": "2758001-2758005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:43:52",
+"du_phong": false
+},
+"c2759001": {
+"nhom": "2759001-2759005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:44:13",
+"du_phong": false
+},
+"c2760001": {
+"nhom": "2760001-2760005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:44:34",
+"du_phong": false
+},
+"c2761001": {
+"nhom": "2761001-2761005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:44:57",
+"du_phong": false
+},
+"c2762001": {
+"nhom": "2762001-2762005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:45:19",
+"du_phong": false
+},
+"c2763001": {
+"nhom": "2763001-2763005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:45:41",
+"du_phong": false
+},
+"c2764001": {
+"nhom": "2764001-2764005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:46:02",
+"du_phong": false
+},
+"c2765001": {
+"nhom": "2765001-2765005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:46:24",
+"du_phong": false
+},
+"c2766001": {
+"nhom": "2766001-2766005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:46:46",
+"du_phong": false
+},
+"c2767001": {
+"nhom": "2767001-2767005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:47:10",
+"du_phong": false
+},
+"c2768001": {
+"nhom": "2768001-2768005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:47:33",
+"du_phong": false
+},
+"c2769001": {
+"nhom": "2769001-2769005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:47:54",
+"du_phong": false
+},
+"c2770001": {
+"nhom": "2770001-2770005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:48:17",
+"du_phong": false
+},
+"c2771001": {
+"nhom": "2771001-2771005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:48:40",
+"du_phong": false
+},
+"c2772001": {
+"nhom": "2772001-2772005",
+"model": "gemini-3.8-flash-tts",
+"voice": "Puck",
+"style_var": "C_chuong",
+"thoi_diem": "2026-12-29 17:49:03",
+"du_phong": false
 }
 }

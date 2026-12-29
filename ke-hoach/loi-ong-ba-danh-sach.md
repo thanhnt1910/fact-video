@@ -124,6 +124,16 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 111. Cốc dày vỡ trước cốc mỏng (tập 138)
 112. Nồi đất mới đun nước vo gạo (tập 139)
 113. Trời nồm nhà đổ mồ hôi (tập 140)
+64. Bóng đè (tập 141)
+65. Chim lợn kêu đêm (tập 142)
+66. Ma trơi đuổi người (tập 143)
+67. Chụp ảnh ba người (tập 144)
+68. Chải tóc soi gương nửa đêm (tập 145)
+69. Thần cây đa, ma cây gạo (tập 146)
+70. Bướm đêm bay vào nhà (tập 147)
+71. Nóng tai, ai nói xấu mình (tập 148)
+72. Đám cưới gặp mưa (tập 149)
+73. Nhện sa trước mặt (tập 150)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
@@ -132,3 +142,5 @@ Ghi chú: các mục 2 đến 18 là đề xuất, chưa tra nguồn, chưa qua 
 Loạt 64 đến 73 là kinh nghiệm ông bà, chủ kênh duyệt 12:38 ngày 23/12/2026. Để dành, chưa duyệt: 10 chủ đề phong tục (đốt vía, thôi nôi, mời cơm, phần cỗ, cắt tóc đầu tháng, nhuộm răng, trả nợ trước Tết, cúng giao thừa ngoài sân, mùng một Tết cha, bao lì xì). Chủ kênh thấy phong thủy, tuổi mệnh chưa hợp, tạm không làm.
 
 Loạt 74 đến 93 (tập 101 đến 120): chủ kênh yêu cầu viết kịch bản 14:03 ngày 25/12/2026 trong lúc Gemini hết hạn mức; chủ đề do Claude chọn, chờ chủ kênh xem. Loại vì nguồn yếu: canh mỡ không bốc khói, chân chạn kê bát nước, thử nước mắm bằng hạt cơm, ngô treo gác bếp, khoai lang để héo mới ngọt.
+
+Loạt 114 đến 123 (tập 141 đến 150): chủ kênh nhắn làm tiếp 10 video 16:03 ngày 29/12/2026. Claude chọn nhóm kiêng kỵ và chuyện ban đêm vì lượt xem đo ngày 29/12 cho thấy nhóm này hay vượt 5.000. Loại vì thiếu nguồn tiếng Việt: chỉ tay lên trăng bị cắt tai, đưa võng không, ngồi bậu cửa, ngứa bàn tay. Vẫn hoãn: đội nón trên xe khách (một nguồn).

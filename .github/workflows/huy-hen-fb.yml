@@ -1,0 +1,34 @@
+# Hủy bài đang hẹn giờ trên page Nếp Xưa để đăng tay. Chỉ chạy khi sửa ke-hoach/dang-fb/huy-hen.json.
+name: Hủy lịch hẹn bài Nếp Xưa
+on:
+  push:
+    branches: [claude/phong-tuc-viet]
+    paths: ['ke-hoach/dang-fb/huy-hen.json']
+concurrency: { group: dang-fb, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  huy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /ke-hoach/dang-fb/*.json
+            /phim_ban_do/nhan_ai_fb.py
+            /phim_ban_do/huy_hen_fb.py
+            /phong-tuc-short/*/bo-dang-bai.md
+          sparse-checkout-cone-mode: false
+      - name: Hủy (không in khóa)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 -u phim_ban_do/huy_hen_fb.py
+      - name: Lưu kết quả
+        if: always()
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/dang-fb/ket-qua-huy-hen.json ke-hoach/dang-fb/da-hen.json
+          git commit -q -m "Kết quả hủy lịch hẹn [skip ci]" || exit 0
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

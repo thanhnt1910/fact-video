@@ -184,6 +184,16 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 171. Ngủ chảy nước dãi (tập 198)
 172. Chó đến nhà thì sang (tập 199)
 173. Tháng bảy âm kiêng mua xe (tập 200)
+174. Nốt ruồi mọc lông (tập 201)
+175. Bà bầu kiêng bước qua võng (tập 202)
+176. Mười hoa tay thì khéo tay (tập 203)
+177. Ăn gì bổ nấy (tập 204)
+178. Khóc dạ đề ba tháng mười ngày (tập 205)
+179. Vòng bạc xỉn đen là trúng gió (tập 206)
+180. Bà bầu ăn trứng ngỗng (tập 207)
+181. Ngáy như kéo gỗ (tập 208)
+182. Ăn trông nồi, ngồi trông hướng (tập 209)
+183. Trăng quầng thì hạn, trăng tán thì mưa (tập 210)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 

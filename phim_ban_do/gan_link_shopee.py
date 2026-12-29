@@ -196,7 +196,7 @@ def gan(now, pid, tok, ch):
 
 def kiem(pid, tok, id_, khoa):
     o = {'luc': datetime.now(VN).isoformat(timespec='seconds'), 'co_khoa_shopee': bool(id_ and khoa), 'video': []}
-    for r in reels(pid, tok)[:12]:
+    for r in reels(pid, tok)[:25]:
         d = {'id': r['id'], 'bai': (r.get('description') or '').split('\n')[0], 'len_luc': gio_len(r).astimezone(VN).isoformat()}
         for c in CACH_DOC:
             try: d[c[1] or c[0]] = doc_views(r['id'], tok, c)
@@ -204,6 +204,21 @@ def kiem(pid, tok, id_, khoa):
         try: d['page_binh_luan'] = [{'loi': c.get('message'), 'luc': c.get('created_time')} for c in goi(r['id'] + '/comments', tok, fields='message,from,created_time', filter='stream', limit=100).get('data', []) if (c.get('from') or {}).get('id') == pid]
         except (TuChoi, KhongRo) as e: d['page_binh_luan'] = 'lỗi: ' + str(e)[:160]
         o['video'].append(d)
+    # So từng thuộc tính của vài video (chỉ đọc, không lấy tên hay lời người xem)
+    F_V = 'post_id privacy published embeddable is_crosspost_video is_crossposting_eligible is_instagram_eligible is_episode is_reference_only content_category content_tags custom_labels backdated_time created_time updated_time scheduled_publish_time length format{height,width,filter} icon place live_status ad_breaks premiere_living_room_status universal_video_id views title permalink_url'.split()
+    F_P = 'privacy targeting feed_targeting is_hidden is_expired is_published is_eligible_for_promotion is_popular timeline_visibility status_type promotable_id instagram_eligibility application backdated_time_granularity created_time updated_time shares subscribed'.split()
+    F_T = 'is_published is_unclaimed is_permanently_closed is_community_page has_transitioned_to_new_page_experience country_page_likes followers_count fan_count verification_status is_always_open is_messenger_platform_bot promotion_eligible promotion_ineligible_reason recipient page_token restrictions age_restrictions country_restrictions temporary_status content_restrictions moderation_status'.split()
+    def tung(i, ff):
+        ra = {}
+        for f in ff:
+            if f in ('page_token', 'recipient'): continue
+            try: ra[f] = goi(str(i), tok, fields=f).get(f.split('{')[0])
+            except (TuChoi, KhongRo) as e: ra[f] = 'lỗi: ' + str(e)[:70]
+        return ra
+    for v in doc(TM + 'chay.json').get('so_sanh', []):
+        t = tung(v, F_V); pid_post = t.get('post_id') or ''
+        o.setdefault('so_sanh', {})[v] = {'video': t, 'bai': tung('%s_%s' % (pid, pid_post) if pid_post and '_' not in str(pid_post) else pid_post or '%s_%s' % (pid, v), F_P)}
+    if doc(TM + 'chay.json').get('so_sanh'): o['trang'] = tung(pid, F_T)
     if id_ and khoa:
         try: o['shopee_tim_thu'] = len(shopee(Q_TIM, {'k': 'nón lá', 'l': 5}, id_, khoa)['productOfferV2']['nodes'])
         except (TuChoi, KhongRo) as e: o['shopee_tim_thu'] = 'lỗi: ' + str(e)[:200].replace(khoa, '***').replace(id_, '***')

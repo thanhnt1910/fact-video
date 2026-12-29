@@ -1,0 +1,22 @@
+{
+ "luc": "2026-12-29T16:23:39+00:00",
+ "ket_qua": [
+  {
+   "tap": "phong-tuc-short/tap-46-mo-cau",
+   "xoa": {
+    "success": true
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-42-dem-day-sao",
+   "xoa": {
+    "success": true
+   }
+  },
+  {
+   "con_hen": [],
+   "con_bai_da_huy": [],
+   "loi_doc": null
+  }
+ ]
+}

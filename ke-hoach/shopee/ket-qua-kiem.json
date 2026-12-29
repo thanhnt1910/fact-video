@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-29T14:19:02+07:00",
+ "luc": "2026-12-29T14:27:31+07:00",
  "co_khoa_shopee": false,
  "video": [
   {
@@ -26,7 +26,7 @@
    "id": "1811193339975448",
    "bai": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
    "len_luc": "2026-12-28T19:00:05+07:00",
-   "views": 5735,
+   "views": 5740,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -182,6 +182,604 @@
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "page_binh_luan": []
+  },
+  {
+   "id": "1492081662353057",
+   "bai": "Ví mới mà trống không thì ông bà dặn đừng để vậy. Lý do dân gian là gì, và lẽ đời thường ra sao? Nhà bạn ông bà dặn gì về chuyện tiền bạc?",
+   "len_luc": "2026-12-22T19:00:44+07:00",
+   "views": 456,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": []
+  },
+  {
+   "id": "2663792737427017",
+   "bai": "Đựng gạo bằng thùng nhựa nhà sẽ nghèo? Vì sao ông bà dặn vậy?",
+   "len_luc": "2026-12-22T12:00:45+07:00",
+   "views": 396,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Nhà bạn có đang dùng thùng đựng gạo bằng nhựa không?",
+     "luc": "2026-12-22T07:13:43+0000"
+    }
+   ]
+  },
+  {
+   "id": "1434789793059063",
+   "bai": "Nửa đêm chó tru, vì sao ông bà dặn đừng chạy ra sân?",
+   "len_luc": "2026-12-21T19:02:12+07:00",
+   "views": 297,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Bạn đã nghe chó nhìn về một hướng và tru liên tục chưa?",
+     "luc": "2026-12-21T12:21:47+0000"
+    },
+    {
+     "loi": "Nghe chó tru giữa đêm thì người lớn còn hãi nữa là con nít bạn nhỉ. Nếp Xưa đoán lúc đó chắc bạn trùm chăn kín đầu luôn đúng không? 😅",
+     "luc": "2026-12-29T01:22:59+0000"
+    }
+   ]
+  },
+  {
+   "id": "1661559925771566",
+   "bai": "Vì sao người xưa dặn đừng phơi áo ngoài sân qua đêm?",
+   "len_luc": "2026-12-21T12:00:46+07:00",
+   "views": 393,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Ông bà có dặn mọi người điều gì khi phơi quần áo không?",
+     "luc": "2026-12-21T05:33:59+0000"
+    }
+   ]
+  },
+  {
+   "id": "2010759516571432",
+   "bai": "Nửa đêm nghe ai gọi tên, vì sao người xưa dặn đừng vội dạ?",
+   "len_luc": "2026-12-20T19:00:48+07:00",
+   "views": 266,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Nhà bạn có lời dặn nào khi nghe gọi tên lúc nửa đêm?",
+     "luc": "2026-12-20T13:00:17+0000"
+    },
+    {
+     "loi": "Kín cổng cao tường thế này thì có gọi khàn cổ Nếp Xưa nghĩ cũng chẳng nghe thấy đâu bạn nhỉ! 😂",
+     "luc": "2026-12-29T01:20:53+0000"
+    }
+   ]
+  },
+  {
+   "id": "4446588438985982",
+   "bai": "Bị ma dắt giữa đêm, người xưa dặn gì? Vì sao người ta đi mãi không ra?",
+   "len_luc": "2026-12-20T12:01:08+07:00",
+   "views": 6726,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Hồi nhỏ mình được bà kể lại câu chuyện bà mình bị ma dắt đi lên nghĩa địa buổi đêm đang đi gặp một người gọi lại mới biết, bạn có được ông bà kể lại câu chuyện nào tương tự không?",
+     "luc": "2026-12-20T11:31:36+0000"
+    }
+   ]
+  },
+  {
+   "id": "2995055777530036",
+   "bai": "Đi đêm đừng xức nước hoa, vì sao người xưa dặn vậy?",
+   "len_luc": "2026-12-19T19:00:43+07:00",
+   "views": 5473,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Đường Văn Hoàn thì nên vào motel nghỉ ngơi",
+     "luc": "2026-12-19T12:28:52+0000"
+    }
+   ]
+  },
+  {
+   "id": "1893328742086878",
+   "bai": "Vì sao ông bà dặn đừng cắt móng tay ban đêm?",
+   "len_luc": "2026-12-19T12:00:53+07:00",
+   "views": 6261,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Ông bà nhà bạn dặn gì về móng tay, tóc? Kể cho mọi người cùng nghe.",
+     "luc": "2026-12-19T07:27:37+0000"
+    },
+    {
+     "loi": "Mỹ Duyên Hồi nhỏ bà mình dặn mình như thế đó b ơi.",
+     "luc": "2026-12-19T09:46:53+0000"
+    }
+   ]
+  },
+  {
+   "id": "2442163506539129",
+   "bai": "Vì sao người xưa đặt tên con xấu cho dễ nuôi?",
+   "len_luc": "2026-12-18T19:00:54+07:00",
+   "views": 247,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Tên ở nhà của bạn là gì, và ai là người đặt tên như thế cho bạn?",
+     "luc": "2026-12-18T15:09:59+0000"
+    }
+   ]
+  },
+  {
+   "id": "2034339530874308",
+   "bai": "Vì sao người xưa dặn đừng huýt sáo ban đêm? ",
+   "len_luc": "2026-12-18T12:01:47+07:00",
+   "views": 3960,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Ông bà bạn còn nhắc nên kiêng gì vào ban đêm không?",
+     "luc": "2026-12-18T09:26:54+0000"
+    },
+    {
+     "loi": "Mỹ Duyên kỳ lạ quá b ơi, để mình tìm hiểu xem sao nha 😂",
+     "luc": "2026-12-18T12:42:42+0000"
+    },
+    {
+     "loi": "Hồi nhỏ các bạn có huýt sáo làm tín hiệu rủ bạn bè đi chơi không",
+     "luc": "2026-12-18T12:43:06+0000"
+    },
+    {
+     "loi": "Tuyền's Văn's Đúng rồi đó b, ngày xưa ông bà mình cũng bảo vậy",
+     "luc": "2026-12-18T13:33:30+0000"
+    },
+    {
+     "loi": "Đường Văn Hoàn ngoài mới sợ chứ trong video không có gì phải sợ",
+     "luc": "2026-12-19T12:22:36+0000"
+    }
+   ]
+  },
+  {
+   "id": "1479922270300905",
+   "bai": "Đốt vàng mã bắt đầu từ đâu?",
+   "len_luc": "2026-12-17T18:15:27+07:00",
+   "views": 244,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Nhà bạn hóa vàng vào ngày nào, và đốt những gì?",
+     "luc": "2026-12-18T02:45:32+0000"
+    }
+   ]
+  },
+  {
+   "id": "2066225653895337",
+   "bai": "Vì sao người Việt thờ tổ tiên? ",
+   "len_luc": "2026-12-17T12:03:51+07:00",
+   "views": 261,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Một thửa ruộng chỉ để lo nhang đèn, nghe lạ mà có thật. Nhà bạn có phần đất hương hỏa không?",
+     "luc": "2026-12-17T05:11:11+0000"
+    }
+   ]
+  },
+  {
+   "id": "1750040886530222",
+   "bai": "Mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? Mẹo cộng số ai cũng thử được",
+   "len_luc": "2026-12-16T18:53:40+07:00",
+   "views": 252,
+   "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+   "page_binh_luan": [
+    {
+     "loi": "Tính mệnh mà chỉ cần cộng hai số rồi trừ 5, nhanh hơn cả tính tiền thối ở quán. Bạn cộng thử ra mệnh gì?",
+     "luc": "2026-12-16T13:23:43+0000"
+    }
+   ]
   }
- ]
+ ],
+ "so_sanh": {
+  "1918894369525247": {
+   "video": {
+    "post_id": "122137969263460812",
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "networks": "",
+     "value": "EVERYONE"
+    },
+    "published": true,
+    "embeddable": true,
+    "is_crosspost_video": false,
+    "is_crossposting_eligible": true,
+    "is_instagram_eligible": false,
+    "is_episode": false,
+    "is_reference_only": "lỗi: (#100) The page is not qualified to use Video Copyright API. Please ve",
+    "content_category": "OTHER",
+    "content_tags": null,
+    "custom_labels": null,
+    "backdated_time": null,
+    "created_time": "2026-12-24T16:20:49+0000",
+    "updated_time": "2026-12-29T05:00:08+0000",
+    "scheduled_publish_time": null,
+    "length": 96.2,
+    "format{height,width,filter}": [
+     {
+      "height": 231,
+      "width": 130,
+      "filter": "130x130"
+     },
+     {
+      "height": 853,
+      "width": 480,
+      "filter": "480x480"
+     },
+     {
+      "height": 1280,
+      "width": 720,
+      "filter": "720x720"
+     },
+     {
+      "height": 1920,
+      "width": 1080,
+      "filter": "native"
+     }
+    ],
+    "icon": "https://static.xx.fbcdn.net/rsrc.php/v4/yD/r/DggDhA4z4tO.gif?_nc_eui2=AeFo-qaOwqupX7ICD3jtTaDbJGemZq21ttskZ6ZmrbW22370ETLLo--YnHyvTNnAdSNkhSKDP2xxB5dnns1UGSZ4",
+    "place": null,
+    "live_status": null,
+    "ad_breaks": null,
+    "premiere_living_room_status": null,
+    "universal_video_id": null,
+    "views": 6,
+    "title": "Ba bò chín trâu, sao Bờm không lấy?",
+    "permalink_url": "/reel/1918894369525247/"
+   },
+   "bai": {
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "value": "EVERYONE"
+    },
+    "targeting": null,
+    "feed_targeting": null,
+    "is_hidden": false,
+    "is_expired": false,
+    "is_published": true,
+    "is_eligible_for_promotion": true,
+    "is_popular": false,
+    "timeline_visibility": "normal",
+    "status_type": "added_video",
+    "promotable_id": "1323357070856021_122137969263460812",
+    "instagram_eligibility": "eligible",
+    "application": {
+     "category": "Doanh nghiệp",
+     "link": "https://www.facebook.com/games/?app_id=1558951389621260",
+     "name": "my app",
+     "id": "1558951389621260"
+    },
+    "backdated_time_granularity": "lỗi: (#100) Tried accessing nonexisting field (backdated_time_granularity)",
+    "created_time": "2026-12-29T05:00:08+0000",
+    "updated_time": "2026-12-29T05:00:08+0000",
+    "shares": null,
+    "subscribed": true
+   }
+  },
+  "1185870747356286": {
+   "video": {
+    "post_id": "122138141325460812",
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "networks": "",
+     "value": "EVERYONE"
+    },
+    "published": true,
+    "embeddable": true,
+    "is_crosspost_video": false,
+    "is_crossposting_eligible": true,
+    "is_instagram_eligible": false,
+    "is_episode": false,
+    "is_reference_only": "lỗi: (#100) The page is not qualified to use Video Copyright API. Please ve",
+    "content_category": "OTHER",
+    "content_tags": null,
+    "custom_labels": null,
+    "backdated_time": null,
+    "created_time": "2026-12-25T13:53:39+0000",
+    "updated_time": "2026-12-25T13:55:37+0000",
+    "scheduled_publish_time": null,
+    "length": 80.6,
+    "format{height,width,filter}": [
+     {
+      "height": 231,
+      "width": 130,
+      "filter": "130x130"
+     },
+     {
+      "height": 853,
+      "width": 480,
+      "filter": "480x480"
+     },
+     {
+      "height": 1280,
+      "width": 720,
+      "filter": "720x720"
+     },
+     {
+      "height": 1920,
+      "width": 1080,
+      "filter": "native"
+     }
+    ],
+    "icon": "https://static.xx.fbcdn.net/rsrc.php/v4/yD/r/DggDhA4z4tO.gif?_nc_eui2=AeFo-qaOwqupX7ICD3jtTaDbJGemZq21ttskZ6ZmrbW22370ETLLo--YnHyvTNnAdSNkhSKDP2xxB5dnns1UGSZ4",
+    "place": null,
+    "live_status": null,
+    "ad_breaks": null,
+    "premiere_living_room_status": null,
+    "universal_video_id": null,
+    "views": 25,
+    "title": null,
+    "permalink_url": "/reel/1185870747356286/"
+   },
+   "bai": {
+    "privacy": {
+     "value": "EVERYONE",
+     "description": "Công khai",
+     "friends": "",
+     "allow": "",
+     "deny": ""
+    },
+    "targeting": null,
+    "feed_targeting": null,
+    "is_hidden": false,
+    "is_expired": false,
+    "is_published": true,
+    "is_eligible_for_promotion": true,
+    "is_popular": false,
+    "timeline_visibility": "normal",
+    "status_type": "added_video",
+    "promotable_id": "1323357070856021_122138141325460812",
+    "instagram_eligibility": "eligible",
+    "application": null,
+    "backdated_time_granularity": "lỗi: (#100) Tried accessing nonexisting field (backdated_time_granularity)",
+    "created_time": "2026-12-25T13:54:35+0000",
+    "updated_time": "2026-12-25T13:54:35+0000",
+    "shares": null,
+    "subscribed": true
+   }
+  },
+  "1896934071531376": {
+   "video": {
+    "post_id": "122137969017460812",
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "networks": "",
+     "value": "EVERYONE"
+    },
+    "published": true,
+    "embeddable": true,
+    "is_crosspost_video": false,
+    "is_crossposting_eligible": true,
+    "is_instagram_eligible": false,
+    "is_episode": false,
+    "is_reference_only": "lỗi: (#100) The page is not qualified to use Video Copyright API. Please ve",
+    "content_category": "OTHER",
+    "content_tags": null,
+    "custom_labels": null,
+    "backdated_time": null,
+    "created_time": "2026-12-24T16:20:17+0000",
+    "updated_time": "2026-12-29T05:00:32+0000",
+    "scheduled_publish_time": null,
+    "length": 97.433,
+    "format{height,width,filter}": [
+     {
+      "height": 231,
+      "width": 130,
+      "filter": "130x130"
+     },
+     {
+      "height": 853,
+      "width": 480,
+      "filter": "480x480"
+     },
+     {
+      "height": 1280,
+      "width": 720,
+      "filter": "720x720"
+     },
+     {
+      "height": 1920,
+      "width": 1080,
+      "filter": "native"
+     }
+    ],
+    "icon": "https://static.xx.fbcdn.net/rsrc.php/v4/yD/r/DggDhA4z4tO.gif?_nc_eui2=AeFo-qaOwqupX7ICD3jtTaDbJGemZq21ttskZ6ZmrbW22370ETLLo--YnHyvTNnAdSNkhSKDP2xxB5dnns1UGSZ4",
+    "place": null,
+    "live_status": null,
+    "ad_breaks": null,
+    "premiere_living_room_status": null,
+    "universal_video_id": null,
+    "views": 6421,
+    "title": "Bà bé tí, sao gánh được hai thúng khoai?",
+    "permalink_url": "/reel/1896934071531376/"
+   },
+   "bai": {
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "value": "EVERYONE"
+    },
+    "targeting": null,
+    "feed_targeting": null,
+    "is_hidden": false,
+    "is_expired": false,
+    "is_published": true,
+    "is_eligible_for_promotion": true,
+    "is_popular": false,
+    "timeline_visibility": "normal",
+    "status_type": "added_video",
+    "promotable_id": "1323357070856021_122137969017460812",
+    "instagram_eligibility": "eligible",
+    "application": {
+     "id": "1558951389621260",
+     "name": "my app",
+     "category": "Doanh nghiệp",
+     "link": "https://www.facebook.com/games/?app_id=1558951389621260"
+    },
+    "backdated_time_granularity": "lỗi: (#100) Tried accessing nonexisting field (backdated_time_granularity)",
+    "created_time": "2026-12-28T05:00:22+0000",
+    "updated_time": "2026-12-28T07:47:02+0000",
+    "shares": null,
+    "subscribed": true
+   }
+  },
+  "1811193339975448": {
+   "video": {
+    "post_id": "122137969167460812",
+    "privacy": {
+     "allow": "",
+     "deny": "",
+     "description": "Công khai",
+     "friends": "",
+     "networks": "",
+     "value": "EVERYONE"
+    },
+    "published": true,
+    "embeddable": true,
+    "is_crosspost_video": false,
+    "is_crossposting_eligible": true,
+    "is_instagram_eligible": false,
+    "is_episode": false,
+    "is_reference_only": "lỗi: (#100) The page is not qualified to use Video Copyright API. Please ve",
+    "content_category": "OTHER",
+    "content_tags": null,
+    "custom_labels": null,
+    "backdated_time": null,
+    "created_time": "2026-12-24T16:20:35+0000",
+    "updated_time": "2026-12-29T07:23:37+0000",
+    "scheduled_publish_time": null,
+    "length": 76.266,
+    "format{height,width,filter}": [
+     {
+      "height": 231,
+      "width": 130,
+      "filter": "130x130"
+     },
+     {
+      "height": 853,
+      "width": 480,
+      "filter": "480x480"
+     },
+     {
+      "height": 1280,
+      "width": 720,
+      "filter": "720x720"
+     },
+     {
+      "height": 1920,
+      "width": 1080,
+      "filter": "native"
+     }
+    ],
+    "icon": "https://static.xx.fbcdn.net/rsrc.php/v4/yD/r/DggDhA4z4tO.gif?_nc_eui2=AeFo-qaOwqupX7ICD3jtTaDbJGemZq21ttskZ6ZmrbW22370ETLLo--YnHyvTNnAdSNkhSKDP2xxB5dnns1UGSZ4",
+    "place": null,
+    "live_status": null,
+    "ad_breaks": null,
+    "premiere_living_room_status": null,
+    "universal_video_id": null,
+    "views": 5740,
+    "title": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
+    "permalink_url": "/reel/1811193339975448/"
+   },
+   "bai": {
+    "privacy": {
+     "value": "EVERYONE",
+     "description": "Công khai",
+     "friends": "",
+     "allow": "",
+     "deny": ""
+    },
+    "targeting": null,
+    "feed_targeting": null,
+    "is_hidden": false,
+    "is_expired": false,
+    "is_published": true,
+    "is_eligible_for_promotion": true,
+    "is_popular": false,
+    "timeline_visibility": "normal",
+    "status_type": "added_video",
+    "promotable_id": "1323357070856021_122137969167460812",
+    "instagram_eligibility": "eligible",
+    "application": {
+     "category": "Doanh nghiệp",
+     "link": "https://www.facebook.com/games/?app_id=1558951389621260",
+     "name": "my app",
+     "id": "1558951389621260"
+    },
+    "backdated_time_granularity": "lỗi: (#100) Tried accessing nonexisting field (backdated_time_granularity)",
+    "created_time": "2026-12-28T12:00:05+0000",
+    "updated_time": "2026-12-29T01:04:06+0000",
+    "shares": {
+     "count": 1
+    },
+    "subscribed": true
+   }
+  }
+ },
+ "trang": {
+  "is_published": true,
+  "is_unclaimed": false,
+  "is_permanently_closed": false,
+  "is_community_page": false,
+  "has_transitioned_to_new_page_experience": true,
+  "country_page_likes": null,
+  "followers_count": 5008,
+  "fan_count": 5008,
+  "verification_status": "not_verified",
+  "is_always_open": false,
+  "is_messenger_platform_bot": false,
+  "promotion_eligible": true,
+  "promotion_ineligible_reason": null,
+  "restrictions": "lỗi: (#100) Tried accessing nonexisting field (restrictions)",
+  "age_restrictions": "lỗi: (#100) Tried accessing nonexisting field (age_restrictions)",
+  "country_restrictions": "lỗi: (#100) Tried accessing nonexisting field (country_restrictions)",
+  "temporary_status": null,
+  "content_restrictions": "lỗi: (#100) Tried accessing nonexisting field (content_restrictions)",
+  "moderation_status": "lỗi: (#100) Tried accessing nonexisting field (moderation_status)"
+ }
 }

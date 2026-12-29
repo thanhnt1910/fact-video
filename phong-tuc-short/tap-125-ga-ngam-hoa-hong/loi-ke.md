@@ -14,7 +14,7 @@ Bà cài hoa cho gà -> Bin tròn mắt -> Bà cười -> Bố ăn cánh hoa -> 
 ### Toàn văn lời kể
 Con gà luộc vừa đặt lên mâm, bà cài ngay bông hoa hồng vào mỏ nó!
 Bin tròn mắt, bà ơi, gà chuẩn bị đi ăn cưới ai ạ?
-Bà bảo, đêm giao thừa mà cháu, phải thật đẹp chứ.
+Đêm giao thừa mà cháu, phải thật đẹp chứ.
 Bố gật gù, hoa ấy chắc để ăn kèm, bứt luôn một cánh cho vào mồm.
 Gà luộc rồi, sao còn phải ngậm hoa hồng nhỉ?
 Mâm cúng giao thừa hay có gà trống, vì gà trống cất tiếng gáy là trời sáng.

@@ -23,6 +23,8 @@ Chỉ khi "de" mới viết tra_loi:
 - Một hoặc hai câu ngắn, dưới 160 ký tự, tiếng Việt, thân mật như người nhà, bám đúng chi tiết người ta kể.
 - Xưng "Nếp Xưa" hoặc "page", gọi người xem là "bạn". Không đoán tuổi, giới tính, không gọi tên.
 - Không bịa kỷ niệm riêng của page, không khẳng định điều kiêng linh nghiệm hay vô căn cứ, không thêm dữ kiện mới.
+- Không khen chê việc người ta kiêng hay không kiêng là đúng, sai, chuẩn, tốt. Không chúc bình an, may mắn, tài lộc.
+- Không dùng câu khuôn như "cảm ơn bạn đã chia sẻ", "cảm ơn bạn đã quan tâm". Nói như đang ngồi hiên nhà trò chuyện; có thể hỏi lại một câu ngắn.
 - Không link, không số điện thoại, không mời mua hàng, không hashtag. Nhiều nhất một biểu tượng cảm xúc."""
 MAU = {'type': 'OBJECT', 'properties': {'loai': {'type': 'STRING', 'enum': ['de', 'giu', 'bo']}, 'tra_loi': {'type': 'STRING'}}, 'required': ['loai', 'tra_loi']}
 
@@ -47,7 +49,7 @@ def loi_xau(t, da_dung):
     """Lý do không được gửi câu trả lời này; rỗng là được."""
     if not 5 <= len(t) <= 220: return 'độ dài'
     if re.search(r'https?://|www\.|\.(?:com|vn|net)\b|[@#<>{}\[\]]|\d{6,}', t, re.I): return 'có link, thẻ hoặc số'
-    if re.search(r'(?<!\w)AI(?!\w)', t) or re.search(r'(?<!\w)(?:shopee|mua|đặt hàng|inbox|chắc chắn sẽ|linh nghiệm|mê tín|mô hình ngôn ngữ|prompt|gemini)(?!\w)', t.lower()): return 'từ không được dùng'
+    if re.search(r'(?<!\w)AI(?!\w)', t) or re.search(r'(?<!\w)(?:shopee|mua|đặt hàng|inbox|chắc chắn sẽ|linh nghiệm|mê tín|cảm ơn bạn đã|mô hình ngôn ngữ|prompt|gemini)(?!\w)', t.lower()): return 'từ không được dùng'
     if gon(t).lower() in da_dung: return 'trùng câu đã dùng'
     return ''
 
@@ -112,7 +114,7 @@ def chay(now, pid, tok, khoa, ch, ngu=time.sleep):
         if k != 'de': so[bam(c['id'])] = [k, nay]; ghi(SO, so); continue
         if da_dung: ngu(random.randint(*ch['nghi_giay']))
         so[bam(c['id'])] = ['khong-ro', nay]; ghi(SO, so)   # ghi trước khi gửi: đứt mạng giữa chừng thì không trả lời hai lần
-        try: goi(c['id'] + '/comments', tok, {'message': tl}); so[bam(c['id'])] = ['da-tra-loi', nay]
+        try: goi(c['id'] + '/comments', tok, {'message': tl}); so[bam(c['id'])] = ['da-tra-loi', nay]; print('[ĐÃ TRẢ LỜI] ' + tl)   # lời của page, đã công khai
         except TuChoi as e:
             so[bam(c['id'])] = ['loi', nay]; ghi(SO, so); print('[LỖI] Facebook từ chối, dừng lượt này: %s' % e); return 1
         except KhongRo as e: print('[KHÔNG RÕ] %s' % e)

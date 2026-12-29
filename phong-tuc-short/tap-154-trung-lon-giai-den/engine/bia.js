@@ -1,0 +1,1 @@
+NOW=2.2;tia('#fff0c4','#e2803a',540,1100,.42);NG('bac',300,1800,2.1,1,'sad','sad',{armsFront:1,hf:[90,-240],hb:[50,-230]});trungX(740,1330,1.9,{eye:'vui',mouth:'big'});pop('ĂN TRỨNG VỊT LỘN',9,0,540,240,120,'#fff',-.03);pop('CÓ GIẢI ĐEN KHÔNG?',9,0,540,390,122,'#ffd23c',-.03);

@@ -16,39 +16,27 @@
    [khóa] GEMINI_API_KEY_16: trống
    [khóa] GEMINI_API_KEYS: trống
    [gemini] khóa …g7rQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h18m18s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+   [gemini] chi tiết …g7rQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h2m11s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
    [gemini] khóa …DmvQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h18m18s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+   [gemini] chi tiết …DmvQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h2m11s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
    [gemini] dùng gemini-3.8-flash-tts (interactions)
-OK chương c2753001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2754001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2755001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2756001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2773001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2774001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2775001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
    [gemini] khóa …2eGQ hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …2eGQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h16m48s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
-OK chương c2757001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2758001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2759001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2760001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2761001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2762001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+   [gemini] chi tiết …2eGQ / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h1m4s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+OK chương c2776001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2777001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2778001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
    [gemini] khóa …xfFA hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …xfFA / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h14m39s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
-OK chương c2763001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2764001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2765001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2766001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2767001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2768001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2769001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2770001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-OK chương c2771001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-   [gemini] khóa …XVkg hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
-   [gemini] chi tiết …XVkg / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h11m19s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
-OK chương c2772001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
-[báo cáo giọng] 0/100 đoạn có nhật ký tạo giọng
+   [gemini] chi tiết …xfFA / gemini-3.8-flash-tts: HTTP 429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 13h59m55s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+OK chương c2779001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2780001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2781001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+OK chương c2782001 (5 đoạn) model=gemini-3.8-flash-tts dự_phòng=False
+[báo cáo giọng] 0/50 đoạn có nhật ký tạo giọng
    model: 
    cach_goi: 
    voice: 
    style_id: 
-   100 đoạn không có nhật ký (tạo trước khi có nhật ký): 2753001…2772005
+   50 đoạn không có nhật ký (tạo trước khi có nhật ký): 2773001…2782005

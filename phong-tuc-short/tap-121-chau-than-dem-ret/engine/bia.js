@@ -1,0 +1,1 @@
+NOW=2.2;c.fillStyle='#20244c';c.fillRect(0,0,1080,1920);tia('#4a5290','#20244c',540,1100,.4);chT(700,1620,1.5,1,{eye:'open',mouth:'rang'});NG('ba',250,1740,1.9,1,'wide','big',{armsFront:1,hf:[180,-200],hb:[110,-170]});pop('RÉT CẮT DA',9,0,540,240,170,'#fff',-.03);pop('BÀ BÊ THAN RA SÂN?',9,0,540,400,122,'#ffd23c',-.03);

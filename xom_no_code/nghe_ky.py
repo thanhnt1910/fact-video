@@ -11,7 +11,8 @@ def gan(a, b): a, b = am(a), am(b); return a == b or difflib.SequenceMatcher(Non
 def nghe(x):
     s = r.create_stream(); s.accept_waveform(16000, np.concatenate([np.zeros(4800, np.float32), x, np.zeros(4800, np.float32)])); r.decode_stream(s); return sach(s.result.text)
 def cham(x, k): n = int(len(x) * k); return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
-for t in sys.argv[2:]:
+NHANH = 'lap' in sys.argv   # thêm chữ 'lap' ở cuối lệnh: chỉ dò thừa chữ / lặp câu (nhanh)
+for t in [x for x in sys.argv[2:] if x != 'lap']:
     f = glob.glob(f'assets/xom_no/{t}/fm93*fenrir.mp3')[0]; Y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); n = so = 0
     for m in json.load(open(f'xom_no_code/{t}_moc.json')):
         W = m['chu']; cum, k = [], []
@@ -24,6 +25,8 @@ for t in sys.argv[2:]:
             H = nghe(Y[int(a * 16000):int(b * 16000)])
             for op, i, j, p, z in difflib.SequenceMatcher(None, A, H, autojunk=False).get_opcodes():
                 if op == 'equal' or op == 'replace' and j - i == z - p and all(gan(x, y) for x, y in zip(A[i:j], H[p:z])): continue
+                if op != 'delete' and (z - p) - (j - i) >= 3: n += 1; so += 1; print(t, f'{U[min(i, len(U) - 1)][1][2]:.1f}', 'THỪA CHỮ / LẶP CÂU →', ' '.join(H[max(0, p - 2):z + 2]), flush=True); continue
+                if NHANH: continue
                 n += 1; g0 = U[min(i, len(U) - 1)][1][2]; j_ = min(j, len(U) - 1); g1 = U[j_][1][2]; ra = []; can = A[max(0, i - 1):j + 1] if op == 'insert' else A[i:j]; ok = 0
                 for x, y, v in ((1.2, 1.2, 1), (.6, .8, 1), (2, 2, 1.08), (.9, 1.5, 1.08), (3, .6, 1)):
                     c0, c1 = max(0, g0 - x), min(len(Y) / 16000, g1 + y); h = nghe(cham(Y[int(c0 * 16000):int(c1 * 16000)], v)); ra.append(' '.join(h))

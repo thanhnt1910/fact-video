@@ -1,0 +1,1 @@
+NOW=1.2;c.fillStyle='#24306a';c.fillRect(0,0,W,H);TROI();shp(()=>c.rect(-40,1660,1160,500),'#3a3a58',12);xeMay(600,1580,1.9,{eye:'wide',mouth:'rang'});bongX(400,1330,1.15,{vien:1});pop('THÁNG CÔ HỒN',9,0,540,200,146,'#fff',-.03);pop('AI LẠI MUA XE!',9,0,540,355,130,'#ffd23c',-.03);

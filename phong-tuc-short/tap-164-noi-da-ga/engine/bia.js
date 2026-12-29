@@ -1,0 +1,1 @@
+NOW=1.2;tia('#5a6ac8','#141c4e',540,1100,.42);bongX(820,1300,1.7,{vien:1,tai:1});NG('bin',360,1700,2.2,1,'wide','rang',SOB);c.save();c.translate(0,420);canhT(1260,1);c.restore();pop('BỖNG NỔI HẾT DA GÀ',9,0,540,220,108,'#fff',-.03);pop('CÓ MA ĐI QUA?',9,0,540,370,132,'#ffd23c',-.03);

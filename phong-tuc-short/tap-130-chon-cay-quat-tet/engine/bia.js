@@ -1,0 +1,1 @@
+NOW=2.2;tia('#fff0b0','#e8802a',540,1100,.42);cayQ(700,1720,1.3,{ch:1,eye:'sad',mouth:'sad'});NG('ba',210,1750,1.7,1,'open','flat',{armsFront:1,hf:[120,-300],hb:[-50,-150]});pop('QUẤT CHÍN VÀNG RỰC',9,0,540,240,118,'#fff',-.03);pop('SAO BÀ KHÔNG MUA?',9,0,540,390,120,'#ffd23c',-.03);

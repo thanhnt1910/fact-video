@@ -1,0 +1,1 @@
+NOW=1.2;tia('#5a6ac8','#141c4e',540,1100,.42);tran(560);biV(700,440,.8,{eye:'open',mouth:'big'});NG('bin',540,1860,3.0,1,'wide','o');chanX(60,1900,940,560);nhan('CỘC! CỘC!',540,840,1.3,'#ffe45a');pop('TẦNG TRÊN KHÔNG CÓ AI',9,0,540,150,96,'#fff',-.03);pop('AI LĂN BI LÚC NỬA ĐÊM?',9,0,540,270,92,'#ffd23c',-.03);

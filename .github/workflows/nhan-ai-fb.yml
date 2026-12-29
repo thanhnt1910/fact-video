@@ -1,0 +1,32 @@
+# Gắn nhãn AI cho bài trên page Nếp Xưa. Chỉ chạy khi sửa ke-hoach/dang-fb/nhan-ai.json.
+name: Gắn nhãn AI bài Nếp Xưa
+on:
+  push:
+    branches: [claude/phong-tuc-viet]
+    paths: ['ke-hoach/dang-fb/nhan-ai.json']
+concurrency: { group: nhan-ai-fb, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  gan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /ke-hoach/dang-fb/*.json
+            /phim_ban_do/nhan_ai_fb.py
+          sparse-checkout-cone-mode: false
+      - name: Gắn nhãn (không in khóa)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 -u phim_ban_do/nhan_ai_fb.py
+      - name: Lưu kết quả
+        if: always()
+        run: |
+          git config user.email noreply@anthropic.com; git config user.name Claude
+          git add ke-hoach/dang-fb/ket-qua-nhan-ai.json
+          git commit -q -m "Kết quả gắn nhãn AI [skip ci]" || exit 0
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1

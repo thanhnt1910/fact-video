@@ -1,0 +1,1 @@
+NOW=1.2;tia('#bfe4ff','#2a6ab8',540,1100,.42);NG('bac',400,2150,3.6,1,'wide','none',{});shp(()=>{const X=400,Y=2150-332*3.6;c.moveTo(X-20,Y+40);c.quadraticCurveTo(X+50,Y,X+130,Y-40)},null,18);quatM(900,1060,1.05,{hep:.6,v:3});GIOT(860,1080,.45,-420,5,-1);pop('NGỦ BẬT QUẠT KIỂU NÀY',9,0,540,200,94,'#fff',-.03);pop('MÉO MIỆNG ĐẤY!',9,0,540,345,130,'#ffd23c',-.03);

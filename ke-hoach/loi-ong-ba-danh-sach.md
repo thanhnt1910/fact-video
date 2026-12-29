@@ -124,16 +124,26 @@ Thuộc series Phong tục Việt, kênh Nếp Xưa. Quy tắc: `quy-tac/series/
 111. Cốc dày vỡ trước cốc mỏng (tập 138)
 112. Nồi đất mới đun nước vo gạo (tập 139)
 113. Trời nồm nhà đổ mồ hôi (tập 140)
-64. Bóng đè (tập 141)
-65. Chim lợn kêu đêm (tập 142)
-66. Ma trơi đuổi người (tập 143)
-67. Chụp ảnh ba người (tập 144)
-68. Chải tóc soi gương nửa đêm (tập 145)
-69. Thần cây đa, ma cây gạo (tập 146)
-70. Bướm đêm bay vào nhà (tập 147)
-71. Nóng tai, ai nói xấu mình (tập 148)
-72. Đám cưới gặp mưa (tập 149)
-73. Nhện sa trước mặt (tập 150)
+114. Bóng đè (tập 141)
+115. Chim lợn kêu đêm (tập 142)
+116. Ma trơi đuổi người (tập 143)
+117. Chụp ảnh ba người (tập 144)
+118. Chải tóc soi gương nửa đêm (tập 145)
+119. Thần cây đa, ma cây gạo (tập 146)
+120. Bướm đêm bay vào nhà (tập 147)
+121. Nóng tai, ai nói xấu mình (tập 148)
+122. Đám cưới gặp mưa (tập 149)
+123. Nhện sa trước mặt (tập 150)
+124. Nhổ một sợi tóc bạc mọc mười sợi (tập 151)
+125. Sờ cóc mọc mụn cóc (tập 152)
+126. Gõ bát gọi ma đói (tập 153)
+127. Ăn trứng vịt lộn giải đen (tập 154)
+128. Rắn vào nhà (tập 155)
+129. Gọi người mộng du dậy (tập 156)
+130. Nuốt kẹo cao su dính ruột (tập 157)
+131. Cành dâu đầu giường (tập 158)
+132. Ngủ nghiến răng là có giun (tập 159)
+133. Chim khách kêu là có khách (tập 160)
 
 Chủ kênh duyệt các mục 35 đến 44 ngày 23/12/2026 06:25 (tập 63 đến 72). Sau đó làm tiếp danh sách ký ức và Tết đã gửi 06:22: áo Tết, cây nêu, dưa hành, tát ao, đụng lợn, đốt gốc đào, tò he, nón lá, diều sáo, bánh tro.
 
@@ -144,3 +154,5 @@ Loạt 64 đến 73 là kinh nghiệm ông bà, chủ kênh duyệt 12:38 ngày 
 Loạt 74 đến 93 (tập 101 đến 120): chủ kênh yêu cầu viết kịch bản 14:03 ngày 25/12/2026 trong lúc Gemini hết hạn mức; chủ đề do Claude chọn, chờ chủ kênh xem. Loại vì nguồn yếu: canh mỡ không bốc khói, chân chạn kê bát nước, thử nước mắm bằng hạt cơm, ngô treo gác bếp, khoai lang để héo mới ngọt.
 
 Loạt 114 đến 123 (tập 141 đến 150): chủ kênh nhắn làm tiếp 10 video 16:03 ngày 29/12/2026. Claude chọn nhóm kiêng kỵ và chuyện ban đêm vì lượt xem đo ngày 29/12 cho thấy nhóm này hay vượt 5.000. Loại vì thiếu nguồn tiếng Việt: chỉ tay lên trăng bị cắt tai, đưa võng không, ngồi bậu cửa, ngứa bàn tay. Vẫn hoãn: đội nón trên xe khách (một nguồn).
+
+Loạt 124 đến 133 (tập 151 đến 160): chủ kênh nhắn làm thêm 10 video 18:24 ngày 29/12/2026. Claude chọn tiếp nhóm kiêng kỵ, chuyện ban đêm và lời dọa hồi bé. Loại vì thiếu nguồn tiếng Việt: hai xoáy đầu thì bướng, bước qua người thì không lớn, gọi vía khi ngã, chim sa cá nhảy, cắn lưỡi thì thèm ăn, quên đồ quay lại.

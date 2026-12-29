@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Cánh cửa khóa trái",
+  "bat_dau": 0.0,
+  "ket_thuc": 23.009
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 23.959,
+  "ket_thuc": 45.788
+ },
+ {
+  "n": 3,
+  "muc": "2. Cuộc gọi lúc tám giờ",
+  "bat_dau": 46.738,
+  "ket_thuc": 85.488
+ },
+ {
+  "n": 4,
+  "muc": "3. Người mặc cảnh phục",
+  "bat_dau": 86.438,
+  "ket_thuc": 119.718
+ },
+ {
+  "n": 5,
+  "muc": "4. Ba điều dặn",
+  "bat_dau": 120.668,
+  "ket_thuc": 152.405
+ },
+ {
+  "n": 6,
+  "muc": "5. Một trăm sáu mươi triệu",
+  "bat_dau": 153.355,
+  "ket_thuc": 190.088
+ },
+ {
+  "n": 7,
+  "muc": "6. Còn một khoản nữa",
+  "bat_dau": 191.038,
+  "ket_thuc": 212.389
+ }
+]

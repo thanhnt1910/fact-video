@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');
+(async()=>{const[m,out,x,y]=process.argv.slice(2);const b=await chromium.launch({args:['--allow-file-access-from-files','--force-color-profile=srgb']});const g=await b.newPage({viewport:{width:1080,height:1920}});g.on('pageerror',e=>console.log('LỖI',e.message));
+await g.goto('file://'+__dirname+'/index.html');await g.evaluate(()=>window.READY);
+if(m=='bia'){const d=await g.evaluate(s=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;eval(s);return document.getElementById('cv').toDataURL('image/jpeg',.92)},fs.readFileSync(__dirname+'/bia.js','utf8'));fs.writeFileSync(out,Buffer.from(d.split(',')[1],'base64'))}
+else if(m=='anh'){for(const t of x.split(',')){const d=await g.evaluate(t=>{draw(t);return document.getElementById('cv').toDataURL('image/jpeg',.85)},+t);fs.writeFileSync(`${out}_${t}.jpg`,Buffer.from(d.split(',')[1],'base64'))}}
+else{const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','22','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});for(let f=+x;f<+y;f++){const d=await g.evaluate(t=>{draw(t);return document.getElementById('cv').toDataURL('image/jpeg',.93)},8.25+f/30);if(!ff.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close()})();

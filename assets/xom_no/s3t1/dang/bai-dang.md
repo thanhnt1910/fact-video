@@ -38,7 +38,7 @@ Cô có hỏi, và hỏi rất kỹ. Câu nào người ta cũng trả lời đ�
 
 Thúy không trả lời được. Đêm ấy, cô mở tài khoản tiền chung của hai chị em.
 
-Nếu là bạn, bạn sẽ trả lời câu hỏi ấy thế nào?
+"Người ta trả tiền cho em, thì người ta được cái gì?" Nếu là Thúy, bạn sẽ trả lời chị gái thế nào?
 
 #XomNo #FM93MHz #ViecNhe #LuaDaoOnline
 

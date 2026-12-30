@@ -1,971 +1,620 @@
 {
- "bai_dang_hen_gio": {
-  "data": [
-   {
-    "id": "1323357070856021_122137969617460812",
-    "message": "Bin tè dầm, sao bà lại ra sân đếm sao?\n\nBà chỉ ngửa cổ nhìn trời một cái là biết mai phơi được chiếu. Tối nay bạn thử nhìn lên xem có nhiều sao không nhé!\n\n#nepxua #ongbadan #demsao #doantroi #chuyenngayxua",
-    "scheduled_publish_time": 1798632000,
-    "is_published": false,
-    "created_time": "2026-12-30T12:00:00+0000"
+ "xem_truoc": false,
+ "hen": [
+  {
+   "tap": "phong-tuc-short/tap-20-dua-tren-mam-com",
+   "gio": "2026-12-31T12:00:00+07:00",
+   "tieu_de": "Vì sao ông bà cấm cắm đũa vào bát cơm, gõ đũa vào bát?",
+   "dung_luong_MB": 17.2,
+   "buoc1_start": {
+    "video_id": "2972407659793274",
+    "loi": null
    },
-   {
-    "id": "1323357070856021_122137969485460812",
-    "message": "Lá rụng thôi mà, sao cả xóm tranh nhau?\n\nMo cau là xe riêng của bà hồi bé, rồi thành quạt, thành gói cơm, thành cái gáo. Hồi bé bạn kéo hay được ngồi?\n\n#nepxua #ongbadan #mocau #tuoitho #chuyenngayxua",
-    "scheduled_publish_time": 1798606800,
-    "is_published": false,
-    "created_time": "2026-12-30T05:00:00+0000"
+   "video_id": "2972407659793274",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
    },
-   {
-    "id": "1323357070856021_122137969383460812",
-    "message": "Sáng đi thi, bà giật phắt đĩa trứng!\n\nTrứng thì không điểm, chuối thì trượt, bí thì bí. Cả mâm bị đuổi hết, vậy Bin ăn gì đi thi? Xem đến cuối có một trăm điểm.\n\n#nepxua #ongbadan #quanniemdangian #muathi #hoctro",
-    "scheduled_publish_time": 1798545600,
-    "is_published": false,
-    "created_time": "2026-12-29T12:00:00+0000"
-   }
-  ]
- },
- "reels": {
-  "data": [
-   {
-    "id": "1185870747356286",
+   "gio_hen": "2026-12-31T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139445941460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
     "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete"
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-25T13:53:39+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-25T13:53:39+0000"
-   },
-   {
-    "id": "1918894369525247",
-    "status": {
-     "video_status": "ready",
+     "video_status": "processing",
+     "processing_progress": 0,
      "uploading_phase": {
       "status": "complete",
-      "bytes_transferred": 21392170
+      "bytes_transferred": 17181833
      },
      "processing_phase": {
-      "status": "complete"
+      "status": "in_progress"
      },
      "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-29T05:00:08+0000"
+      "status": "not_started"
      },
      "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
+      "status": "in_progress"
      }
     },
-    "published": true,
-    "created_time": "2026-12-24T16:20:49+0000"
-   },
-   {
-    "id": "1811193339975448",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 16913734
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-28T12:00:05+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T16:20:35+0000"
-   },
-   {
-    "id": "1896934071531376",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 23757413
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-28T05:00:22+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T16:20:17+0000"
-   },
-   {
-    "id": "1175901672007450",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 14915400
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-27T12:00:38+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T16:20:00+0000"
-   },
-   {
-    "id": "2266768000694462",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 17317572
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-27T05:00:02+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T16:19:46+0000"
-   },
-   {
-    "id": "1175564688531584",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 16596840
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-26T12:00:29+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T13:16:30+0000"
-   },
-   {
-    "id": "2133763277261262",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 16551083
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-26T05:00:03+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-24T13:16:18+0000"
-   },
-   {
-    "id": "1911064076998470",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 17513179
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-24T12:00:05+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-23T16:05:24+0000"
-   },
-   {
-    "id": "2348582229263061",
-    "status": {
-     "video_status": "ready",
-     "uploading_phase": {
-      "status": "complete",
-      "bytes_transferred": 20402607
-     },
-     "processing_phase": {
-      "status": "complete"
-     },
-     "publishing_phase": {
-      "status": "complete",
-      "publish_status": "published",
-      "publish_time": "2026-12-24T05:00:17+0000"
-     },
-     "copyright_check_status": {
-      "status": "complete",
-      "matches_found": false
-     }
-    },
-    "published": true,
-    "created_time": "2026-12-23T16:05:14+0000"
-   }
-  ]
- },
- "video_chua_dang": {
-  "data": [
-   {
-    "id": "1185870747356286",
-    "published": true,
-    "created_time": "2026-12-25T13:53:39+0000"
-   },
-   {
-    "id": "1918894369525247",
-    "title": "Ba bò chín trâu, sao Bờm không lấy?",
-    "published": true,
-    "created_time": "2026-12-24T16:20:49+0000"
-   },
-   {
-    "id": "1811193339975448",
-    "title": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
-    "published": true,
-    "created_time": "2026-12-24T16:20:35+0000"
-   },
-   {
-    "id": "1896934071531376",
-    "title": "Bà bé tí, sao gánh được hai thúng khoai?",
-    "published": true,
-    "created_time": "2026-12-24T16:20:17+0000"
-   },
-   {
-    "id": "1175901672007450",
-    "title": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!",
-    "published": true,
-    "created_time": "2026-12-24T16:20:00+0000"
-   },
-   {
-    "id": "2266768000694462",
-    "title": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!",
-    "published": true,
-    "created_time": "2026-12-24T16:19:46+0000"
-   },
-   {
-    "id": "1175564688531584",
-    "title": "Mèo đến nhà thì khó? Oan cho con mèo quá!",
-    "published": true,
-    "created_time": "2026-12-24T13:16:30+0000"
-   },
-   {
-    "id": "2133763277261262",
-    "title": "Con gà đẹp nhất chợ, đến trưa thì mất đầu!",
-    "published": true,
-    "created_time": "2026-12-24T13:16:18+0000"
-   },
-   {
-    "id": "1911064076998470",
-    "title": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!",
-    "published": true,
-    "created_time": "2026-12-23T16:05:24+0000"
-   },
-   {
-    "id": "2348582229263061",
-    "title": "Leng keng, cả xóm chạy đi tìm dép hỏng?",
-    "published": true,
-    "created_time": "2026-12-23T16:05:14+0000"
-   }
-  ]
- },
- "tat_ca_video": {
-  "data": [
-   {
-    "id": "1185870747356286",
-    "description": "Bố bảo hồi bé bố giàu nhất xóm, giàu cái gì?\n\nTài sản là một chùm rơm! Bin tết con gà mà cả nhà đoán mãi không ra con gì.\n\n#nepxua #ongbadan #dochoingayxua #tuoitho #chuyenngayxua",
-    "published": true,
-    "created_time": "2026-12-25T13:53:39+0000"
-   },
-   {
-    "id": "1918894369525247",
-    "title": "Ba bò chín trâu, sao Bờm không lấy?",
-    "description": "Ba bò chín trâu, sao Bờm không lấy?\n\nLời hứa to quá thì khoan tin, nắm xôi nóng trước mặt mới là thật. Bin cũng đem quạt mo đi đổi xe đạp, và cái kết...\n\n#nepxua #ongbadan #thangbom #quatmo #chuyenngayxua",
-    "published": true,
-    "created_time": "2026-12-24T16:20:49+0000"
-   },
-   {
-    "id": "1811193339975448",
-    "title": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
-    "description": "Bin vừa gắp cái chân gà, cả mâm hét lên!\n\nĂn chân gà thì run tay, chữ xấu như gà bới. Nhưng Bin đã ăn miếng nào đâu mà chữ xấu sẵn? Nghe cái chân gà kêu oan nhé.\n\n#nepxua #ongbadan #quanniemdangian #changa #kyuctuoitho",
-    "published": true,
-    "created_time": "2026-12-24T16:20:35+0000"
-   },
-   {
-    "id": "1896934071531376",
-    "title": "Bà bé tí, sao gánh được hai thúng khoai?",
-    "description": "Bà bé tí, sao gánh được hai thúng khoai?\n\nNhờ cái đòn gánh tre biết nhún như lò xo đấy! Bin gánh thử con mèo thì quay tít luôn.\n\n#nepxua #ongbadan #donganh #quangganh #chuyenngayxua",
-    "published": true,
-    "created_time": "2026-12-24T16:20:17+0000"
-   },
-   {
-    "id": "1175901672007450",
-    "title": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!",
-    "description": "Bố tặng mẹ khăn tay, bà rơi cả miếng trầu!\n\nTặng khăn tay là chia ly? Câu ấy từ đâu ra, và mẹ Bin đã xử lý gọn bằng đúng một nghìn đồng.\n\n#nepxua #ongbadan #khantay #kiengky #giadinh",
-    "published": true,
-    "created_time": "2026-12-24T16:20:00+0000"
-   },
-   {
-    "id": "2266768000694462",
-    "title": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!",
-    "description": "Mưa ướt cả xóm, mỗi mẹ khô cái đầu!\n\nCái nón mỏng dính mà che được cả mưa lẫn nắng. Bin tò mò nên đem ra gõ thử, và chuyện gì đến cũng đến.\n\n#nepxua #ongbadan #nonla #me #kyucque",
-    "published": true,
-    "created_time": "2026-12-24T16:19:46+0000"
-   },
-   {
-    "id": "1175564688531584",
-    "title": "Mèo đến nhà thì khó? Oan cho con mèo quá!",
-    "description": "Mèo đến nhà thì khó? Oan cho con mèo quá!\n\nMèo lạ đến thì ông nhăn mặt, chó lạ đến thì ông trải chiếu. Đến trưa có chuột, ông mới biết ai được việc.\n\n#nepxua #ongbadan #meo #cho #kiengky",
-    "published": true,
-    "created_time": "2026-12-24T13:16:30+0000"
-   },
-   {
-    "id": "2133763277261262",
-    "title": "Con gà đẹp nhất chợ, đến trưa thì mất đầu!",
-    "description": "Con gà đẹp nhất chợ, đến trưa thì mất đầu!\n\nTò he ngày xưa vừa chơi vừa ăn được, thế mới khổ: chơi thì đói, ăn thì mất đồ chơi. Còn tò he bây giờ thì khác nhé.\n\n#nepxua #ongbadan #tohe #dochoixua #tuoitho",
-    "published": true,
-    "created_time": "2026-12-24T13:16:18+0000"
-   },
-   {
-    "id": "1911064076998470",
-    "title": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!",
-    "description": "Thấy tiền rơi giữa ngõ, bà hét: đừng nhặt!\n\nVì sao ông bà ngại nhặt tiền rơi? Nghe thì sợ, mà nghĩ kỹ lại có cái lý rất đời. Đoạn cuối Bin được trả công bằng một củ cà rốt.\n\n#nepxua #ongbadan #nhatduoccuaroi #kiengky #daycon",
-    "published": true,
-    "created_time": "2026-12-23T16:05:24+0000"
-   },
-   {
-    "id": "2348582229263061",
-    "title": "Leng keng, cả xóm chạy đi tìm dép hỏng?",
-    "description": "Leng keng, cả xóm chạy đi tìm dép hỏng?\n\nDép đứt đổi được kẹo kéo! Có hôm hết dép hỏng, bố liều đem luôn đôi dép mới của ông, và cái kết...\n\n#nepxua #ongbadan #keokeo #tuoitho #chuyenngayxua",
-    "published": true,
-    "created_time": "2026-12-23T16:05:14+0000"
-   },
-   {
-    "id": "2211566086106155",
-    "description": "Trời đang nắng, sao bà bắt thu thóc ngay?\n\nBin tưởng kiến trộm gạo, còn bà nhìn hàng kiến tha trứng lên cột nhà rồi gọi cả nhà thu thóc. Kinh nghiệm nhìn trời, nhìn cây, nhìn con vật của ông bà ngày xưa.\n\n#nepxua #ongbadan #kinhnghiemdangian #cadaotucngu #chuyenngayxua",
-    "published": true,
-    "created_time": "2026-12-23T09:37:43+0000"
-   },
-   {
-    "id": "1175115375414685",
-    "description": "Than còn đỏ, sao bà lại đem chôn?\n#nepxua #ongbadan #bepcui #chuyenngayxua #kyuclangque",
-    "published": true,
-    "created_time": "2026-12-23T05:19:01+0000"
-   },
-   {
-    "id": "1492081662353057",
-    "description": "Ví mới mà trống không thì ông bà dặn đừng để vậy. Lý do dân gian là gì, và lẽ đời thường ra sao? Nhà bạn ông bà dặn gì về chuyện tiền bạc?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-21T12:27:29+0000"
-   },
-   {
-    "id": "2663792737427017",
-    "description": "Đựng gạo bằng thùng nhựa nhà sẽ nghèo? Vì sao ông bà dặn vậy?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-21T12:26:27+0000"
-   },
-   {
-    "id": "1434789793059063",
-    "description": "Nửa đêm chó tru, vì sao ông bà dặn đừng chạy ra sân?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-21T12:02:12+0000"
-   },
-   {
-    "id": "1661559925771566",
-    "description": "Vì sao người xưa dặn đừng phơi áo ngoài sân qua đêm?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-19T10:03:49+0000"
-   },
-   {
-    "id": "2010759516571432",
-    "description": "Nửa đêm nghe ai gọi tên, vì sao người xưa dặn đừng vội dạ?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-19T10:02:59+0000"
-   },
-   {
-    "id": "4446588438985982",
-    "description": "Bị ma dắt giữa đêm, người xưa dặn gì? Vì sao người ta đi mãi không ra?\n#nepxua #ongbadan #viral",
-    "published": true,
-    "created_time": "2026-12-19T10:01:57+0000"
-   },
-   {
-    "id": "2995055777530036",
-    "description": "Đi đêm đừng xức nước hoa, vì sao người xưa dặn vậy?\n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-19T09:58:20+0000"
-   },
-   {
-    "id": "1893328742086878",
-    "description": "Vì sao ông bà dặn đừng cắt móng tay ban đêm?\n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-17T23:21:44+0000"
-   },
-   {
-    "id": "2442163506539129",
-    "description": "Vì sao người xưa đặt tên con xấu cho dễ nuôi?\n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-17T23:19:31+0000"
-   },
-   {
-    "id": "2034339530874308",
-    "description": "Vì sao người xưa dặn đừng huýt sáo ban đêm? \n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-17T23:18:01+0000"
-   },
-   {
-    "id": "1479922270300905",
-    "description": "Đốt vàng mã bắt đầu từ đâu?\n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-17T11:15:27+0000"
-   },
-   {
-    "id": "2066225653895337",
-    "description": "Vì sao người Việt thờ tổ tiên? \n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-17T05:03:51+0000"
-   },
-   {
-    "id": "1750040886530222",
-    "description": "Mệnh Kim Mộc Thủy Hỏa Thổ tính ra sao? Mẹo cộng số ai cũng thử được\n#nepxua #viral",
-    "published": true,
-    "created_time": "2026-12-16T11:53:40+0000"
-   },
-   {
-    "id": "1181571387701789",
-    "description": "Vì sao ông Táo về trời bằng cá chép, mà không phải ngựa?\n#nepxua #phongtuc #viral",
-    "published": true,
-    "created_time": "2026-12-16T04:49:51+0000"
-   },
-   {
-    "id": "1255959667380536",
-    "description": "Vì sao Tết phải chờ người xông đất?\n#nepxua #phongtuc",
-    "published": true,
-    "created_time": "2026-12-14T16:36:55+0000"
-   },
-   {
-    "id": "2185319018766649",
-    "description": "Gương trong nhà: 6 chỗ tối kỵ không nên đặt gương\n#nepxua #phongtuc #phongthuy",
-    "published": true,
-    "created_time": "2026-12-14T16:34:28+0000"
-   },
-   {
-    "id": "1711892840680776",
-    "description": "Vì sao Tết kiêng quét nhà? Chuyện cái chổi được nghỉ ba ngày\n#nepxua #phongtuc #viral",
-    "published": true,
-    "created_time": "2026-12-14T10:15:28+0000"
-   },
-   {
-    "id": "1159785230106735",
-    "description": "Bàng Thống hiến liên hoàn kế: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-12T15:47:32+0000"
-   },
-   {
-    "id": "2440806443421300",
-    "description": "Quan Vũ tha Tào Tháo ở Hoa Dung: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-12T15:47:00+0000"
-   },
-   {
-    "id": "1144250041816358",
-    "description": "Tào Xung cân voi: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-12T15:46:22+0000"
-   },
-   {
-    "id": "1691336865965433",
-    "description": "Gia Cát Lượng mắng chết Vương Lãng ngoài trận: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-11T16:26:18+0000"
-   },
-   {
-    "id": "1611528647606571",
-    "description": "Quan Vũ cạo xương chữa độc, Hoa Đà chữa trị: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-11T16:25:25+0000"
-   },
-   {
-    "id": "1144547541675015",
-    "description": "Triệu Vân một ngựa xông qua trăm vạn quân cứu A Đẩu: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-11T16:23:41+0000"
-   },
-   {
-    "id": "3767470823399812",
-    "description": "Gia Cát Lượng bảy lần bắt, bảy lần tha Mạnh Hoạch: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-10T14:10:39+0000"
-   },
-   {
-    "id": "3053487931703339",
-    "description": "Gia Cát Lượng lập đàn mượn gió đông ở Xích Bích: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-10T14:08:22+0000"
-   },
-   {
-    "id": "1831065974609617",
-    "description": "Quan Vũ qua năm ải chém sáu tướng: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-10T14:07:14+0000"
-   },
-   {
-    "id": "1032910379860544",
-    "description": "Tào Tháo giết nhà Lã Bá Xa: “thà ta phụ người”: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-09T16:04:56+0000"
-   },
-   {
-    "id": "1142217368530815",
-    "description": "Trương Phi một mình quát lui quân Tào ở cầu Trường Bản: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-09T16:03:38+0000"
-   },
-   {
-    "id": "1519256613386059",
-    "description": "Lưu Bị, Quan Vũ, Trương Phi kết nghĩa vườn đào: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-09T16:02:25+0000"
-   },
-   {
-    "id": "2342430569633891",
-    "description": "Lưu Bị ba lần đến nhà tranh mời Gia Cát Lượng: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-08T23:21:37+0000"
-   },
-   {
-    "id": "1709428100768496",
-    "description": "Gia Cát Lượng chọc tức Chu Du đến chết: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-08T23:20:17+0000"
-   },
-   {
-    "id": "1166800492666121",
-    "description": "Điêu Thuyền và mỹ nhân kế chia rẽ Đổng Trác, Lữ Bố: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-08T23:18:13+0000"
-   },
-   {
-    "id": "1492134059727722",
-    "description": "Quan Vũ hâm rượu chém Hoa Hùng: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-08T12:17:27+0000"
-   },
-   {
-    "id": "4411827965695531",
-    "description": "Thuyền cỏ mượn tên của Gia Cát Lượng: có thật không?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-07T16:46:59+0000"
-   },
-   {
-    "id": "1536644048326911",
-    "description": "Cảnh nổi tiếng nhất Tam Quốc chưa từng xảy ra? Phương án 3: Người thật sự mở cổng thành dọa địch\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-07T16:45:18+0000"
-   },
-   {
-    "id": "1198104649450545",
-    "description": "Mộ Thành Cát Tư Hãn nằm ở đâu? | Hồ sơ bí ẩn thế giới #9",
-    "published": true,
-    "created_time": "2026-12-06T15:02:04+0000"
-   },
-   {
-    "id": "2643423272772031",
-    "description": "Đạo quân 50.000 người của Cambyses biến mất ở đâu? | Hồ sơ bí ẩn thế giới #8\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-06T15:00:35+0000"
-   },
-   {
-    "id": "1790973505538854",
-    "description": "Kiến Văn đế đã đi đâu sau năm 1402? | Hồ sơ bí ẩn thế giới #7\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-06T09:04:56+0000"
-   },
-   {
-    "id": "2335411853976236",
-    "description": "Alexander Đại đế chết vì bệnh hay bị đầu độc? | Hồ sơ bí ẩn thế giới #5\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-05T01:09:04+0000"
-   },
-   {
-    "id": "1430690988815490",
-    "description": "Quân đoàn IX La Mã biến mất ở đâu? Điều có thật mỏng hơn truyền thuyết\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-02T16:05:53+0000"
-   },
-   {
-    "id": "2718950358563346",
-    "description": "Roanoke: hơn 100 người biến mất, chỉ để lại một chữ khắc trên cột gỗ\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-02T16:00:53+0000"
-   },
-   {
-    "id": "1179453327863513",
-    "description": "Hai cậu bé trong Tháp London năm 1483 đã chết thế nào? | Hồ sơ bí ẩn thế giới\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-12-01T17:04:09+0000"
-   },
-   {
-    "id": "1987481812662002",
-    "description": "Vì sao Mitsuhide phản Nobunaga? Hồ sơ vụ án 1582\n#hosobiantg #lichsunhatban #bianlichsu #nguoigacsu",
-    "published": true,
-    "created_time": "2026-12-01T12:31:05+0000"
-   },
-   {
-    "id": "1147252981561273",
-    "description": "Nhà Hồ thắng trận đầu, sao vẫn mất nước?\n#NguoiGacSu #LichSuViet #NhaHo #HoQuyLy #NhaMinh",
-    "published": true,
-    "created_time": "2026-11-30T13:04:31+0000"
-   },
-   {
-    "id": "1497192592377323",
-    "description": "Mười mâm vàng, một lời nói dối và gần hai mươi năm khói lửa | Chế Bồng Nga\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-29T10:56:44+0000"
-   },
-   {
-    "id": "1691891165729935",
-    "description": "Dọa đuổi vua lên trời xuống nước, rồi bị bắt sống ở Bạch Đằng | Ô Mã Nhi năm 1288\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-26T12:53:02+0000"
-   },
-   {
-    "id": "1147242544860146",
-    "description": "Mang theo cả đoàn thuyền lương, quân Nguyên vẫn phải rút vì thiếu lương | Trần Khánh Dư ở Vân Đồn\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-26T12:49:52+0000"
-   },
-   {
-    "id": "1127763123202731",
-    "description": "Hoàng tử nhà Nguyên phải chui vào ống đồng mà trốn về nước | Hàm Tử, Chương Dương, Tây Kết năm 1285\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-25T07:32:59+0000"
-   },
-   {
-    "id": "1039738925807846",
-    "description": "Bị bắt là chết, vì sao lính nhà Trần vẫn xăm hai chữ này lên tay? | Sát Thát và Đỗ Khắc Chung năm 1285\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-25T07:31:15+0000"
-   },
-   {
-    "id": "2569475700222639",
-    "description": "Vị tướng gan nhất trận lại khuyên vua rút chạy | Lê Phụ Trần và trận Bình Lệ Nguyên năm 1257\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-25T07:29:56+0000"
-   },
-   {
-    "id": "1659375522229413",
-    "description": "Đinh Bộ Lĩnh và Hoa Lư 944–968\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-23T15:12:05+0000"
-   },
-   {
-    "id": "1703540964445513",
-    "description": "Được giao quân đi đánh trận, ông quay về đánh chính người giao quân | Dương Thanh năm 819\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-23T02:58:08+0000"
-   },
-   {
-    "id": "1814380756372142",
-    "description": "Người dân không gọi ông là vua, họ gọi ông là cha mẹ | Phùng Hưng và danh hiệu Bố Cái Đại Vương\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-22T03:11:04+0000"
-   },
-   {
-    "id": "1495938069264092",
-    "description": "Quê hương gọi ông là vua Đen, sử nhà Lê gọi ông là tướng giặc | Mai Thúc Loan năm 722\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-22T03:07:12+0000"
-   },
-   {
-    "id": "2650077968777083",
-    "description": "Câu nói nổi tiếng nhất của Bà Triệu không có trong bộ sử nào | Bà Triệu năm 248\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-22T03:04:12+0000"
-   },
-   {
-    "id": "29150409764579867",
-    "description": "Con ngựa đồng đúc từ trống của người Lạc Việt | Hai Bà Trưng và Mã Viện",
-    "published": true,
-    "created_time": "2026-11-21T09:20:31+0000"
-   },
-   {
-    "id": "2406907480076940",
-    "description": "Thứ đã cứu Lý Bí cũng là thứ khép lại đời ông? | Lý Nam Đế và nước Vạn Xuân\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-20T15:04:50+0000"
-   },
-   {
-    "id": "1839405023852302",
-    "description": "Vua đầm đêm: Triệu Quang Phục và đầm Dạ Trạch\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-19T15:21:28+0000"
-   },
-   {
-    "id": "1450985346699265",
-    "description": "Chiếm nước Việt dễ như bẻ cành khô.\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-18T14:57:36+0000"
-   },
-   {
-    "id": "2396113847783770",
-    "description": "Vì sao đội quân yếu hơn lại đánh tan chiến thuyền của quân Nam Hán?\n#nguoigacsu #lichsu #ngoquyen",
-    "published": true,
-    "created_time": "2026-11-17T15:07:32+0000"
-   },
-   {
-    "id": "1143366355211984",
-    "description": "Thái Nguyên: Bắc Kạn tách ra từ Thái Nguyên năm 1900, rồi hai lần gộp lại (Bắc Thái 1965, sáp nhập 2025)\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:30:51+0000"
-   },
-   {
-    "id": "1672708867864320",
-    "description": "Hà Tĩnh: hai lần nhập vào Nghệ An (năm 1853 và 1976), hai lần tách ra thành tỉnh riêng\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:29:16+0000"
-   },
-   {
-    "id": "1276742484656783",
-    "description": "Quảng Trị: nghĩa của tên, và ba lần Quảng Trị gộp chung một tỉnh với Quảng Bình\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:27:05+0000"
-   },
-   {
-    "id": "1769081827499751",
-    "description": "Đồng Nai: từ tên dân gian của vùng đất phía Nam, qua tên tỉnh Biên Hòa, đến thành phố trực thuộc Trung ương\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:19:40+0000"
-   },
-   {
-    "id": "1659289039020040",
-    "description": "Cà Mau: tên gốc Khmer nghĩa là nước đen, hai lần bị đổi thành An Xuyên và Minh Hải rồi quay về\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:16:46+0000"
-   },
-   {
-    "id": "1170664212212195",
-    "description": "Lạng Sơn: hai cái tên Lạng Giang (chữ sông) và Lạng Sơn (chữ núi), và vì sao tên Lạng Sơn ở lại\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:14:18+0000"
-   },
-   {
-    "id": "1131123243004461",
-    "description": "Điện Biên: thị xã Lai Châu từng nằm trong tỉnh Điện Biên, hai cái tên đã đổi chỗ cho nhau\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T16:09:58+0000"
-   },
-   {
-    "id": "1457273995743272",
-    "description": "Điện Biên: thị xã Lai Châu từng nằm trong tỉnh Điện Biên, hai cái tên đã đổi chỗ cho nhau\n#nguoigacsu #lichsu #viral",
-    "published": false,
-    "created_time": "2026-11-16T16:05:14+0000"
-   },
-   {
-    "id": "1138455578992394",
-    "description": "An Giang: vì sao tỉnh An Giang sau sáp nhập 2025 lại đặt trụ sở ở Rạch Giá\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T15:58:44+0000"
-   },
-   {
-    "id": "1442908730768590",
-    "description": "Bắc Ninh: vì sao tỉnh Bắc Ninh sau sáp nhập 2025 lại đặt trụ sở ở Bắc Giang\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T15:55:03+0000"
-   },
-   {
-    "id": "1883322463005084",
-    "description": "Ninh Bình: vùng đất từng là “phần ngoài” của Thanh Hóa, nay là tên chung của Ninh Bình, Nam Định, Hà Nam\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-16T15:39:23+0000"
-   },
-   {
-    "id": "1164774409236019",
-    "description": "Lâm Đồng: gần 20 năm Đà Lạt không thuộc Lâm Đồng, và tên tỉnh ghép từ Lâm Viên với Đồng Nai Thượng\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T13:36:04+0000"
-   },
-   {
-    "id": "1135872528927557",
-    "description": "Khánh Hòa: ba cái tên cũ trước khi thành Khánh Hòa, và lời chúc nằm trong tên mới\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T13:33:21+0000"
-   },
-   {
-    "id": "1942050900511944",
-    "description": "Quảng Ninh: tên ghép từ khu Hồng Quảng và tỉnh Hải Ninh, do Bác Hồ gợi ý năm 1963\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T13:32:32+0000"
-   },
-   {
-    "id": "1114859351327318",
-    "description": "Nghệ An: vì sao Hà Tĩnh cũng được gọi là xứ Nghệ, khi hai tỉnh từng là một trấn Nghệ An\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T13:31:17+0000"
-   },
-   {
-    "id": "1798014578171944",
-    "description": "Thanh Hóa: tên từng bị đổi thành Thanh Hoa gần 400 năm, rồi lấy lại vì kiêng tên mẹ một vị vua\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T11:57:10+0000"
-   },
-   {
-    "id": "1658477362623329",
-    "description": "Cần Thơ: tên thành phố nghĩa là sông của đàn và thơ, hay bắt nguồn từ tên cá sặc?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T07:49:16+0000"
-   },
-   {
-    "id": "988033120534678",
-    "description": "Hải Phòng: từ một góc nhỏ của tỉnh Hải Dương thành thành phố nay gồm cả Hải Dương\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T04:45:58+0000"
-   },
-   {
-    "id": "1152541141066017",
-    "description": "Đà Nẵng: thành phố từng mang tên Tây Tourane hơn 60 năm, còn tên Đà Nẵng có gốc tiếng Chăm\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-14T01:45:42+0000"
-   },
-   {
-    "id": "2326385701482390",
-    "description": "Huế: vùng đất từng là sính lễ cưới công chúa Huyền Trân\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-13T12:00:33+0000"
-   },
-   {
-    "id": "1182567157436343",
-    "description": "TP Hồ Chí Minh: tên Sài Gòn xưa vốn gọi vùng Chợ Lớn, người Pháp chuyển nó sang khu Bến Nghé\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-13T04:50:40+0000"
-   },
-   {
-    "id": "1852260295970476",
-    "description": "Hà Nội: tên do ai đặt, nghĩa là gì?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-12T13:53:46+0000"
-   },
-   {
-    "id": "1122940253999281",
-    "description": "Cây cầu trên tờ 20.000 đồng có mái che và có cả một ngôi chùa\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T14:56:16+0000"
-   },
-   {
-    "id": "1456043329829097",
-    "description": "Con trai Hồ Quý Ly chế súng thần cơ, rồi làm quan lớn nhà Minh\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T14:52:12+0000"
-   },
-   {
-    "id": "906544729117647",
-    "description": "Tượng Nữ thần Tự do ban đầu là quà kỷ niệm 100 năm nước Mỹ độc lập\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T14:49:33+0000"
-   },
-   {
-    "id": "974914458574297",
-    "description": "Dấu $ có từ trước cả đồng đô la của Mỹ, nhưng ai vẽ ra nó?\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T14:47:23+0000"
-   },
-   {
-    "id": "2064376864213111",
-    "description": "Chín chiếc đỉnh đồng ở Huế khắc cả non sông nước Việt\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T14:43:46+0000"
-   },
-   {
-    "id": "1408349567724604",
-    "description": "82 tấm bia đá khắc tên hơn một nghìn người đỗ tiến sĩ\n#nguoigacsu #lichsu #viral",
-    "published": true,
-    "created_time": "2026-11-10T05:08:50+0000"
-   }
-  ]
- },
- "video": {
-  "status": {
-   "video_status": "ready",
-   "uploading_phase": {
-    "status": "complete",
-    "bytes_transferred": 21392170
-   },
-   "processing_phase": {
-    "status": "complete"
-   },
-   "publishing_phase": {
-    "status": "complete",
-    "publish_status": "published",
-    "publish_time": "2026-12-29T05:00:08+0000"
-   },
-   "copyright_check_status": {
-    "status": "complete",
-    "matches_found": false
+    "id": "2972407659793274"
    }
   },
-  "published": true,
-  "created_time": "2026-12-24T16:20:49+0000",
-  "length": 96.2,
-  "id": "1918894369525247"
- }
+  {
+   "tap": "phong-tuc-short/tap-90-tac-ke-keu",
+   "gio": "2026-12-31T19:00:00+07:00",
+   "tieu_de": "Nửa đêm tắc kè kêu, cả nhà nín thở đếm!",
+   "dung_luong_MB": 16.6,
+   "buoc1_start": {
+    "video_id": "2256327861988206",
+    "loi": null
+   },
+   "video_id": "2256327861988206",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2026-12-31T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139445989460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 16550497
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "2256327861988206"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-82-nhay-mat",
+   "gio": "2027-01-01T12:00:00+07:00",
+   "tieu_de": "Mắt bố giật giật, cả nhà cãi nhau!",
+   "dung_luong_MB": 17.9,
+   "buoc1_start": {
+    "video_id": "1650757619646963",
+    "loi": null
+   },
+   "video_id": "1650757619646963",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-01T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446109460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 17940420
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1650757619646963"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-18-thay-dieu-la-dung-noi",
+   "gio": "2027-01-01T19:00:00+07:00",
+   "tieu_de": "Vào rừng, ra biển thấy điều lạ, vì sao người xưa dặn đừng nói ra?",
+   "dung_luong_MB": 14.0,
+   "buoc1_start": {
+    "video_id": "1984185549212550",
+    "loi": null
+   },
+   "video_id": "1984185549212550",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-01T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446169460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 14003573
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1984185549212550"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-145-soi-guong-nua-dem",
+   "gio": "2027-01-02T12:00:00+07:00",
+   "tieu_de": "Nửa đêm mẹ xõa tóc soi gương, bà hét ầm lên!",
+   "dung_luong_MB": 16.0,
+   "buoc1_start": {
+    "video_id": "1870932580809733",
+    "loi": null
+   },
+   "video_id": "1870932580809733",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-02T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446223460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 15951326
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1870932580809733"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-151-nho-toc-bac",
+   "gio": "2027-01-02T19:00:00+07:00",
+   "tieu_de": "Nhổ một sợi tóc bạc, nó gọi cả họ nó về!",
+   "dung_luong_MB": 16.2,
+   "buoc1_start": {
+    "video_id": "2236224626933785",
+    "loi": null
+   },
+   "video_id": "2236224626933785",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-02T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446385460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 16240722
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "2236224626933785"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-144-chup-anh-ba-nguoi",
+   "gio": "2027-01-03T12:00:00+07:00",
+   "tieu_de": "Vừa giơ máy lên, cả ba tranh nhau đứng ngoài rìa!",
+   "dung_luong_MB": 17.6,
+   "buoc1_start": {
+    "video_id": "1201147718933529",
+    "loi": null
+   },
+   "video_id": "1201147718933529",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-03T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446451460812"
+   },
+   "bia": {
+    "loi": "Unsupported post request. Object with ID '1201147718933529' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "upload_complete",
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 17562028
+     },
+     "processing_phase": {
+      "status": "not_started"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1201147718933529"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-26-xem-tuoi-cuoi-hoi",
+   "gio": "2027-01-03T19:00:00+07:00",
+   "tieu_de": "Vì sao cưới hỏi nhà nào cũng xem tuổi?",
+   "dung_luong_MB": 13.1,
+   "buoc1_start": {
+    "video_id": "1540624934576939",
+    "loi": null
+   },
+   "video_id": "1540624934576939",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-03T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446535460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 13140411
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1540624934576939"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-168-dot-via",
+   "gio": "2027-01-04T12:00:00+07:00",
+   "tieu_de": "Khách vừa bỏ đi, cô bán hàng đốt vèo tờ giấy!",
+   "dung_luong_MB": 18.2,
+   "buoc1_start": {
+    "video_id": "1975245559869987",
+    "loi": null
+   },
+   "video_id": "1975245559869987",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-04T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446583460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 18170338
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1975245559869987"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-161-bi-lan-tren-tran",
+   "gio": "2027-01-04T19:00:00+07:00",
+   "tieu_de": "Nửa đêm có tiếng bi lăn trên trần, mà tầng trên không có ai!",
+   "dung_luong_MB": 15.4,
+   "buoc1_start": {
+    "video_id": "1614644490696507",
+    "loi": null
+   },
+   "video_id": "1614644490696507",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-04T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446763460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 15442263
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1614644490696507"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-23-ngoi-rung-dui",
+   "gio": "2027-01-05T12:00:00+07:00",
+   "tieu_de": "Ngồi rung đùi, vì sao ông bà bảo rung hết lộc?",
+   "dung_luong_MB": 18.2,
+   "buoc1_start": {
+    "video_id": "1704453231180271",
+    "loi": null
+   },
+   "video_id": "1704453231180271",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-05T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446907460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 18158385
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1704453231180271"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-143-ma-troi",
+   "gio": "2027-01-05T19:00:00+07:00",
+   "tieu_de": "Đốm lửa xanh giữa đồng, bố chạy thì nó đuổi theo!",
+   "dung_luong_MB": 15.9,
+   "buoc1_start": {
+    "video_id": "1709975040709150",
+    "loi": null
+   },
+   "video_id": "1709975040709150",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-05T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139446985460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 15896022
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1709975040709150"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-150-nhen-sa",
+   "gio": "2027-01-06T12:00:00+07:00",
+   "tieu_de": "Con nhện tụt xuống ngay trước mũi ông!",
+   "dung_luong_MB": 19.5,
+   "buoc1_start": {
+    "video_id": "1159096213546574",
+    "loi": null
+   },
+   "video_id": "1159096213546574",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-06T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139447063460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 19503511
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1159096213546574"
+   }
+  },
+  {
+   "tap": "phong-tuc-short/tap-164-noi-da-ga",
+   "gio": "2027-01-06T19:00:00+07:00",
+   "tieu_de": "Đi trong ngõ tối, hai tay bỗng nổi hết da gà!",
+   "dung_luong_MB": 16.6,
+   "buoc1_start": {
+    "video_id": "884024834804697",
+    "loi": null
+   },
+   "video_id": "884024834804697",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-06T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139447117460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 16574511
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "884024834804697"
+   }
+  }
+ ]
 }

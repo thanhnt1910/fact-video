@@ -1,16 +1,21 @@
 {
- "luc": "2026-12-30T12:29:38+07:00",
+ "luc": "2026-12-30T13:16:58+07:00",
  "co_khoa_shopee": false,
  "video": [
   {
    "id": "1471456215152340",
    "bai": "Lá rụng thôi mà, sao cả xóm tranh nhau?",
    "len_luc": "2026-12-30T12:00:09+07:00",
-   "views": 2,
+   "views": 134,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-   "page_binh_luan": []
+   "page_binh_luan": [
+    {
+     "loi": "Hồi bé bạn có chơi trò này không và bạn là người kéo hay được ngồi?",
+     "luc": "2026-12-30T05:30:31+0000"
+    }
+   ]
   },
   {
    "id": "1185870747356286",
@@ -56,7 +61,7 @@
    "id": "1811193339975448",
    "bai": "Bin vừa gắp cái chân gà, cả mâm hét lên!",
    "len_luc": "2026-12-28T19:00:05+07:00",
-   "views": 5858,
+   "views": 5860,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
@@ -75,7 +80,7 @@
    "id": "1896934071531376",
    "bai": "Bà bé tí, sao gánh được hai thúng khoai?",
    "len_luc": "2026-12-28T12:00:22+07:00",
-   "views": 6457,
+   "views": 6460,
    "blue_reels_play_count": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "fb_reels_total_plays": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
    "total_video_views": "lỗi: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",

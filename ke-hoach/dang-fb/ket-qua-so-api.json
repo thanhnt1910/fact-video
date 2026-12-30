@@ -1,14 +1,65 @@
 {
- "luc": "2026-12-30T05:31:10+00:00",
+ "luc": "2026-12-30T13:49:58+00:00",
  "loi_danh_sach": [
   null,
   null
  ],
  "video": [
   {
-   "id": "1471456215152340",
+   "id": "29796977383277535",
    "tap": null,
    "views": 2,
+   "len_luc": "2026-12-30T12:00:26+0000",
+   "trang_thai": "ready",
+   "tai_len": "complete",
+   "byte": null,
+   "xu_ly": "complete",
+   "loi_xu_ly": [],
+   "xuat_ban": "published",
+   "ban_quyen": null,
+   "quyen_xem_video": "EVERYONE",
+   "quyen_xem_bai": "EVERYONE",
+   "nhung": true,
+   "dai": 93.6,
+   "ban_do_phan_giai": [
+    "1080x1920",
+    "130x231",
+    "480x853",
+    "720x1280"
+   ],
+   "link_reel": true,
+   "link_bai_reel": true,
+   "trong_tab_reels": true,
+   "trong_dong_thoi_gian": true,
+   "co_tieu_de": false,
+   "co_mo_ta": true,
+   "loai_bai": "added_video",
+   "dinh_kem": "video/video_inline",
+   "hien": [
+    true,
+    false,
+    false,
+    "normal"
+   ],
+   "gioi_han_nguoi_xem": [
+    null,
+    null
+   ],
+   "ung_dung": false,
+   "loi_bai": null,
+   "ban_facebook": {
+    "video": "h264 720 1280 93.600000",
+    "audio": "aac   93.737551",
+    "MB": 10.3,
+    "do_to_dB": "-17.5",
+    "doan_den": 0,
+    "doan_dung_hinh": 0
+   }
+  },
+  {
+   "id": "1471456215152340",
+   "tap": null,
+   "views": 874,
    "len_luc": "2026-12-30T05:00:09+0000",
    "trang_thai": "ready",
    "tai_len": "complete",
@@ -51,60 +102,6 @@
     "video": "h264 720 1280 88.900000",
     "audio": "aac   88.931020",
     "MB": 10.7,
-    "do_to_dB": "-17.3",
-    "doan_den": 0,
-    "doan_dung_hinh": 0
-   }
-  },
-  {
-   "id": "1896934071531376",
-   "tap": "51",
-   "views": 6458,
-   "len_luc": "2026-12-28T05:00:22+0000",
-   "trang_thai": "ready",
-   "tai_len": "complete",
-   "byte": 23757413,
-   "xu_ly": "complete",
-   "loi_xu_ly": [],
-   "xuat_ban": "published",
-   "ban_quyen": {
-    "status": "complete",
-    "matches_found": false
-   },
-   "quyen_xem_video": "EVERYONE",
-   "quyen_xem_bai": "EVERYONE",
-   "nhung": true,
-   "dai": 97.433,
-   "ban_do_phan_giai": [
-    "1080x1920",
-    "130x231",
-    "480x853",
-    "720x1280"
-   ],
-   "link_reel": true,
-   "link_bai_reel": true,
-   "trong_tab_reels": true,
-   "trong_dong_thoi_gian": true,
-   "co_tieu_de": true,
-   "co_mo_ta": true,
-   "loai_bai": "added_video",
-   "dinh_kem": "video/video_inline",
-   "hien": [
-    true,
-    false,
-    false,
-    "normal"
-   ],
-   "gioi_han_nguoi_xem": [
-    null,
-    null
-   ],
-   "ung_dung": true,
-   "loi_bai": null,
-   "ban_facebook": {
-    "video": "h264 720 1280 97.433333",
-    "audio": "aac   97.499184",
-    "MB": 12.3,
     "do_to_dB": "-17.3",
     "doan_den": 0,
     "doan_dung_hinh": 0

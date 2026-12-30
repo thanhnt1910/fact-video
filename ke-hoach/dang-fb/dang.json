@@ -1,1 +1,75 @@
-{"kiem_lich": true, "liet_ke": true, "kiem_video": "1918894369525247", "luc": "29-12 14:20"}
+{
+ "hen": [
+  {
+   "tap": "phong-tuc-short/tap-20-dua-tren-mam-com",
+   "gio": "2026-12-31T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-90-tac-ke-keu",
+   "gio": "2026-12-31T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-82-nhay-mat",
+   "gio": "2027-01-01T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-18-thay-dieu-la-dung-noi",
+   "gio": "2027-01-01T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-145-soi-guong-nua-dem",
+   "gio": "2027-01-02T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-151-nho-toc-bac",
+   "gio": "2027-01-02T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-144-chup-anh-ba-nguoi",
+   "gio": "2027-01-03T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-26-xem-tuoi-cuoi-hoi",
+   "gio": "2027-01-03T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-168-dot-via",
+   "gio": "2027-01-04T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-161-bi-lan-tren-tran",
+   "gio": "2027-01-04T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-23-ngoi-rung-dui",
+   "gio": "2027-01-05T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-143-ma-troi",
+   "gio": "2027-01-05T19:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-150-nhen-sa",
+   "gio": "2027-01-06T12:00:00+07:00",
+   "duyet": true
+  },
+  {
+   "tap": "phong-tuc-short/tap-164-noi-da-ga",
+   "gio": "2027-01-06T19:00:00+07:00",
+   "duyet": true
+  }
+ ],
+ "ghi_chu": "Chủ kênh duyệt đúng 14 tập này ngày 30/12/2026"
+}

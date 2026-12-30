@@ -34,12 +34,11 @@ def chay(pid, tok, cfg, hen, G=None):
         truoc = g(b, tok, fields='message,is_published,scheduled_publish_time,is_hidden')
         if 'loi' in truoc: k['loi'] = 'đọc trước: ' + truoc['loi']; return kq, 1
         k['gio_hen'], k['da_dang'] = truoc.get('scheduled_publish_time'), truoc.get('is_published')
-        # giá trị sai kiểu: Facebook phải từ chối, chứng tỏ có nhận thuộc tính này chứ không lờ đi
-        if tap == cfg['tap'][0]: k['thu_gia_tri_sai'] = g(b, tok, {'is_ai_generated': 'khong-phai-dung-sai'})
         r = k['gan'] = g(b, tok, {'is_ai_generated': 'true' if cfg['nhan'] else 'false'})
         sau = g(b, tok, fields='message,is_published,scheduled_publish_time,is_hidden')
         k['giu_nguyen'] = {x: sau.get(x) for x in truoc} == truoc
         if 'loi' in r or not k['giu_nguyen']: return kq, 1
+        k['trang_thai'] = (g(vid, tok, fields='status').get('status') or {}).get('video_status')
     return kq, 0
 
 

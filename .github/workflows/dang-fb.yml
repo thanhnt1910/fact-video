@@ -22,7 +22,7 @@ jobs:
             phim_ban_do/dang_fb.py
           sparse-checkout-cone-mode: false
       - name: Chỉ tải các tập có trong dang.json
-        run: jq -r '[.tap, .hen[]?.tap] | map(select(. != null)) | unique[] | "/" + . + "/video.mp4", "/" + . + "/bo-dang-bai.md", "/" + . + "/bia.jpg"' ke-hoach/dang-fb/dang.json | git sparse-checkout add --stdin
+        run: jq -r '[.tap, .hen[]?.tap, .dat_bia[]?] | map(select(. != null)) | unique[] | "/" + . + "/video.mp4", "/" + . + "/bo-dang-bai.md", "/" + . + "/bia.jpg"' ke-hoach/dang-fb/dang.json | git sparse-checkout add --stdin
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Đăng (không in giá trị bí mật)

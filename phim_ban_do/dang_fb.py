@@ -137,6 +137,12 @@ def hen_nhieu(ds, xem_truoc):
         else: return kq, False   # lỗi thì dừng hẳn, không thử lại liên tục
     return kq, True
 
+if cfg.get('dat_bia'):   # đặt lại bìa cho tập đã hẹn (lần đầu lỗi vì video chưa xử lý xong), rồi đọc lại lịch
+    so = doc_so(); kq = {t: dat_bia(so[t]['video_id'], t) for t in cfg['dat_bia']}
+    ghi({'dat_bia': kq, 'bia_hien_co': {t: [x.get('is_preferred') for x in get(so[t]['video_id'] + '/thumbnails').get('data', [])] for t in cfg['dat_bia']},
+         'bai_dang_hen_gio': get(PID + '/scheduled_posts', fields='id,message,scheduled_publish_time,is_published', limit=50)})
+    sys.exit(0 if all(r.get('success') for r in kq.values()) else 1)
+
 if cfg.get('kiem_lich'):
     F = 'id,message,scheduled_publish_time,is_published,created_time'
     res = {'bai_dang_hen_gio': get(PID + '/scheduled_posts', fields=F, limit=25),

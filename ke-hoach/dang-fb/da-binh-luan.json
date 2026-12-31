@@ -66,5 +66,17 @@
   "binh_luan_id": "1693617452208052_1139989308864597",
   "cau": "Ngày đi thi nhà bạn kiêng món gì?",
   "luc": "2026-12-29T12:37:23+00:00"
+ },
+ "phong-tuc-short/tap-20-dua-tren-mam-com": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "2972407659793274_1185666937758643",
+  "cau": "Nhà bạn ông bà dặn gì trên mâm cơm?",
+  "luc": "2026-12-31T07:59:35+00:00"
+ },
+ "phong-tuc-short/tap-90-tac-ke-keu": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "2256327861988206_1212128357824919",
+  "cau": "Tắc kè nhà bạn kêu mấy tiếng?",
+  "luc": "2026-12-31T12:36:35+00:00"
  }
 }

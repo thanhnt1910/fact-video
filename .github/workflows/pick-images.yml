@@ -27,13 +27,19 @@ jobs:
       - name: Tìm và ghép ảnh ứng viên
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python images.py "${{ inputs.only }}"
+          VIEC: ${{ inputs.only }}
+        run: |
+          case "$VIEC" in
+            kho-tim:*) python xom_no_code/tam_su/kho.py tim "${VIEC#*:}" 2>&1 | tee logs/kho.txt; exit "${PIPESTATUS[0]}" ;;
+            *) python images.py "$VIEC" ;;
+          esac
       - name: Lưu vào repo
         run: |
           git config user.name "fact-video-bot"
           git config user.email "actions@users.noreply.github.com"
           git add logs/cand_* || true
-          git commit -q -m "Ảnh ứng viên để duyệt" || exit 0
+          git add logs/kho.txt assets/xom_no/ts* || true
+          git commit -q -m "Ảnh ứng viên để duyệt [skip ci]" || exit 0
           for i in 1 2 3; do
             git pull --rebase -X theirs -q && git push -q && exit 0
             git rebase --abort 2>/dev/null || true

@@ -85,3 +85,9 @@ Nguyên nhân lỗi cũ: nhiều câu dùng chung một hàm vẽ với cùng g�
 - Mỗi cảnh hỏi: đúng buổi (cửa sổ ngày hay đêm; sai thì khai `SANG_`/`DEM_` trong file tập), đúng nơi (trong hay ngoài quán), đúng việc (lời "dắt xe" thì phải thấy xe), đồ vật lời nhắc phải nằm trong khung, tay không lơ lửng, người không cụt chân.
 - Cảnh đối thoại trong nhà không dùng góc toàn thân nhỏ xíu giữa phòng trống (góc 22, 32), trừ khi lời kể nói nhân vật đang đứng hoặc đi.
 - Giọng: chạy `nghe_ky.py <mô hình> <tập>`. Chữ còn nghi thì cắt riêng đoạn đó nghe lại; chỉ đọc lại khi cắt riêng vẫn không ra chữ.
+
+## Nhân vật phải có đủ chân (chủ kênh nhắc 01/01/2027, áp dụng mọi video từ nay)
+- Người đứng hoặc ngồi trọn người trong khung thì phải thấy cả bàn chân: không để mép khung, dải tối hay phụ đề che mất. Chỉ được khuất chân khi khung cắt ngang người (cận cảnh) hoặc có bàn, quầy, giường thật sự che phía trước.
+- Không dùng dáng `chan: 'an'` (vẽ không chân) trừ khi có vật che kín phần dưới thân. Mặt bàn phải nằm cao hơn gấu áo.
+- Người đứng phải có mặt đất dưới chân (không đứng trên mặt nước, không lơ lửng).
+- `tap.sh goc` tự chạy bước đo `dung.js <tập>.js lui`: tự lùi máy quay cho thấy giày, rồi in "CÒN MẤT BÀN CHÂN" và "VẼ CỤT CHÂN". Danh sách đầu phải rỗng; danh sách sau phải soi mắt từng cảnh. Dáng quay lưng (`LUNG`) máy chưa đo, phải soi mắt.

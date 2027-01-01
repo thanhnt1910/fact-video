@@ -88,3 +88,4 @@ const tam22 = (t, u) => quay(960, 540, 1.03 + .05 * u, '<rect x="-400" y="-400" 
 const loiKhen22 = (t, L_, m = '#2f4a6a') => nenTin20(m) + L_.map(([s, x, y, k, c = '#fff'], i) => tin20([s], x, y + 8 * S1(t * 1.4 + i), s.length * 56 + 130, k, { co: 92, m: c, phai: i % 2 })).join('') + gocToi;
 const gach22 = (x, y, r, k) => k > 0 ? p(`M${x - r},${y - r}L${x - r + 2 * r * kep(k * 2)},${y - r + 2 * r * kep(k * 2)}` + (k > .5 ? `M${x + r},${y - r}L${x + r - 2 * r * kep(k * 2 - 1)},${y - r + 2 * r * kep(k * 2 - 1)}` : ''), 'none', '#e2402f', 34) : '';
 const bv22 = (t, u, nd = '') => quay(960, 590, 1.05 + .05 * u, R9 + '1340" fill="#cfe3e2"/>' + p('M-500,520H2500V800H-500z', '#a9cbc9', L, 7) + hop(1380, 170, 300, 280, '#eaf6f8', 4, 12, '#8aa5a8') + p('M-500,800H2500V1700H-500z', '#8fa8aa', L, 9) + nd) + gocToi;
+const mi22 = (x, y, k = 1) => miGoi(x, y, k, 0) + g(`translate(${x},${y}) scale(${k})`, chu(50, 26, 'MÌ', 84, '#b5402f', 800, 'middle'));

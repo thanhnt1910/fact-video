@@ -2,16 +2,14 @@
 const CANH = [
 [1, 'Trưa thứ Hai', (t, u) => ngoaiD22(t, u, DIBO('dat22', 1420 - 260 * u, t, {}, { xoay: -.7, nhin: [-.5, 0] }, .95, 950), { truoc: LUNG('tram22', 420, t, 1.7, 1200), z: 1.04 })],
 [1, 'nhìn người yêu', (t, u) => TR22('hem22', t, u, { nhin: [.6, -.1], xoay: .4, lo: 1, mieng: .1 }, { z: 1.6 })],
-[1, 'Năm phút sau', (t, u) => luoi + dongHo(620, 480, 320, 720 + 5 * em(kep(u * 1.6))) + chuTo('5 phút', 1360, 540, 190, '#ffd36a')],
-[1, 'Đạt đi ra', (t, u) => ngoaiD22(t, u, DIBO('dat22', 1080 + 160 * u, t, {}, { mieng: -.3 }, 1.02, 985), { z: 1.3, x: 1060, y: 640 })],
+[1, 'Năm phút sau', (t, u) => ngoaiD22(t, u, DIBO('dat22', 1080 + 160 * u, t, {}, { mieng: -.3 }, 1.02, 985), { z: 1.3, x: 1060, y: 640 })],
 [1, 'Hai bàn tay', (t, u) => '<rect width="1920" height="1080" fill="#a9b7b2"/>' + sangLen(960, 540, 900, '#fff', .4) + tayX(860 - 20 * S1(t), 560, 'dat22', { s: -1, k: 1.15, r: -4 }) + tayX(1060 + 20 * S1(t), 560, 'dat22', { k: 1.15, r: -4 }) + chu(960, 240, 'không có gì', 110, '#37474a', 800, 'middle') + gocToi],
 [1, 'Đúng lúc ấy', (t, u) => hem15(t, u, D('tram22', 1000, t, { ...XEMDT }, { nhin: [.3, .6], lo: .9 }, 1.4, 1080), { bm: 0, mia_: 0, z: 1.16, x: 980, y: 640 })],
 [1, 'Anh vừa đăng', (t, u) => post22(t, u, fDongHo(), 'Lên đời chút cho vui', { tim: Math.round(4 + 30 * u), nen: '#24505a' })],
 // 1b
 [2, 'Đây là Xóm', (t, u) => xomDem(t, T_(2, 'Đây là Xóm'), T_(2, 'Trên mạng Đạt')), 1],
 [2, 'Trên mạng Đạt', (t, u) => nenTin20('#3a2f5a') + thuNho22(480, 520, .8, fHoBoi(t), -6) + thuNho22(1440, 520, .8, fBitTet(t), 6) + `<circle cx="960" cy="500" r="230" fill="#d6ecf3" stroke="#ffd35c" stroke-width="18"/>` + g('translate(960,620) scale(.9)', dauNV('dat22', { mieng: -1, mi: chop(t) })) + chuTo('ĐẠI GIA NGẦM', 960, 860, 140, '#ffd36a')],
-[2, 'Ngoài đời anh', (t, u) => cuaRem22(t, u, D('dat22k', 1000, t, { tayT: [-90, -110], tayP: [90, -110], gT: 1, gP: -1, vat: hop(-210, -150, 420, 60, '#c98a8a', 30, 8) }, { nhin: [-.2, .3] }, 1.36, 1070))],
-[2, 'đi giày dán', (t, u) => '<rect width="1920" height="1080" fill="#b9986f"/>' + [0, 1, 2, 3].map(i => p(`M0,${200 + i * 260}H1920`, 'none', '#a3845d', 9)).join('') + giay22(560, 700, 2.1) + giay22(1360, 620, 2.1) + gocToi],
+[2, 'Ngoài đời anh', (t, u) => cuaRem22(t, u, D('dat22k', 1000, t, { tayT: [-90, -110], tayP: [90, -110], gT: 1, gP: -1, vat: hop(-210, -150, 420, 60, '#c98a8a', 30, 8) }, { nhin: [-.2, .3] }, 1.36, 1070)) + (H(t, 2, 'đi giày dán', .15) ? g('translate(1520,420) rotate(4)', hop(-300, -230, 600, 420, '#fff6dc', 30, 13) + giay22(0, 60, 1.35)) : '')],
 [2, 'cuối tháng lại', (t, u) => giaoTay22(t, u, 'tram22', 'dat22', cocTien22(2, '#8fb0d8', '500.000', 1.6), { nen: '#5f6f5a', v: '#515f4d' })],
 [2, 'Trâm vừa phát', (t, u) => bang9([['Khoản vay 1', '3 triệu', 1], ['Khoản vay 2', '2 triệu', em(u * 5 - .6)], ['Khoản vay 3', '1,5 triệu', em(u * 5 - 1.4)], ['Mỗi tháng', '6,5 triệu', H(t, 2, 'sáu triệu rưỡi', .3), '#ff9a86']], 210)],
 [2, 'Cô muốn biết', (t, u) => TR22('tro22d', t, u, { nhin: [.4, .1], lo: .7, xoay: .25 }, { z: 1.5 })],

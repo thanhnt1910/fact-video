@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Mười một giờ đêm",
+  "bat_dau": 0.0,
+  "ket_thuc": 13.145
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 14.095,
+  "ket_thuc": 36.095
+ },
+ {
+  "n": 3,
+  "muc": "2. Hơn trăm người",
+  "bat_dau": 37.045,
+  "ket_thuc": 74.523
+ },
+ {
+  "n": 4,
+  "muc": "3. Hai gói mì",
+  "bat_dau": 75.473,
+  "ket_thuc": 106.354
+ },
+ {
+  "n": 5,
+  "muc": "4. Phần của Quyết",
+  "bat_dau": 107.304,
+  "ket_thuc": 137.182
+ },
+ {
+  "n": 6,
+  "muc": "5. Anh không đủ",
+  "bat_dau": 138.132,
+  "ket_thuc": 164.368
+ },
+ {
+  "n": 7,
+  "muc": "6. Tám mươi nghìn",
+  "bat_dau": 165.318,
+  "ket_thuc": 188.178
+ }
+]

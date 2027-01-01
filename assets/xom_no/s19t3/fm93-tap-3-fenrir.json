@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "muc": "1. Giàu thế còn đòi",
+  "bat_dau": 0.0,
+  "ket_thuc": 10.237
+ },
+ {
+  "n": 2,
+  "muc": "1b. Giới thiệu series",
+  "bat_dau": 11.187,
+  "ket_thuc": 31.775
+ },
+ {
+  "n": 3,
+  "muc": "2. Ba cái tên",
+  "bat_dau": 32.725,
+  "ket_thuc": 64.33
+ },
+ {
+  "n": 4,
+  "muc": "3. Hồ bơi",
+  "bat_dau": 65.28,
+  "ket_thuc": 100.139
+ },
+ {
+  "n": 5,
+  "muc": "4. Đòi nợ",
+  "bat_dau": 101.089,
+  "ket_thuc": 128.458
+ },
+ {
+  "n": 6,
+  "muc": "5. Cái ví của Trâm",
+  "bat_dau": 129.408,
+  "ket_thuc": 152.417
+ },
+ {
+  "n": 7,
+  "muc": "6. Nút đăng",
+  "bat_dau": 153.367,
+  "ket_thuc": 182.082
+ }
+]

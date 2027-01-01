@@ -45,7 +45,7 @@ Mạch cả series, nhân vật, sổ tiền: xem tập 1.
 >
 > Trâm nhớ lại từng lần anh về muộn. Nhớ cả câu, cuối tháng anh kẹt quá.
 >
-> Hóa ra, cô ngồi ăn phở vỉa hè, để anh nuôi người khác.
+> Hóa ra, cô ngồi ăn phở, để anh nuôi người khác.
 
 ### 5. Cuối con hẻm
 

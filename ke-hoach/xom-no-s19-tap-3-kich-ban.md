@@ -11,7 +11,7 @@ Mạch cả series, nhân vật, sổ tiền: xem tập 1.
 
 > Mày giàu thế, thiếu gì mười lăm triệu mà đòi?
 >
-> Đạt đọc tin nhắn ấy ba lần. Người gửi đang đi nghỉ ở Đà Lạt, bằng tiền của anh.
+> Đạt đọc tin nhắn ba lần. Người gửi đang đi nghỉ ở Đà Lạt, bằng tiền của anh.
 >
 > À không. Bằng tiền anh đi vay.
 

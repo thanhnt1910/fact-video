@@ -1,111 +1,93 @@
 {
- "dat_bia": {
-  "phong-tuc-short/tap-144-chup-anh-ba-nguoi": {
-   "success": true
-  }
- },
- "bia_hien_co": {
-  "phong-tuc-short/tap-144-chup-anh-ba-nguoi": [
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   true
-  ]
- },
- "bai_dang_hen_gio": {
-  "data": [
-   {
-    "id": "1323357070856021_122139447117460812",
-    "message": "Đi trong ngõ tối, hai tay bỗng nổi hết da gà!\n\nCó ai vừa đi qua, hay chỉ là cơn gió? Về đến nhà rồi mà bố vẫn nổi da gà.\n\n#nepxua #ongbadan #kinhnghiemxua #noidaga #giadinh",
-    "scheduled_publish_time": 1799236800,
-    "is_published": false
+ "xem_truoc": false,
+ "hen": [
+  {
+   "tap": "phong-tuc-short/tap-183-con-nhat-o-dau",
+   "gio": "2027-01-03T19:00:00+07:00",
+   "tieu_de": "Con từ đâu ra? Mẹ bảo nhặt ở bãi rác đấy!",
+   "dung_luong_MB": 14.8,
+   "buoc1_start": {
+    "video_id": "1695663185641193",
+    "loi": null
    },
-   {
-    "id": "1323357070856021_122139447063460812",
-    "message": "Con nhện tụt xuống ngay trước mũi ông!\n\nNhện sa trước mặt là có tin vui, ông vừa nói xong thì có người gọi cổng. Tin vui của ai thì xem đến cuối.\n\n#nepxua #ongbadan #kinhnghiemxua #nhensa #giadinh",
-    "scheduled_publish_time": 1799211600,
-    "is_published": false
+   "video_id": "1695663185641193",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
    },
-   {
-    "id": "1323357070856021_122139446985460812",
-    "message": "Đốm lửa xanh giữa đồng, bố chạy thì nó đuổi theo!\n\nMa trơi đuổi người, chuyện mà đêm quê nào cũng có người kể. Tối sau bố đứng im, mà đốm sáng vẫn không chịu tắt.\n\n#nepxua #ongbadan #kinhnghiemxua #matroi #giadinh",
-    "scheduled_publish_time": 1799150400,
-    "is_published": false
+   "gio_hen": "2027-01-03T19:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139880617460812"
    },
-   {
-    "id": "1323357070856021_122139446907460812",
-    "message": "Ngồi rung đùi, vì sao ông bà bảo rung hết lộc?\n\nÔng bà dặn ngồi rung đùi là rung hết lộc. Người xưa tin lộc cần chỗ ngồi yên, còn lẽ đời thường là ngồi bồn chồn khó khiến người ta tin, tiền bạc khó vào nhà. Nhà bạn ông bà có dặn không được rung đùi không?\n\n#NepXua #PhongTucViet #KienKy #OngBaDan #RungDui",
-    "scheduled_publish_time": 1799125200,
-    "is_published": false
+   "bia": {
+    "success": true
    },
-   {
-    "id": "1323357070856021_122139446763460812",
-    "message": "Nửa đêm có tiếng bi lăn trên trần, mà tầng trên không có ai!\n\nViên bi nào lăn trên đầu mình lúc nửa đêm? Đêm sau, tiếng ấy còn chuyển xuống tận gầm giường.\n\n#nepxua #ongbadan #kinhnghiemxua #tiengbilan #giadinh",
-    "scheduled_publish_time": 1799064000,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446583460812",
-    "message": "Khách vừa bỏ đi, cô bán hàng đốt vèo tờ giấy!\n\nCái vía là cái gì mà sợ lửa? Bố ra chợ, hỏi giá ba lần rồi đặt xuống, và chuyện gì xảy ra.\n\n#nepxua #ongbadan #kinhnghiemxua #dotvia #giadinh",
-    "scheduled_publish_time": 1799038800,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446535460812",
-    "message": "Vì sao cưới hỏi nhà nào cũng xem tuổi?\n\nBà đặt tờ giấy tuổi lên bàn khi hai nhà bàn ngày cưới. Xem tuổi là nếp xưa để trấn an và để hai họ đồng thuận; hạnh phúc vẫn do hai người vun đắp.\n\n#nepxua #tuoimenh #xemtuoi #cuoihoi #phongtucviet",
-    "scheduled_publish_time": 1798977600,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446451460812",
-    "message": "Vừa giơ máy lên, cả ba tranh nhau đứng ngoài rìa!\n\nẢnh ba người thì ai phải đứng giữa? Bà có cách giải quyết trong một giây, còn bố thì chỉ để lại chiếc dép.\n\n#nepxua #ongbadan #kinhnghiemxua #chupanh #giadinh",
-    "scheduled_publish_time": 1798952400,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446385460812",
-    "message": "Nhổ một sợi tóc bạc, nó gọi cả họ nó về!\n\nNhổ một sợi mọc mười sợi, câu ấy đúng không? Xem đến cuối để biết Bin kiếm hai mươi nghìn kiểu gì.\n\n#nepxua #ongbadan #kinhnghiemxua #tocbac #giadinh",
-    "scheduled_publish_time": 1798891200,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446223460812",
-    "message": "Nửa đêm mẹ xõa tóc soi gương, bà hét ầm lên!\n\nCái gương ban ngày hiền khô, sao cứ đến đêm lại đáng sợ? Một lúc sau thì đến lượt bố nhìn vào gương.\n\n#nepxua #ongbadan #kinhnghiemxua #soiguong #giadinh",
-    "scheduled_publish_time": 1798866000,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446169460812",
-    "message": "Vào rừng, ra biển thấy điều lạ, vì sao người xưa dặn đừng nói ra?\n\nÔng bà dặn vào rừng, ra biển thấy điều lạ thì cứ lặng im. Lý do tâm linh là gì, và lý do đời thường là gì? Nhà bạn ông bà dặn gì khi đi rừng, ra biển?\n\n#NepXua #PhongTucViet #KienKy #VaoRung #TinNguongDanGian",
-    "scheduled_publish_time": 1798804800,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139446109460812",
-    "message": "Mắt bố giật giật, cả nhà cãi nhau!\n\nÔng bảo sắp có tin vui, bà bảo sắp mất tiền. Còn cái mắt thì chỉ xin đúng một điều. Đoán xem là gì?\n\n#nepxua #ongbadan #quanniemdangian #nhaymat #giadinh",
-    "scheduled_publish_time": 1798779600,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139445989460812",
-    "message": "Nửa đêm tắc kè kêu, cả nhà nín thở đếm!\n\nMấy tiếng thì hên, mấy tiếng thì xui? Hỏi mỗi nhà một kiểu. Còn con tắc kè thì chỉ muốn nói đúng một câu thôi.\n\n#nepxua #ongbadan #quanniemdangian #tacke #demque",
-    "scheduled_publish_time": 1798718400,
-    "is_published": false
-   },
-   {
-    "id": "1323357070856021_122139445941460812",
-    "message": "Vì sao ông bà cấm cắm đũa vào bát cơm, gõ đũa vào bát?\n\nÔng bà dặn đừng cắm đũa thẳng vào bát cơm, đừng gõ đũa vào bát. Lý do tâm linh là gì, và lẽ đời thường ra sao? Nhà bạn ông bà dặn gì trên mâm cơm?\n\n#NepXua #PhongTucViet #KienKy #OngBaDan #BuaCom",
-    "scheduled_publish_time": 1798693200,
-    "is_published": false
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 14810485
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1695663185641193"
    }
-  ]
- }
+  },
+  {
+   "tap": "phong-tuc-short/tap-203-muoi-hoa-tay",
+   "gio": "2027-01-05T12:00:00+07:00",
+   "tieu_de": "Mười hoa tay thì khéo nhất nhà!",
+   "dung_luong_MB": 14.2,
+   "buoc1_start": {
+    "video_id": "1843675103523775",
+    "loi": null
+   },
+   "video_id": "1843675103523775",
+   "buoc2_upload": {
+    "success": true,
+    "message": "Upload Successful. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status."
+   },
+   "gio_hen": "2027-01-05T12:00:00+07:00",
+   "buoc3_finish": {
+    "success": true,
+    "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+    "post_id": "122139880641460812"
+   },
+   "bia": {
+    "success": true
+   },
+   "trang_thai": {
+    "status": {
+     "video_status": "processing",
+     "processing_progress": 0,
+     "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 14177001
+     },
+     "processing_phase": {
+      "status": "in_progress"
+     },
+     "publishing_phase": {
+      "status": "not_started"
+     },
+     "copyright_check_status": {
+      "status": "in_progress"
+     }
+    },
+    "id": "1843675103523775"
+   }
+  }
+ ]
 }

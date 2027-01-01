@@ -1,86 +1,9 @@
 {
- "luc": "2026-12-30T14:20:29+00:00",
+ "luc": "2027-01-01T12:15:28+00:00",
  "ket_qua": [
   {
-   "tap": "phong-tuc-short/tap-20-dua-tren-mam-com",
-   "bai": "1323357070856021_122139445941460812",
-   "gio_hen": 1798693200,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-90-tac-ke-keu",
-   "bai": "1323357070856021_122139445989460812",
-   "gio_hen": 1798718400,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-82-nhay-mat",
-   "bai": "1323357070856021_122139446109460812",
-   "gio_hen": 1798779600,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-18-thay-dieu-la-dung-noi",
-   "bai": "1323357070856021_122139446169460812",
-   "gio_hen": 1798804800,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-145-soi-guong-nua-dem",
-   "bai": "1323357070856021_122139446223460812",
-   "gio_hen": 1798866000,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-151-nho-toc-bac",
-   "bai": "1323357070856021_122139446385460812",
-   "gio_hen": 1798891200,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-144-chup-anh-ba-nguoi",
-   "bai": "1323357070856021_122139446451460812",
-   "gio_hen": 1798952400,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-26-xem-tuoi-cuoi-hoi",
-   "bai": "1323357070856021_122139446535460812",
+   "tap": "phong-tuc-short/tap-183-con-nhat-o-dau",
+   "bai": "1323357070856021_122139880617460812",
    "gio_hen": 1798977600,
    "da_dang": false,
    "gan": {
@@ -90,64 +13,9 @@
    "trang_thai": "ready"
   },
   {
-   "tap": "phong-tuc-short/tap-168-dot-via",
-   "bai": "1323357070856021_122139446583460812",
-   "gio_hen": 1799038800,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-161-bi-lan-tren-tran",
-   "bai": "1323357070856021_122139446763460812",
-   "gio_hen": 1799064000,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-23-ngoi-rung-dui",
-   "bai": "1323357070856021_122139446907460812",
+   "tap": "phong-tuc-short/tap-203-muoi-hoa-tay",
+   "bai": "1323357070856021_122139880641460812",
    "gio_hen": 1799125200,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-143-ma-troi",
-   "bai": "1323357070856021_122139446985460812",
-   "gio_hen": 1799150400,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-150-nhen-sa",
-   "bai": "1323357070856021_122139447063460812",
-   "gio_hen": 1799211600,
-   "da_dang": false,
-   "gan": {
-    "success": true
-   },
-   "giu_nguyen": true,
-   "trang_thai": "ready"
-  },
-  {
-   "tap": "phong-tuc-short/tap-164-noi-da-ga",
-   "bai": "1323357070856021_122139447117460812",
-   "gio_hen": 1799236800,
    "da_dang": false,
    "gan": {
     "success": true

@@ -78,5 +78,17 @@
   "binh_luan_id": "2256327861988206_1212128357824919",
   "cau": "Tắc kè nhà bạn kêu mấy tiếng?",
   "luc": "2026-12-31T12:36:35+00:00"
+ },
+ "phong-tuc-short/tap-82-nhay-mat": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "1650757619646963_1054926777672130",
+  "cau": "Mắt giật thì nhà bạn bảo điềm gì?",
+  "luc": "2027-01-01T08:30:01+00:00"
+ },
+ "phong-tuc-short/tap-18-thay-dieu-la-dung-noi": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "1984185549212550_1203528685452381",
+  "cau": "Nhà bạn ông bà dặn gì khi đi rừng, ra biển?",
+  "luc": "2027-01-01T12:33:13+00:00"
  }
 }

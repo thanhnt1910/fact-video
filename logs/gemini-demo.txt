@@ -1,5 +1,15 @@
    [gemini] dùng gemini-3.8-flash-tts (interactions)
 OK mục 01 (1.)
-OK mục 02 (2.)
-OK mục 03 (3.)
+CÒN THIẾU: không
+OK mục 01 (1.)
+CÒN THIẾU: không
+OK mục 01 (1.)
+CÒN THIẾU: không
+OK mục 01 (1.)
+CÒN THIẾU: không
+   [gemini] khóa …8www hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+OK mục 01 (1.)
+CÒN THIẾU: không
+   [gemini] khóa …fACw hết lượt/bị từ chối ('HTTP 429: {"error":{"message":"Rate limit exceeded for model'), đổi khóa
+OK mục 01 (1.)
 CÒN THIẾU: không

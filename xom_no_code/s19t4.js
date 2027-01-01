@@ -1,4 +1,5 @@
 // Giàu trên mạng, tập cuối: Bốn chữ
+const GIU = { 'Tối ấy hai': [0], 'Đạt giơ điện': [0] };   // phải thấy quán phở và cái điện thoại
 const CANH = [
 [1, 'Tôi không hề', (t, u) => post22(t, u, fPho22(t), 'Tôi không hề giàu.', { tim: 0, nen: '#1c2a3c', co: 82 })],
 [1, 'Năm phút Mười', (t, u) => luoi + dongHo(620, 490, 300, 660 + 10 * em(kep(u * 1.3))) + tim22(1340, 430, 4.4, '#56707e') + chuTo('0', 1340, 820, 260, '#cfd8da')],
@@ -32,7 +33,7 @@ const CANH = [
 [4, 'Tao có bao', (t, u) => tro22(t, u, D('hao22', 820, t, { tayP: [130, -190], gP: 1 }, { ...N_(t), xoay: .4, nhin: [.6, 0], mieng: -.8 }, 1.5, 1100) + D('dat22', 1110, t, {}, { xoay: -.3, nhin: [-.4, .4], mieng: -.5, mi: .4, lo: 1.1 }, 1.5, 1100), { mua: 1, z: 1.24, x: 960, y: 650 })],
 // 4
 [5, 'Chị Oanh cũng', (t, u) => nenTin20('#4a3a5f') + tn20(960, 560, 1.03, 2, 'Chị Oanh', [['b', -230, ['Mỗi tháng', 'chị gửi chú', 'hai triệu nhé'], em(u * 5 + .1), 56]], { anh: 0, t, m: '#8a6fae' }) + gocToi],
-[5, 'Đạt lấy giấy', (t, u) => banGo('#a9784c', '#94663c') + g('translate(820,540) rotate(-3)', hop(-560, -460, 1120, 940, '#fdfaf0', 6, 12) + [...Array(8)].map((_, i) => p(`M-520,${-340 + i * 105}H520`, 'none', '#d5dfe2', 5)).join('') + chu(-480, -250, 'Mỗi tháng trả', 84, DEN, 700) + chu(480, -110, '6.500.000', 130, '#c8392c', 800, 'end')) + tayBut(1180, 560, t, 'dat22') + gocToi],
+[5, 'Đạt lấy giấy', (t, u) => banGo('#a9784c', '#94663c') + g('translate(820,540) rotate(-3)', hop(-560, -460, 1120, 940, '#fdfaf0', 6, 12) + [...Array(8)].map((_, i) => p(`M-520,${-340 + i * 105}H520`, 'none', '#d5dfe2', 5)).join('') + chu(-480, -250, 'Mỗi tháng trả', 84, DEN, 700) + chu(250, -96, '6.500.000', 120, '#c8392c', 800, 'end')) + tayBut(1180, 560, t, 'dat22') + gocToi],
 [5, 'Hảo gửi ba', (t, u) => bang9([['Hảo', '3 triệu', 1, '#8fe0b4'], ['Chị Oanh', '2 triệu', H(t, 5, 'chị Oanh gửi', .3), '#8fe0b4'], ['Phần của Quyết', '1,5 triệu', H(t, 5, 'Còn một triệu', .3), '#ff9a86'], ['Đạt tự trả', '1,5 triệu', H(t, 5, 'anh tự trả', .3)]], 220)],
 [5, 'Mười tháng nữa', (t, u) => luoi + chu(960, 210, 'còn 10 tháng', 100, KEM, 800, 'middle') + [...Array(10)].map((_, i) => g(`translate(${400 + (i % 5) * 280},${420 + Math.floor(i / 5) * 280})`, hop(-110, -110, 220, 220, '#fdfaf0', 14, 10) + hop(-110, -110, 220, 62, '#c8443a', 14, 10) + chu(0, 70, String(i + 1), 120, DEN, 800, 'middle'))).join('')],
 [5, 'Đạt không xóa', (t, u) => nhaKhach22(t, u, D('dat22k', 560, t, { tayT: [-40, -190], tayP: [40, -190], gT: 1, gP: -1, vat: hop(-62, -240, 124, 70, '#11181f', 12, 7) }, { xoay: .4, nhin: [.5, 0], mi: .3 }, 1.4, 1080), { m: '#6fa39a', m2: '#4f7f78', z: 1.08, x: 900 })],

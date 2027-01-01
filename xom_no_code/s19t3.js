@@ -1,4 +1,5 @@
 // Giàu trên mạng, tập 3: Mười phút
+const GIU = { 'Anh gõ lại': [0, 1, 6, 8, 10] };   // tin trả lời không được chìm dưới phụ đề
 const CANH = [
 [1, 'Mày giàu thế', (t, u) => nenTin20('#5a2f34') + tin20(['Mày giàu thế,', 'thiếu gì mười lăm', 'triệu mà đòi?'], 960, 470, 1640, 1, { co: 150 }) + gocToi],
 [1, 'Đạt đọc tin', (t, u) => DA22('tro22d', t, u, { nhin: [.4 * S1(t * 2), .6], lo: 1.1, mieng: .1 }, { z: 1.6 })],
@@ -32,7 +33,7 @@ const CANH = [
 [4, 'Tuần sau anh', (t, u) => nhaKhach22(t, u, trenThang22(t, 'dat22k', { mieng: 0 }, 980), { z: .98, m: '#d9b25c', m2: '#ab8636', mo: .4 })],
 [4, 'Xong việc anh', (t, u) => hoBoi22(t, u, D('dat22k', 860, t, { tayT: [-40, -190], tayP: [40, -190], gT: 1, gP: -1, vat: hop(-62, -240, 124, 70, '#11181f', 12, 7) }, { mieng: -.3, nhin: [0, 0], mi: .3 }, 1.25, 1070))],
 [4, 'Anh đăng lên', (t, u) => post22(t, u, fHoBoi(t), 'Một ngày đẹp trời', { tim: Math.round(300 * em(kep((t - T_(4, 'Anh đăng lên')) / 7))), nen: '#1f4a5a' })],
-[4, 'Ba trăm người', (t, u) => nenTin20('#5a2f42') + [...Array(16)].map((_, i) => tim22(120 + 1700 * ngau(i * 3), 1100 - 1100 * ((t * (.16 + .1 * ngau(i)) + ngau(i + 4)) % 1), 1 + 1.2 * ngau(i + 9), ['#e2475a', '#ff8a9a'][i % 2])).join('') + chuTo('300', 960, 600, 420, '#fff3cf') + chu(960, 790, 'người thích', 110, '#fff', 800, 'middle') + gocToi],
+[4, 'Ba trăm người', (t, u) => nenTin20('#5a2f42') + [...Array(16)].map((_, i) => tim22(120 + 1700 * ngau(i * 3), 1100 - 1100 * ((t * (.16 + .1 * ngau(i)) + ngau(i + 4)) % 1), 1 + 1.2 * ngau(i + 9), ['#e2475a', '#ff8a9a'][i % 2])).join('') + chuTo('300', 960, 600, 420, '#fff3cf') + chuTo('người thích', 960, 790, 110, '#fff') + gocToi],
 [4, 'Bạn cũ gọi', (t, u) => goi17(t, u, 'Sơn (lớp cũ)', 'đang gọi...', '19:12', 'lopa22')],
 [4, 'rủ đi ăn', (t, u) => hopLop22(t, u, D('dat22', 960, t, {}, { mieng: -1, nhin: [.3 * S1(t), 0], mi: .2 }, 1.34, 1050) + D('lopa22', 560, t, { tayP: [110, -140], gP: 1 }, { xoay: .5, nhin: [.7, 0], mieng: -1 }, 1.3, 1040) + D('lopc22', 1360, t, { tayT: [-110, -140], gT: -1 }, { xoay: -.5, nhin: [-.7, 0], mieng: -1 }, 1.3, 1040), { z: 1.1 })],
 [4, 'Đạt bảo em', (t, u) => DA22('tro22d', t, u, { ...N_(t), nhin: [-.2, .2], lo: 1, mieng: -.2, mi: .2 }, { z: 1.82 })],
@@ -40,8 +41,8 @@ const CANH = [
 // 4
 [5, 'Hôm sau Đạt', (t, u) => cuaRem22(t, u, D('dat22k', 760, t, { ...XEMDT }, { nhin: [.3, .6], lo: 1.1, mieng: .1 }, 1.44, 1080), { z: 1.18, x: 860, y: 640 })],
 [5, 'Anh gõ dạo', (t, u) => dien22(t, u, chu(-720, 50, 'Dạo này mày có tiền chưa?'.slice(0, Math.round(26 * kep(u * 1.5))), 104, DEN, 800) + (Math.floor(t * 2.5) % 2 ? p(`M${-708 + 56 * Math.round(26 * kep(u * 1.5))},-60V70`, 'none', '#2f7fd0', 10) : ''))],
-[5, 'Rồi anh xóa', (t, u) => nenTin20('#3a2a2a') + hop(300, 240, 1320, 400, '#fff', 60, 13) + `<g opacity="${.9 - .75 * kep(u * 1.5)}">` + chu(960, 480, 'có tiền chưa?', 170, DEN, 800, 'middle') + '</g>' + p(`M${1480 - 1040 * kep(u * 1.5)},430H1500`, 'none', '#e2402f', 24) + gocToi],
-[5, 'Anh gõ lại', (t, u) => nenTin20('#3f5a4a') + tn20(960, 560, 1.03, 3, 'Hảo', [['a', -230, ['Mẹ mày', 'khỏe chưa?'], 1, 64], ['b', 0, ['Mẹ tao khỏe rồi,', 'cảm ơn mày'], H(t, 5, 'mẹ tao khỏe', .3), 46]], { anh: 0, t, m: '#5a7a42' }) + gocToi],
+[5, 'Rồi anh xóa', (t, u) => nenTin20('#3a2a2a') + hop(460, 330, 1000, 290, '#fff', 60, 13) + `<g opacity="${.9 - .75 * kep(u * 1.5)}">` + chu(960, 514, 'có tiền chưa?', 112, DEN, 800, 'middle') + '</g>' + p(`M${1340 - 760 * kep(u * 1.5)},478H1360`, 'none', '#e2402f', 24) + gocToi],
+[5, 'Anh gõ lại', (t, u) => nenTin20('#3f5a4a') + tn20(960, 560, 1.03, 3, 'Hảo', [['a', -262, ['Mẹ mày', 'khỏe chưa?'], 1, 58], ['b', -80, ['Mẹ tao khỏe rồi,', 'cảm ơn mày'], H(t, 5, 'mẹ tao khỏe', .3), 46]], { anh: 0, t, m: '#5a7a42' }) + gocToi],
 [5, 'Đạt gửi lại', (t, u) => nenTin20('#3b4a63') + g(`translate(960,500) scale(${1 + .06 * S1(t * 3)})`, `<circle r="300" fill="#ffd35c" stroke="${L}" stroke-width="20"/><circle cx="-105" cy="-70" r="38" fill="${L}"/><circle cx="105" cy="-70" r="38" fill="${L}"/>` + p('M-170,60Q0,230 170,60', 'none', L, 30)) + gocToi],
 [5, 'Tới Quyết anh', (t, u) => DK22('tiem22', t, u, { nhin: [.2, .5], lo: .2, mieng: .5, mi: .5 }, { z: 1.56 })],
 [5, 'Mày trả tao', (t, u) => nenTin20('#4a4530') + tin20(['Mày trả tao', 'mười lăm triệu', 'được không?'], 960, 470, 1340, em(u * 5 + .2), { co: 146, m: '#bfe3c9', phai: 1 }) + gocToi],
@@ -66,7 +67,7 @@ const CANH = [
 [7, 'Trâm bảo xóa', (t, u) => TR22('pho22', t, u, { ...N_(t), nhin: [-.5, 0], lo: .9, xoay: -.35 }, { z: 1.52 })],
 [7, 'Anh phải nói', (t, u) => chu15([['ANH PHẢI', 1, KEM, 150], ['NÓI THẬT', 1, '#ffd36a', 250]])],
 [7, 'Đêm ấy Đạt', (t, u) => tro22(t, u, NGHE('dat22', 1000, t, { ...XEMDT }, { nhin: [.2, .7], lo: 1.1 }, 1.4, 1000) + '<rect x="-500" y="-500" width="3000" height="2400" fill="#0f1830" opacity=".42"/>' + sangLen(1060, 700, 320, '#bfe3ff', .5), { z: 1.12, x: 980, y: 640 })],
-[7, 'Anh viết bốn', (t, u) => luoi + ['Tôi', 'không', 'hề', 'giàu'].map((s, i) => lan_(em(kep((t - T_(7, 'Tôi không hề') - i * .3) * 4) + (i ? 0 : .001)), hop(150 + i * 420, 360, 380, 260, '#fdfaf0', 30, 12) + chu(340 + i * 420, 530, s, 104, DEN, 800, 'middle'))).join('')],
+[7, 'Anh viết bốn', (t, u) => luoi + ['Tôi', 'không', 'hề', 'giàu'].map((s, i) => lan_(em(kep((t - T_(7, 'Tôi không hề') - i * .24) * 5) + (i ? 0 : .001)), hop(150 + i * 420, 360, 380, 260, '#fdfaf0', 30, 12) + chu(340 + i * 420, 530, s, 104, DEN, 800, 'middle'))).join('')],
 [7, 'Rồi ngón tay', (t, u) => nutDang22(t, u, em(kep(u * 1.4)))],
 ];
 const xeDap22 = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, [-130, 130].map(a => `<circle cx="${a}" cy="-76" r="76" fill="none" stroke="${L}" stroke-width="18"/><circle cx="${a}" cy="-76" r="76" fill="none" stroke="#8a969c" stroke-width="6"/>` + [0, 60, 120].map(r => g(`translate(${a},-76) rotate(${r})`, p('M-68,0H68', 'none', '#8a969c', 4))).join('')).join('') + p('M-130,-76L-60,-190H84L0,-76H-130M-60,-190L0,-76M130,-76L84,-190L76,-230', 'none', L, 24) + p('M-130,-76L-60,-190H84L0,-76H-130M-60,-190L0,-76M130,-76L84,-190L76,-230', 'none', '#4fa0a8', 13) + p('M40,-236H104', 'none', L, 20) + p('M-64,-190V-216', 'none', L, 16) + hop(-104, -234, 84, 24, '#2b2f36', 12, 7));

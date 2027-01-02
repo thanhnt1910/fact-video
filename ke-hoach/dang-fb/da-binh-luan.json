@@ -90,5 +90,17 @@
   "binh_luan_id": "1984185549212550_1203528685452381",
   "cau": "Nhà bạn ông bà dặn gì khi đi rừng, ra biển?",
   "luc": "2027-01-01T12:33:13+00:00"
+ },
+ "phong-tuc-short/tap-145-soi-guong-nua-dem": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "1870932580809733_2605516526594049",
+  "cau": "Nhà bạn có kiêng soi gương đêm không?",
+  "luc": "2027-01-02T07:49:25+00:00"
+ },
+ "phong-tuc-short/tap-151-nho-toc-bac": {
+  "tinh_trang": "da-binh-luan",
+  "binh_luan_id": "2236224626933785_1543481697666787",
+  "cau": "Ngày bé bạn có nhổ tóc bạc cho bà không?",
+  "luc": "2027-01-02T12:37:47+00:00"
  }
 }
